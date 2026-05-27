@@ -26,43 +26,47 @@ SCALE-EXPANSION-1.1.2.py 用于回收 checkpoint、compact、vector recall、run
 
 ### 阶段边界
 
-微澜代码备份分为三个阶段：
+1. N0-N13 / WIR-PERF：代表文件 AI.N13b.8b-a.py、WIR-PERF-R2b-3.py。原始主干机制完整，但大文件庞杂，不再作为继续开发基底。
 
-1. N0-N13 / WIR-PERF 阶段  
-代表文件：AI.N13b.8b-a.py、WIR-PERF-R2b-3.py。  
-性质：原始主干机制完整，但大文件庞杂，不再作为继续开发基底。
+2. CARE / SCALE-EXPANSION：代表文件 CARE6.48.py、SCALE-EXPANSION-1.1.2.py。CARE6.48 是清理后的干净微澜内核；SCALE-EXPANSION-1.1.2 是叠加 runtime / vector / checkpoint / scale gate 的扩展综合版。
 
-2. CARE / SCALE-EXPANSION 阶段  
-代表文件：CARE6.48.py、SCALE-EXPANSION-1.1.2.py。  
-性质：CARE6.48 是清理后的干净微澜内核；SCALE-EXPANSION-1.1.2 是在干净内核上继续叠加 runtime / vector / checkpoint / scale gate 的扩展综合版。
+3. ARTIFACT-HANDOFF-RUNTIME：起点 RUNTIME-DIRECT-DEEPENING-0。产物接力运行化阶段，用于机制验证和工程协同。
 
-3. ARTIFACT-HANDOFF-RUNTIME 阶段  
-起点：RUNTIME-DIRECT-DEEPENING-0。  
-性质：产物接力运行化阶段，用于机制验证和工程协同。
+### CORE-SPINE-INTEGRATION 路线
 
-### 下一步
+阶段目标：把 CARE6.48.py 中的微澜本体主链重新收束到 CORE-SPINE 文件；外部机制只通过 port / adapter 接入；handoff 产物只保留为 evidence。
 
-进入 CORE-SPINE-INTEGRATION。
+当前已完成：
+- 0：建立核心脊柱薄骨架，含 CoreState / SystemState / StructureMemoryState / SemanticMemoryState / PortRegistry / GuardSummary。
+- 1：登记 CARE6.48 语言主链阶段，含 record_input → language_frame → occurrence → exposure → trace → context_bundle → prestate → stable_structure → semantic_binding_candidate。
+- 2：接通 LanguagePrestateCandidate → ShortMemoryItem；只用 mock candidate，不读语料，不触发 family / slow / attractor / semantic。
 
-第一版只建立核心主干和接口壳：
+后续规划：
+- 3：接通 ShortMemoryItem → FamilyMemoryItem。
+- 4：接通 FamilyMemoryItem → SlowMemoryItem。
+- 5：接通 SlowMemoryItem → AttractorPrestateItem，完成 structure memory 四层沉淀链。
+- 6：接通 StableLanguageStructureItem / AttractorPrestateItem → SemanticBindingItem，保持 semantic_label 为空。
+- 7：接通 SemanticBindingItem → SemanticAttractorItem → SemanticExportItem，完成 semantic memory 最小闭合。
+- close：收口 CORE-SPINE-INTEGRATION，确认 core_structure_chain_ready、core_semantic_chain_ready、external_port_real_write=False、handoff_evidence_only=True、raw_text_leak_count=0、semantic_label_nonempty_count=0。
 
-- 从 CARE6.48.py 抽核心对象、状态和 pipeline。
-- 从 SCALE-EXPANSION-1.1.2.py 抽 checkpoint / compact / vector / runtime-direct / scale gate 的 port / adapter 候选。
-- handoff 产物只作为 evidence 读取。
+### CORE-PORT-INTEGRATION 路线
 
-CORE-SPINE-INTEGRATION-0 用于建立薄骨架：核心状态、结构记忆、语义记忆、语言 pipeline shell、port registry、guard summary。第一版不迁移旧大函数，不读取大语料，不写入 checkpoint。
+阶段目标：从 SCALE-EXPANSION-1.1.2.py 回收 checkpoint / compact / vector recall / runtime-direct / scale gate，只以 port / adapter 方式进入 CORE-SPINE。
 
-### CORE-SPINE-INTEGRATION-1
+规划：
+- 0：确认 port registry。
+- 1：CheckpointPort 只读接入。
+- 2：CompactPort 只读接入。
+- 3：RecallPort / VectorRecallAdapter 接入候选召回，不接管核心判断。
+- 4：RuntimeDirectPort 接入启动路径。
+- 5：ScaleGatePort 接入规模门禁。
+- close：确认外部机制只能通过 port 进入，不污染核心状态。
 
-登记 CARE6.48 的语言主链阶段到 CORE-SPINE pipeline shell。
+### 后续大阶段占位
 
-本版只登记阶段顺序和输入输出对象，不读取语料，不执行旧大函数，不写入记忆。
+CORE-RUNTIME-REENTRY：让 CORE-SPINE 读取小规模真实语料，验证核心主链真实运行。
 
-### CORE-SPINE-INTEGRATION-2
-
-接入 CARE6.48 主链中的最小真实结构函数：LanguagePrestateCandidate → ShortMemoryItem。
-
-本版只使用一条内置 mock candidate 验证 short memory builder，不读取语料，不接 family / slow / attractor / semantic，不启用外部 port 写入。
+CORE-SCALE-REENTRY：把第 12 轮 controlled scale gate 的成果作为门禁重新接入，不作为内核基底。
 
 ### 关键文件
 
