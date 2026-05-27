@@ -1,0 +1,15 @@
+{
+  "checkpoint_version": "SCALE-EXPANSION-1.1",
+  "code_version": "SCALE-EXPANSION-1.1",
+  "corpus_scale_profile": "",
+  "selected_record_count": 11026,
+  "processed_record_count": 11026,
+  "stable_structure_count": 21336,
+  "semantic_binding_count": 21445,
+  "semantic_attractor_count": 8,
+  "semantic_export_count": 8,
+  "readout_content_profile_count": 0,
+  "readout_record_neighborhood_count": 0,
+  "raw_text_leak_total_count": 0,
+  "semantic_label_nonempty_count": 0
+}

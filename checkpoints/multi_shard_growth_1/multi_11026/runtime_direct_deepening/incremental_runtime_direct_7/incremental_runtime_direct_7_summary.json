@@ -1,0 +1,20 @@
+{
+  "incremental_runtime_direct_7_ready": true,
+  "runtime_intake_items_loaded": true,
+  "runtime_intake_bridge_probe_loaded": true,
+  "runtime_intake_item_count": 3,
+  "minimal_structural_candidate_count": 3,
+  "candidate_count_match": true,
+  "empty_text_candidate_count": 0,
+  "duplicate_structural_candidate_id_count": 0,
+  "surface_key_nonempty_count": 3,
+  "minimal_structural_candidates_ready": true,
+  "minimal_structural_candidates_written": true,
+  "minimal_structural_candidate_probe_written": true,
+  "semantic_pipeline_not_called": true,
+  "semantic_binding_not_built": true,
+  "vector_index_not_rebuilt": true,
+  "memory_write_not_called": true,
+  "pickle_checkpoint_not_loaded": true,
+  "incremental_runtime_direct_7_receipt": "incremental_runtime_direct_7_ready__all_conditions_met"
+}

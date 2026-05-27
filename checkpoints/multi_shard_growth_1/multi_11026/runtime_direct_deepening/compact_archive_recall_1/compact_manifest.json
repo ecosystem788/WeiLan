@@ -1,0 +1,32 @@
+{
+  "schema_version": "compact_archive_recall_1_compact_manifest_v1",
+  "current_version": "COMPACT-ARCHIVE-RECALL-1",
+  "source_close_version": "GENERAL-STORAGE-CHECKPOINT-close",
+  "source_runtime_main_entry_ref": {
+    "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\general_storage_checkpoint_close\\runtime_main_entry.json",
+    "runtime_stage": "general_storage_checkpoint_closed",
+    "checkpoint_cursor": 240
+  },
+  "source_delta_shard_chain": [
+    "delta_shard_000001",
+    "delta_shard_000002"
+  ],
+  "delta_manifest_count": 2,
+  "delta_shard_count": 2,
+  "delta_item_count": 240,
+  "compact_item_count": 240,
+  "compact_items_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\compact_archive_recall_1\\compact_items.json",
+  "runtime_tier_default": "active",
+  "active_item_count": 240,
+  "slow_item_count": 0,
+  "archive_item_count": 0,
+  "signature_mode": "structure_signature_sha256_24",
+  "lineage_ready": true,
+  "payload_ref_only": true,
+  "input_records_loaded": false,
+  "memory_shell_rewrite": false,
+  "record_reprocessed": false,
+  "next_primary_route": "compact_runtime_schedule",
+  "next_primary_file_expected": "COMPACT-RUNTIME-SCHEDULE-1.py",
+  "compact_manifest_ready": true
+}

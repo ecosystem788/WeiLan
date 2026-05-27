@@ -1,0 +1,31 @@
+{
+  "schema_version": "storage_runtime_v1",
+  "current_version": "STORAGE-RUNTIME-1",
+  "source_profile": "multi_11026",
+  "lineage_kind": "checkpoint_lineage_manifest",
+  "base_checkpoint_ref": "checkpoints\\multi_shard_growth_1\\multi_11026\\incremental\\corpus_incremental_1",
+  "artifact_view_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\artifact_view_0\\artifact_runtime_view.json",
+  "compact_runtime_schedule_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\compact_runtime_schedule_1\\compact_runtime_schedule.json",
+  "vector_default_recall_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\vector_default_recall_1\\vector_default_recall.json",
+  "storage_runtime_root": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\storage_runtime_1",
+  "checkpoint_n_plus_1_status": "not_written",
+  "lineage": {
+    "artifact_view_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\artifact_view_0\\artifact_runtime_view.json",
+    "compact_runtime_schedule_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\compact_runtime_schedule_1\\compact_runtime_schedule.json",
+    "vector_default_recall_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\vector_default_recall_1\\vector_default_recall.json",
+    "storage_runtime_root": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\storage_runtime_1",
+    "source_profile": "multi_11026",
+    "corpus_source_id": "multi_shard_growth_1",
+    "schema_version": "storage_runtime_v1",
+    "current_version": "STORAGE-RUNTIME-1"
+  },
+  "registered_delta_count": 2,
+  "latest_delta_id": "delta_000002",
+  "latest_delta_status": "registered",
+  "latest_delta_apply_status": "not_applied",
+  "runtime_delta_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_1_1\\runtime_delta_000002.json",
+  "updated_at_version": "INCREMENTAL-RUNTIME-DIRECT-2",
+  "latest_applied_delta_id": "delta_000002",
+  "applied_delta_count": 2,
+  "active_state_store_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_2\\updated_active_state_store.json"
+}

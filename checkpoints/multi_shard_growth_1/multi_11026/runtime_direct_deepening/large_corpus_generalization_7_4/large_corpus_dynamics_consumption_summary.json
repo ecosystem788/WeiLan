@@ -1,0 +1,16 @@
+{
+  "current_version": "LARGE-CORPUS-GENERALIZATION-7.4",
+  "current_stage": "dynamics_consumption_generalization",
+  "dynamics_unit_count": 3000,
+  "active_dynamics_unit_count": 3000,
+  "total_existence_q": 0.9999999999999564,
+  "support_distribution_ready": true,
+  "dominance_margin": 0.0,
+  "pressure_score_ready": true,
+  "fatigue_score_ready": true,
+  "collapse_score_ready": true,
+  "competition_field_ready": true,
+  "source_backed_dynamics_unit_count": 3000,
+  "structural_fallback_dynamics_unit_count": 0,
+  "dynamics_consumption_ready": true
+}

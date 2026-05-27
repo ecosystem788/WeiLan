@@ -1,0 +1,22 @@
+{
+  "handoff_ready": true,
+  "current_version": "CONTINUOUS-LEARNING-CYCLE-11.2.1",
+  "current_stage": "feedback_bias_visibility_fix",
+  "current_stage_cn": "反馈偏置可见性修复",
+  "source_continuous_learning_cycle_version": "CONTINUOUS-LEARNING-CYCLE-11.2",
+  "feedback_bias_stability_deltas_ref": "c:\\Users\\zy\\Desktop\\涨落\\微澜\\checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\continuous_learning_cycle_11_2\\feedback_bias_stability_deltas.jsonl",
+  "feedback_bias_stability_manifest_ref": "c:\\Users\\zy\\Desktop\\涨落\\微澜\\checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\continuous_learning_cycle_11_2\\feedback_bias_stability_manifest.json",
+  "feedback_bias_scope_guard_report_ref": "c:\\Users\\zy\\Desktop\\涨落\\微澜\\checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\continuous_learning_cycle_11_2\\feedback_bias_scope_guard_report.json",
+  "source_multi_batch_shadow_injection_manifest_ref": "c:\\Users\\zy\\Desktop\\涨落\\微澜\\checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\continuous_learning_cycle_11_1\\multi_batch_shadow_injection_manifest.json",
+  "long_run_observation_schema_ref": "c:\\Users\\zy\\Desktop\\涨落\\微澜\\checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\continuous_learning_cycle_11_0\\long_run_observation_schema.json",
+  "stability_budget_ref": "c:\\Users\\zy\\Desktop\\涨落\\微澜\\checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\continuous_learning_cycle_11_0\\stability_budget.json",
+  "feedback_bias_visible_count": 3,
+  "readiness_bias_delta_count": 3,
+  "recall_bias_delta_count": 3,
+  "expansion_bias_delta_count": 3,
+  "feedback_scope_guard_passed": true,
+  "feedback_hijack_detected": false,
+  "next_primary_route": "continuous_learning_cycle_11.3",
+  "next_primary_file_expected": "CONTINUOUS-LEARNING-CYCLE-11.3.py",
+  "recommended_next_task_cn": "启动语义吸引子稳定性探测阶段，观察长期运行下的语义收敛行为"
+}

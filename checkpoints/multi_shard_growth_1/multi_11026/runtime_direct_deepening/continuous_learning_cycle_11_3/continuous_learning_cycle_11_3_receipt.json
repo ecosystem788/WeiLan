@@ -1,0 +1,11 @@
+{
+  "receipt_version": "CONTINUOUS-LEARNING-CYCLE-11.3.1",
+  "receipt_stage": "semantic_shadow_candidate_identity_fix",
+  "continuous_learning_cycle_11_3_ready": true,
+  "semantic_candidate_count": 30,
+  "semantic_attractor_shadow_count": 3,
+  "semantic_pollution_guard_passed": true,
+  "next_primary_route": "continuous_learning_cycle_11.4",
+  "next_primary_file_expected": "CONTINUOUS-LEARNING-CYCLE-11.4.py",
+  "receipt_text": "semantic_attractor_growth_probe_ready"
+}

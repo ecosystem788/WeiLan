@@ -1,0 +1,35 @@
+{
+  "schema_version": "wir_runtime_spine_close_handoff_v1",
+  "current_version": "WIR-RUNTIME-SPINE-close",
+  "handoff_id": "wir_runtime_spine_close_handoff_multi_11026_000001",
+  "source_round": "round_3_wir_runtime_spine",
+  "handoff_status": "ready",
+  "source_chain": [
+    "SCALE-LADDER-2.2",
+    "WIR-RUNTIME-SPINE-1.1",
+    "WIR-RUNTIME-SPINE-2",
+    "WIR-RUNTIME-SPINE-3",
+    "WIR-RUNTIME-SPINE-close"
+  ],
+  "main_entry_ref": {
+    "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\wir_runtime_spine_close\\clean_runtime_main_entry.json",
+    "runtime_entry_ready": true
+  },
+  "next_round": "GENERAL-INGEST / STORAGE-CHECKPOINT",
+  "next_primary_route": "general_ingest",
+  "next_primary_file_expected": "GENERAL-INGEST-1.py",
+  "required_read_refs": {
+    "clean_runtime_main_entry": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\wir_runtime_spine_close\\clean_runtime_main_entry.json",
+    "input_batch_manifest": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\wir_runtime_spine_2\\input_batch_manifest.json",
+    "runtime_batch_state": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\wir_runtime_spine_2\\runtime_batch_state.json",
+    "runtime_state_next_shell": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\wir_runtime_spine_3\\runtime_state_next_shell.json"
+  },
+  "boundary": {
+    "full_payload_loaded": false,
+    "cursor_advanced": false,
+    "record_processed": false,
+    "delta_written": false,
+    "checkpoint_written": false
+  },
+  "handoff_ready": true
+}

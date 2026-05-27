@@ -1,0 +1,33 @@
+{
+  "schema_version": "storage_checkpoint_2_checkpoint_state_v1",
+  "current_version": "STORAGE-CHECKPOINT-2",
+  "checkpoint_id": "storage_checkpoint_2_000001",
+  "checkpoint_status": "checkpoint_ready",
+  "source_runtime_stage": "storage_checkpoint_pending",
+  "next_runtime_stage": "general_storage_checkpoint_close_pending",
+  "batch_manifest_id": "input_batch_multi_11026_000001",
+  "batch_record_count": 11026,
+  "previous_checkpoint_id": "storage_checkpoint_1_000001",
+  "previous_checkpoint_cursor": 120,
+  "checkpoint_cursor": 240,
+  "checkpoint_processed_record_count": 240,
+  "checkpoint_pending_record_count": 10786,
+  "previous_delta_shard_id": "delta_shard_000001",
+  "last_delta_shard_id": "delta_shard_000002",
+  "last_delta_shard_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\storage_checkpoint_2\\delta_shard_000002.jsonl",
+  "delta_shard_chain": [
+    "delta_shard_000001",
+    "delta_shard_000002"
+  ],
+  "delta_manifest_ref": {
+    "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\storage_checkpoint_2\\delta_manifest.json"
+  },
+  "checkpoint_continuity_ready": true,
+  "resume_ready": true,
+  "append_only_write_ready": true,
+  "full_memory_shell_rewrite": false,
+  "record_reprocessed": false,
+  "input_records_loaded": false,
+  "next_primary_route": "general_storage_checkpoint_close",
+  "next_primary_file_expected": "GENERAL-STORAGE-CHECKPOINT-close.py"
+}

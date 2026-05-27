@@ -1,0 +1,19 @@
+{
+  "schema_version": "incremental_runtime_direct_v1",
+  "current_version": "INCREMENTAL-RUNTIME-DIRECT-8",
+  "report_kind": "incremental_memory_write_report",
+  "minimal_structural_candidate_count": 3,
+  "incremental_memory_item_count": 3,
+  "memory_item_count_match": true,
+  "empty_text_memory_item_count": 0,
+  "duplicate_memory_item_id_count": 0,
+  "surface_key_nonempty_count": 3,
+  "memory_shell_write_mode": "shell_only",
+  "incremental_structure_memory_shell_ready": true,
+  "full_structure_memory_not_updated": true,
+  "lineage": {
+    "source_minimal_structural_candidates": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_7\\minimal_structural_candidates.json",
+    "source_minimal_structural_candidate_probe": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_7\\minimal_structural_candidate_probe.json",
+    "created_at_version": "INCREMENTAL-RUNTIME-DIRECT-8"
+  }
+}

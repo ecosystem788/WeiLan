@@ -1,0 +1,20 @@
+{
+  "schema_version": "applied_delta_report_v1",
+  "current_version": "INCREMENTAL-RUNTIME-DIRECT-2",
+  "apply_kind": "storage_level_delta_apply",
+  "pending_delta_id_list": [
+    "delta_000001",
+    "delta_000002"
+  ],
+  "applied_delta_id_list": [
+    "delta_000001",
+    "delta_000002"
+  ],
+  "empty_delta_apply_count": 1,
+  "nonempty_delta_apply_count": 1,
+  "new_active_delta_record_count": 3,
+  "updated_active_state_store_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_2\\updated_active_state_store.json",
+  "delta_catalog_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_2\\updated_delta_catalog.json",
+  "checkpoint_lineage_manifest_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_2\\updated_checkpoint_lineage_manifest.json",
+  "checkpoint_n_plus_1_status": "not_written"
+}

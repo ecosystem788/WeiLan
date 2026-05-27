@@ -1,0 +1,21 @@
+{
+  "schema_version": "semantic_attractor_input_shell_v1",
+  "current_version": "DYNAMICS-SEMANTIC-CONSUMPTION-6.3",
+  "current_stage": "semantic_consumption_adapter",
+  "source_competition_field_version": "DYNAMICS-SEMANTIC-CONSUMPTION-6.2",
+  "semantic_attractor_input_shell_id": "semantic_attractor_input_shell:structural_seed_only",
+  "semantic_binding_seed_count": 240,
+  "semantic_binding_seed_ready_count": 240,
+  "total_binding_support": 0.9999999999999981,
+  "binding_support_entropy": 5.4806389233420365,
+  "binding_support_entropy_normalized": 1.0000000000000082,
+  "semantic_consumption_mode": "structural_seed_only",
+  "semantic_consumption_state": "structural_seed_adapter_ready",
+  "semantic_input_state": "flat_structural_seed_bootstrap",
+  "text_semantic_signal_available": false,
+  "structural_seed_consumption_ready": true,
+  "semantic_competition_ready": false,
+  "semantic_attractor_update_allowed": false,
+  "semantic_attractor_write_performed": false,
+  "semantic_attractor_input_shell_ready": true
+}

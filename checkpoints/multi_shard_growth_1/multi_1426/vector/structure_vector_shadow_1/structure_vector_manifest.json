@@ -1,0 +1,18 @@
+{
+  "vector_shadow_id": "structure_vector_shadow_1",
+  "vector_version": "SCALE-GATE-2",
+  "code_version": "SCALE-GATE-2",
+  "corpus_source_id": "multi_shard_growth_1",
+  "corpus_scale_profile": "multi_1426",
+  "source_compact_output_dir": "checkpoints/multi_shard_growth_1/multi_1426/compact/corpus_compact_1",
+  "source_compact_receipt": "",
+  "source_compact_layer_count": 8,
+  "vector_schema_version": "structure_layer_vector_v1",
+  "vector_dim": 8,
+  "vector_shadow_item_count": 8,
+  "active_layer_vector_count": 2,
+  "slow_layer_vector_count": 3,
+  "archive_layer_vector_count": 3,
+  "vector_real_index_enabled": false,
+  "vector_manifest_ready": true
+}

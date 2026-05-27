@@ -1,0 +1,9 @@
+{
+  "mismatch_report_ready": true,
+  "mismatch_count": 0,
+  "mismatched_fields": [],
+  "mismatched_artifact_signatures": [],
+  "first_mismatch_field": "",
+  "first_mismatch_source_value": null,
+  "first_mismatch_replay_value": null
+}

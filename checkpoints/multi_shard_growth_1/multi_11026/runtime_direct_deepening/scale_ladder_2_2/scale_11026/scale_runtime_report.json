@@ -1,0 +1,38 @@
+{
+  "schema_version": "scale_ladder_2_2_runtime_report_v1",
+  "current_version": "SCALE-LADDER-2.2",
+  "source_profile": "multi_11026",
+  "record_count": 11026,
+  "input_mode": "real_jsonl",
+  "segments": [
+    {
+      "segment_name": "input_load",
+      "segment_seconds": 0.6010743
+    },
+    {
+      "segment_name": "runtime_delta_build",
+      "segment_seconds": 5.5e-06
+    },
+    {
+      "segment_name": "runtime_intake_build",
+      "segment_seconds": 0.0073909
+    },
+    {
+      "segment_name": "structural_candidate_build",
+      "segment_seconds": 0.0164044
+    },
+    {
+      "segment_name": "memory_shell_append",
+      "segment_seconds": 0.0103282
+    }
+  ],
+  "top_scale_segment_name": "input_load",
+  "top_scale_segment_seconds": 0.6010743,
+  "input_load_seconds": 0.6010743,
+  "processing_seconds": 0.034129,
+  "artifact_write_seconds": 0.5323438,
+  "total_seconds": 1.1675471,
+  "seconds_per_record": 0.00010589,
+  "input_load_ratio": 0.514818032,
+  "artifact_write_ratio": 0.455950599
+}

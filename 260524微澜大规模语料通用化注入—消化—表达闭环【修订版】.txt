@@ -1,0 +1,655 @@
+微澜大规模语料通用化注入—消化—表达闭环【修订版】
+
+总目标：
+在 runtime-direct 路径上，让新增语料按统一协议进入微澜，
+经过 checkpoint / resume、
+compact / schedule / recall、
+dynamics / semantic consumption，
+再恢复受控 output / feedback 闭环，
+最终形成“注入—消化—表达—反馈—再注入”的持续循环。
+
+工程原则：
+用户负责底层逻辑和总体方向判断。
+ChatGPT 负责工程推进、版本切分、技术路径选择和漂移控制。
+优先选择最小风险、最高效、最可验证的推进方式。
+不为形式完整而加轮次。
+不提前引入重型后端。
+每一轮必须回答：
+是否服务底层动力学；
+是否产生结构；
+核心控制权是否仍由微澜结构竞争与语义吸引子接管；
+是否可独立验证。
+
+
+第 5 轮：COMPACT-ARCHIVE-RECALL【已完成】
+中文：压缩—归档—召回轮
+
+完成链条：
+delta shard
+→ compact item
+→ runtime schedule / tier index
+→ recall index / recall probe
+→ runtime_main_entry / handoff
+
+完成状态：
+compact_archive_recall_close_ready = True
+compact_item_count = 240
+active_item_count = 240
+slow_item_count = 0
+archive_item_count = 0
+payload_ref_only = True
+input_records_loaded = False
+semantic_model_used = False
+embedding_used = False
+
+意义：
+第五轮完成承载层闭合。
+语料增量已经能从 checkpoint 产物进入轻量承载、调度、召回和交接入口。
+这一轮还不是微澜本体消费层。
+
+
+第 6 轮：DYNAMICS-SEMANTIC-CONSUMPTION【已完成】
+中文：动力学—语义消费轮
+
+完成链条：
+compact item
+→ dynamics unit
+→ competition field
+→ semantic consumption candidate
+→ semantic binding seed
+→ semantic attractor shadow
+→ semantic gate
+
+完成意义：
+第五轮产物已经被接回微澜本体消费层。
+compact item 不再只是 memory shell / recall object，
+而是可以进入 dynamics / semantic consumption。
+第六轮完成后，真实写入仍被 gate 阻塞，这是正确状态。
+当前 semantic consumption 仍带有 structural_seed_only / structural fallback 风险，
+所以第七轮必须先处理正文源恢复和 source-backed 泛化。
+
+
+第 7 轮：LARGE-CORPUS-GENERALIZATION
+中文：大规模语料通用化轮
+
+第七轮修订定位：
+第七轮不再把 100MB / 1GB / 几 GB 的完整压力测试作为 close 必须完成项。
+第七轮的核心目标改为：
+完成 source-backed 大语料协议闭合。
+
+也就是验证：
+正文源可以恢复；
+record 可以归一；
+大语料可以分片；
+shard 可以恢复；
+compact item 可以继续保留 source_text_ref / lineage / signature；
+runtime schedule / recall 可以在更大输入下工作；
+dynamics / semantic consumption 不再只依赖 structural_seed_only；
+semantic shadow gate 可以看到 text-backed bias。
+
+第七轮规模原则：
+1MB 必须真实跑通。
+10MB 可作为扩展观察。
+100MB 可做 profiling / dry-run / 分片压力观察。
+1GB 和几 GB 不作为第七轮验收条件。
+后端升级不放进第七轮主线。
+
+
+LARGE-CORPUS-GENERALIZATION-7.0【已完成】
+text_source_recovery_and_source_normalization
+中文：正文源恢复与来源归一
+
+目标：
+先解决正文源恢复 / source normalization。
+统一 record text 字段、preview token 来源、compact item 的 source_text_ref。
+判断第七轮能不能摆脱 structural_seed_only。
+
+核心输出：
+text_source_resolution_candidates.json
+text_source_normalization_registry.json
+source_normalization_handoff.json
+large_corpus_generalization_7_0_summary.json
+
+关键指标：
+text_source_found_count
+normalized_text_source_count
+structural_fallback_dependency_count
+text_source_recovery_success
+source_normalization_ready
+large_corpus_ingestion_allowed
+
+意义：
+没有 7.0，后面即使上大语料，也只是把第六轮的平场结构种子放大。
+7.0 是第七轮的源头修正。
+
+
+LARGE-CORPUS-GENERALIZATION-7.1
+large_corpus_ingestion_and_sharding
+中文：大语料注入与分片
+
+目标：
+接入更大语料，形成统一 large_corpus_records。
+把 record 切成 delta shard，并生成 shard manifest / ingestion envelope。
+
+重点不是写盘速度，
+而是确认大语料能被切成可恢复、可引用、可追踪的结构量子。
+
+输入：
+7.0 source_normalization_handoff
+7.0 text_source_normalization_registry
+7.0 text_source_resolution_candidates
+外部 large corpus input，或 normalized_candidate_bridge 输入
+
+输出：
+large_corpus_records.jsonl
+large_corpus_delta_shards.jsonl
+large_corpus_shard_manifest.json
+large_corpus_ingestion_envelope.json
+large_corpus_generalization_7_1_summary.json
+
+关键指标：
+large_corpus_record_count
+delta_shard_count
+source_text_ref_preserved_count
+lineage_preserved_count
+signature_preserved_count
+large_corpus_ingestion_ready
+large_corpus_input_mode
+
+
+LARGE-CORPUS-GENERALIZATION-7.2
+record_recovery_and_compact_generation
+中文：record 恢复与 compact 生成
+
+目标：
+从 shard 恢复 record，再生成 compact item。
+检查 compact item 是否保留 text source ref / lineage / signature / runtime tier。
+
+重点：
+防止重新退回 structural fallback。
+
+输出：
+recovered_records.jsonl
+large_corpus_compact_items.jsonl
+large_corpus_compact_manifest.json
+large_corpus_generalization_7_2_summary.json
+
+关键指标：
+recovered_record_count
+compact_item_count
+source_text_ref_preserved_count
+compact_lineage_preserved_count
+compact_signature_preserved_count
+structural_fallback_dependency_count
+compact_generation_ready
+
+
+LARGE-CORPUS-GENERALIZATION-7.3
+runtime_schedule_and_recall_generalization
+中文：运行调度与召回泛化
+
+目标：
+验证 active / slow / archive 调度和 recall index 在更大规模下还能工作。
+
+重点：
+不是单纯测 IO，
+而是看 compact item 能不能被稳定调度和召回。
+
+输出：
+large_corpus_runtime_schedule.json
+large_corpus_tier_index.json
+large_corpus_recall_index.json
+large_corpus_recall_probe.json
+large_corpus_generalization_7_3_summary.json
+
+关键指标：
+active_item_count
+slow_item_count
+archive_item_count
+recall_index_key_count
+recall_probe_hit_count
+source_text_ref_traceable_count
+runtime_schedule_ready
+recall_generalization_ready
+
+
+LARGE-CORPUS-GENERALIZATION-7.4
+dynamics_consumption_generalization
+中文：动力学消费泛化
+
+目标：
+复用第六轮 6.1–6.2 的逻辑：
+compact item
+→ dynamics unit
+→ competition field
+
+检查：
+总存在量守恒；
+support 分布；
+dominance margin；
+pressure / fatigue；
+field state。
+
+输出：
+large_corpus_dynamics_units.jsonl
+large_corpus_competition_field.json
+large_corpus_dynamics_consumption_summary.json
+
+关键指标：
+dynamics_unit_count
+total_existence_q
+support_distribution_ready
+dominance_margin
+pressure_score_ready
+fatigue_score_ready
+competition_field_ready
+source_backed_dynamics_unit_count
+
+
+LARGE-CORPUS-GENERALIZATION-7.5
+semantic_consumption_generalization
+中文：语义消费泛化
+
+目标：
+复用第六轮 6.3 的逻辑：
+competition unit
+→ semantic consumption candidate
+→ semantic binding seed
+→ semantic attractor input shell
+
+重点：
+观察 semantic_consumption_mode 是否能从 structural_seed_only
+转向 text_source_backed / mixed。
+
+输出：
+large_corpus_semantic_consumption_candidates.jsonl
+large_corpus_semantic_binding_seeds.jsonl
+large_corpus_semantic_attractor_input_shell.json
+large_corpus_semantic_consumption_summary.json
+
+关键指标：
+semantic_consumption_candidate_count
+semantic_binding_seed_count
+semantic_consumption_mode
+text_source_backed_candidate_count
+mixed_candidate_count
+structural_seed_only_count
+semantic_consumption_ready
+
+
+LARGE-CORPUS-GENERALIZATION-7.6
+semantic_shadow_gate_generalization
+中文：语义影子门控泛化
+
+目标：
+复用第六轮 6.4–6.5 的逻辑：
+semantic binding seed
+→ semantic attractor shadow
+→ gate
+
+观察：
+是否仍是 flat_structural_seed_shadow；
+是否出现 text-backed semantic shadow bias；
+是否具备未来真实写入条件。
+
+输出：
+large_corpus_semantic_attractor_shadow.json
+large_corpus_semantic_shadow_gate.json
+large_corpus_semantic_shadow_gate_summary.json
+
+关键指标：
+semantic_shadow_count
+flat_structural_seed_shadow_count
+text_backed_semantic_shadow_count
+text_backed_shadow_bias_score
+semantic_attractor_gate_decision
+semantic_attractor_gate_block_reason
+real_write_allowed
+real_write_blocked_correctly
+
+
+LARGE-CORPUS-GENERALIZATION-7.7
+semantic_export_readiness_bridge
+中文：语义导出就绪桥接
+
+定位：
+7.7 并入第七轮，不单独开新轮。
+它是第七轮到第八轮的桥接层。
+
+目标：
+判断第七轮形成的语义结构，是否已经足够进入第八轮 output shadow。
+只做 readiness bridge。
+不引入 renderer。
+不做 feedback。
+不写回底层动力学。
+
+要检查：
+semantic export 是否 source-backed；
+表达候选输入是否来自第七轮语义消费结果；
+source_text_ref 是否可追踪；
+controlled renderer 的输入壳是否准备好；
+feedback shadow 的输入壳是否准备好。
+
+输出：
+large_corpus_semantic_export_readiness.json
+large_corpus_expression_input_shell.json
+large_corpus_feedback_shadow_input_shell.json
+large_corpus_generalization_7_7_summary.json
+
+关键指标：
+semantic_export_source_backed_count
+semantic_export_structural_fallback_count
+expression_candidate_input_ready
+source_text_ref_traceable_count
+controlled_renderer_input_shell_ready
+feedback_shadow_input_ready
+output_feedback_shadow_allowed
+
+
+LARGE-CORPUS-GENERALIZATION-7.close
+中文：第七轮收口
+
+收口目标：
+确认 source-backed 大语料协议闭合。
+
+必须回答：
+正文源是否恢复；
+结构 fallback 是否下降；
+大语料 record / shard / compact / recall 是否可恢复、可引用、可追踪；
+动力学消费是否稳定；
+语义消费是否摆脱纯 structural_seed_only；
+semantic shadow 是否出现 text-backed bias；
+是否已经具备进入第八轮 output-feedback-shadow 的输入条件。
+
+第七轮完成标志：
+large_corpus_generalization_ready = True
+source_normalization_ready = True
+large_corpus_ingestion_ready = True
+record_recovery_ready = True
+compact_generation_ready = True
+runtime_schedule_ready = True
+recall_generalization_ready = True
+dynamics_consumption_generalization_ready = True
+semantic_consumption_generalization_ready = True
+semantic_shadow_gate_generalization_ready = True
+semantic_export_readiness_bridge_ready = True
+
+第七轮完成后的状态：
+微澜达到：
+source-backed 大规模通用化注入—消化协议闭合 1.0
+
+注意：
+第七轮不以 1GB / 几 GB 跑通作为完成条件。
+第七轮不做正式输出。
+第七轮不做反馈写回。
+第七轮不做后端升级。
+
+
+第 8 轮：OUTPUT-FEEDBACK-SHADOW
+中文：输出—反馈影子轮
+
+目标：
+在第六、七轮形成的大规模语义结构上，恢复只读输出和影子反馈。
+先不做正式对话能力。
+只验证 semantic export 能否展开成表达候选。
+
+要解决：
+semantic export
+→ expansion candidate
+→ render request
+→ output trace
+→ feedback trace shadow
+
+边界：
+feedback 只做 observation，不写回底层动力学。
+renderer 只作为受控语言外壳，不接管结构选择。
+output 不替代 semantic attractor。
+表达候选必须来自 semantic export / expansion，而不是外部模型代答。
+
+完成标志：
+微澜能从大规模语料沉淀后的语义结构中读出表达候选。
+反馈路径可观测，但不接管结构选择。
+
+
+第 9 轮：OUTPUT-FEEDBACK-RUNTIME
+中文：输出—反馈运行轮
+
+目标：
+把第八轮影子反馈推进为受控轻偏置反馈。
+恢复 N8 中已经验证过的 feedback influence 边界，
+但适配 runtime-direct 路径。
+
+要解决：
+feedback trace
+→ feedback influence
+→ expansion readiness bias
+
+边界：
+反馈不直接选择 holder。
+反馈不直接触发 collapse。
+反馈不直接改 semantic attractor。
+反馈只影响 readiness / expansion 的轻偏置。
+
+完成标志：
+输出和反馈重新进入闭环，
+但核心控制权仍在微澜结构竞争和语义吸引子上。
+
+
+第 10 轮：CONTINUOUS-LEARNING-CYCLE
+中文：连续学习循环轮
+
+目标：
+把“语料注入”和“输出反馈”从两条线合成一条持续循环。
+
+循环：
+新增语料 batch
+→ ingest / checkpoint
+→ compact / recall
+→ dynamics / semantic consumption
+→ semantic export / output
+→ feedback light bias
+→ 下一批语料
+
+要解决：
+多批次注入后，反馈是否能改变后续展开倾向。
+语义吸引子是否稳定增长而不是噪声污染。
+collapse / regroup 是否能在长期运行中防止语义垄断。
+checkpoint / resume 后循环是否一致。
+
+完成标志：
+微澜具备“注入—消化—表达—反馈—再注入”的最小持续学习闭环。
+
+
+第 11 轮：LONG-RUN-STABILITY
+中文：长期稳定轮
+
+目标：
+验证长时间、多批次、多恢复、多次 compact / recall / dynamics / feedback 后，
+系统不会漂移失控。
+
+要解决：
+semantic overmerge
+semantic overfine
+holder monopoly
+collapse overfire
+feedback hijack
+storage bloat
+runtime drift
+checkpoint / resume inconsistency
+
+补充说明：
+第十一轮可以加入只读 self-observation shadow。
+只观察自身运行状态，不做参数自调制。
+
+观察对象：
+active / slow / archive 比例
+collapse threshold 当前状态
+fatigue accumulation
+recall trigger
+feedback bias strength
+runtime budget
+semantic attractor growth
+storage growth
+
+完成标志：
+系统在有限预算下保持结构多样性、稳定胜出和可恢复性。
+
+
+第 12 轮：SCALE-BACKEND-UPGRADE
+中文：规模后端升级轮
+
+目标：
+当 JSON artifact 和普通文件读写成为真实瓶颈后，
+再替换 storage backend。
+
+可能方向：
+streaming reader
+binary index
+mmap
+lightweight database
+custom shard store
+
+启动条件：
+第 7–11 轮证明机制成立；
+性能瓶颈真实出现；
+profiling 能指向明确热点。
+
+原则：
+不因为“将来可能需要”提前重构后端。
+先证明机制，再升级后端。
+
+
+第 13 轮：GENERAL-TASK-ADAPTATION
+中文：通用任务适配轮
+
+目标：
+把微澜沉淀出的语义结构、输出反馈和持续学习闭环，
+接到更广泛任务上。
+
+可能任务：
+summary
+question answering
+comparison
+reasoning
+long-memory recall
+
+边界：
+任务适配不能替代微澜本体选择。
+任务输出必须来自 semantic export / expansion / controlled renderer。
+任务层不能绕过 dynamics / semantic consumption 主链。
+
+
+第 14 轮：SELF-OBSERVATION / SELF-MODULATION
+中文：自观测 / 自调制轮
+
+目标：
+让微澜观察自身运行状态，
+并对自身参数、预算、调度策略做受控调制。
+
+可能对象：
+active / slow / archive 比例
+collapse threshold
+fatigue accumulation
+recall trigger
+feedback bias strength
+runtime budget
+
+分层：
+self-observation 可以从第 11 轮开始以只读 shadow 形式出现。
+self-modulation 留在第 14 轮正式处理。
+
+边界：
+自调制不能绕过底层闭环。
+自我不是额外实体，只能从当前闭环状态中投影读出。
+调制只能改变预算、阈值、调度和偏置，不能替代结构竞争。
+
+
+性能后端支线：PERF-BACKEND
+中文：性能后端支线
+
+原则：
+现在不把 NumPy / Numba / C++ / GPU 正式放进第七轮主线。
+第七轮优先证明 source-backed 大语料协议闭合。
+性能后端只预留，不抢主线控制权。
+
+PERF-BACKEND-0：
+保持数据结构 array-friendly。
+字段尽量扁平、数值化、批量可扫描。
+
+典型字段：
+unit_q
+support_score
+pressure_score
+fatigue_score
+collapse_score
+
+PERF-BACKEND-1：
+第七轮做 profiling 观察。
+确认真实热点：
+input load
+artifact write
+record recovery
+compact generation
+recall
+competition field
+semantic consumption
+checkpoint / resume
+
+PERF-BACKEND-2：
+优先尝试 NumPy 局部替换。
+适合 q、support、pressure、entropy 等批量数值计算。
+
+PERF-BACKEND-3：
+对稳定数值 kernel 使用 Numba。
+只用于对象结构已经稳定、循环逻辑不再频繁变化的部分。
+
+PERF-BACKEND-4：
+长期稳定后再考虑 C++ 或 GPU。
+C++ 只用于长期稳定核心 kernel。
+GPU 只在大批量并行场更新或向量计算成为真实瓶颈后使用。
+
+
+当前阶段判断：
+
+第 5 轮已经完成。
+第 6 轮已经完成。
+第 7.0 已完成。
+当前继续推进第 7 轮。
+
+第 7 轮现在的主线不是盲目扩大语料规模，
+而是完成 source-backed 大语料协议闭合。
+
+第 7 轮必须解决：
+正文源恢复；
+大语料 record / shard / compact 的可追踪链条；
+runtime schedule / recall 的规模泛化；
+dynamics consumption 的规模泛化；
+semantic consumption 从 structural_seed_only 转向 text_source_backed / mixed；
+semantic shadow gate 出现 text-backed bias；
+第 8 轮 output-feedback-shadow 的输入壳准备好。
+
+最近几轮顺序：
+
+第 7 轮：
+source-backed 大语料注入—消化协议闭合。
+
+第 8 轮：
+只读输出与反馈影子。
+
+第 9 轮：
+反馈轻偏置运行。
+
+第 10 轮：
+连续学习最小循环。
+
+第 11 轮：
+长期稳定与只读自观测 shadow。
+
+第 12 轮：
+真实瓶颈出现后再做后端升级。
+
+第 13 轮：
+通用任务适配。
+
+第 14 轮：
+正式自观测 / 自调制。

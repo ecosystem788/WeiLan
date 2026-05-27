@@ -1,0 +1,22 @@
+{
+  "handoff_ready": true,
+  "current_version": "CONTROLLED-SCALE-INGESTION-12.2",
+  "current_stage": "controlled_scale_ingestion",
+  "current_stage_cn": "受控规模语料输入接线",
+  "source_audit_version": "CONTROLLED-CORPUS-AUDIT-12.1.1",
+  "source_generator_version": "CONTROLLED-CORPUS-GENERATOR-12.0.2",
+  "source_audit_receipt_ref": "controlled_corpus_audit_12_1\\controlled_corpus_audit_receipt.json",
+  "source_corpus_manifest_ref": "controlled_corpus_12_0\\controlled_corpus_manifest.json",
+  "record_index_ref": "controlled_scale_ingestion_12_2\\controlled_scale_record_index.jsonl",
+  "batch_schedule_ref": "controlled_scale_ingestion_12_2\\controlled_scale_batch_schedule.json",
+  "batch_envelopes_ref": "controlled_scale_ingestion_12_2\\controlled_scale_batch_envelopes.jsonl",
+  "source_record_count": 13578,
+  "record_index_item_count": 13578,
+  "batch_count": 57,
+  "active_batch_count": 8,
+  "payload_ref_only": true,
+  "controlled_scale_ingestion_ready": true,
+  "next_primary_route": "controlled_scale_compact_recall_12.3",
+  "next_primary_file_expected": "CONTROLLED-SCALE-COMPACT-RECALL-12.3.py",
+  "controlled_scale_ingestion_receipt": "controlled_scale_ingestion_ready"
+}

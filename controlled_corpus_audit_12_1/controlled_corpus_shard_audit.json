@@ -1,0 +1,8 @@
+{
+  "shard_audit_ready": true,
+  "manifest_shard_count": 6,
+  "actual_shard_count": 6,
+  "shard_count_consistent": true,
+  "total_lines_processed": 13578,
+  "empty_line_count": 0
+}

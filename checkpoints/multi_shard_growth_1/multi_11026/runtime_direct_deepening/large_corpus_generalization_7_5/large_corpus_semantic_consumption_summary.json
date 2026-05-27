@@ -1,0 +1,17 @@
+{
+  "current_version": "LARGE-CORPUS-GENERALIZATION-7.5",
+  "current_stage": "semantic_consumption_generalization",
+  "semantic_candidate_count": 3000,
+  "semantic_binding_seed_count": 3000,
+  "source_backed_candidate_count": 3000,
+  "source_backed_seed_count": 3000,
+  "structural_fallback_candidate_count": 0,
+  "structural_fallback_seed_count": 0,
+  "semantic_basis_mode_counts": {
+    "text_source_backed": 3000
+  },
+  "semantic_weight_total": 1.9999999999999127,
+  "semantic_weight_mean": 0.0006666666666666376,
+  "semantic_consumption_ready": true,
+  "semantic_attractor_input_ready": true
+}

@@ -1,0 +1,68 @@
+[
+  {
+    "item_id": "vector_item_full_checkpoint_structure_runtime_state_active",
+    "source_layer_id": "full_checkpoint_structure_runtime_state",
+    "source_layer_kind": "structure_runtime_state",
+    "layer_group": "active",
+    "compact_decision": "active",
+    "candidate_count": 1,
+    "candidate_count_log": 0.6931471805599453,
+    "source_ref": "checkpoints/multi_shard_growth_1/multi_11026",
+    "vector_schema_version": "structure_layer_vector_v1",
+    "vector_dim": 8,
+    "vector": [
+      1,
+      21,
+      0.6931471805599453,
+      1,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "item_id": "vector_item_full_checkpoint_semantic_runtime_state_active",
+    "source_layer_id": "full_checkpoint_semantic_runtime_state",
+    "source_layer_kind": "semantic_runtime_state",
+    "layer_group": "active",
+    "compact_decision": "active",
+    "candidate_count": 1,
+    "candidate_count_log": 0.6931471805599453,
+    "source_ref": "checkpoints/multi_shard_growth_1/multi_11026",
+    "vector_schema_version": "structure_layer_vector_v1",
+    "vector_dim": 8,
+    "vector": [
+      1,
+      22,
+      0.6931471805599453,
+      1,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "item_id": "vector_item_full_checkpoint_readout_runtime_state_active",
+    "source_layer_id": "full_checkpoint_readout_runtime_state",
+    "source_layer_kind": "readout_runtime_state",
+    "layer_group": "active",
+    "compact_decision": "active",
+    "candidate_count": 0,
+    "candidate_count_log": 0.0,
+    "source_ref": "checkpoints/multi_shard_growth_1/multi_11026",
+    "vector_schema_version": "structure_layer_vector_v1",
+    "vector_dim": 8,
+    "vector": [
+      1,
+      23,
+      0.0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+]

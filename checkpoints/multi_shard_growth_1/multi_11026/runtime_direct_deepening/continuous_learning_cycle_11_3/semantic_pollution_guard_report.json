@@ -1,0 +1,14 @@
+{
+  "guard_report_ready": true,
+  "candidate_count": 30,
+  "attractor_shadow_count": 3,
+  "semantic_overmerge_risk": false,
+  "semantic_overfine_risk": false,
+  "semantic_noise_pollution_risk": false,
+  "abnormal_attractor_growth_risk": false,
+  "overmerge_risk_count": 0,
+  "overfine_risk_count": 0,
+  "noise_pollution_risk_count": 0,
+  "abnormal_growth_risk_count": 0,
+  "semantic_pollution_guard_passed": true
+}

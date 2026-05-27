@@ -1,0 +1,12 @@
+{
+  "receipt_ready": true,
+  "current_version": "CONTROLLED-CORPUS-AUDIT-12.1.1",
+  "current_stage": "controlled_corpus_audit_summary_fix",
+  "current_stage_cn": "受控语料审计摘要口径修正",
+  "controlled_corpus_audit_passed": true,
+  "next_primary_route": "controlled_scale_ingestion_12.2",
+  "next_primary_file_expected": "CONTROLLED-SCALE-INGESTION-12.2.py",
+  "status": "controlled_corpus_audit_ready",
+  "timestamp": "2026-05-25 11:43:14",
+  "version": "CONTROLLED-CORPUS-AUDIT-12.1.1"
+}

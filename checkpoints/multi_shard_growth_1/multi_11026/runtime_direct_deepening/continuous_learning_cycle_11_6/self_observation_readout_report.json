@@ -1,0 +1,11 @@
+{
+  "report_ready": true,
+  "self_observation_frame_count": 6,
+  "observed_ready_frame_count": 6,
+  "observed_guard_passed_count": 6,
+  "observed_risk_total_count": 0,
+  "positive_stability_signal_count": 6,
+  "warning_signal_count": 0,
+  "blocked_signal_count": 0,
+  "self_observation_readout_ready": true
+}

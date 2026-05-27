@@ -1,0 +1,23 @@
+{
+  "catalog_ready": true,
+  "catalog_version": "storage_runtime_0_checkpoint_catalog",
+  "checkpoint_dir": "checkpoints/multi_shard_growth_1/multi_11026",
+  "checkpoint_disk_roundtrip_passed": true,
+  "checkpoint_lineage_id": "checkpoint_lineage:7c6b2d1ca255d84a",
+  "checkpoint_package_validated": true,
+  "checkpoint_resume_passed": true,
+  "checkpoint_version": "SCALE-EXPANSION-1.1",
+  "code_version": "SCALE-EXPANSION-1.1",
+  "corpus_scale_profile": "",
+  "manifest_path": "checkpoints/multi_shard_growth_1/multi_11026/weilan_runtime_checkpoint_manifest.json",
+  "payload_path": "checkpoints/multi_shard_growth_1/multi_11026/weilan_runtime_checkpoint_payload.pkl",
+  "runtime_scope_contract": {
+    "checkpoint_scope": "language_structure_semantic_readout",
+    "runtime_layer_id": "semantic_corpus_runtime",
+    "runtime_layer_order": 1,
+    "runtime_scope": "semantic_corpus_runtime",
+    "runtime_scope_schema_version": "wir_runtime_scope_contract_v1",
+    "runtime_state_scope": "structure_semantic_readout_state",
+    "source_signature_scope": "corpus_shard_language_semantic_readout"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "storage_runtime_v1",
+  "current_version": "STORAGE-RUNTIME-1",
+  "source_profile": "multi_11026",
+  "store_kind": "active_state_store",
+  "active_state_refs": [
+    {
+      "schedule_item_id": "active_0_full_checkpoint_structure_runtime_state",
+      "layer_id": "full_checkpoint_structure_runtime_state",
+      "layer_kind": "structure_runtime_state",
+      "participation_mode": "default_scan",
+      "load_mode": "eager_ref",
+      "scan_enabled": true,
+      "recall_enabled": true
+    },
+    {
+      "schedule_item_id": "active_1_full_checkpoint_semantic_runtime_state",
+      "layer_id": "full_checkpoint_semantic_runtime_state",
+      "layer_kind": "semantic_runtime_state",
+      "participation_mode": "default_scan",
+      "load_mode": "eager_ref",
+      "scan_enabled": true,
+      "recall_enabled": true
+    },
+    {
+      "schedule_item_id": "active_2_full_checkpoint_readout_runtime_state",
+      "layer_id": "full_checkpoint_readout_runtime_state",
+      "layer_kind": "readout_runtime_state",
+      "participation_mode": "default_scan",
+      "load_mode": "eager_ref",
+      "scan_enabled": true,
+      "recall_enabled": true
+    }
+  ],
+  "active_state_ref_count": 3,
+  "vector_default_recall_ref": {
+    "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\vector_default_recall_1\\vector_default_recall.json",
+    "loaded": true
+  },
+  "lineage": {
+    "artifact_view_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\artifact_view_0\\artifact_runtime_view.json",
+    "compact_runtime_schedule_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\compact_runtime_schedule_1\\compact_runtime_schedule.json",
+    "vector_default_recall_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\vector_default_recall_1\\vector_default_recall.json",
+    "source_profile": "multi_11026",
+    "corpus_source_id": "multi_shard_growth_1",
+    "schema_version": "storage_runtime_v1",
+    "current_version": "STORAGE-RUNTIME-1"
+  }
+}

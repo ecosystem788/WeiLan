@@ -1,0 +1,66 @@
+{
+  "catalog_ready": true,
+  "catalog_version": "storage_runtime_0_runtime_state_catalog",
+  "checkpoint_lineage_id": "checkpoint_lineage:7c6b2d1ca255d84a",
+  "runtime_scope_contract": {
+    "checkpoint_scope": "language_structure_semantic_readout",
+    "runtime_layer_id": "semantic_corpus_runtime",
+    "runtime_layer_order": 1,
+    "runtime_scope": "semantic_corpus_runtime",
+    "runtime_scope_schema_version": "wir_runtime_scope_contract_v1",
+    "runtime_state_scope": "structure_semantic_readout_state",
+    "source_signature_scope": "corpus_shard_language_semantic_readout"
+  },
+  "state_entries": [
+    {
+      "runtime_state_scope": "structure_semantic_readout_state",
+      "source_signature": [
+        "multi_11026",
+        11026,
+        11026,
+        131635,
+        85285,
+        85285
+      ],
+      "source_signature_scope": "corpus_shard_language_semantic_readout",
+      "state_name": "structure_runtime_state",
+      "state_ready": true
+    },
+    {
+      "runtime_state_scope": "structure_semantic_readout_state",
+      "source_signature": [
+        "multi_11026",
+        11026,
+        11026,
+        131635,
+        21336,
+        21336,
+        131635,
+        21445,
+        8,
+        8
+      ],
+      "source_signature_scope": "corpus_shard_language_semantic_readout",
+      "state_name": "semantic_runtime_state",
+      "state_ready": true
+    },
+    {
+      "runtime_state_scope": "structure_semantic_readout_state",
+      "source_signature": [
+        "multi_11026",
+        11026,
+        131635,
+        21445,
+        8,
+        8,
+        11026,
+        120,
+        120,
+        11026
+      ],
+      "source_signature_scope": "corpus_shard_language_semantic_readout",
+      "state_name": "readout_runtime_state",
+      "state_ready": true
+    }
+  ]
+}

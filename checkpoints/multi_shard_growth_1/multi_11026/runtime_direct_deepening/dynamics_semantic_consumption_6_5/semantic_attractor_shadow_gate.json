@@ -1,0 +1,31 @@
+{
+  "schema_version": "flat_shadow_semantic_attractor_gate_v1",
+  "current_version": "DYNAMICS-SEMANTIC-CONSUMPTION-6.5",
+  "current_stage": "minimal_semantic_attractor_shadow_gate",
+  "source_semantic_shadow_version": "DYNAMICS-SEMANTIC-CONSUMPTION-6.4",
+  "semantic_attractor_gate_policy": "flat_shadow_semantic_attractor_gate_v1",
+  "semantic_attractor_shadow_gate_id": "semantic_attractor_shadow_gate:v1",
+  "shadow_item_count": 240,
+  "shadow_readout_ready": true,
+  "semantic_attractor_shadow_state": "flat_structural_seed_shadow",
+  "shadow_support_entropy_normalized": 1.0000000000000082,
+  "shadow_dominance_lift": 1.0000000000000042,
+  "shadow_dominance_margin": 0.0,
+  "shadow_holder_candidate_count": 240,
+  "text_semantic_signal_available": false,
+  "structural_seed_consumption_ready": true,
+  "semantic_competition_ready": false,
+  "semantic_attractor_real_write_allowed": false,
+  "semantic_attractor_gate_decision": "blocked",
+  "semantic_attractor_gate_block_reason": "flat_structural_seed_shadow",
+  "secondary_block_reasons": [
+    "flat_structural_seed_shadow",
+    "text_semantic_signal_missing",
+    "semantic_competition_not_ready",
+    "no_shadow_dominance_margin",
+    "all_shadow_items_are_holder_candidates"
+  ],
+  "secondary_block_reason_count": 5,
+  "semantic_attractor_write_performed": false,
+  "semantic_attractor_shadow_gate_ready": true
+}

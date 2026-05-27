@@ -1,0 +1,36 @@
+{
+  "generator_version": "CONTROLLED-CORPUS-GENERATOR-12.0.2",
+  "current_stage": "controlled_corpus_generator_manifest_summary_fix",
+  "schema_version": "weilan_controlled_corpus_v1",
+  "source_id": "controlled_corpus_12_0",
+  "target_size_mb": 50,
+  "actual_size_bytes": 52429695,
+  "actual_size_mb": 50.0009,
+  "shard_size_mb": 10,
+  "seed": 20260524,
+  "domain_mix": {
+    "core_logic": 0.15,
+    "neutral_world": 0.35,
+    "near_duplicate": 0.15,
+    "ambiguous_bridge": 0.15,
+    "noisy_surface": 0.1,
+    "task_seed": 0.1
+  },
+  "language_mix": {
+    "zh": 0.7,
+    "en": 0.2,
+    "mixed": 0.1
+  },
+  "duplicate_policy": {
+    "exact_duplicate_ratio": 0.02,
+    "near_duplicate_ratio": 0.12,
+    "bridge_duplicate_ratio": 0.12
+  },
+  "duplicate_budget_exact_ratio": 0.02,
+  "duplicate_budget_near_ratio": 0.12,
+  "duplicate_budget_bridge_ratio": 0.12,
+  "output_dir": "controlled_corpus_12_0",
+  "language_support_ready": true,
+  "mixed_language_bridge_ready": true,
+  "diversity_density_fix_ready": true
+}

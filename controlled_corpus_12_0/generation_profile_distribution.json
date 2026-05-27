@@ -1,0 +1,15 @@
+{
+  "generation_profile_distribution_ready": true,
+  "record_count": 13578,
+  "generation_profile_counts": {
+    "cross_domain_bridge": 3124,
+    "base": 1792,
+    "structured_explanation": 1772,
+    "near_duplicate_variant": 3160,
+    "long_context": 1359,
+    "short_observation": 1375,
+    "exact_duplicate_variant": 267,
+    "task_input_shell": 387,
+    "noisy_surface_variant": 342
+  }
+}

@@ -1,0 +1,178 @@
+[
+  {
+    "item_id": "vector_item_active_structure_delta_layer_active",
+    "source_layer_id": "active_structure_delta_layer",
+    "source_layer_kind": "structure_delta",
+    "layer_group": "active",
+    "compact_decision": "active",
+    "candidate_count": 1200,
+    "candidate_count_log": 7.0909098220799835,
+    "source_ref": "checkpoints/multi_shard_growth_1/multi_smoke_346/incremental/corpus_incremental_1",
+    "vector_schema_version": "structure_layer_vector_v1",
+    "vector_dim": 8,
+    "vector": [
+      1,
+      11,
+      7.0909098220799835,
+      1,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "item_id": "vector_item_active_semantic_delta_layer_active",
+    "source_layer_id": "active_semantic_delta_layer",
+    "source_layer_kind": "semantic_delta",
+    "layer_group": "active",
+    "compact_decision": "active",
+    "candidate_count": 1200,
+    "candidate_count_log": 7.0909098220799835,
+    "source_ref": "checkpoints/multi_shard_growth_1/multi_smoke_346/incremental/corpus_incremental_1",
+    "vector_schema_version": "structure_layer_vector_v1",
+    "vector_dim": 8,
+    "vector": [
+      1,
+      12,
+      7.0909098220799835,
+      1,
+      0,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "item_id": "vector_item_base_structure_runtime_state_slow",
+    "source_layer_id": "base_structure_runtime_state",
+    "source_layer_kind": "structure_runtime_state",
+    "layer_group": "slow",
+    "compact_decision": "slow",
+    "candidate_count": 0,
+    "candidate_count_log": 0.0,
+    "source_ref": "checkpoints/multi_shard_growth_1/multi_smoke_346/incremental/corpus_incremental_1",
+    "vector_schema_version": "structure_layer_vector_v1",
+    "vector_dim": 8,
+    "vector": [
+      2,
+      21,
+      0.0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "item_id": "vector_item_base_semantic_runtime_state_slow",
+    "source_layer_id": "base_semantic_runtime_state",
+    "source_layer_kind": "semantic_runtime_state",
+    "layer_group": "slow",
+    "compact_decision": "slow",
+    "candidate_count": 0,
+    "candidate_count_log": 0.0,
+    "source_ref": "checkpoints/multi_shard_growth_1/multi_smoke_346/incremental/corpus_incremental_1",
+    "vector_schema_version": "structure_layer_vector_v1",
+    "vector_dim": 8,
+    "vector": [
+      2,
+      22,
+      0.0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "item_id": "vector_item_preserved_readout_runtime_state_slow",
+    "source_layer_id": "preserved_readout_runtime_state",
+    "source_layer_kind": "readout_runtime_state",
+    "layer_group": "slow",
+    "compact_decision": "slow",
+    "candidate_count": 0,
+    "candidate_count_log": 0.0,
+    "source_ref": "checkpoints/multi_shard_growth_1/multi_smoke_346/incremental/corpus_incremental_1",
+    "vector_schema_version": "structure_layer_vector_v1",
+    "vector_dim": 8,
+    "vector": [
+      2,
+      23,
+      0.0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "item_id": "vector_item_base_checkpoint_lineage_archive",
+    "source_layer_id": "base_checkpoint_lineage",
+    "source_layer_kind": "checkpoint_lineage",
+    "layer_group": "archive",
+    "compact_decision": "archive",
+    "candidate_count": 0,
+    "candidate_count_log": 0.0,
+    "source_ref": "checkpoints/multi_shard_growth_1/multi_smoke_346/incremental/corpus_incremental_1",
+    "vector_schema_version": "structure_layer_vector_v1",
+    "vector_dim": 8,
+    "vector": [
+      3,
+      31,
+      0.0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "item_id": "vector_item_source_signature_manifest_archive",
+    "source_layer_id": "source_signature_manifest",
+    "source_layer_kind": "source_signature",
+    "layer_group": "archive",
+    "compact_decision": "archive",
+    "candidate_count": 0,
+    "candidate_count_log": 0.0,
+    "source_ref": "checkpoints/multi_shard_growth_1/multi_smoke_346/incremental/corpus_incremental_1",
+    "vector_schema_version": "structure_layer_vector_v1",
+    "vector_dim": 8,
+    "vector": [
+      3,
+      32,
+      0.0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "item_id": "vector_item_storage_catalog_manifest_archive",
+    "source_layer_id": "storage_catalog_manifest",
+    "source_layer_kind": "catalog_manifest",
+    "layer_group": "archive",
+    "compact_decision": "archive",
+    "candidate_count": 0,
+    "candidate_count_log": 0.0,
+    "source_ref": "checkpoints/multi_shard_growth_1/multi_smoke_346/incremental/corpus_incremental_1",
+    "vector_schema_version": "structure_layer_vector_v1",
+    "vector_dim": 8,
+    "vector": [
+      3,
+      33,
+      0.0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ]
+  }
+]

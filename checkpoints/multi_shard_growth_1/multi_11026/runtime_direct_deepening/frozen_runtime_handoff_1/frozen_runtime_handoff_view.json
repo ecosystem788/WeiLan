@@ -1,0 +1,61 @@
+{
+  "schema_version": "frozen_runtime_handoff_view_v1",
+  "current_version": "FROZEN-RUNTIME-HANDOFF-1",
+  "source_profile": "multi_11026",
+  "handoff_status": "ready",
+  "resume_from": "incremental_structure_memory_shell",
+  "final_memory_shell_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_8\\incremental_structure_memory_shell.json",
+  "final_memory_shell_write_mode": "shell_only",
+  "final_memory_item_count": 3,
+  "incremental_memory_items": [
+    {
+      "memory_item_id": "memory_shell::delta_000002::next_shard_000002_record_000001",
+      "source_structural_candidate_id": "structural::delta_000002::next_shard_000002_record_000001",
+      "source_intake_item_id": "intake::delta_000002::next_shard_000002_record_000001",
+      "source_record_id": "next_shard_000002_record_000001",
+      "source_delta_id": "delta_000002",
+      "next_shard_id": "next_shard_000002",
+      "text": "runtime direct nonempty shard record one",
+      "token_count": 6,
+      "char_count": 40,
+      "structure_surface_key": "runtime_delta_text_surface::delta_000002::next_shard_000002_record_000001",
+      "memory_item_status": "written_to_incremental_structure_memory_shell",
+      "memory_item_kind": "runtime_delta_text_surface"
+    },
+    {
+      "memory_item_id": "memory_shell::delta_000002::next_shard_000002_record_000002",
+      "source_structural_candidate_id": "structural::delta_000002::next_shard_000002_record_000002",
+      "source_intake_item_id": "intake::delta_000002::next_shard_000002_record_000002",
+      "source_record_id": "next_shard_000002_record_000002",
+      "source_delta_id": "delta_000002",
+      "next_shard_id": "next_shard_000002",
+      "text": "runtime direct nonempty shard record two",
+      "token_count": 6,
+      "char_count": 40,
+      "structure_surface_key": "runtime_delta_text_surface::delta_000002::next_shard_000002_record_000002",
+      "memory_item_status": "written_to_incremental_structure_memory_shell",
+      "memory_item_kind": "runtime_delta_text_surface"
+    },
+    {
+      "memory_item_id": "memory_shell::delta_000002::next_shard_000002_record_000003",
+      "source_structural_candidate_id": "structural::delta_000002::next_shard_000002_record_000003",
+      "source_intake_item_id": "intake::delta_000002::next_shard_000002_record_000003",
+      "source_record_id": "next_shard_000002_record_000003",
+      "source_delta_id": "delta_000002",
+      "next_shard_id": "next_shard_000002",
+      "text": "runtime direct nonempty shard record three",
+      "token_count": 6,
+      "char_count": 42,
+      "structure_surface_key": "runtime_delta_text_surface::delta_000002::next_shard_000002_record_000003",
+      "memory_item_status": "written_to_incremental_structure_memory_shell",
+      "memory_item_kind": "runtime_delta_text_surface"
+    }
+  ],
+  "runtime_entry_manifest": {
+    "close_1_summary": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_close_1\\second_stage_runtime_direct_close_summary.json",
+    "close_1_receipt": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_close_1\\runtime_direct_second_stage_receipt.json",
+    "incremental_structure_memory_shell": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_8\\incremental_structure_memory_shell.json",
+    "incremental_memory_write_report": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_8\\incremental_memory_write_report.json"
+  },
+  "next_route": "new_semantic_line_or_larger_shard_line"
+}

@@ -1,0 +1,51 @@
+{
+  "vector_default_recall_1_ready": true,
+  "artifact_view_loaded": true,
+  "artifact_view_consumable": true,
+  "compact_runtime_schedule_loaded": true,
+  "vector_items_loaded": true,
+  "vector_index_manifest_loaded": true,
+  "candidate_recall_loaded": true,
+  "active_schedule_consumed": true,
+  "default_recall_query_count": 3,
+  "baseline_candidate_count": 3,
+  "default_recall_candidate_count": 3,
+  "deduped_recall_candidate_count": 3,
+  "candidate_scan_reduction_ratio": 0.0,
+  "candidate_recall_used": true,
+  "semantic_judgment_preserved": true,
+  "candidate_recall_sample_keys": [
+    [
+      "query_item_id",
+      "query_layer_group",
+      "query_layer_kind",
+      "top_candidates"
+    ],
+    [
+      "query_item_id",
+      "query_layer_group",
+      "query_layer_kind",
+      "top_candidates"
+    ],
+    [
+      "query_item_id",
+      "query_layer_group",
+      "query_layer_kind",
+      "top_candidates"
+    ]
+  ],
+  "candidate_recall_id_extraction_fallback_used_count": 0,
+  "recall_written": true,
+  "recall_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\vector_default_recall_1\\vector_default_recall.json",
+  "full_mainline_not_called": true,
+  "corpus_input_not_called": true,
+  "incremental_write_not_called": true,
+  "vector_default_recall_1_seconds": 0.006640300000000043,
+  "vector_default_recall_1_receipt": "vector_default_recall_1_ready__all_conditions_met",
+  "artifact_view_load_error": "",
+  "schedule_load_error": "",
+  "vector_items_error": "",
+  "index_manifest_error": "",
+  "candidate_recall_error": "",
+  "recall_write_error": ""
+}

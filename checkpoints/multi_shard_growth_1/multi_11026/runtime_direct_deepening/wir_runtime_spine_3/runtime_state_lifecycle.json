@@ -1,0 +1,28 @@
+{
+  "schema_version": "wir_runtime_spine_3_runtime_state_lifecycle_v1",
+  "current_version": "WIR-RUNTIME-SPINE-3",
+  "runtime_lifecycle_id": "runtime_lifecycle_multi_11026_000001",
+  "transition_kind": "registered_batch_to_ingest_pending",
+  "source_runtime_state_id": "runtime_state_multi_11026_spine_000001",
+  "source_runtime_stage": "spine_initialized",
+  "current_runtime_stage": "batch_registered",
+  "next_runtime_stage": "general_ingest_pending",
+  "active_batch_manifest_ref": {
+    "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\wir_runtime_spine_2\\input_batch_manifest.json",
+    "batch_manifest_id": "input_batch_multi_11026_000001"
+  },
+  "runtime_batch_state_ref": {
+    "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\wir_runtime_spine_2\\runtime_batch_state.json",
+    "runtime_batch_state_id": "runtime_batch_state_multi_11026_000001"
+  },
+  "batch_cursor": 0,
+  "processed_record_count": 0,
+  "pending_record_count": 11026,
+  "cursor_advanced": false,
+  "record_processed": false,
+  "full_payload_loaded": false,
+  "delta_written": false,
+  "checkpoint_written": false,
+  "state_transition_ready": true,
+  "next_primary_route": "general_ingest"
+}

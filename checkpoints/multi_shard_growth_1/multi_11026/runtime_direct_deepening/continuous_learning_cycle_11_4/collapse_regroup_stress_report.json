@@ -1,0 +1,15 @@
+{
+  "report_ready": true,
+  "stress_event_count": 1,
+  "stress_collapse_triggered_count": 1,
+  "regroup_candidate_count": 10,
+  "diversity_before_stress": 0.1,
+  "diversity_after_regroup_shadow": 0.1,
+  "diversity_recovery_ratio": 1.0,
+  "collapse_overfire_watch_count": 0,
+  "holder_monopoly_after_regroup_watch_count": 0,
+  "semantic_memory_modified_count": 0,
+  "semantic_attractor_modified_count": 0,
+  "holder_modified_count": 0,
+  "collapse_regroup_stress_passed": true
+}

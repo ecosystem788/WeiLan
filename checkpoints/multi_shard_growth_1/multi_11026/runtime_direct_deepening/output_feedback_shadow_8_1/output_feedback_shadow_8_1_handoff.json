@@ -1,0 +1,14 @@
+{
+  "current_version": "OUTPUT-FEEDBACK-SHADOW-8.1",
+  "current_stage": "expression_frame_candidate_generation",
+  "output_feedback_shadow_8_1_ready": true,
+  "expression_frame_candidate_count": 3000,
+  "expression_frame_ready_count": 3000,
+  "expression_frame_candidate_manifest_ready": true,
+  "real_expression_write_allowed": false,
+  "real_output_write_allowed": false,
+  "real_feedback_write_allowed": false,
+  "next_primary_route": "expression_frame_grouping",
+  "next_primary_file_expected": "OUTPUT-FEEDBACK-SHADOW-8.2.py",
+  "handoff_ready": true
+}

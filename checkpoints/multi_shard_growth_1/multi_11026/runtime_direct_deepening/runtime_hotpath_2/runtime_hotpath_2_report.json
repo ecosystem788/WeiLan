@@ -1,0 +1,49 @@
+{
+  "schema_version": "runtime_hotpath_2_report_v1",
+  "current_version": "RUNTIME-HOTPATH-2",
+  "source_profile": "multi_11026",
+  "next_shard_id": "hotpath_2_synthetic_30",
+  "next_shard_record_count": 30,
+  "segments": [
+    {
+      "segment_name": "handoff_view_load",
+      "segment_seconds": 0.0
+    },
+    {
+      "segment_name": "final_memory_shell_load",
+      "segment_seconds": 0.0
+    },
+    {
+      "segment_name": "new_shard_input_prepare",
+      "segment_seconds": 0.0
+    },
+    {
+      "segment_name": "runtime_delta_build",
+      "segment_seconds": 0.0
+    },
+    {
+      "segment_name": "runtime_intake_build",
+      "segment_seconds": 0.0
+    },
+    {
+      "segment_name": "structural_candidate_build",
+      "segment_seconds": 0.0
+    },
+    {
+      "segment_name": "memory_shell_append",
+      "segment_seconds": 0.0
+    }
+  ],
+  "top_hotpath_segment_name": "handoff_view_load",
+  "top_hotpath_segment_seconds": 0.0,
+  "total_runtime_hotpath_seconds": 0.0,
+  "counts": {
+    "base_memory_item_count": 3,
+    "next_shard_record_count": 30,
+    "runtime_delta_item_count": 30,
+    "runtime_intake_item_count": 30,
+    "structural_candidate_count": 30,
+    "appended_memory_item_count": 30,
+    "new_memory_item_count": 33
+  }
+}

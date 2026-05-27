@@ -1,0 +1,24 @@
+{
+  "checkpoint_version": "SCALE-GATE-1",
+  "code_version": "SCALE-GATE-1",
+  "corpus_scale_profile": "multi_smoke_346",
+  "checkpoint_kind": "corpus_incremental_checkpoint",
+  "base_checkpoint_version": "SCALE-GATE-1",
+  "base_code_version": "SCALE-GATE-1",
+  "runtime_scope_contract": {
+    "runtime_scope_schema_version": "wir_runtime_scope_contract_v1",
+    "runtime_layer_id": "semantic_corpus_runtime",
+    "runtime_layer_order": 1,
+    "runtime_scope": "semantic_corpus_runtime",
+    "checkpoint_scope": "language_structure_semantic_readout",
+    "source_signature_scope": "corpus_shard_language_semantic_readout",
+    "runtime_state_scope": "structure_semantic_readout_state"
+  },
+  "new_shard_id": "growth_2_world_structure_1200",
+  "new_shard_record_count": 1200,
+  "new_shard_processed_record_count": 1200,
+  "structure_delta_candidate_count": 1200,
+  "semantic_delta_candidate_count": 1200,
+  "readout_incremental_mode": "preserved_from_old",
+  "incremental_real_apply_enabled": true
+}

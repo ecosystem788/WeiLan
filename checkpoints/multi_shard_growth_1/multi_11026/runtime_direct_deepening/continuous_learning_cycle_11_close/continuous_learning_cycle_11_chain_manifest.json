@@ -1,0 +1,17 @@
+{
+  "chain_manifest_ready": true,
+  "source_11_0_ready": false,
+  "source_11_1_ready": true,
+  "source_11_2_ready": true,
+  "source_11_3_ready": true,
+  "source_11_4_ready": true,
+  "source_11_5_ready": true,
+  "source_11_6_ready": true,
+  "multi_batch_shadow_ready": true,
+  "feedback_bias_stability_ready": true,
+  "semantic_growth_pollution_ready": true,
+  "collapse_regroup_stability_ready": true,
+  "checkpoint_resume_ready": true,
+  "readonly_self_observation_ready": true,
+  "round_11_chain_complete": true
+}

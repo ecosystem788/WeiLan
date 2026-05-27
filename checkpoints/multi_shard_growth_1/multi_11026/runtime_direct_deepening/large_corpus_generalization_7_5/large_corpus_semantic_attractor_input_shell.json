@@ -1,0 +1,80 @@
+{
+  "current_version": "LARGE-CORPUS-GENERALIZATION-7.5",
+  "current_stage": "semantic_consumption_generalization",
+  "semantic_binding_seed_count": 3000,
+  "source_backed_seed_count": 3000,
+  "structural_fallback_seed_count": 0,
+  "semantic_basis_mode_counts": {
+    "text_source_backed": 3000
+  },
+  "binding_scope_counts": {
+    "large_corpus_runtime_direct": 3000
+  },
+  "semantic_weight_total": 1.9999999999999127,
+  "semantic_weight_mean": 0.0006666666666666376,
+  "semantic_weight_max": 0.0006666666666666666,
+  "semantic_weight_min": 0.0006666666666666666,
+  "semantic_attractor_input_ready": true,
+  "binding_seeds_preview": [
+    {
+      "semantic_binding_seed_id": "lc_sem_seed_7_5_0000",
+      "binding_key": "sig_52d0d63f5a8dcd877d9d3769",
+      "semantic_weight": 0.0006666666666666666,
+      "source_backed": true
+    },
+    {
+      "semantic_binding_seed_id": "lc_sem_seed_7_5_0001",
+      "binding_key": "sig_9a36692b65869f103fbab620",
+      "semantic_weight": 0.0006666666666666666,
+      "source_backed": true
+    },
+    {
+      "semantic_binding_seed_id": "lc_sem_seed_7_5_0002",
+      "binding_key": "sig_2e5fb9704f1fb4243f2f9f6d",
+      "semantic_weight": 0.0006666666666666666,
+      "source_backed": true
+    },
+    {
+      "semantic_binding_seed_id": "lc_sem_seed_7_5_0003",
+      "binding_key": "sig_10f663baf08b63d1897a0309",
+      "semantic_weight": 0.0006666666666666666,
+      "source_backed": true
+    },
+    {
+      "semantic_binding_seed_id": "lc_sem_seed_7_5_0004",
+      "binding_key": "sig_e39c9a44478227a5fe3a0f3d",
+      "semantic_weight": 0.0006666666666666666,
+      "source_backed": true
+    },
+    {
+      "semantic_binding_seed_id": "lc_sem_seed_7_5_0005",
+      "binding_key": "sig_a4609d600f0243a520ffcf3c",
+      "semantic_weight": 0.0006666666666666666,
+      "source_backed": true
+    },
+    {
+      "semantic_binding_seed_id": "lc_sem_seed_7_5_0006",
+      "binding_key": "sig_5de445f37390b73a4962e735",
+      "semantic_weight": 0.0006666666666666666,
+      "source_backed": true
+    },
+    {
+      "semantic_binding_seed_id": "lc_sem_seed_7_5_0007",
+      "binding_key": "sig_391ed67e82c2859d11c06a13",
+      "semantic_weight": 0.0006666666666666666,
+      "source_backed": true
+    },
+    {
+      "semantic_binding_seed_id": "lc_sem_seed_7_5_0008",
+      "binding_key": "sig_d330bbe5df6ebc49437f5967",
+      "semantic_weight": 0.0006666666666666666,
+      "source_backed": true
+    },
+    {
+      "semantic_binding_seed_id": "lc_sem_seed_7_5_0009",
+      "binding_key": "sig_80948a6479b2e35c248bb026",
+      "semantic_weight": 0.0006666666666666666,
+      "source_backed": true
+    }
+  ]
+}

@@ -1,0 +1,342 @@
+微澜大规模语料通用化注入—消化—表达闭环
+
+总目标：
+在 runtime-direct（运行时直启）路径上，让新增语料能够按统一协议进入微澜，
+经过 checkpoint / resume（检查点 / 恢复）、
+compact / schedule / recall（压缩承载 / 调度 / 召回），
+再进入 dynamics / semantic consumption（动力学 / 语义消费），
+最后恢复受控 output / feedback（输出 / 反馈）闭环。
+
+工程原则：
+用户负责底层逻辑和总体方向判断。
+ChatGPT 负责工程推进、版本切分、技术路径选择和漂移控制。
+优先选择最小风险、最高效、最可验证的推进方式。
+不为形式完整而加轮次，不提前引入重型后端。
+每一轮必须回答：是否服务底层动力学，是否产生结构，核心控制权是否真实接管，是否可独立验证。
+
+
+第 5 轮：COMPACT-ARCHIVE-RECALL【已完成】
+中文：压缩—归档—召回轮
+
+完成链条：
+delta shard（增量分片）
+→ compact item（压缩项）
+→ runtime schedule / tier index（运行调度 / 层级索引）
+→ recall index / recall probe（召回索引 / 召回探针）
+→ runtime_main_entry / handoff（运行主入口 / 交接）
+
+完成状态：
+compact_archive_recall_close_ready = True
+compact_item_count = 240
+active_item_count = 240
+slow_item_count = 0
+archive_item_count = 0
+payload_ref_only = True
+input_records_loaded = False
+semantic_model_used = False
+embedding_used = False
+
+意义：
+第五轮完成承载层闭合。
+语料增量已经能从 checkpoint 产物进入轻量承载、调度、召回和交接入口。
+当前还不是微澜本体消费层。
+
+
+第 6 轮：DYNAMICS-SEMANTIC-CONSUMPTION【下一主线】
+中文：动力学—语义消费轮
+
+目标：
+把第五轮产物接回微澜本体。
+让 compact item（压缩项）不只是被保存、调度、召回，
+而是成为 dynamics unit（动力学单元），进入 competition field（竞争场），
+形成 holder / pressure / fatigue（持有者 / 压力 / 疲劳）、
+collapse candidate（崩溃候选）、
+regroup shell（重组壳），
+并接入 semantic binding / semantic attractor（语义绑定 / 语义吸引子）。
+
+6.0 Consumption Input
+中文：消费输入层
+读取第五轮 runtime_main_entry / handoff。
+把 compact item 转成 consumption candidate（消费候选）。
+顺手做 text source normalization（文本源归一），减少 preview_token 对 structural fallback（结构回退）的依赖。
+
+6.1 Dynamics Unit Projection
+中文：动力学单元投影
+compact item → dynamics unit。
+建立 unit_id、compact_item_ref、lineage、signature、initial_q、source_weight。
+
+6.2 Competition Field Observation
+中文：竞争场观测
+建立 support distribution（支撑分布）、holder candidate（持有者候选）、
+pressure（压力）、fatigue（疲劳）、entropy（熵）等读数。
+先观测，不急着真实 collapse。
+
+6.3 Semantic Consumption Adapter
+中文：语义消费适配
+把 dynamics unit 接到 semantic binding / semantic attractor runtime-direct
+（语义绑定 / 语义吸引子运行时直启）入口。
+验证新增语料会影响语义候选和吸引子结构。
+
+6.4 Collapse / Regroup Shadow
+中文：崩溃 / 重组影子层
+生成 collapse candidate（崩溃候选）和 regroup shell（重组壳）。
+先 shadow（影子观测），不直接改写主状态。
+
+6.5 Minimal Real Transition
+中文：最小真实转移
+guard（守卫）成立后执行最小真实 transition（状态转移）。
+观察 holder → pressure → collapse → regroup → next_cycle
+是否能在 runtime-direct 路径复现。
+
+6.close
+中文：动力学—语义消费收口
+确认第五轮产物已经被微澜本体消费。
+完成标志：
+新增语料可以形成可观测的动力学和语义消费痕迹，
+而不是只停留在 memory shell（记忆壳）、compact item（压缩项）或 recall index（召回索引）里。
+
+
+第 7 轮：LARGE-CORPUS-GENERALIZATION
+中文：大规模语料泛化轮
+
+目标：
+验证统一协议在更大语料规模下仍成立。
+不是只测 IO，也不是只测写盘，而是测：
+注入、分片、恢复、压缩、召回、动力学消费、语义消费是否能连续跑。
+
+启动条件：
+第 6 轮 close 完成。
+compact item → dynamics unit 成立。
+competition field 有稳定读数。
+semantic consumption 成立。
+collapse / regroup 至少完成 shadow 或最小真实 transition。
+
+规模阶梯：
+1MB
+→ 10MB
+→ 100MB
+→ 1GB
+→ 几 GB
+
+观察比例：
+input load（输入加载）
+processing（处理）
+artifact write（产物写入）
+compact（压缩承载）
+recall（召回）
+dynamics consumption（动力学消费）
+semantic consumption（语义消费）
+checkpoint / resume（检查点 / 恢复）
+
+完成标志：
+任意新增 corpus batch（语料批次）可以按统一协议注入、分层、恢复、召回、消费、写回，并继续下一批。
+
+阶段结论：
+第 7 轮完成后，微澜达到：
+大规模通用化注入—消化 1.0
+
+
+第 8 轮：OUTPUT-FEEDBACK-SHADOW
+中文：输出—反馈影子轮
+
+目标：
+在第 6、7 轮形成的大规模语义结构上，恢复只读输出和影子反馈。
+先不做正式对话能力，只验证 semantic export（语义导出）能否展开成表达候选。
+
+要解决：
+semantic export（语义导出）
+→ expansion candidate（展开候选）
+→ render request（渲染请求）
+→ output trace（输出痕迹）
+→ feedback trace shadow（反馈痕迹影子）
+
+边界：
+feedback（反馈）只做 observation（观测），不写回底层动力学。
+renderer（渲染器）只作为受控语言外壳，不接管结构选择。
+
+完成标志：
+微澜能从大规模语料沉淀后的语义结构中读出表达候选。
+反馈路径可观测，但不接管结构选择。
+
+
+第 9 轮：OUTPUT-FEEDBACK-RUNTIME
+中文：输出—反馈运行轮
+
+目标：
+把第 8 轮影子反馈推进为受控轻偏置反馈。
+恢复 N8 中已经验证过的 feedback influence（反馈影响）边界，
+但适配 runtime-direct 路径。
+
+要解决：
+feedback trace（反馈痕迹）
+→ feedback influence（反馈影响）
+→ expansion readiness bias（展开就绪度偏置）
+
+边界：
+反馈不直接选择 holder。
+反馈不直接触发 collapse。
+反馈不直接改 semantic attractor。
+反馈只影响 readiness / expansion（就绪度 / 展开）的轻偏置。
+
+完成标志：
+输出和反馈重新进入闭环，但核心控制权仍在微澜结构竞争和语义吸引子上。
+
+
+第 10 轮：CONTINUOUS-LEARNING-CYCLE
+中文：连续学习循环轮
+
+目标：
+把“语料注入”和“输出反馈”从两条线合成一条持续循环。
+
+循环：
+新增语料 batch（语料批次）
+→ ingest / checkpoint（注入 / 检查点）
+→ compact / recall（压缩 / 召回）
+→ dynamics / semantic consumption（动力学 / 语义消费）
+→ semantic export / output（语义导出 / 输出）
+→ feedback light bias（反馈轻偏置）
+→ 下一批语料
+
+要解决：
+多批次注入后，反馈是否能改变后续展开倾向。
+语义吸引子是否稳定增长而不是噪声污染。
+collapse / regroup 是否能在长期运行中防止语义垄断。
+checkpoint / resume 后循环是否一致。
+
+完成标志：
+微澜具备“注入—消化—表达—反馈—再注入”的最小持续学习闭环。
+
+
+第 11 轮：LONG-RUN-STABILITY
+中文：长期稳定轮
+
+目标：
+验证长时间、多批次、多恢复、多次 compact / recall / dynamics / feedback 后，
+系统不会漂移失控。
+
+要解决：
+semantic overmerge（语义过度合并）
+semantic overfine（语义过度细分）
+holder monopoly（持有者垄断）
+collapse overfire（崩溃过度触发）
+feedback hijack（反馈劫持）
+storage bloat（存储膨胀）
+runtime drift（运行漂移）
+
+完成标志：
+系统在有限预算下保持结构多样性、稳定胜出和可恢复性。
+
+
+第 12 轮：SCALE-BACKEND-UPGRADE
+中文：规模后端升级轮
+
+目标：
+当 JSON artifact（JSON 产物）和普通文件读写成为真实瓶颈后，
+再替换 storage backend（存储后端）。
+
+可能方向：
+streaming reader（流式读取器）
+binary index（二进制索引）
+mmap（内存映射）
+lightweight database（轻量数据库）
+custom shard store（自定义分片存储）
+
+启动条件：
+第 7-11 轮证明机制成立，且性能瓶颈真实出现。
+
+
+第 13 轮：GENERAL-TASK-ADAPTATION
+中文：通用任务适配轮
+
+目标：
+把微澜沉淀出的语义结构、输出反馈和持续学习闭环，接到更广泛任务上。
+
+可能任务：
+summary（摘要）
+question answering（问答）
+comparison（对比）
+reasoning（推理）
+long-memory recall（长期记忆调用）
+
+边界：
+任务适配不能替代微澜本体选择。
+任务输出必须来自 semantic export / expansion / controlled renderer。
+
+
+第 14 轮：SELF-OBSERVATION / SELF-MODULATION
+中文：自观测 / 自调制轮
+
+目标：
+让微澜观察自身运行状态，并对自身参数、预算、调度策略做受控调制。
+
+可能对象：
+active / slow / archive 比例
+collapse threshold（崩溃阈值）
+fatigue accumulation（疲劳累积）
+recall trigger（召回触发）
+feedback bias strength（反馈偏置强度）
+runtime budget（运行预算）
+
+边界：
+自调制不能绕过底层闭环。
+自我不是额外实体，只能从当前闭环状态中投影读出。
+
+
+性能后端支线：PERF-BACKEND
+中文：性能后端支线
+
+原则：
+现在不把 NumPy / Numba / C++ / GPU 正式放进第 6 轮主线。
+第 6 轮优先证明机制接线。
+性能后端只预留，不抢主线控制权。
+
+PERF-BACKEND-0：
+第 6 轮只保持数据结构 array-friendly（数组友好）。
+字段尽量扁平、数值化、批量可扫描。
+例如：
+unit_q
+support_score
+pressure_score
+fatigue_score
+collapse_score
+
+PERF-BACKEND-1：
+第 7 轮 profiling（性能剖析）。
+确认真实热点：
+input load（输入加载）
+artifact write（产物写入）
+recall（召回）
+competition field（竞争场）
+semantic consumption（语义消费）
+checkpoint / resume（检查点 / 恢复）
+
+PERF-BACKEND-2：
+优先尝试 NumPy（数值数组库）局部替换。
+适合 q、support、pressure、entropy 等批量数值计算。
+
+PERF-BACKEND-3：
+对稳定数值 kernel（计算内核）使用 Numba（即时编译加速器）。
+只用于对象结构已经稳定、循环逻辑不再频繁变化的部分。
+
+PERF-BACKEND-4：
+长期稳定后再考虑 C++（原生编译扩展）或 GPU（图形处理器并行计算）。
+C++ 只用于长期稳定核心 kernel。
+GPU 只在大批量并行场更新或向量计算成为真实瓶颈后使用。
+
+
+当前阶段判断：
+
+第 5 轮已经完成。
+下一主线是第 6 轮 DYNAMICS-SEMANTIC-CONSUMPTION（动力学—语义消费）。
+第 7 轮用于验证大规模通用化注入—消化 1.0。
+第 8-10 轮恢复输出、反馈和持续学习循环。
+第 11 轮验证长期稳定。
+第 12 轮以后再处理后端升级、任务适配和自观测。
+
+当前不应继续堆承载层。
+当前不应提前做大规模后端优化。
+当前不应急着恢复正式输出反馈。
+当前最重要的问题是：
+
+第五轮形成的 compact item，
+如何变成微澜底层闭环里的可竞争个体。

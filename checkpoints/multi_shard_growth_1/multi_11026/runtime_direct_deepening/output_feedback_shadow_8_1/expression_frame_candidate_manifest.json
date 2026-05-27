@@ -1,0 +1,17 @@
+{
+  "current_version": "OUTPUT-FEEDBACK-SHADOW-8.1",
+  "current_stage": "expression_frame_candidate_generation",
+  "output_shadow_candidate_count": 3000,
+  "expression_frame_candidate_count": 3000,
+  "expression_frame_ready_count": 3000,
+  "source_backed_expression_count": 3000,
+  "source_traceable_expression_count": 3000,
+  "signature_traceable_expression_count": 3000,
+  "structural_fallback_expression_count": 0,
+  "shadow_only_expression_count": 3000,
+  "real_expression_write_allowed": false,
+  "real_output_write_allowed": false,
+  "real_feedback_write_allowed": false,
+  "payload_ref_only": true,
+  "expression_frame_candidate_manifest_ready": true
+}

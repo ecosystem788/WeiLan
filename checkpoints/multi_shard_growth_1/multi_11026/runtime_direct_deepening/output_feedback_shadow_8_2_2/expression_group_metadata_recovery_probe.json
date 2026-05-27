@@ -1,0 +1,30 @@
+{
+  "current_version": "OUTPUT-FEEDBACK-SHADOW-8.2.2",
+  "current_stage": "expression_group_metadata_recovery_probe",
+  "source_candidate_count": 3000,
+  "source_8_2_1_best_coarse_key": "none",
+  "semantic_export_candidate_count": 3000,
+  "large_corpus_record_count": 3000,
+  "large_corpus_delta_shard_count": 47,
+  "metadata_recovery_checked_count": 3000,
+  "metadata_recovered_candidate_count": 3000,
+  "domain_recovered_count": 3000,
+  "topic_cluster_recovered_count": 0,
+  "tag_recovered_count": 0,
+  "missing_domain_count": 0,
+  "missing_topic_cluster_count": 3000,
+  "missing_tag_count": 3000,
+  "domain_group_count": 10,
+  "domain_topic_group_count": 10,
+  "tag_group_count": 1,
+  "domain_multi_member_group_count": 10,
+  "domain_topic_multi_member_group_count": 10,
+  "tag_multi_member_group_count": 1,
+  "max_domain_group_size": 300,
+  "max_domain_topic_group_size": 300,
+  "max_tag_group_size": 3000,
+  "metadata_recovery_source_counts": {
+    "record_by_source_text_ref": 3000
+  },
+  "metadata_recovery_probe_ready": true
+}

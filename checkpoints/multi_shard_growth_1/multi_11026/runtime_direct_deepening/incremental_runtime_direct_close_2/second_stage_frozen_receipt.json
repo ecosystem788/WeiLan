@@ -1,0 +1,12 @@
+{
+  "schema_version": "second_stage_frozen_receipt_v1",
+  "current_version": "INCREMENTAL-RUNTIME-DIRECT-close-2",
+  "source_profile": "multi_11026",
+  "second_stage_frozen": true,
+  "second_stage_status": "frozen_minimal_runtime_direct",
+  "resume_from": "incremental_structure_memory_shell",
+  "final_memory_shell_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_8\\incremental_structure_memory_shell.json",
+  "final_memory_shell_write_mode": "shell_only",
+  "final_memory_item_count": 3,
+  "next_route": "new_semantic_line_or_larger_shard_line"
+}

@@ -1,0 +1,248 @@
+{
+  "stage_operator_contracts_ready": true,
+  "current_version": "CONTINUOUS-LEARNING-CYCLE-10.3",
+  "current_stage": "incremental_stage_operator_registry",
+  "operator_count": 7,
+  "contract_count": 7,
+  "contracts": [
+    {
+      "operator_id": "guarded_batch_intake",
+      "operator_name": "guarded_batch_intake",
+      "contract_ready": true,
+      "input_contract": {
+        "required_inputs": [
+          "guarded_batch_records"
+        ],
+        "optional_inputs": [],
+        "input_ref_only": true
+      },
+      "output_contract": {
+        "produces_delta_artifact": true,
+        "output_ref_only": true
+      },
+      "write_contract": {
+        "writes_core_state": false,
+        "writes_memory_state": false,
+        "writes_semantic_state": false,
+        "writes_recall_index": false,
+        "writes_expansion_state": false
+      },
+      "empty_batch_contract": {
+        "empty_batch_allowed": true,
+        "empty_batch_behavior": "skip_run_keep_registered"
+      },
+      "core_boundary_contract": {
+        "core_runtime_modified_allowed": false,
+        "core_memory_modified_allowed": false,
+        "semantic_memory_modified_allowed": false,
+        "recall_index_modified_allowed": false,
+        "expansion_state_modified_allowed": false
+      }
+    },
+    {
+      "operator_id": "compact_recall_readiness",
+      "operator_name": "compact_recall_readiness",
+      "contract_ready": true,
+      "input_contract": {
+        "required_inputs": [
+          "guarded_batch_intake_delta"
+        ],
+        "optional_inputs": [],
+        "input_ref_only": true
+      },
+      "output_contract": {
+        "produces_delta_artifact": true,
+        "output_ref_only": true
+      },
+      "write_contract": {
+        "writes_core_state": false,
+        "writes_memory_state": false,
+        "writes_semantic_state": false,
+        "writes_recall_index": false,
+        "writes_expansion_state": false
+      },
+      "empty_batch_contract": {
+        "empty_batch_allowed": true,
+        "empty_batch_behavior": "skip_run_keep_registered"
+      },
+      "core_boundary_contract": {
+        "core_runtime_modified_allowed": false,
+        "core_memory_modified_allowed": false,
+        "semantic_memory_modified_allowed": false,
+        "recall_index_modified_allowed": false,
+        "expansion_state_modified_allowed": false
+      }
+    },
+    {
+      "operator_id": "dynamics_consumption_delta",
+      "operator_name": "dynamics_consumption_delta",
+      "contract_ready": true,
+      "input_contract": {
+        "required_inputs": [
+          "compact_recall_readiness_delta"
+        ],
+        "optional_inputs": [],
+        "input_ref_only": true
+      },
+      "output_contract": {
+        "produces_delta_artifact": true,
+        "output_ref_only": true
+      },
+      "write_contract": {
+        "writes_core_state": false,
+        "writes_memory_state": false,
+        "writes_semantic_state": false,
+        "writes_recall_index": false,
+        "writes_expansion_state": false
+      },
+      "empty_batch_contract": {
+        "empty_batch_allowed": true,
+        "empty_batch_behavior": "skip_run_keep_registered"
+      },
+      "core_boundary_contract": {
+        "core_runtime_modified_allowed": false,
+        "core_memory_modified_allowed": false,
+        "semantic_memory_modified_allowed": false,
+        "recall_index_modified_allowed": false,
+        "expansion_state_modified_allowed": false
+      }
+    },
+    {
+      "operator_id": "semantic_consumption_delta",
+      "operator_name": "semantic_consumption_delta",
+      "contract_ready": true,
+      "input_contract": {
+        "required_inputs": [
+          "dynamics_consumption_delta"
+        ],
+        "optional_inputs": [],
+        "input_ref_only": true
+      },
+      "output_contract": {
+        "produces_delta_artifact": true,
+        "output_ref_only": true
+      },
+      "write_contract": {
+        "writes_core_state": false,
+        "writes_memory_state": false,
+        "writes_semantic_state": false,
+        "writes_recall_index": false,
+        "writes_expansion_state": false
+      },
+      "empty_batch_contract": {
+        "empty_batch_allowed": true,
+        "empty_batch_behavior": "skip_run_keep_registered"
+      },
+      "core_boundary_contract": {
+        "core_runtime_modified_allowed": false,
+        "core_memory_modified_allowed": false,
+        "semantic_memory_modified_allowed": false,
+        "recall_index_modified_allowed": false,
+        "expansion_state_modified_allowed": false
+      }
+    },
+    {
+      "operator_id": "expression_output_shadow_delta",
+      "operator_name": "expression_output_shadow_delta",
+      "contract_ready": true,
+      "input_contract": {
+        "required_inputs": [
+          "semantic_consumption_delta"
+        ],
+        "optional_inputs": [],
+        "input_ref_only": true
+      },
+      "output_contract": {
+        "produces_delta_artifact": true,
+        "output_ref_only": true
+      },
+      "write_contract": {
+        "writes_core_state": false,
+        "writes_memory_state": false,
+        "writes_semantic_state": false,
+        "writes_recall_index": false,
+        "writes_expansion_state": false
+      },
+      "empty_batch_contract": {
+        "empty_batch_allowed": true,
+        "empty_batch_behavior": "skip_run_keep_registered"
+      },
+      "core_boundary_contract": {
+        "core_runtime_modified_allowed": false,
+        "core_memory_modified_allowed": false,
+        "semantic_memory_modified_allowed": false,
+        "recall_index_modified_allowed": false,
+        "expansion_state_modified_allowed": false
+      }
+    },
+    {
+      "operator_id": "feedback_light_bias_delta",
+      "operator_name": "feedback_light_bias_delta",
+      "contract_ready": true,
+      "input_contract": {
+        "required_inputs": [
+          "expression_output_shadow_delta",
+          "cycle_bias_context"
+        ],
+        "optional_inputs": [],
+        "input_ref_only": true
+      },
+      "output_contract": {
+        "produces_delta_artifact": true,
+        "output_ref_only": true
+      },
+      "write_contract": {
+        "writes_core_state": false,
+        "writes_memory_state": false,
+        "writes_semantic_state": false,
+        "writes_recall_index": false,
+        "writes_expansion_state": false
+      },
+      "empty_batch_contract": {
+        "empty_batch_allowed": true,
+        "empty_batch_behavior": "skip_run_keep_registered"
+      },
+      "core_boundary_contract": {
+        "core_runtime_modified_allowed": false,
+        "core_memory_modified_allowed": false,
+        "semantic_memory_modified_allowed": false,
+        "recall_index_modified_allowed": false,
+        "expansion_state_modified_allowed": false
+      }
+    },
+    {
+      "operator_id": "cycle_checkpoint_handoff",
+      "operator_name": "cycle_checkpoint_handoff",
+      "contract_ready": true,
+      "input_contract": {
+        "required_inputs": [
+          "feedback_light_bias_delta"
+        ],
+        "optional_inputs": [],
+        "input_ref_only": true
+      },
+      "output_contract": {
+        "produces_delta_artifact": true,
+        "output_ref_only": true
+      },
+      "write_contract": {
+        "writes_core_state": false,
+        "writes_memory_state": false,
+        "writes_semantic_state": false,
+        "writes_recall_index": false,
+        "writes_expansion_state": false
+      },
+      "empty_batch_contract": {
+        "empty_batch_allowed": true,
+        "empty_batch_behavior": "skip_run_keep_registered"
+      },
+      "core_boundary_contract": {
+        "core_runtime_modified_allowed": false,
+        "core_memory_modified_allowed": false,
+        "semantic_memory_modified_allowed": false,
+        "recall_index_modified_allowed": false,
+        "expansion_state_modified_allowed": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": "wir_runtime_spine_3_lineage_manifest_v1",
+  "current_version": "WIR-RUNTIME-SPINE-3",
+  "runtime_lineage_id": "runtime_lineage_multi_11026_spine_000001",
+  "lineage_chain": [
+    {
+      "version": "SCALE-LADDER-2.2",
+      "role": "pure_real_multi_11026_source"
+    },
+    {
+      "version": "WIR-RUNTIME-SPINE-1.1",
+      "role": "unified_runtime_state_shallow_refs"
+    },
+    {
+      "version": "WIR-RUNTIME-SPINE-2",
+      "role": "input_batch_manifest_registered"
+    },
+    {
+      "version": "WIR-RUNTIME-SPINE-3",
+      "role": "runtime_state_lifecycle_initialized"
+    }
+  ],
+  "source_refs": {
+    "spine_1_1_runtime_state_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\wir_runtime_spine_1_1\\unified_runtime_state.json",
+    "spine_2_input_batch_manifest_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\wir_runtime_spine_2\\input_batch_manifest.json",
+    "spine_2_runtime_batch_state_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\wir_runtime_spine_2\\runtime_batch_state.json",
+    "spine_2_summary_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\wir_runtime_spine_2\\wir_runtime_spine_2_summary.json"
+  },
+  "output_refs": {
+    "runtime_state_lifecycle_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\wir_runtime_spine_3\\runtime_state_lifecycle.json",
+    "runtime_state_next_shell_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\wir_runtime_spine_3\\runtime_state_next_shell.json",
+    "runtime_lineage_manifest_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\wir_runtime_spine_3\\runtime_lineage_manifest.json"
+  },
+  "next_primary_route": "general_ingest",
+  "lineage_ready": true
+}

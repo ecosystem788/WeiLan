@@ -1,0 +1,5958 @@
+{
+  "schema_version": "compact_recall_1_recall_index_v1",
+  "current_version": "COMPACT-RECALL-1",
+  "source_compact_version": "COMPACT-ARCHIVE-RECALL-1",
+  "source_schedule_version": "COMPACT-RUNTIME-SCHEDULE-1",
+  "compact_item_count": 240,
+  "active_item_count": 240,
+  "slow_item_count": 0,
+  "archive_item_count": 0,
+  "recall_index_policy": "structure_recall_index_v1",
+  "compact_id_index": {
+    "compact_item_000001": "compact_item_000001",
+    "compact_item_000002": "compact_item_000002",
+    "compact_item_000003": "compact_item_000003",
+    "compact_item_000004": "compact_item_000004",
+    "compact_item_000005": "compact_item_000005",
+    "compact_item_000006": "compact_item_000006",
+    "compact_item_000007": "compact_item_000007",
+    "compact_item_000008": "compact_item_000008",
+    "compact_item_000009": "compact_item_000009",
+    "compact_item_000010": "compact_item_000010",
+    "compact_item_000011": "compact_item_000011",
+    "compact_item_000012": "compact_item_000012",
+    "compact_item_000013": "compact_item_000013",
+    "compact_item_000014": "compact_item_000014",
+    "compact_item_000015": "compact_item_000015",
+    "compact_item_000016": "compact_item_000016",
+    "compact_item_000017": "compact_item_000017",
+    "compact_item_000018": "compact_item_000018",
+    "compact_item_000019": "compact_item_000019",
+    "compact_item_000020": "compact_item_000020",
+    "compact_item_000021": "compact_item_000021",
+    "compact_item_000022": "compact_item_000022",
+    "compact_item_000023": "compact_item_000023",
+    "compact_item_000024": "compact_item_000024",
+    "compact_item_000025": "compact_item_000025",
+    "compact_item_000026": "compact_item_000026",
+    "compact_item_000027": "compact_item_000027",
+    "compact_item_000028": "compact_item_000028",
+    "compact_item_000029": "compact_item_000029",
+    "compact_item_000030": "compact_item_000030",
+    "compact_item_000031": "compact_item_000031",
+    "compact_item_000032": "compact_item_000032",
+    "compact_item_000033": "compact_item_000033",
+    "compact_item_000034": "compact_item_000034",
+    "compact_item_000035": "compact_item_000035",
+    "compact_item_000036": "compact_item_000036",
+    "compact_item_000037": "compact_item_000037",
+    "compact_item_000038": "compact_item_000038",
+    "compact_item_000039": "compact_item_000039",
+    "compact_item_000040": "compact_item_000040",
+    "compact_item_000041": "compact_item_000041",
+    "compact_item_000042": "compact_item_000042",
+    "compact_item_000043": "compact_item_000043",
+    "compact_item_000044": "compact_item_000044",
+    "compact_item_000045": "compact_item_000045",
+    "compact_item_000046": "compact_item_000046",
+    "compact_item_000047": "compact_item_000047",
+    "compact_item_000048": "compact_item_000048",
+    "compact_item_000049": "compact_item_000049",
+    "compact_item_000050": "compact_item_000050",
+    "compact_item_000051": "compact_item_000051",
+    "compact_item_000052": "compact_item_000052",
+    "compact_item_000053": "compact_item_000053",
+    "compact_item_000054": "compact_item_000054",
+    "compact_item_000055": "compact_item_000055",
+    "compact_item_000056": "compact_item_000056",
+    "compact_item_000057": "compact_item_000057",
+    "compact_item_000058": "compact_item_000058",
+    "compact_item_000059": "compact_item_000059",
+    "compact_item_000060": "compact_item_000060",
+    "compact_item_000061": "compact_item_000061",
+    "compact_item_000062": "compact_item_000062",
+    "compact_item_000063": "compact_item_000063",
+    "compact_item_000064": "compact_item_000064",
+    "compact_item_000065": "compact_item_000065",
+    "compact_item_000066": "compact_item_000066",
+    "compact_item_000067": "compact_item_000067",
+    "compact_item_000068": "compact_item_000068",
+    "compact_item_000069": "compact_item_000069",
+    "compact_item_000070": "compact_item_000070",
+    "compact_item_000071": "compact_item_000071",
+    "compact_item_000072": "compact_item_000072",
+    "compact_item_000073": "compact_item_000073",
+    "compact_item_000074": "compact_item_000074",
+    "compact_item_000075": "compact_item_000075",
+    "compact_item_000076": "compact_item_000076",
+    "compact_item_000077": "compact_item_000077",
+    "compact_item_000078": "compact_item_000078",
+    "compact_item_000079": "compact_item_000079",
+    "compact_item_000080": "compact_item_000080",
+    "compact_item_000081": "compact_item_000081",
+    "compact_item_000082": "compact_item_000082",
+    "compact_item_000083": "compact_item_000083",
+    "compact_item_000084": "compact_item_000084",
+    "compact_item_000085": "compact_item_000085",
+    "compact_item_000086": "compact_item_000086",
+    "compact_item_000087": "compact_item_000087",
+    "compact_item_000088": "compact_item_000088",
+    "compact_item_000089": "compact_item_000089",
+    "compact_item_000090": "compact_item_000090",
+    "compact_item_000091": "compact_item_000091",
+    "compact_item_000092": "compact_item_000092",
+    "compact_item_000093": "compact_item_000093",
+    "compact_item_000094": "compact_item_000094",
+    "compact_item_000095": "compact_item_000095",
+    "compact_item_000096": "compact_item_000096",
+    "compact_item_000097": "compact_item_000097",
+    "compact_item_000098": "compact_item_000098",
+    "compact_item_000099": "compact_item_000099",
+    "compact_item_000100": "compact_item_000100",
+    "compact_item_000101": "compact_item_000101",
+    "compact_item_000102": "compact_item_000102",
+    "compact_item_000103": "compact_item_000103",
+    "compact_item_000104": "compact_item_000104",
+    "compact_item_000105": "compact_item_000105",
+    "compact_item_000106": "compact_item_000106",
+    "compact_item_000107": "compact_item_000107",
+    "compact_item_000108": "compact_item_000108",
+    "compact_item_000109": "compact_item_000109",
+    "compact_item_000110": "compact_item_000110",
+    "compact_item_000111": "compact_item_000111",
+    "compact_item_000112": "compact_item_000112",
+    "compact_item_000113": "compact_item_000113",
+    "compact_item_000114": "compact_item_000114",
+    "compact_item_000115": "compact_item_000115",
+    "compact_item_000116": "compact_item_000116",
+    "compact_item_000117": "compact_item_000117",
+    "compact_item_000118": "compact_item_000118",
+    "compact_item_000119": "compact_item_000119",
+    "compact_item_000120": "compact_item_000120",
+    "compact_item_000121": "compact_item_000121",
+    "compact_item_000122": "compact_item_000122",
+    "compact_item_000123": "compact_item_000123",
+    "compact_item_000124": "compact_item_000124",
+    "compact_item_000125": "compact_item_000125",
+    "compact_item_000126": "compact_item_000126",
+    "compact_item_000127": "compact_item_000127",
+    "compact_item_000128": "compact_item_000128",
+    "compact_item_000129": "compact_item_000129",
+    "compact_item_000130": "compact_item_000130",
+    "compact_item_000131": "compact_item_000131",
+    "compact_item_000132": "compact_item_000132",
+    "compact_item_000133": "compact_item_000133",
+    "compact_item_000134": "compact_item_000134",
+    "compact_item_000135": "compact_item_000135",
+    "compact_item_000136": "compact_item_000136",
+    "compact_item_000137": "compact_item_000137",
+    "compact_item_000138": "compact_item_000138",
+    "compact_item_000139": "compact_item_000139",
+    "compact_item_000140": "compact_item_000140",
+    "compact_item_000141": "compact_item_000141",
+    "compact_item_000142": "compact_item_000142",
+    "compact_item_000143": "compact_item_000143",
+    "compact_item_000144": "compact_item_000144",
+    "compact_item_000145": "compact_item_000145",
+    "compact_item_000146": "compact_item_000146",
+    "compact_item_000147": "compact_item_000147",
+    "compact_item_000148": "compact_item_000148",
+    "compact_item_000149": "compact_item_000149",
+    "compact_item_000150": "compact_item_000150",
+    "compact_item_000151": "compact_item_000151",
+    "compact_item_000152": "compact_item_000152",
+    "compact_item_000153": "compact_item_000153",
+    "compact_item_000154": "compact_item_000154",
+    "compact_item_000155": "compact_item_000155",
+    "compact_item_000156": "compact_item_000156",
+    "compact_item_000157": "compact_item_000157",
+    "compact_item_000158": "compact_item_000158",
+    "compact_item_000159": "compact_item_000159",
+    "compact_item_000160": "compact_item_000160",
+    "compact_item_000161": "compact_item_000161",
+    "compact_item_000162": "compact_item_000162",
+    "compact_item_000163": "compact_item_000163",
+    "compact_item_000164": "compact_item_000164",
+    "compact_item_000165": "compact_item_000165",
+    "compact_item_000166": "compact_item_000166",
+    "compact_item_000167": "compact_item_000167",
+    "compact_item_000168": "compact_item_000168",
+    "compact_item_000169": "compact_item_000169",
+    "compact_item_000170": "compact_item_000170",
+    "compact_item_000171": "compact_item_000171",
+    "compact_item_000172": "compact_item_000172",
+    "compact_item_000173": "compact_item_000173",
+    "compact_item_000174": "compact_item_000174",
+    "compact_item_000175": "compact_item_000175",
+    "compact_item_000176": "compact_item_000176",
+    "compact_item_000177": "compact_item_000177",
+    "compact_item_000178": "compact_item_000178",
+    "compact_item_000179": "compact_item_000179",
+    "compact_item_000180": "compact_item_000180",
+    "compact_item_000181": "compact_item_000181",
+    "compact_item_000182": "compact_item_000182",
+    "compact_item_000183": "compact_item_000183",
+    "compact_item_000184": "compact_item_000184",
+    "compact_item_000185": "compact_item_000185",
+    "compact_item_000186": "compact_item_000186",
+    "compact_item_000187": "compact_item_000187",
+    "compact_item_000188": "compact_item_000188",
+    "compact_item_000189": "compact_item_000189",
+    "compact_item_000190": "compact_item_000190",
+    "compact_item_000191": "compact_item_000191",
+    "compact_item_000192": "compact_item_000192",
+    "compact_item_000193": "compact_item_000193",
+    "compact_item_000194": "compact_item_000194",
+    "compact_item_000195": "compact_item_000195",
+    "compact_item_000196": "compact_item_000196",
+    "compact_item_000197": "compact_item_000197",
+    "compact_item_000198": "compact_item_000198",
+    "compact_item_000199": "compact_item_000199",
+    "compact_item_000200": "compact_item_000200",
+    "compact_item_000201": "compact_item_000201",
+    "compact_item_000202": "compact_item_000202",
+    "compact_item_000203": "compact_item_000203",
+    "compact_item_000204": "compact_item_000204",
+    "compact_item_000205": "compact_item_000205",
+    "compact_item_000206": "compact_item_000206",
+    "compact_item_000207": "compact_item_000207",
+    "compact_item_000208": "compact_item_000208",
+    "compact_item_000209": "compact_item_000209",
+    "compact_item_000210": "compact_item_000210",
+    "compact_item_000211": "compact_item_000211",
+    "compact_item_000212": "compact_item_000212",
+    "compact_item_000213": "compact_item_000213",
+    "compact_item_000214": "compact_item_000214",
+    "compact_item_000215": "compact_item_000215",
+    "compact_item_000216": "compact_item_000216",
+    "compact_item_000217": "compact_item_000217",
+    "compact_item_000218": "compact_item_000218",
+    "compact_item_000219": "compact_item_000219",
+    "compact_item_000220": "compact_item_000220",
+    "compact_item_000221": "compact_item_000221",
+    "compact_item_000222": "compact_item_000222",
+    "compact_item_000223": "compact_item_000223",
+    "compact_item_000224": "compact_item_000224",
+    "compact_item_000225": "compact_item_000225",
+    "compact_item_000226": "compact_item_000226",
+    "compact_item_000227": "compact_item_000227",
+    "compact_item_000228": "compact_item_000228",
+    "compact_item_000229": "compact_item_000229",
+    "compact_item_000230": "compact_item_000230",
+    "compact_item_000231": "compact_item_000231",
+    "compact_item_000232": "compact_item_000232",
+    "compact_item_000233": "compact_item_000233",
+    "compact_item_000234": "compact_item_000234",
+    "compact_item_000235": "compact_item_000235",
+    "compact_item_000236": "compact_item_000236",
+    "compact_item_000237": "compact_item_000237",
+    "compact_item_000238": "compact_item_000238",
+    "compact_item_000239": "compact_item_000239",
+    "compact_item_000240": "compact_item_000240"
+  },
+  "signature_index": {
+    "3682061f01eb12501f473cb5": [
+      "compact_item_000001"
+    ],
+    "af87d843cba58993d38bb5fc": [
+      "compact_item_000002"
+    ],
+    "e1784efab4df4c4fcf91e56a": [
+      "compact_item_000003"
+    ],
+    "80a2cf672fab190434a6f003": [
+      "compact_item_000004"
+    ],
+    "d84a9b938f9cfd8fee3d1bda": [
+      "compact_item_000005"
+    ],
+    "c067a34f2d3b563de69f05d4": [
+      "compact_item_000006"
+    ],
+    "5012015d885af7dd25e585d6": [
+      "compact_item_000007"
+    ],
+    "e9fed41662d3de3280021d3c": [
+      "compact_item_000008"
+    ],
+    "965265bd379c08af6ae6ef75": [
+      "compact_item_000009"
+    ],
+    "0a0b5d8799b7f494f744edee": [
+      "compact_item_000010"
+    ],
+    "9d57ad3cfd9a02a77b6c8f77": [
+      "compact_item_000011"
+    ],
+    "15d23c49f0dbbf53c4841748": [
+      "compact_item_000012"
+    ],
+    "5cb9eeffc0cc31a20ac9b3c4": [
+      "compact_item_000013"
+    ],
+    "00704ab58796143fcc4932d5": [
+      "compact_item_000014"
+    ],
+    "faf467736206e433332ab909": [
+      "compact_item_000015"
+    ],
+    "e9768e2e3d919cadf0157db6": [
+      "compact_item_000016"
+    ],
+    "6155306c4eca6e57c614208a": [
+      "compact_item_000017"
+    ],
+    "3a5f9ee1794200a0ffe41301": [
+      "compact_item_000018"
+    ],
+    "0d5962d5f743f29e5024856d": [
+      "compact_item_000019"
+    ],
+    "a6e765625bfb04588be1c71e": [
+      "compact_item_000020"
+    ],
+    "261866605c1c1fb606d25c3f": [
+      "compact_item_000021"
+    ],
+    "2d95eaf741c584e8e7115a38": [
+      "compact_item_000022"
+    ],
+    "0b4b35563c98d3574646882e": [
+      "compact_item_000023"
+    ],
+    "ae2f11fed4e1e45c75ff3dc9": [
+      "compact_item_000024"
+    ],
+    "1f1b10fd45fa7e910fe63909": [
+      "compact_item_000025"
+    ],
+    "c914660aa64e677923cf6d52": [
+      "compact_item_000026"
+    ],
+    "69fc75c2583c744dff20fc2f": [
+      "compact_item_000027"
+    ],
+    "baf37d6048cd48239d0f744f": [
+      "compact_item_000028"
+    ],
+    "cb487d2142a625392dff8abb": [
+      "compact_item_000029"
+    ],
+    "cbe16109aa9b878f0473bcd9": [
+      "compact_item_000030"
+    ],
+    "546be5cdd50f6af01523c50e": [
+      "compact_item_000031"
+    ],
+    "9db39c9a0de435292593790b": [
+      "compact_item_000032"
+    ],
+    "2bdcf6d7924d851e615732b5": [
+      "compact_item_000033"
+    ],
+    "69fdf45b4c8ff94918435a66": [
+      "compact_item_000034"
+    ],
+    "13c0a2e4ef328966be356386": [
+      "compact_item_000035"
+    ],
+    "4c0232c76d09c37d544c60b9": [
+      "compact_item_000036"
+    ],
+    "3a8ae034a43b6c1c2966e6ef": [
+      "compact_item_000037"
+    ],
+    "09d415f07bee14bddf6e2bee": [
+      "compact_item_000038"
+    ],
+    "eba81cb8dbd639dae8488fd0": [
+      "compact_item_000039"
+    ],
+    "7289c086cca2c5656c2ff525": [
+      "compact_item_000040"
+    ],
+    "5447c9d76d2add85040309ce": [
+      "compact_item_000041"
+    ],
+    "2f218a9d2a02f4efe6661d62": [
+      "compact_item_000042"
+    ],
+    "00fa075288ba19aef801a711": [
+      "compact_item_000043"
+    ],
+    "906075c79684f1878d26f7de": [
+      "compact_item_000044"
+    ],
+    "13f2ff1cd4c834a32303916d": [
+      "compact_item_000045"
+    ],
+    "4e77db653fe9c092326a740e": [
+      "compact_item_000046"
+    ],
+    "d1c5e2401cc283d4941e81f9": [
+      "compact_item_000047"
+    ],
+    "3a99b0d1deb7d9f5b38c7652": [
+      "compact_item_000048"
+    ],
+    "947a6183724de885c891c835": [
+      "compact_item_000049"
+    ],
+    "343998fd3e0b27b80e4cb041": [
+      "compact_item_000050"
+    ],
+    "b5f44e675ed8cd73defea09a": [
+      "compact_item_000051"
+    ],
+    "cb60cf95e00d1d1a96e56920": [
+      "compact_item_000052"
+    ],
+    "4bb565e953ff841eed6fbf8b": [
+      "compact_item_000053"
+    ],
+    "de9d715e710c2328584f1aed": [
+      "compact_item_000054"
+    ],
+    "0a546cb9f0cfc421d9ec1886": [
+      "compact_item_000055"
+    ],
+    "c13fbd2b2f07622f8bb3e074": [
+      "compact_item_000056"
+    ],
+    "041206e653de6dbd11fb3e49": [
+      "compact_item_000057"
+    ],
+    "de4fba9d970ba21cf31ea9b2": [
+      "compact_item_000058"
+    ],
+    "00395190846c9ca378e445be": [
+      "compact_item_000059"
+    ],
+    "802d6329f892f24e971519c3": [
+      "compact_item_000060"
+    ],
+    "ebab131aae006322a7afe481": [
+      "compact_item_000061"
+    ],
+    "59aaa50c0e4b735562f8454b": [
+      "compact_item_000062"
+    ],
+    "18fc19d496502dc775d14a0b": [
+      "compact_item_000063"
+    ],
+    "6174d39d375f72f80cc5b812": [
+      "compact_item_000064"
+    ],
+    "56279cb2bdc80b8d7c7d325c": [
+      "compact_item_000065"
+    ],
+    "d3b32f9828ae45db2ab0b8a0": [
+      "compact_item_000066"
+    ],
+    "f10a658f9b1800640a903db6": [
+      "compact_item_000067"
+    ],
+    "e6e881c1b24e50e08b2973c8": [
+      "compact_item_000068"
+    ],
+    "8e11ec8b0ec42b689621db36": [
+      "compact_item_000069"
+    ],
+    "238dd9d4ecb1a7a8f3b94f32": [
+      "compact_item_000070"
+    ],
+    "473a3df71e8fd00d5b677e79": [
+      "compact_item_000071"
+    ],
+    "ff29dc015aa7e717c5997c2f": [
+      "compact_item_000072"
+    ],
+    "76c547543daab9a55bcd3882": [
+      "compact_item_000073"
+    ],
+    "dbf00dd72a99572540b37c6d": [
+      "compact_item_000074"
+    ],
+    "0a3874e17dbbb8710e35d969": [
+      "compact_item_000075"
+    ],
+    "5142733be5eced7870702702": [
+      "compact_item_000076"
+    ],
+    "fcadf138d9982ed666dd5e51": [
+      "compact_item_000077"
+    ],
+    "1395dfc6b94888c1be72c5b5": [
+      "compact_item_000078"
+    ],
+    "f40fe8290a79a170f8f435ba": [
+      "compact_item_000079"
+    ],
+    "d22a6c3abff6677eb0d1d8de": [
+      "compact_item_000080"
+    ],
+    "0eeb1ee54f9386b337f5ee76": [
+      "compact_item_000081"
+    ],
+    "fe45010c7cd546ed5e99c243": [
+      "compact_item_000082"
+    ],
+    "7b9f39e35f8966ce5ba85358": [
+      "compact_item_000083"
+    ],
+    "cb359eb0ccd4c05c61ab9103": [
+      "compact_item_000084"
+    ],
+    "f2eeadeaf82c0d82dae78e3a": [
+      "compact_item_000085"
+    ],
+    "9373d274eb44da607f79fd1e": [
+      "compact_item_000086"
+    ],
+    "83b7088772603eccf8e9cb1c": [
+      "compact_item_000087"
+    ],
+    "27bef9ef78de7c8df1803f90": [
+      "compact_item_000088"
+    ],
+    "b4d93a207a556c537c7e447e": [
+      "compact_item_000089"
+    ],
+    "0a286df5a3781e365a625fa3": [
+      "compact_item_000090"
+    ],
+    "f7f58e9d3f46c452d933d0b9": [
+      "compact_item_000091"
+    ],
+    "7e4936d1240ca821c00548bf": [
+      "compact_item_000092"
+    ],
+    "7c564b0bdaeab8d1ae4b10ab": [
+      "compact_item_000093"
+    ],
+    "5eba01af1cc55fdeaf698f38": [
+      "compact_item_000094"
+    ],
+    "fc623e74575232bc5574d92d": [
+      "compact_item_000095"
+    ],
+    "0b9a9baf27b52b60bb1ff809": [
+      "compact_item_000096"
+    ],
+    "e6d69dba8b0c0139b8f5a8c3": [
+      "compact_item_000097"
+    ],
+    "dc22e9c4d51be7c4a8b69d4d": [
+      "compact_item_000098"
+    ],
+    "eda747050753f5fc6eb8d485": [
+      "compact_item_000099"
+    ],
+    "73d9301d5257707c9b86bc9e": [
+      "compact_item_000100"
+    ],
+    "5fdda492c17180cb70133b25": [
+      "compact_item_000101"
+    ],
+    "83e9660a520c0ef165a40b9f": [
+      "compact_item_000102"
+    ],
+    "71e6d68e54bfa887c8a13949": [
+      "compact_item_000103"
+    ],
+    "1726b023aca2c9f1335f9bb6": [
+      "compact_item_000104"
+    ],
+    "043466b31161e6dec8e218f2": [
+      "compact_item_000105"
+    ],
+    "e99ee450521d87cf011cb34e": [
+      "compact_item_000106"
+    ],
+    "a8c9d2411ff32cfc9ff8c5c0": [
+      "compact_item_000107"
+    ],
+    "dd73aa579bc9664176bd2a62": [
+      "compact_item_000108"
+    ],
+    "6af591d3c9c9b1d147fb25f2": [
+      "compact_item_000109"
+    ],
+    "395a462e62593d0b2b1a2e30": [
+      "compact_item_000110"
+    ],
+    "3a4110632cbe79a5abb5963e": [
+      "compact_item_000111"
+    ],
+    "b0c2b045afc81b5d2804a7a0": [
+      "compact_item_000112"
+    ],
+    "0ed6a4f2acaa07231b7a3964": [
+      "compact_item_000113"
+    ],
+    "e0dbd691b51997099ea65937": [
+      "compact_item_000114"
+    ],
+    "b12a248be28d5f7d64f0ffd9": [
+      "compact_item_000115"
+    ],
+    "4ae36a27ed2d8ba119dc181d": [
+      "compact_item_000116"
+    ],
+    "83a0b969dbd616852922a5bd": [
+      "compact_item_000117"
+    ],
+    "60543cd23641731d77fc3e8e": [
+      "compact_item_000118"
+    ],
+    "9acbb11c5f1db40ae3c2353d": [
+      "compact_item_000119"
+    ],
+    "9892d015fa6ce7923e61874c": [
+      "compact_item_000120"
+    ],
+    "e3c20f8708b5252044764b12": [
+      "compact_item_000121"
+    ],
+    "6011cca19f381d5e191d475d": [
+      "compact_item_000122"
+    ],
+    "a31cf87a84cd2d9407a1d483": [
+      "compact_item_000123"
+    ],
+    "8a7ef845c97898aeb75a9b77": [
+      "compact_item_000124"
+    ],
+    "f52401f63159405c157ffb01": [
+      "compact_item_000125"
+    ],
+    "12d3d11f1b5e46a2a9f2b051": [
+      "compact_item_000126"
+    ],
+    "2755943a90d253f8e19bd878": [
+      "compact_item_000127"
+    ],
+    "5eb8bdd68d331792c91de854": [
+      "compact_item_000128"
+    ],
+    "3eb8c4a6e1da6295179491b3": [
+      "compact_item_000129"
+    ],
+    "6cf827ea593132abc3f9a25c": [
+      "compact_item_000130"
+    ],
+    "ccd162f41a7de3a271231991": [
+      "compact_item_000131"
+    ],
+    "3e76a4e3ae6f6843c13813b2": [
+      "compact_item_000132"
+    ],
+    "120e19c0a0664ec925db4467": [
+      "compact_item_000133"
+    ],
+    "0f70066fa96057a7473174ef": [
+      "compact_item_000134"
+    ],
+    "747168bcdb41da31180c7157": [
+      "compact_item_000135"
+    ],
+    "cafc6993c73b144ed2e39dee": [
+      "compact_item_000136"
+    ],
+    "42b6642fc7ee7311fb1cd1e1": [
+      "compact_item_000137"
+    ],
+    "5caa20bffd11aca3e9f6cd9e": [
+      "compact_item_000138"
+    ],
+    "824abf3a41c25ad05a49622c": [
+      "compact_item_000139"
+    ],
+    "a1c96c5ac89dd674638fb9d1": [
+      "compact_item_000140"
+    ],
+    "2df97dc83e51b78710600b08": [
+      "compact_item_000141"
+    ],
+    "65bc98c8fbbf4cb20cd1edaa": [
+      "compact_item_000142"
+    ],
+    "a69e1e20bba8528417515546": [
+      "compact_item_000143"
+    ],
+    "435a9994456ae2341d5be718": [
+      "compact_item_000144"
+    ],
+    "fc3894f2a5aacdb322f4893d": [
+      "compact_item_000145"
+    ],
+    "6109d30b1d0cac183df45708": [
+      "compact_item_000146"
+    ],
+    "4079e0da342119efe5b55bff": [
+      "compact_item_000147"
+    ],
+    "841471f4804da99d4b13b027": [
+      "compact_item_000148"
+    ],
+    "629ce58119d7c4a6aa0e17dd": [
+      "compact_item_000149"
+    ],
+    "a8841c9c54e573e2308cd5e5": [
+      "compact_item_000150"
+    ],
+    "1007961f43cce11be22674b2": [
+      "compact_item_000151"
+    ],
+    "bc8324a72c9ef03f859602d5": [
+      "compact_item_000152"
+    ],
+    "4b89a4b3e43cfaaa100e347c": [
+      "compact_item_000153"
+    ],
+    "cfbb369698ca5ac378a3f177": [
+      "compact_item_000154"
+    ],
+    "71545347b126528e43ed30bd": [
+      "compact_item_000155"
+    ],
+    "58e911c2a8d57279f30f7e92": [
+      "compact_item_000156"
+    ],
+    "53f08a015077ce6343168a4b": [
+      "compact_item_000157"
+    ],
+    "f02acaf56c1c91239a8b88ae": [
+      "compact_item_000158"
+    ],
+    "bf6401df88bb87db9cf44d0a": [
+      "compact_item_000159"
+    ],
+    "fb241bcf2b9bd8f57f4f0da5": [
+      "compact_item_000160"
+    ],
+    "2d52f7d12f0b6d6a976c70ae": [
+      "compact_item_000161"
+    ],
+    "717226c01a42405335cf6f7d": [
+      "compact_item_000162"
+    ],
+    "9f7e0c8bb688a8ab02780760": [
+      "compact_item_000163"
+    ],
+    "dcc1d930de0dfb67f5ee8b46": [
+      "compact_item_000164"
+    ],
+    "0221875cededf22a64678ce1": [
+      "compact_item_000165"
+    ],
+    "d2a531f04181fb258dc1a386": [
+      "compact_item_000166"
+    ],
+    "f256383b7a98ac6bdd49e143": [
+      "compact_item_000167"
+    ],
+    "df4563cbe4bdb63715a4f794": [
+      "compact_item_000168"
+    ],
+    "fda4c422a59187c1f6a820b6": [
+      "compact_item_000169"
+    ],
+    "0f78000bf6825e9c38ff287b": [
+      "compact_item_000170"
+    ],
+    "49625ad4421d7747cb90983c": [
+      "compact_item_000171"
+    ],
+    "a72a4c769909ef7dc417a746": [
+      "compact_item_000172"
+    ],
+    "a5a2788a0fd0520ef60409fe": [
+      "compact_item_000173"
+    ],
+    "748a86390aade7d3bb08b71f": [
+      "compact_item_000174"
+    ],
+    "605b618e87f0d53630c3863c": [
+      "compact_item_000175"
+    ],
+    "2c8fa9f63b5c60f4acc2fb4a": [
+      "compact_item_000176"
+    ],
+    "6ca1a7fe42d65e115908bac4": [
+      "compact_item_000177"
+    ],
+    "c49f0b28577459a5b628470d": [
+      "compact_item_000178"
+    ],
+    "e3409914ae7718d123bd0bf5": [
+      "compact_item_000179"
+    ],
+    "331cb6bbd8d937d5c3d92579": [
+      "compact_item_000180"
+    ],
+    "a00ae577a52fd77f2254517d": [
+      "compact_item_000181"
+    ],
+    "5ad7881e355968ead186f901": [
+      "compact_item_000182"
+    ],
+    "2095be0fb25494aac16948f5": [
+      "compact_item_000183"
+    ],
+    "ed4d1bde5ebb05372b33cf6a": [
+      "compact_item_000184"
+    ],
+    "c170e28ee094e7fb84790d56": [
+      "compact_item_000185"
+    ],
+    "0287f8f86d696355c6c7a1b0": [
+      "compact_item_000186"
+    ],
+    "e81f9b1f17d61d644f61b3c9": [
+      "compact_item_000187"
+    ],
+    "a68f82a4194679bcf76af6e3": [
+      "compact_item_000188"
+    ],
+    "00dcaf461c8a8226a3ac2a06": [
+      "compact_item_000189"
+    ],
+    "791461c1afaa41ff255a348d": [
+      "compact_item_000190"
+    ],
+    "20ffddd7c686f4208ca262ef": [
+      "compact_item_000191"
+    ],
+    "77a86695afe57767896ee3b3": [
+      "compact_item_000192"
+    ],
+    "ba7c3d533bf147de63cb237e": [
+      "compact_item_000193"
+    ],
+    "8b04655c60c5d816987b9340": [
+      "compact_item_000194"
+    ],
+    "19bc59e35602376c079f4b6d": [
+      "compact_item_000195"
+    ],
+    "4b20993ea054288d960fec1b": [
+      "compact_item_000196"
+    ],
+    "ea10d613631fccb0a227251f": [
+      "compact_item_000197"
+    ],
+    "2d8f793a46c43faa0ab8489f": [
+      "compact_item_000198"
+    ],
+    "900d7c7ddf9cd8d8aaf801b0": [
+      "compact_item_000199"
+    ],
+    "11d32753eaa319d4ede5a529": [
+      "compact_item_000200"
+    ],
+    "9f73f28170912c3ff0f3b893": [
+      "compact_item_000201"
+    ],
+    "b94bd75565bcec284e35fbc0": [
+      "compact_item_000202"
+    ],
+    "5a1db6153cd01e3c6566b185": [
+      "compact_item_000203"
+    ],
+    "452ad1a9a377d5e90b4e3398": [
+      "compact_item_000204"
+    ],
+    "ef36d2d1fdbfbf945599596a": [
+      "compact_item_000205"
+    ],
+    "49c91a00c017a571816c2543": [
+      "compact_item_000206"
+    ],
+    "8d142cf71cbe5791f4e63c6e": [
+      "compact_item_000207"
+    ],
+    "67a7cc71f7c890ebde94a7b7": [
+      "compact_item_000208"
+    ],
+    "0d90202772d517003e7d144e": [
+      "compact_item_000209"
+    ],
+    "fd1d769499c53dad5a566916": [
+      "compact_item_000210"
+    ],
+    "32440158e5e2c177e260712b": [
+      "compact_item_000211"
+    ],
+    "2962d1655ff6d41828581a58": [
+      "compact_item_000212"
+    ],
+    "60fbe63c866bbda31d862d54": [
+      "compact_item_000213"
+    ],
+    "ab208939bf852a8ffdb1a922": [
+      "compact_item_000214"
+    ],
+    "174b4685f56b395793dda471": [
+      "compact_item_000215"
+    ],
+    "bc3ea638b0c01c936c74f134": [
+      "compact_item_000216"
+    ],
+    "20eaccc203fec392d54d334f": [
+      "compact_item_000217"
+    ],
+    "7ed0200d452c9e46383513bc": [
+      "compact_item_000218"
+    ],
+    "d0a5a1aec6673e767f0b32b3": [
+      "compact_item_000219"
+    ],
+    "c832ce3049036a915e7ad204": [
+      "compact_item_000220"
+    ],
+    "e59fa64ee6f5ea6086964cfb": [
+      "compact_item_000221"
+    ],
+    "45c66e24215500228cb8ce90": [
+      "compact_item_000222"
+    ],
+    "ee3da711f0dea7db69be4c7e": [
+      "compact_item_000223"
+    ],
+    "ea833e843aeb4de0413345de": [
+      "compact_item_000224"
+    ],
+    "393f88d9ea65feba0518c945": [
+      "compact_item_000225"
+    ],
+    "004d0d44ca5a87bb4b193135": [
+      "compact_item_000226"
+    ],
+    "a03d556556dfdafd42ea2662": [
+      "compact_item_000227"
+    ],
+    "5892a8288166806c604c3d94": [
+      "compact_item_000228"
+    ],
+    "055d7c6e7bfdc3965514cf8d": [
+      "compact_item_000229"
+    ],
+    "cc2d087fa021925369e8237b": [
+      "compact_item_000230"
+    ],
+    "72128bb07c33eefe2bd1dd86": [
+      "compact_item_000231"
+    ],
+    "6f013779bd0b9d5a30dfc8ca": [
+      "compact_item_000232"
+    ],
+    "092a9f9578c3ea477edd922d": [
+      "compact_item_000233"
+    ],
+    "e610b9e881cc175ab0408508": [
+      "compact_item_000234"
+    ],
+    "7c86e79f37a3063058b2ece7": [
+      "compact_item_000235"
+    ],
+    "50860c366a6c59e47c5db85f": [
+      "compact_item_000236"
+    ],
+    "c90473de84115c58e2f148c8": [
+      "compact_item_000237"
+    ],
+    "9ab7b293e2f6c1f82f368559": [
+      "compact_item_000238"
+    ],
+    "beee9611fb369ec81367c402": [
+      "compact_item_000239"
+    ],
+    "c9ce8d1bfbc15a4adbfb477e": [
+      "compact_item_000240"
+    ]
+  },
+  "record_index_index": {
+    "0": [
+      "compact_item_000001"
+    ],
+    "1": [
+      "compact_item_000002"
+    ],
+    "2": [
+      "compact_item_000003"
+    ],
+    "3": [
+      "compact_item_000004"
+    ],
+    "4": [
+      "compact_item_000005"
+    ],
+    "5": [
+      "compact_item_000006"
+    ],
+    "6": [
+      "compact_item_000007"
+    ],
+    "7": [
+      "compact_item_000008"
+    ],
+    "8": [
+      "compact_item_000009"
+    ],
+    "9": [
+      "compact_item_000010"
+    ],
+    "10": [
+      "compact_item_000011"
+    ],
+    "11": [
+      "compact_item_000012"
+    ],
+    "12": [
+      "compact_item_000013"
+    ],
+    "13": [
+      "compact_item_000014"
+    ],
+    "14": [
+      "compact_item_000015"
+    ],
+    "15": [
+      "compact_item_000016"
+    ],
+    "16": [
+      "compact_item_000017"
+    ],
+    "17": [
+      "compact_item_000018"
+    ],
+    "18": [
+      "compact_item_000019"
+    ],
+    "19": [
+      "compact_item_000020"
+    ],
+    "20": [
+      "compact_item_000021"
+    ],
+    "21": [
+      "compact_item_000022"
+    ],
+    "22": [
+      "compact_item_000023"
+    ],
+    "23": [
+      "compact_item_000024"
+    ],
+    "24": [
+      "compact_item_000025"
+    ],
+    "25": [
+      "compact_item_000026"
+    ],
+    "26": [
+      "compact_item_000027"
+    ],
+    "27": [
+      "compact_item_000028"
+    ],
+    "28": [
+      "compact_item_000029"
+    ],
+    "29": [
+      "compact_item_000030"
+    ],
+    "30": [
+      "compact_item_000031"
+    ],
+    "31": [
+      "compact_item_000032"
+    ],
+    "32": [
+      "compact_item_000033"
+    ],
+    "33": [
+      "compact_item_000034"
+    ],
+    "34": [
+      "compact_item_000035"
+    ],
+    "35": [
+      "compact_item_000036"
+    ],
+    "36": [
+      "compact_item_000037"
+    ],
+    "37": [
+      "compact_item_000038"
+    ],
+    "38": [
+      "compact_item_000039"
+    ],
+    "39": [
+      "compact_item_000040"
+    ],
+    "40": [
+      "compact_item_000041"
+    ],
+    "41": [
+      "compact_item_000042"
+    ],
+    "42": [
+      "compact_item_000043"
+    ],
+    "43": [
+      "compact_item_000044"
+    ],
+    "44": [
+      "compact_item_000045"
+    ],
+    "45": [
+      "compact_item_000046"
+    ],
+    "46": [
+      "compact_item_000047"
+    ],
+    "47": [
+      "compact_item_000048"
+    ],
+    "48": [
+      "compact_item_000049"
+    ],
+    "49": [
+      "compact_item_000050"
+    ],
+    "50": [
+      "compact_item_000051"
+    ],
+    "51": [
+      "compact_item_000052"
+    ],
+    "52": [
+      "compact_item_000053"
+    ],
+    "53": [
+      "compact_item_000054"
+    ],
+    "54": [
+      "compact_item_000055"
+    ],
+    "55": [
+      "compact_item_000056"
+    ],
+    "56": [
+      "compact_item_000057"
+    ],
+    "57": [
+      "compact_item_000058"
+    ],
+    "58": [
+      "compact_item_000059"
+    ],
+    "59": [
+      "compact_item_000060"
+    ],
+    "60": [
+      "compact_item_000061"
+    ],
+    "61": [
+      "compact_item_000062"
+    ],
+    "62": [
+      "compact_item_000063"
+    ],
+    "63": [
+      "compact_item_000064"
+    ],
+    "64": [
+      "compact_item_000065"
+    ],
+    "65": [
+      "compact_item_000066"
+    ],
+    "66": [
+      "compact_item_000067"
+    ],
+    "67": [
+      "compact_item_000068"
+    ],
+    "68": [
+      "compact_item_000069"
+    ],
+    "69": [
+      "compact_item_000070"
+    ],
+    "70": [
+      "compact_item_000071"
+    ],
+    "71": [
+      "compact_item_000072"
+    ],
+    "72": [
+      "compact_item_000073"
+    ],
+    "73": [
+      "compact_item_000074"
+    ],
+    "74": [
+      "compact_item_000075"
+    ],
+    "75": [
+      "compact_item_000076"
+    ],
+    "76": [
+      "compact_item_000077"
+    ],
+    "77": [
+      "compact_item_000078"
+    ],
+    "78": [
+      "compact_item_000079"
+    ],
+    "79": [
+      "compact_item_000080"
+    ],
+    "80": [
+      "compact_item_000081"
+    ],
+    "81": [
+      "compact_item_000082"
+    ],
+    "82": [
+      "compact_item_000083"
+    ],
+    "83": [
+      "compact_item_000084"
+    ],
+    "84": [
+      "compact_item_000085"
+    ],
+    "85": [
+      "compact_item_000086"
+    ],
+    "86": [
+      "compact_item_000087"
+    ],
+    "87": [
+      "compact_item_000088"
+    ],
+    "88": [
+      "compact_item_000089"
+    ],
+    "89": [
+      "compact_item_000090"
+    ],
+    "90": [
+      "compact_item_000091"
+    ],
+    "91": [
+      "compact_item_000092"
+    ],
+    "92": [
+      "compact_item_000093"
+    ],
+    "93": [
+      "compact_item_000094"
+    ],
+    "94": [
+      "compact_item_000095"
+    ],
+    "95": [
+      "compact_item_000096"
+    ],
+    "96": [
+      "compact_item_000097"
+    ],
+    "97": [
+      "compact_item_000098"
+    ],
+    "98": [
+      "compact_item_000099"
+    ],
+    "99": [
+      "compact_item_000100"
+    ],
+    "100": [
+      "compact_item_000101"
+    ],
+    "101": [
+      "compact_item_000102"
+    ],
+    "102": [
+      "compact_item_000103"
+    ],
+    "103": [
+      "compact_item_000104"
+    ],
+    "104": [
+      "compact_item_000105"
+    ],
+    "105": [
+      "compact_item_000106"
+    ],
+    "106": [
+      "compact_item_000107"
+    ],
+    "107": [
+      "compact_item_000108"
+    ],
+    "108": [
+      "compact_item_000109"
+    ],
+    "109": [
+      "compact_item_000110"
+    ],
+    "110": [
+      "compact_item_000111"
+    ],
+    "111": [
+      "compact_item_000112"
+    ],
+    "112": [
+      "compact_item_000113"
+    ],
+    "113": [
+      "compact_item_000114"
+    ],
+    "114": [
+      "compact_item_000115"
+    ],
+    "115": [
+      "compact_item_000116"
+    ],
+    "116": [
+      "compact_item_000117"
+    ],
+    "117": [
+      "compact_item_000118"
+    ],
+    "118": [
+      "compact_item_000119"
+    ],
+    "119": [
+      "compact_item_000120"
+    ],
+    "120": [
+      "compact_item_000121"
+    ],
+    "121": [
+      "compact_item_000122"
+    ],
+    "122": [
+      "compact_item_000123"
+    ],
+    "123": [
+      "compact_item_000124"
+    ],
+    "124": [
+      "compact_item_000125"
+    ],
+    "125": [
+      "compact_item_000126"
+    ],
+    "126": [
+      "compact_item_000127"
+    ],
+    "127": [
+      "compact_item_000128"
+    ],
+    "128": [
+      "compact_item_000129"
+    ],
+    "129": [
+      "compact_item_000130"
+    ],
+    "130": [
+      "compact_item_000131"
+    ],
+    "131": [
+      "compact_item_000132"
+    ],
+    "132": [
+      "compact_item_000133"
+    ],
+    "133": [
+      "compact_item_000134"
+    ],
+    "134": [
+      "compact_item_000135"
+    ],
+    "135": [
+      "compact_item_000136"
+    ],
+    "136": [
+      "compact_item_000137"
+    ],
+    "137": [
+      "compact_item_000138"
+    ],
+    "138": [
+      "compact_item_000139"
+    ],
+    "139": [
+      "compact_item_000140"
+    ],
+    "140": [
+      "compact_item_000141"
+    ],
+    "141": [
+      "compact_item_000142"
+    ],
+    "142": [
+      "compact_item_000143"
+    ],
+    "143": [
+      "compact_item_000144"
+    ],
+    "144": [
+      "compact_item_000145"
+    ],
+    "145": [
+      "compact_item_000146"
+    ],
+    "146": [
+      "compact_item_000147"
+    ],
+    "147": [
+      "compact_item_000148"
+    ],
+    "148": [
+      "compact_item_000149"
+    ],
+    "149": [
+      "compact_item_000150"
+    ],
+    "150": [
+      "compact_item_000151"
+    ],
+    "151": [
+      "compact_item_000152"
+    ],
+    "152": [
+      "compact_item_000153"
+    ],
+    "153": [
+      "compact_item_000154"
+    ],
+    "154": [
+      "compact_item_000155"
+    ],
+    "155": [
+      "compact_item_000156"
+    ],
+    "156": [
+      "compact_item_000157"
+    ],
+    "157": [
+      "compact_item_000158"
+    ],
+    "158": [
+      "compact_item_000159"
+    ],
+    "159": [
+      "compact_item_000160"
+    ],
+    "160": [
+      "compact_item_000161"
+    ],
+    "161": [
+      "compact_item_000162"
+    ],
+    "162": [
+      "compact_item_000163"
+    ],
+    "163": [
+      "compact_item_000164"
+    ],
+    "164": [
+      "compact_item_000165"
+    ],
+    "165": [
+      "compact_item_000166"
+    ],
+    "166": [
+      "compact_item_000167"
+    ],
+    "167": [
+      "compact_item_000168"
+    ],
+    "168": [
+      "compact_item_000169"
+    ],
+    "169": [
+      "compact_item_000170"
+    ],
+    "170": [
+      "compact_item_000171"
+    ],
+    "171": [
+      "compact_item_000172"
+    ],
+    "172": [
+      "compact_item_000173"
+    ],
+    "173": [
+      "compact_item_000174"
+    ],
+    "174": [
+      "compact_item_000175"
+    ],
+    "175": [
+      "compact_item_000176"
+    ],
+    "176": [
+      "compact_item_000177"
+    ],
+    "177": [
+      "compact_item_000178"
+    ],
+    "178": [
+      "compact_item_000179"
+    ],
+    "179": [
+      "compact_item_000180"
+    ],
+    "180": [
+      "compact_item_000181"
+    ],
+    "181": [
+      "compact_item_000182"
+    ],
+    "182": [
+      "compact_item_000183"
+    ],
+    "183": [
+      "compact_item_000184"
+    ],
+    "184": [
+      "compact_item_000185"
+    ],
+    "185": [
+      "compact_item_000186"
+    ],
+    "186": [
+      "compact_item_000187"
+    ],
+    "187": [
+      "compact_item_000188"
+    ],
+    "188": [
+      "compact_item_000189"
+    ],
+    "189": [
+      "compact_item_000190"
+    ],
+    "190": [
+      "compact_item_000191"
+    ],
+    "191": [
+      "compact_item_000192"
+    ],
+    "192": [
+      "compact_item_000193"
+    ],
+    "193": [
+      "compact_item_000194"
+    ],
+    "194": [
+      "compact_item_000195"
+    ],
+    "195": [
+      "compact_item_000196"
+    ],
+    "196": [
+      "compact_item_000197"
+    ],
+    "197": [
+      "compact_item_000198"
+    ],
+    "198": [
+      "compact_item_000199"
+    ],
+    "199": [
+      "compact_item_000200"
+    ],
+    "200": [
+      "compact_item_000201"
+    ],
+    "201": [
+      "compact_item_000202"
+    ],
+    "202": [
+      "compact_item_000203"
+    ],
+    "203": [
+      "compact_item_000204"
+    ],
+    "204": [
+      "compact_item_000205"
+    ],
+    "205": [
+      "compact_item_000206"
+    ],
+    "206": [
+      "compact_item_000207"
+    ],
+    "207": [
+      "compact_item_000208"
+    ],
+    "208": [
+      "compact_item_000209"
+    ],
+    "209": [
+      "compact_item_000210"
+    ],
+    "210": [
+      "compact_item_000211"
+    ],
+    "211": [
+      "compact_item_000212"
+    ],
+    "212": [
+      "compact_item_000213"
+    ],
+    "213": [
+      "compact_item_000214"
+    ],
+    "214": [
+      "compact_item_000215"
+    ],
+    "215": [
+      "compact_item_000216"
+    ],
+    "216": [
+      "compact_item_000217"
+    ],
+    "217": [
+      "compact_item_000218"
+    ],
+    "218": [
+      "compact_item_000219"
+    ],
+    "219": [
+      "compact_item_000220"
+    ],
+    "220": [
+      "compact_item_000221"
+    ],
+    "221": [
+      "compact_item_000222"
+    ],
+    "222": [
+      "compact_item_000223"
+    ],
+    "223": [
+      "compact_item_000224"
+    ],
+    "224": [
+      "compact_item_000225"
+    ],
+    "225": [
+      "compact_item_000226"
+    ],
+    "226": [
+      "compact_item_000227"
+    ],
+    "227": [
+      "compact_item_000228"
+    ],
+    "228": [
+      "compact_item_000229"
+    ],
+    "229": [
+      "compact_item_000230"
+    ],
+    "230": [
+      "compact_item_000231"
+    ],
+    "231": [
+      "compact_item_000232"
+    ],
+    "232": [
+      "compact_item_000233"
+    ],
+    "233": [
+      "compact_item_000234"
+    ],
+    "234": [
+      "compact_item_000235"
+    ],
+    "235": [
+      "compact_item_000236"
+    ],
+    "236": [
+      "compact_item_000237"
+    ],
+    "237": [
+      "compact_item_000238"
+    ],
+    "238": [
+      "compact_item_000239"
+    ],
+    "239": [
+      "compact_item_000240"
+    ]
+  },
+  "source_delta_shard_index": {
+    "delta_shard_000001": [
+      "compact_item_000001",
+      "compact_item_000002",
+      "compact_item_000003",
+      "compact_item_000004",
+      "compact_item_000005",
+      "compact_item_000006",
+      "compact_item_000007",
+      "compact_item_000008",
+      "compact_item_000009",
+      "compact_item_000010",
+      "compact_item_000011",
+      "compact_item_000012",
+      "compact_item_000013",
+      "compact_item_000014",
+      "compact_item_000015",
+      "compact_item_000016",
+      "compact_item_000017",
+      "compact_item_000018",
+      "compact_item_000019",
+      "compact_item_000020",
+      "compact_item_000021",
+      "compact_item_000022",
+      "compact_item_000023",
+      "compact_item_000024",
+      "compact_item_000025",
+      "compact_item_000026",
+      "compact_item_000027",
+      "compact_item_000028",
+      "compact_item_000029",
+      "compact_item_000030",
+      "compact_item_000031",
+      "compact_item_000032",
+      "compact_item_000033",
+      "compact_item_000034",
+      "compact_item_000035",
+      "compact_item_000036",
+      "compact_item_000037",
+      "compact_item_000038",
+      "compact_item_000039",
+      "compact_item_000040",
+      "compact_item_000041",
+      "compact_item_000042",
+      "compact_item_000043",
+      "compact_item_000044",
+      "compact_item_000045",
+      "compact_item_000046",
+      "compact_item_000047",
+      "compact_item_000048",
+      "compact_item_000049",
+      "compact_item_000050",
+      "compact_item_000051",
+      "compact_item_000052",
+      "compact_item_000053",
+      "compact_item_000054",
+      "compact_item_000055",
+      "compact_item_000056",
+      "compact_item_000057",
+      "compact_item_000058",
+      "compact_item_000059",
+      "compact_item_000060",
+      "compact_item_000061",
+      "compact_item_000062",
+      "compact_item_000063",
+      "compact_item_000064",
+      "compact_item_000065",
+      "compact_item_000066",
+      "compact_item_000067",
+      "compact_item_000068",
+      "compact_item_000069",
+      "compact_item_000070",
+      "compact_item_000071",
+      "compact_item_000072",
+      "compact_item_000073",
+      "compact_item_000074",
+      "compact_item_000075",
+      "compact_item_000076",
+      "compact_item_000077",
+      "compact_item_000078",
+      "compact_item_000079",
+      "compact_item_000080",
+      "compact_item_000081",
+      "compact_item_000082",
+      "compact_item_000083",
+      "compact_item_000084",
+      "compact_item_000085",
+      "compact_item_000086",
+      "compact_item_000087",
+      "compact_item_000088",
+      "compact_item_000089",
+      "compact_item_000090",
+      "compact_item_000091",
+      "compact_item_000092",
+      "compact_item_000093",
+      "compact_item_000094",
+      "compact_item_000095",
+      "compact_item_000096",
+      "compact_item_000097",
+      "compact_item_000098",
+      "compact_item_000099",
+      "compact_item_000100",
+      "compact_item_000101",
+      "compact_item_000102",
+      "compact_item_000103",
+      "compact_item_000104",
+      "compact_item_000105",
+      "compact_item_000106",
+      "compact_item_000107",
+      "compact_item_000108",
+      "compact_item_000109",
+      "compact_item_000110",
+      "compact_item_000111",
+      "compact_item_000112",
+      "compact_item_000113",
+      "compact_item_000114",
+      "compact_item_000115",
+      "compact_item_000116",
+      "compact_item_000117",
+      "compact_item_000118",
+      "compact_item_000119",
+      "compact_item_000120"
+    ],
+    "delta_shard_000002": [
+      "compact_item_000121",
+      "compact_item_000122",
+      "compact_item_000123",
+      "compact_item_000124",
+      "compact_item_000125",
+      "compact_item_000126",
+      "compact_item_000127",
+      "compact_item_000128",
+      "compact_item_000129",
+      "compact_item_000130",
+      "compact_item_000131",
+      "compact_item_000132",
+      "compact_item_000133",
+      "compact_item_000134",
+      "compact_item_000135",
+      "compact_item_000136",
+      "compact_item_000137",
+      "compact_item_000138",
+      "compact_item_000139",
+      "compact_item_000140",
+      "compact_item_000141",
+      "compact_item_000142",
+      "compact_item_000143",
+      "compact_item_000144",
+      "compact_item_000145",
+      "compact_item_000146",
+      "compact_item_000147",
+      "compact_item_000148",
+      "compact_item_000149",
+      "compact_item_000150",
+      "compact_item_000151",
+      "compact_item_000152",
+      "compact_item_000153",
+      "compact_item_000154",
+      "compact_item_000155",
+      "compact_item_000156",
+      "compact_item_000157",
+      "compact_item_000158",
+      "compact_item_000159",
+      "compact_item_000160",
+      "compact_item_000161",
+      "compact_item_000162",
+      "compact_item_000163",
+      "compact_item_000164",
+      "compact_item_000165",
+      "compact_item_000166",
+      "compact_item_000167",
+      "compact_item_000168",
+      "compact_item_000169",
+      "compact_item_000170",
+      "compact_item_000171",
+      "compact_item_000172",
+      "compact_item_000173",
+      "compact_item_000174",
+      "compact_item_000175",
+      "compact_item_000176",
+      "compact_item_000177",
+      "compact_item_000178",
+      "compact_item_000179",
+      "compact_item_000180",
+      "compact_item_000181",
+      "compact_item_000182",
+      "compact_item_000183",
+      "compact_item_000184",
+      "compact_item_000185",
+      "compact_item_000186",
+      "compact_item_000187",
+      "compact_item_000188",
+      "compact_item_000189",
+      "compact_item_000190",
+      "compact_item_000191",
+      "compact_item_000192",
+      "compact_item_000193",
+      "compact_item_000194",
+      "compact_item_000195",
+      "compact_item_000196",
+      "compact_item_000197",
+      "compact_item_000198",
+      "compact_item_000199",
+      "compact_item_000200",
+      "compact_item_000201",
+      "compact_item_000202",
+      "compact_item_000203",
+      "compact_item_000204",
+      "compact_item_000205",
+      "compact_item_000206",
+      "compact_item_000207",
+      "compact_item_000208",
+      "compact_item_000209",
+      "compact_item_000210",
+      "compact_item_000211",
+      "compact_item_000212",
+      "compact_item_000213",
+      "compact_item_000214",
+      "compact_item_000215",
+      "compact_item_000216",
+      "compact_item_000217",
+      "compact_item_000218",
+      "compact_item_000219",
+      "compact_item_000220",
+      "compact_item_000221",
+      "compact_item_000222",
+      "compact_item_000223",
+      "compact_item_000224",
+      "compact_item_000225",
+      "compact_item_000226",
+      "compact_item_000227",
+      "compact_item_000228",
+      "compact_item_000229",
+      "compact_item_000230",
+      "compact_item_000231",
+      "compact_item_000232",
+      "compact_item_000233",
+      "compact_item_000234",
+      "compact_item_000235",
+      "compact_item_000236",
+      "compact_item_000237",
+      "compact_item_000238",
+      "compact_item_000239",
+      "compact_item_000240"
+    ]
+  },
+  "runtime_tier_index": {
+    "active": [
+      "compact_item_000001",
+      "compact_item_000002",
+      "compact_item_000003",
+      "compact_item_000004",
+      "compact_item_000005",
+      "compact_item_000006",
+      "compact_item_000007",
+      "compact_item_000008",
+      "compact_item_000009",
+      "compact_item_000010",
+      "compact_item_000011",
+      "compact_item_000012",
+      "compact_item_000013",
+      "compact_item_000014",
+      "compact_item_000015",
+      "compact_item_000016",
+      "compact_item_000017",
+      "compact_item_000018",
+      "compact_item_000019",
+      "compact_item_000020",
+      "compact_item_000021",
+      "compact_item_000022",
+      "compact_item_000023",
+      "compact_item_000024",
+      "compact_item_000025",
+      "compact_item_000026",
+      "compact_item_000027",
+      "compact_item_000028",
+      "compact_item_000029",
+      "compact_item_000030",
+      "compact_item_000031",
+      "compact_item_000032",
+      "compact_item_000033",
+      "compact_item_000034",
+      "compact_item_000035",
+      "compact_item_000036",
+      "compact_item_000037",
+      "compact_item_000038",
+      "compact_item_000039",
+      "compact_item_000040",
+      "compact_item_000041",
+      "compact_item_000042",
+      "compact_item_000043",
+      "compact_item_000044",
+      "compact_item_000045",
+      "compact_item_000046",
+      "compact_item_000047",
+      "compact_item_000048",
+      "compact_item_000049",
+      "compact_item_000050",
+      "compact_item_000051",
+      "compact_item_000052",
+      "compact_item_000053",
+      "compact_item_000054",
+      "compact_item_000055",
+      "compact_item_000056",
+      "compact_item_000057",
+      "compact_item_000058",
+      "compact_item_000059",
+      "compact_item_000060",
+      "compact_item_000061",
+      "compact_item_000062",
+      "compact_item_000063",
+      "compact_item_000064",
+      "compact_item_000065",
+      "compact_item_000066",
+      "compact_item_000067",
+      "compact_item_000068",
+      "compact_item_000069",
+      "compact_item_000070",
+      "compact_item_000071",
+      "compact_item_000072",
+      "compact_item_000073",
+      "compact_item_000074",
+      "compact_item_000075",
+      "compact_item_000076",
+      "compact_item_000077",
+      "compact_item_000078",
+      "compact_item_000079",
+      "compact_item_000080",
+      "compact_item_000081",
+      "compact_item_000082",
+      "compact_item_000083",
+      "compact_item_000084",
+      "compact_item_000085",
+      "compact_item_000086",
+      "compact_item_000087",
+      "compact_item_000088",
+      "compact_item_000089",
+      "compact_item_000090",
+      "compact_item_000091",
+      "compact_item_000092",
+      "compact_item_000093",
+      "compact_item_000094",
+      "compact_item_000095",
+      "compact_item_000096",
+      "compact_item_000097",
+      "compact_item_000098",
+      "compact_item_000099",
+      "compact_item_000100",
+      "compact_item_000101",
+      "compact_item_000102",
+      "compact_item_000103",
+      "compact_item_000104",
+      "compact_item_000105",
+      "compact_item_000106",
+      "compact_item_000107",
+      "compact_item_000108",
+      "compact_item_000109",
+      "compact_item_000110",
+      "compact_item_000111",
+      "compact_item_000112",
+      "compact_item_000113",
+      "compact_item_000114",
+      "compact_item_000115",
+      "compact_item_000116",
+      "compact_item_000117",
+      "compact_item_000118",
+      "compact_item_000119",
+      "compact_item_000120",
+      "compact_item_000121",
+      "compact_item_000122",
+      "compact_item_000123",
+      "compact_item_000124",
+      "compact_item_000125",
+      "compact_item_000126",
+      "compact_item_000127",
+      "compact_item_000128",
+      "compact_item_000129",
+      "compact_item_000130",
+      "compact_item_000131",
+      "compact_item_000132",
+      "compact_item_000133",
+      "compact_item_000134",
+      "compact_item_000135",
+      "compact_item_000136",
+      "compact_item_000137",
+      "compact_item_000138",
+      "compact_item_000139",
+      "compact_item_000140",
+      "compact_item_000141",
+      "compact_item_000142",
+      "compact_item_000143",
+      "compact_item_000144",
+      "compact_item_000145",
+      "compact_item_000146",
+      "compact_item_000147",
+      "compact_item_000148",
+      "compact_item_000149",
+      "compact_item_000150",
+      "compact_item_000151",
+      "compact_item_000152",
+      "compact_item_000153",
+      "compact_item_000154",
+      "compact_item_000155",
+      "compact_item_000156",
+      "compact_item_000157",
+      "compact_item_000158",
+      "compact_item_000159",
+      "compact_item_000160",
+      "compact_item_000161",
+      "compact_item_000162",
+      "compact_item_000163",
+      "compact_item_000164",
+      "compact_item_000165",
+      "compact_item_000166",
+      "compact_item_000167",
+      "compact_item_000168",
+      "compact_item_000169",
+      "compact_item_000170",
+      "compact_item_000171",
+      "compact_item_000172",
+      "compact_item_000173",
+      "compact_item_000174",
+      "compact_item_000175",
+      "compact_item_000176",
+      "compact_item_000177",
+      "compact_item_000178",
+      "compact_item_000179",
+      "compact_item_000180",
+      "compact_item_000181",
+      "compact_item_000182",
+      "compact_item_000183",
+      "compact_item_000184",
+      "compact_item_000185",
+      "compact_item_000186",
+      "compact_item_000187",
+      "compact_item_000188",
+      "compact_item_000189",
+      "compact_item_000190",
+      "compact_item_000191",
+      "compact_item_000192",
+      "compact_item_000193",
+      "compact_item_000194",
+      "compact_item_000195",
+      "compact_item_000196",
+      "compact_item_000197",
+      "compact_item_000198",
+      "compact_item_000199",
+      "compact_item_000200",
+      "compact_item_000201",
+      "compact_item_000202",
+      "compact_item_000203",
+      "compact_item_000204",
+      "compact_item_000205",
+      "compact_item_000206",
+      "compact_item_000207",
+      "compact_item_000208",
+      "compact_item_000209",
+      "compact_item_000210",
+      "compact_item_000211",
+      "compact_item_000212",
+      "compact_item_000213",
+      "compact_item_000214",
+      "compact_item_000215",
+      "compact_item_000216",
+      "compact_item_000217",
+      "compact_item_000218",
+      "compact_item_000219",
+      "compact_item_000220",
+      "compact_item_000221",
+      "compact_item_000222",
+      "compact_item_000223",
+      "compact_item_000224",
+      "compact_item_000225",
+      "compact_item_000226",
+      "compact_item_000227",
+      "compact_item_000228",
+      "compact_item_000229",
+      "compact_item_000230",
+      "compact_item_000231",
+      "compact_item_000232",
+      "compact_item_000233",
+      "compact_item_000234",
+      "compact_item_000235",
+      "compact_item_000236",
+      "compact_item_000237",
+      "compact_item_000238",
+      "compact_item_000239",
+      "compact_item_000240"
+    ]
+  },
+  "lineage_index": {
+    "compact_item_000001": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000001",
+      "source_record_index": 0
+    },
+    "compact_item_000002": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000002",
+      "source_record_index": 1
+    },
+    "compact_item_000003": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000003",
+      "source_record_index": 2
+    },
+    "compact_item_000004": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000004",
+      "source_record_index": 3
+    },
+    "compact_item_000005": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000005",
+      "source_record_index": 4
+    },
+    "compact_item_000006": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000006",
+      "source_record_index": 5
+    },
+    "compact_item_000007": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000007",
+      "source_record_index": 6
+    },
+    "compact_item_000008": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000008",
+      "source_record_index": 7
+    },
+    "compact_item_000009": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000009",
+      "source_record_index": 8
+    },
+    "compact_item_000010": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000010",
+      "source_record_index": 9
+    },
+    "compact_item_000011": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000011",
+      "source_record_index": 10
+    },
+    "compact_item_000012": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000012",
+      "source_record_index": 11
+    },
+    "compact_item_000013": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000013",
+      "source_record_index": 12
+    },
+    "compact_item_000014": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000014",
+      "source_record_index": 13
+    },
+    "compact_item_000015": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000015",
+      "source_record_index": 14
+    },
+    "compact_item_000016": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000016",
+      "source_record_index": 15
+    },
+    "compact_item_000017": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000017",
+      "source_record_index": 16
+    },
+    "compact_item_000018": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000018",
+      "source_record_index": 17
+    },
+    "compact_item_000019": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000019",
+      "source_record_index": 18
+    },
+    "compact_item_000020": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000020",
+      "source_record_index": 19
+    },
+    "compact_item_000021": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000021",
+      "source_record_index": 20
+    },
+    "compact_item_000022": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000022",
+      "source_record_index": 21
+    },
+    "compact_item_000023": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000023",
+      "source_record_index": 22
+    },
+    "compact_item_000024": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000024",
+      "source_record_index": 23
+    },
+    "compact_item_000025": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000025",
+      "source_record_index": 24
+    },
+    "compact_item_000026": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000026",
+      "source_record_index": 25
+    },
+    "compact_item_000027": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000027",
+      "source_record_index": 26
+    },
+    "compact_item_000028": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000028",
+      "source_record_index": 27
+    },
+    "compact_item_000029": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000029",
+      "source_record_index": 28
+    },
+    "compact_item_000030": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000030",
+      "source_record_index": 29
+    },
+    "compact_item_000031": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000031",
+      "source_record_index": 30
+    },
+    "compact_item_000032": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000032",
+      "source_record_index": 31
+    },
+    "compact_item_000033": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000033",
+      "source_record_index": 32
+    },
+    "compact_item_000034": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000034",
+      "source_record_index": 33
+    },
+    "compact_item_000035": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000035",
+      "source_record_index": 34
+    },
+    "compact_item_000036": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000036",
+      "source_record_index": 35
+    },
+    "compact_item_000037": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000037",
+      "source_record_index": 36
+    },
+    "compact_item_000038": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000038",
+      "source_record_index": 37
+    },
+    "compact_item_000039": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000039",
+      "source_record_index": 38
+    },
+    "compact_item_000040": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000040",
+      "source_record_index": 39
+    },
+    "compact_item_000041": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000041",
+      "source_record_index": 40
+    },
+    "compact_item_000042": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000042",
+      "source_record_index": 41
+    },
+    "compact_item_000043": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000043",
+      "source_record_index": 42
+    },
+    "compact_item_000044": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000044",
+      "source_record_index": 43
+    },
+    "compact_item_000045": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000045",
+      "source_record_index": 44
+    },
+    "compact_item_000046": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000046",
+      "source_record_index": 45
+    },
+    "compact_item_000047": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000047",
+      "source_record_index": 46
+    },
+    "compact_item_000048": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000048",
+      "source_record_index": 47
+    },
+    "compact_item_000049": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000049",
+      "source_record_index": 48
+    },
+    "compact_item_000050": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000050",
+      "source_record_index": 49
+    },
+    "compact_item_000051": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000051",
+      "source_record_index": 50
+    },
+    "compact_item_000052": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000052",
+      "source_record_index": 51
+    },
+    "compact_item_000053": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000053",
+      "source_record_index": 52
+    },
+    "compact_item_000054": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000054",
+      "source_record_index": 53
+    },
+    "compact_item_000055": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000055",
+      "source_record_index": 54
+    },
+    "compact_item_000056": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000056",
+      "source_record_index": 55
+    },
+    "compact_item_000057": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000057",
+      "source_record_index": 56
+    },
+    "compact_item_000058": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000058",
+      "source_record_index": 57
+    },
+    "compact_item_000059": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000059",
+      "source_record_index": 58
+    },
+    "compact_item_000060": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000060",
+      "source_record_index": 59
+    },
+    "compact_item_000061": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000061",
+      "source_record_index": 60
+    },
+    "compact_item_000062": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000062",
+      "source_record_index": 61
+    },
+    "compact_item_000063": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000063",
+      "source_record_index": 62
+    },
+    "compact_item_000064": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000064",
+      "source_record_index": 63
+    },
+    "compact_item_000065": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000065",
+      "source_record_index": 64
+    },
+    "compact_item_000066": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000066",
+      "source_record_index": 65
+    },
+    "compact_item_000067": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000067",
+      "source_record_index": 66
+    },
+    "compact_item_000068": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000068",
+      "source_record_index": 67
+    },
+    "compact_item_000069": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000069",
+      "source_record_index": 68
+    },
+    "compact_item_000070": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000070",
+      "source_record_index": 69
+    },
+    "compact_item_000071": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000071",
+      "source_record_index": 70
+    },
+    "compact_item_000072": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000072",
+      "source_record_index": 71
+    },
+    "compact_item_000073": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000073",
+      "source_record_index": 72
+    },
+    "compact_item_000074": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000074",
+      "source_record_index": 73
+    },
+    "compact_item_000075": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000075",
+      "source_record_index": 74
+    },
+    "compact_item_000076": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000076",
+      "source_record_index": 75
+    },
+    "compact_item_000077": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000077",
+      "source_record_index": 76
+    },
+    "compact_item_000078": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000078",
+      "source_record_index": 77
+    },
+    "compact_item_000079": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000079",
+      "source_record_index": 78
+    },
+    "compact_item_000080": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000080",
+      "source_record_index": 79
+    },
+    "compact_item_000081": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000081",
+      "source_record_index": 80
+    },
+    "compact_item_000082": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000082",
+      "source_record_index": 81
+    },
+    "compact_item_000083": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000083",
+      "source_record_index": 82
+    },
+    "compact_item_000084": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000084",
+      "source_record_index": 83
+    },
+    "compact_item_000085": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000085",
+      "source_record_index": 84
+    },
+    "compact_item_000086": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000086",
+      "source_record_index": 85
+    },
+    "compact_item_000087": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000087",
+      "source_record_index": 86
+    },
+    "compact_item_000088": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000088",
+      "source_record_index": 87
+    },
+    "compact_item_000089": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000089",
+      "source_record_index": 88
+    },
+    "compact_item_000090": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000090",
+      "source_record_index": 89
+    },
+    "compact_item_000091": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000091",
+      "source_record_index": 90
+    },
+    "compact_item_000092": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000092",
+      "source_record_index": 91
+    },
+    "compact_item_000093": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000093",
+      "source_record_index": 92
+    },
+    "compact_item_000094": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000094",
+      "source_record_index": 93
+    },
+    "compact_item_000095": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000095",
+      "source_record_index": 94
+    },
+    "compact_item_000096": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000096",
+      "source_record_index": 95
+    },
+    "compact_item_000097": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000097",
+      "source_record_index": 96
+    },
+    "compact_item_000098": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000098",
+      "source_record_index": 97
+    },
+    "compact_item_000099": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000099",
+      "source_record_index": 98
+    },
+    "compact_item_000100": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000100",
+      "source_record_index": 99
+    },
+    "compact_item_000101": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000101",
+      "source_record_index": 100
+    },
+    "compact_item_000102": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000102",
+      "source_record_index": 101
+    },
+    "compact_item_000103": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000103",
+      "source_record_index": 102
+    },
+    "compact_item_000104": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000104",
+      "source_record_index": 103
+    },
+    "compact_item_000105": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000105",
+      "source_record_index": 104
+    },
+    "compact_item_000106": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000106",
+      "source_record_index": 105
+    },
+    "compact_item_000107": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000107",
+      "source_record_index": 106
+    },
+    "compact_item_000108": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000108",
+      "source_record_index": 107
+    },
+    "compact_item_000109": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000109",
+      "source_record_index": 108
+    },
+    "compact_item_000110": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000110",
+      "source_record_index": 109
+    },
+    "compact_item_000111": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000111",
+      "source_record_index": 110
+    },
+    "compact_item_000112": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000112",
+      "source_record_index": 111
+    },
+    "compact_item_000113": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000113",
+      "source_record_index": 112
+    },
+    "compact_item_000114": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000114",
+      "source_record_index": 113
+    },
+    "compact_item_000115": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000115",
+      "source_record_index": 114
+    },
+    "compact_item_000116": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000116",
+      "source_record_index": 115
+    },
+    "compact_item_000117": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000117",
+      "source_record_index": 116
+    },
+    "compact_item_000118": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000118",
+      "source_record_index": 117
+    },
+    "compact_item_000119": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000119",
+      "source_record_index": 118
+    },
+    "compact_item_000120": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000120",
+      "source_record_index": 119
+    },
+    "compact_item_000121": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000121",
+      "source_record_index": 120
+    },
+    "compact_item_000122": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000122",
+      "source_record_index": 121
+    },
+    "compact_item_000123": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000123",
+      "source_record_index": 122
+    },
+    "compact_item_000124": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000124",
+      "source_record_index": 123
+    },
+    "compact_item_000125": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000125",
+      "source_record_index": 124
+    },
+    "compact_item_000126": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000126",
+      "source_record_index": 125
+    },
+    "compact_item_000127": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000127",
+      "source_record_index": 126
+    },
+    "compact_item_000128": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000128",
+      "source_record_index": 127
+    },
+    "compact_item_000129": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000129",
+      "source_record_index": 128
+    },
+    "compact_item_000130": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000130",
+      "source_record_index": 129
+    },
+    "compact_item_000131": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000131",
+      "source_record_index": 130
+    },
+    "compact_item_000132": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000132",
+      "source_record_index": 131
+    },
+    "compact_item_000133": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000133",
+      "source_record_index": 132
+    },
+    "compact_item_000134": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000134",
+      "source_record_index": 133
+    },
+    "compact_item_000135": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000135",
+      "source_record_index": 134
+    },
+    "compact_item_000136": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000136",
+      "source_record_index": 135
+    },
+    "compact_item_000137": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000137",
+      "source_record_index": 136
+    },
+    "compact_item_000138": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000138",
+      "source_record_index": 137
+    },
+    "compact_item_000139": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000139",
+      "source_record_index": 138
+    },
+    "compact_item_000140": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000140",
+      "source_record_index": 139
+    },
+    "compact_item_000141": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000141",
+      "source_record_index": 140
+    },
+    "compact_item_000142": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000142",
+      "source_record_index": 141
+    },
+    "compact_item_000143": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000143",
+      "source_record_index": 142
+    },
+    "compact_item_000144": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000144",
+      "source_record_index": 143
+    },
+    "compact_item_000145": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000145",
+      "source_record_index": 144
+    },
+    "compact_item_000146": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000146",
+      "source_record_index": 145
+    },
+    "compact_item_000147": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000147",
+      "source_record_index": 146
+    },
+    "compact_item_000148": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000148",
+      "source_record_index": 147
+    },
+    "compact_item_000149": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000149",
+      "source_record_index": 148
+    },
+    "compact_item_000150": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000150",
+      "source_record_index": 149
+    },
+    "compact_item_000151": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000151",
+      "source_record_index": 150
+    },
+    "compact_item_000152": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000152",
+      "source_record_index": 151
+    },
+    "compact_item_000153": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000153",
+      "source_record_index": 152
+    },
+    "compact_item_000154": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000154",
+      "source_record_index": 153
+    },
+    "compact_item_000155": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000155",
+      "source_record_index": 154
+    },
+    "compact_item_000156": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000156",
+      "source_record_index": 155
+    },
+    "compact_item_000157": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000157",
+      "source_record_index": 156
+    },
+    "compact_item_000158": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000158",
+      "source_record_index": 157
+    },
+    "compact_item_000159": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000159",
+      "source_record_index": 158
+    },
+    "compact_item_000160": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000160",
+      "source_record_index": 159
+    },
+    "compact_item_000161": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000161",
+      "source_record_index": 160
+    },
+    "compact_item_000162": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000162",
+      "source_record_index": 161
+    },
+    "compact_item_000163": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000163",
+      "source_record_index": 162
+    },
+    "compact_item_000164": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000164",
+      "source_record_index": 163
+    },
+    "compact_item_000165": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000165",
+      "source_record_index": 164
+    },
+    "compact_item_000166": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000166",
+      "source_record_index": 165
+    },
+    "compact_item_000167": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000167",
+      "source_record_index": 166
+    },
+    "compact_item_000168": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000168",
+      "source_record_index": 167
+    },
+    "compact_item_000169": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000169",
+      "source_record_index": 168
+    },
+    "compact_item_000170": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000170",
+      "source_record_index": 169
+    },
+    "compact_item_000171": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000171",
+      "source_record_index": 170
+    },
+    "compact_item_000172": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000172",
+      "source_record_index": 171
+    },
+    "compact_item_000173": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000173",
+      "source_record_index": 172
+    },
+    "compact_item_000174": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000174",
+      "source_record_index": 173
+    },
+    "compact_item_000175": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000175",
+      "source_record_index": 174
+    },
+    "compact_item_000176": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000176",
+      "source_record_index": 175
+    },
+    "compact_item_000177": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000177",
+      "source_record_index": 176
+    },
+    "compact_item_000178": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000178",
+      "source_record_index": 177
+    },
+    "compact_item_000179": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000179",
+      "source_record_index": 178
+    },
+    "compact_item_000180": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000180",
+      "source_record_index": 179
+    },
+    "compact_item_000181": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000181",
+      "source_record_index": 180
+    },
+    "compact_item_000182": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000182",
+      "source_record_index": 181
+    },
+    "compact_item_000183": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000183",
+      "source_record_index": 182
+    },
+    "compact_item_000184": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000184",
+      "source_record_index": 183
+    },
+    "compact_item_000185": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000185",
+      "source_record_index": 184
+    },
+    "compact_item_000186": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000186",
+      "source_record_index": 185
+    },
+    "compact_item_000187": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000187",
+      "source_record_index": 186
+    },
+    "compact_item_000188": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000188",
+      "source_record_index": 187
+    },
+    "compact_item_000189": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000189",
+      "source_record_index": 188
+    },
+    "compact_item_000190": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000190",
+      "source_record_index": 189
+    },
+    "compact_item_000191": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000191",
+      "source_record_index": 190
+    },
+    "compact_item_000192": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000192",
+      "source_record_index": 191
+    },
+    "compact_item_000193": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000193",
+      "source_record_index": 192
+    },
+    "compact_item_000194": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000194",
+      "source_record_index": 193
+    },
+    "compact_item_000195": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000195",
+      "source_record_index": 194
+    },
+    "compact_item_000196": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000196",
+      "source_record_index": 195
+    },
+    "compact_item_000197": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000197",
+      "source_record_index": 196
+    },
+    "compact_item_000198": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000198",
+      "source_record_index": 197
+    },
+    "compact_item_000199": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000199",
+      "source_record_index": 198
+    },
+    "compact_item_000200": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000200",
+      "source_record_index": 199
+    },
+    "compact_item_000201": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000201",
+      "source_record_index": 200
+    },
+    "compact_item_000202": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000202",
+      "source_record_index": 201
+    },
+    "compact_item_000203": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000203",
+      "source_record_index": 202
+    },
+    "compact_item_000204": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000204",
+      "source_record_index": 203
+    },
+    "compact_item_000205": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000205",
+      "source_record_index": 204
+    },
+    "compact_item_000206": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000206",
+      "source_record_index": 205
+    },
+    "compact_item_000207": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000207",
+      "source_record_index": 206
+    },
+    "compact_item_000208": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000208",
+      "source_record_index": 207
+    },
+    "compact_item_000209": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000209",
+      "source_record_index": 208
+    },
+    "compact_item_000210": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000210",
+      "source_record_index": 209
+    },
+    "compact_item_000211": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000211",
+      "source_record_index": 210
+    },
+    "compact_item_000212": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000212",
+      "source_record_index": 211
+    },
+    "compact_item_000213": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000213",
+      "source_record_index": 212
+    },
+    "compact_item_000214": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000214",
+      "source_record_index": 213
+    },
+    "compact_item_000215": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000215",
+      "source_record_index": 214
+    },
+    "compact_item_000216": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000216",
+      "source_record_index": 215
+    },
+    "compact_item_000217": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000217",
+      "source_record_index": 216
+    },
+    "compact_item_000218": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000218",
+      "source_record_index": 217
+    },
+    "compact_item_000219": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000219",
+      "source_record_index": 218
+    },
+    "compact_item_000220": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000220",
+      "source_record_index": 219
+    },
+    "compact_item_000221": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000221",
+      "source_record_index": 220
+    },
+    "compact_item_000222": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000222",
+      "source_record_index": 221
+    },
+    "compact_item_000223": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000223",
+      "source_record_index": 222
+    },
+    "compact_item_000224": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000224",
+      "source_record_index": 223
+    },
+    "compact_item_000225": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000225",
+      "source_record_index": 224
+    },
+    "compact_item_000226": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000226",
+      "source_record_index": 225
+    },
+    "compact_item_000227": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000227",
+      "source_record_index": 226
+    },
+    "compact_item_000228": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000228",
+      "source_record_index": 227
+    },
+    "compact_item_000229": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000229",
+      "source_record_index": 228
+    },
+    "compact_item_000230": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000230",
+      "source_record_index": 229
+    },
+    "compact_item_000231": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000231",
+      "source_record_index": 230
+    },
+    "compact_item_000232": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000232",
+      "source_record_index": 231
+    },
+    "compact_item_000233": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000233",
+      "source_record_index": 232
+    },
+    "compact_item_000234": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000234",
+      "source_record_index": 233
+    },
+    "compact_item_000235": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000235",
+      "source_record_index": 234
+    },
+    "compact_item_000236": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000236",
+      "source_record_index": 235
+    },
+    "compact_item_000237": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000237",
+      "source_record_index": 236
+    },
+    "compact_item_000238": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000238",
+      "source_record_index": 237
+    },
+    "compact_item_000239": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000239",
+      "source_record_index": 238
+    },
+    "compact_item_000240": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000240",
+      "source_record_index": 239
+    }
+  },
+  "preview_token_index": {
+    "compact:compact_item_000001": [
+      "compact_item_000001"
+    ],
+    "record:0": [
+      "compact_item_000001"
+    ],
+    "shard:delta_shard_000001": [
+      "compact_item_000001",
+      "compact_item_000002",
+      "compact_item_000003",
+      "compact_item_000004",
+      "compact_item_000005",
+      "compact_item_000006",
+      "compact_item_000007",
+      "compact_item_000008",
+      "compact_item_000009",
+      "compact_item_000010",
+      "compact_item_000011",
+      "compact_item_000012",
+      "compact_item_000013",
+      "compact_item_000014",
+      "compact_item_000015",
+      "compact_item_000016",
+      "compact_item_000017",
+      "compact_item_000018",
+      "compact_item_000019",
+      "compact_item_000020",
+      "compact_item_000021",
+      "compact_item_000022",
+      "compact_item_000023",
+      "compact_item_000024",
+      "compact_item_000025",
+      "compact_item_000026",
+      "compact_item_000027",
+      "compact_item_000028",
+      "compact_item_000029",
+      "compact_item_000030",
+      "compact_item_000031",
+      "compact_item_000032",
+      "compact_item_000033",
+      "compact_item_000034",
+      "compact_item_000035",
+      "compact_item_000036",
+      "compact_item_000037",
+      "compact_item_000038",
+      "compact_item_000039",
+      "compact_item_000040",
+      "compact_item_000041",
+      "compact_item_000042",
+      "compact_item_000043",
+      "compact_item_000044",
+      "compact_item_000045",
+      "compact_item_000046",
+      "compact_item_000047",
+      "compact_item_000048",
+      "compact_item_000049",
+      "compact_item_000050"
+    ],
+    "signature:3682061f01eb12501f473cb5": [
+      "compact_item_000001"
+    ],
+    "tier:active": [
+      "compact_item_000001",
+      "compact_item_000002",
+      "compact_item_000003",
+      "compact_item_000004",
+      "compact_item_000005",
+      "compact_item_000006",
+      "compact_item_000007",
+      "compact_item_000008",
+      "compact_item_000009",
+      "compact_item_000010",
+      "compact_item_000011",
+      "compact_item_000012",
+      "compact_item_000013",
+      "compact_item_000014",
+      "compact_item_000015",
+      "compact_item_000016",
+      "compact_item_000017",
+      "compact_item_000018",
+      "compact_item_000019",
+      "compact_item_000020",
+      "compact_item_000021",
+      "compact_item_000022",
+      "compact_item_000023",
+      "compact_item_000024",
+      "compact_item_000025",
+      "compact_item_000026",
+      "compact_item_000027",
+      "compact_item_000028",
+      "compact_item_000029",
+      "compact_item_000030",
+      "compact_item_000031",
+      "compact_item_000032",
+      "compact_item_000033",
+      "compact_item_000034",
+      "compact_item_000035",
+      "compact_item_000036",
+      "compact_item_000037",
+      "compact_item_000038",
+      "compact_item_000039",
+      "compact_item_000040",
+      "compact_item_000041",
+      "compact_item_000042",
+      "compact_item_000043",
+      "compact_item_000044",
+      "compact_item_000045",
+      "compact_item_000046",
+      "compact_item_000047",
+      "compact_item_000048",
+      "compact_item_000049",
+      "compact_item_000050"
+    ],
+    "compact:compact_item_000002": [
+      "compact_item_000002"
+    ],
+    "record:1": [
+      "compact_item_000002"
+    ],
+    "signature:af87d843cba58993d38bb5fc": [
+      "compact_item_000002"
+    ],
+    "compact:compact_item_000003": [
+      "compact_item_000003"
+    ],
+    "record:2": [
+      "compact_item_000003"
+    ],
+    "signature:e1784efab4df4c4fcf91e56a": [
+      "compact_item_000003"
+    ],
+    "compact:compact_item_000004": [
+      "compact_item_000004"
+    ],
+    "record:3": [
+      "compact_item_000004"
+    ],
+    "signature:80a2cf672fab190434a6f003": [
+      "compact_item_000004"
+    ],
+    "compact:compact_item_000005": [
+      "compact_item_000005"
+    ],
+    "record:4": [
+      "compact_item_000005"
+    ],
+    "signature:d84a9b938f9cfd8fee3d1bda": [
+      "compact_item_000005"
+    ],
+    "compact:compact_item_000006": [
+      "compact_item_000006"
+    ],
+    "record:5": [
+      "compact_item_000006"
+    ],
+    "signature:c067a34f2d3b563de69f05d4": [
+      "compact_item_000006"
+    ],
+    "compact:compact_item_000007": [
+      "compact_item_000007"
+    ],
+    "record:6": [
+      "compact_item_000007"
+    ],
+    "signature:5012015d885af7dd25e585d6": [
+      "compact_item_000007"
+    ],
+    "compact:compact_item_000008": [
+      "compact_item_000008"
+    ],
+    "record:7": [
+      "compact_item_000008"
+    ],
+    "signature:e9fed41662d3de3280021d3c": [
+      "compact_item_000008"
+    ],
+    "compact:compact_item_000009": [
+      "compact_item_000009"
+    ],
+    "record:8": [
+      "compact_item_000009"
+    ],
+    "signature:965265bd379c08af6ae6ef75": [
+      "compact_item_000009"
+    ],
+    "compact:compact_item_000010": [
+      "compact_item_000010"
+    ],
+    "record:9": [
+      "compact_item_000010"
+    ],
+    "signature:0a0b5d8799b7f494f744edee": [
+      "compact_item_000010"
+    ],
+    "compact:compact_item_000011": [
+      "compact_item_000011"
+    ],
+    "record:10": [
+      "compact_item_000011"
+    ],
+    "signature:9d57ad3cfd9a02a77b6c8f77": [
+      "compact_item_000011"
+    ],
+    "compact:compact_item_000012": [
+      "compact_item_000012"
+    ],
+    "record:11": [
+      "compact_item_000012"
+    ],
+    "signature:15d23c49f0dbbf53c4841748": [
+      "compact_item_000012"
+    ],
+    "compact:compact_item_000013": [
+      "compact_item_000013"
+    ],
+    "record:12": [
+      "compact_item_000013"
+    ],
+    "signature:5cb9eeffc0cc31a20ac9b3c4": [
+      "compact_item_000013"
+    ],
+    "compact:compact_item_000014": [
+      "compact_item_000014"
+    ],
+    "record:13": [
+      "compact_item_000014"
+    ],
+    "signature:00704ab58796143fcc4932d5": [
+      "compact_item_000014"
+    ],
+    "compact:compact_item_000015": [
+      "compact_item_000015"
+    ],
+    "record:14": [
+      "compact_item_000015"
+    ],
+    "signature:faf467736206e433332ab909": [
+      "compact_item_000015"
+    ],
+    "compact:compact_item_000016": [
+      "compact_item_000016"
+    ],
+    "record:15": [
+      "compact_item_000016"
+    ],
+    "signature:e9768e2e3d919cadf0157db6": [
+      "compact_item_000016"
+    ],
+    "compact:compact_item_000017": [
+      "compact_item_000017"
+    ],
+    "record:16": [
+      "compact_item_000017"
+    ],
+    "signature:6155306c4eca6e57c614208a": [
+      "compact_item_000017"
+    ],
+    "compact:compact_item_000018": [
+      "compact_item_000018"
+    ],
+    "record:17": [
+      "compact_item_000018"
+    ],
+    "signature:3a5f9ee1794200a0ffe41301": [
+      "compact_item_000018"
+    ],
+    "compact:compact_item_000019": [
+      "compact_item_000019"
+    ],
+    "record:18": [
+      "compact_item_000019"
+    ],
+    "signature:0d5962d5f743f29e5024856d": [
+      "compact_item_000019"
+    ],
+    "compact:compact_item_000020": [
+      "compact_item_000020"
+    ],
+    "record:19": [
+      "compact_item_000020"
+    ],
+    "signature:a6e765625bfb04588be1c71e": [
+      "compact_item_000020"
+    ],
+    "compact:compact_item_000021": [
+      "compact_item_000021"
+    ],
+    "record:20": [
+      "compact_item_000021"
+    ],
+    "signature:261866605c1c1fb606d25c3f": [
+      "compact_item_000021"
+    ],
+    "compact:compact_item_000022": [
+      "compact_item_000022"
+    ],
+    "record:21": [
+      "compact_item_000022"
+    ],
+    "signature:2d95eaf741c584e8e7115a38": [
+      "compact_item_000022"
+    ],
+    "compact:compact_item_000023": [
+      "compact_item_000023"
+    ],
+    "record:22": [
+      "compact_item_000023"
+    ],
+    "signature:0b4b35563c98d3574646882e": [
+      "compact_item_000023"
+    ],
+    "compact:compact_item_000024": [
+      "compact_item_000024"
+    ],
+    "record:23": [
+      "compact_item_000024"
+    ],
+    "signature:ae2f11fed4e1e45c75ff3dc9": [
+      "compact_item_000024"
+    ],
+    "compact:compact_item_000025": [
+      "compact_item_000025"
+    ],
+    "record:24": [
+      "compact_item_000025"
+    ],
+    "signature:1f1b10fd45fa7e910fe63909": [
+      "compact_item_000025"
+    ],
+    "compact:compact_item_000026": [
+      "compact_item_000026"
+    ],
+    "record:25": [
+      "compact_item_000026"
+    ],
+    "signature:c914660aa64e677923cf6d52": [
+      "compact_item_000026"
+    ],
+    "compact:compact_item_000027": [
+      "compact_item_000027"
+    ],
+    "record:26": [
+      "compact_item_000027"
+    ],
+    "signature:69fc75c2583c744dff20fc2f": [
+      "compact_item_000027"
+    ],
+    "compact:compact_item_000028": [
+      "compact_item_000028"
+    ],
+    "record:27": [
+      "compact_item_000028"
+    ],
+    "signature:baf37d6048cd48239d0f744f": [
+      "compact_item_000028"
+    ],
+    "compact:compact_item_000029": [
+      "compact_item_000029"
+    ],
+    "record:28": [
+      "compact_item_000029"
+    ],
+    "signature:cb487d2142a625392dff8abb": [
+      "compact_item_000029"
+    ],
+    "compact:compact_item_000030": [
+      "compact_item_000030"
+    ],
+    "record:29": [
+      "compact_item_000030"
+    ],
+    "signature:cbe16109aa9b878f0473bcd9": [
+      "compact_item_000030"
+    ],
+    "compact:compact_item_000031": [
+      "compact_item_000031"
+    ],
+    "record:30": [
+      "compact_item_000031"
+    ],
+    "signature:546be5cdd50f6af01523c50e": [
+      "compact_item_000031"
+    ],
+    "compact:compact_item_000032": [
+      "compact_item_000032"
+    ],
+    "record:31": [
+      "compact_item_000032"
+    ],
+    "signature:9db39c9a0de435292593790b": [
+      "compact_item_000032"
+    ],
+    "compact:compact_item_000033": [
+      "compact_item_000033"
+    ],
+    "record:32": [
+      "compact_item_000033"
+    ],
+    "signature:2bdcf6d7924d851e615732b5": [
+      "compact_item_000033"
+    ],
+    "compact:compact_item_000034": [
+      "compact_item_000034"
+    ],
+    "record:33": [
+      "compact_item_000034"
+    ],
+    "signature:69fdf45b4c8ff94918435a66": [
+      "compact_item_000034"
+    ],
+    "compact:compact_item_000035": [
+      "compact_item_000035"
+    ],
+    "record:34": [
+      "compact_item_000035"
+    ],
+    "signature:13c0a2e4ef328966be356386": [
+      "compact_item_000035"
+    ],
+    "compact:compact_item_000036": [
+      "compact_item_000036"
+    ],
+    "record:35": [
+      "compact_item_000036"
+    ],
+    "signature:4c0232c76d09c37d544c60b9": [
+      "compact_item_000036"
+    ],
+    "compact:compact_item_000037": [
+      "compact_item_000037"
+    ],
+    "record:36": [
+      "compact_item_000037"
+    ],
+    "signature:3a8ae034a43b6c1c2966e6ef": [
+      "compact_item_000037"
+    ],
+    "compact:compact_item_000038": [
+      "compact_item_000038"
+    ],
+    "record:37": [
+      "compact_item_000038"
+    ],
+    "signature:09d415f07bee14bddf6e2bee": [
+      "compact_item_000038"
+    ],
+    "compact:compact_item_000039": [
+      "compact_item_000039"
+    ],
+    "record:38": [
+      "compact_item_000039"
+    ],
+    "signature:eba81cb8dbd639dae8488fd0": [
+      "compact_item_000039"
+    ],
+    "compact:compact_item_000040": [
+      "compact_item_000040"
+    ],
+    "record:39": [
+      "compact_item_000040"
+    ],
+    "signature:7289c086cca2c5656c2ff525": [
+      "compact_item_000040"
+    ],
+    "compact:compact_item_000041": [
+      "compact_item_000041"
+    ],
+    "record:40": [
+      "compact_item_000041"
+    ],
+    "signature:5447c9d76d2add85040309ce": [
+      "compact_item_000041"
+    ],
+    "compact:compact_item_000042": [
+      "compact_item_000042"
+    ],
+    "record:41": [
+      "compact_item_000042"
+    ],
+    "signature:2f218a9d2a02f4efe6661d62": [
+      "compact_item_000042"
+    ],
+    "compact:compact_item_000043": [
+      "compact_item_000043"
+    ],
+    "record:42": [
+      "compact_item_000043"
+    ],
+    "signature:00fa075288ba19aef801a711": [
+      "compact_item_000043"
+    ],
+    "compact:compact_item_000044": [
+      "compact_item_000044"
+    ],
+    "record:43": [
+      "compact_item_000044"
+    ],
+    "signature:906075c79684f1878d26f7de": [
+      "compact_item_000044"
+    ],
+    "compact:compact_item_000045": [
+      "compact_item_000045"
+    ],
+    "record:44": [
+      "compact_item_000045"
+    ],
+    "signature:13f2ff1cd4c834a32303916d": [
+      "compact_item_000045"
+    ],
+    "compact:compact_item_000046": [
+      "compact_item_000046"
+    ],
+    "record:45": [
+      "compact_item_000046"
+    ],
+    "signature:4e77db653fe9c092326a740e": [
+      "compact_item_000046"
+    ],
+    "compact:compact_item_000047": [
+      "compact_item_000047"
+    ],
+    "record:46": [
+      "compact_item_000047"
+    ],
+    "signature:d1c5e2401cc283d4941e81f9": [
+      "compact_item_000047"
+    ],
+    "compact:compact_item_000048": [
+      "compact_item_000048"
+    ],
+    "record:47": [
+      "compact_item_000048"
+    ],
+    "signature:3a99b0d1deb7d9f5b38c7652": [
+      "compact_item_000048"
+    ],
+    "compact:compact_item_000049": [
+      "compact_item_000049"
+    ],
+    "record:48": [
+      "compact_item_000049"
+    ],
+    "signature:947a6183724de885c891c835": [
+      "compact_item_000049"
+    ],
+    "compact:compact_item_000050": [
+      "compact_item_000050"
+    ],
+    "record:49": [
+      "compact_item_000050"
+    ],
+    "signature:343998fd3e0b27b80e4cb041": [
+      "compact_item_000050"
+    ],
+    "compact:compact_item_000051": [
+      "compact_item_000051"
+    ],
+    "record:50": [
+      "compact_item_000051"
+    ],
+    "signature:b5f44e675ed8cd73defea09a": [
+      "compact_item_000051"
+    ],
+    "compact:compact_item_000052": [
+      "compact_item_000052"
+    ],
+    "record:51": [
+      "compact_item_000052"
+    ],
+    "signature:cb60cf95e00d1d1a96e56920": [
+      "compact_item_000052"
+    ],
+    "compact:compact_item_000053": [
+      "compact_item_000053"
+    ],
+    "record:52": [
+      "compact_item_000053"
+    ],
+    "signature:4bb565e953ff841eed6fbf8b": [
+      "compact_item_000053"
+    ],
+    "compact:compact_item_000054": [
+      "compact_item_000054"
+    ],
+    "record:53": [
+      "compact_item_000054"
+    ],
+    "signature:de9d715e710c2328584f1aed": [
+      "compact_item_000054"
+    ],
+    "compact:compact_item_000055": [
+      "compact_item_000055"
+    ],
+    "record:54": [
+      "compact_item_000055"
+    ],
+    "signature:0a546cb9f0cfc421d9ec1886": [
+      "compact_item_000055"
+    ],
+    "compact:compact_item_000056": [
+      "compact_item_000056"
+    ],
+    "record:55": [
+      "compact_item_000056"
+    ],
+    "signature:c13fbd2b2f07622f8bb3e074": [
+      "compact_item_000056"
+    ],
+    "compact:compact_item_000057": [
+      "compact_item_000057"
+    ],
+    "record:56": [
+      "compact_item_000057"
+    ],
+    "signature:041206e653de6dbd11fb3e49": [
+      "compact_item_000057"
+    ],
+    "compact:compact_item_000058": [
+      "compact_item_000058"
+    ],
+    "record:57": [
+      "compact_item_000058"
+    ],
+    "signature:de4fba9d970ba21cf31ea9b2": [
+      "compact_item_000058"
+    ],
+    "compact:compact_item_000059": [
+      "compact_item_000059"
+    ],
+    "record:58": [
+      "compact_item_000059"
+    ],
+    "signature:00395190846c9ca378e445be": [
+      "compact_item_000059"
+    ],
+    "compact:compact_item_000060": [
+      "compact_item_000060"
+    ],
+    "record:59": [
+      "compact_item_000060"
+    ],
+    "signature:802d6329f892f24e971519c3": [
+      "compact_item_000060"
+    ],
+    "compact:compact_item_000061": [
+      "compact_item_000061"
+    ],
+    "record:60": [
+      "compact_item_000061"
+    ],
+    "signature:ebab131aae006322a7afe481": [
+      "compact_item_000061"
+    ],
+    "compact:compact_item_000062": [
+      "compact_item_000062"
+    ],
+    "record:61": [
+      "compact_item_000062"
+    ],
+    "signature:59aaa50c0e4b735562f8454b": [
+      "compact_item_000062"
+    ],
+    "compact:compact_item_000063": [
+      "compact_item_000063"
+    ],
+    "record:62": [
+      "compact_item_000063"
+    ],
+    "signature:18fc19d496502dc775d14a0b": [
+      "compact_item_000063"
+    ],
+    "compact:compact_item_000064": [
+      "compact_item_000064"
+    ],
+    "record:63": [
+      "compact_item_000064"
+    ],
+    "signature:6174d39d375f72f80cc5b812": [
+      "compact_item_000064"
+    ],
+    "compact:compact_item_000065": [
+      "compact_item_000065"
+    ],
+    "record:64": [
+      "compact_item_000065"
+    ],
+    "signature:56279cb2bdc80b8d7c7d325c": [
+      "compact_item_000065"
+    ],
+    "compact:compact_item_000066": [
+      "compact_item_000066"
+    ],
+    "record:65": [
+      "compact_item_000066"
+    ],
+    "signature:d3b32f9828ae45db2ab0b8a0": [
+      "compact_item_000066"
+    ],
+    "compact:compact_item_000067": [
+      "compact_item_000067"
+    ],
+    "record:66": [
+      "compact_item_000067"
+    ],
+    "signature:f10a658f9b1800640a903db6": [
+      "compact_item_000067"
+    ],
+    "compact:compact_item_000068": [
+      "compact_item_000068"
+    ],
+    "record:67": [
+      "compact_item_000068"
+    ],
+    "signature:e6e881c1b24e50e08b2973c8": [
+      "compact_item_000068"
+    ],
+    "compact:compact_item_000069": [
+      "compact_item_000069"
+    ],
+    "record:68": [
+      "compact_item_000069"
+    ],
+    "signature:8e11ec8b0ec42b689621db36": [
+      "compact_item_000069"
+    ],
+    "compact:compact_item_000070": [
+      "compact_item_000070"
+    ],
+    "record:69": [
+      "compact_item_000070"
+    ],
+    "signature:238dd9d4ecb1a7a8f3b94f32": [
+      "compact_item_000070"
+    ],
+    "compact:compact_item_000071": [
+      "compact_item_000071"
+    ],
+    "record:70": [
+      "compact_item_000071"
+    ],
+    "signature:473a3df71e8fd00d5b677e79": [
+      "compact_item_000071"
+    ],
+    "compact:compact_item_000072": [
+      "compact_item_000072"
+    ],
+    "record:71": [
+      "compact_item_000072"
+    ],
+    "signature:ff29dc015aa7e717c5997c2f": [
+      "compact_item_000072"
+    ],
+    "compact:compact_item_000073": [
+      "compact_item_000073"
+    ],
+    "record:72": [
+      "compact_item_000073"
+    ],
+    "signature:76c547543daab9a55bcd3882": [
+      "compact_item_000073"
+    ],
+    "compact:compact_item_000074": [
+      "compact_item_000074"
+    ],
+    "record:73": [
+      "compact_item_000074"
+    ],
+    "signature:dbf00dd72a99572540b37c6d": [
+      "compact_item_000074"
+    ],
+    "compact:compact_item_000075": [
+      "compact_item_000075"
+    ],
+    "record:74": [
+      "compact_item_000075"
+    ],
+    "signature:0a3874e17dbbb8710e35d969": [
+      "compact_item_000075"
+    ],
+    "compact:compact_item_000076": [
+      "compact_item_000076"
+    ],
+    "record:75": [
+      "compact_item_000076"
+    ],
+    "signature:5142733be5eced7870702702": [
+      "compact_item_000076"
+    ],
+    "compact:compact_item_000077": [
+      "compact_item_000077"
+    ],
+    "record:76": [
+      "compact_item_000077"
+    ],
+    "signature:fcadf138d9982ed666dd5e51": [
+      "compact_item_000077"
+    ],
+    "compact:compact_item_000078": [
+      "compact_item_000078"
+    ],
+    "record:77": [
+      "compact_item_000078"
+    ],
+    "signature:1395dfc6b94888c1be72c5b5": [
+      "compact_item_000078"
+    ],
+    "compact:compact_item_000079": [
+      "compact_item_000079"
+    ],
+    "record:78": [
+      "compact_item_000079"
+    ],
+    "signature:f40fe8290a79a170f8f435ba": [
+      "compact_item_000079"
+    ],
+    "compact:compact_item_000080": [
+      "compact_item_000080"
+    ],
+    "record:79": [
+      "compact_item_000080"
+    ],
+    "signature:d22a6c3abff6677eb0d1d8de": [
+      "compact_item_000080"
+    ],
+    "compact:compact_item_000081": [
+      "compact_item_000081"
+    ],
+    "record:80": [
+      "compact_item_000081"
+    ],
+    "signature:0eeb1ee54f9386b337f5ee76": [
+      "compact_item_000081"
+    ],
+    "compact:compact_item_000082": [
+      "compact_item_000082"
+    ],
+    "record:81": [
+      "compact_item_000082"
+    ],
+    "signature:fe45010c7cd546ed5e99c243": [
+      "compact_item_000082"
+    ],
+    "compact:compact_item_000083": [
+      "compact_item_000083"
+    ],
+    "record:82": [
+      "compact_item_000083"
+    ],
+    "signature:7b9f39e35f8966ce5ba85358": [
+      "compact_item_000083"
+    ],
+    "compact:compact_item_000084": [
+      "compact_item_000084"
+    ],
+    "record:83": [
+      "compact_item_000084"
+    ],
+    "signature:cb359eb0ccd4c05c61ab9103": [
+      "compact_item_000084"
+    ],
+    "compact:compact_item_000085": [
+      "compact_item_000085"
+    ],
+    "record:84": [
+      "compact_item_000085"
+    ],
+    "signature:f2eeadeaf82c0d82dae78e3a": [
+      "compact_item_000085"
+    ],
+    "compact:compact_item_000086": [
+      "compact_item_000086"
+    ],
+    "record:85": [
+      "compact_item_000086"
+    ],
+    "signature:9373d274eb44da607f79fd1e": [
+      "compact_item_000086"
+    ],
+    "compact:compact_item_000087": [
+      "compact_item_000087"
+    ],
+    "record:86": [
+      "compact_item_000087"
+    ],
+    "signature:83b7088772603eccf8e9cb1c": [
+      "compact_item_000087"
+    ],
+    "compact:compact_item_000088": [
+      "compact_item_000088"
+    ],
+    "record:87": [
+      "compact_item_000088"
+    ],
+    "signature:27bef9ef78de7c8df1803f90": [
+      "compact_item_000088"
+    ],
+    "compact:compact_item_000089": [
+      "compact_item_000089"
+    ],
+    "record:88": [
+      "compact_item_000089"
+    ],
+    "signature:b4d93a207a556c537c7e447e": [
+      "compact_item_000089"
+    ],
+    "compact:compact_item_000090": [
+      "compact_item_000090"
+    ],
+    "record:89": [
+      "compact_item_000090"
+    ],
+    "signature:0a286df5a3781e365a625fa3": [
+      "compact_item_000090"
+    ],
+    "compact:compact_item_000091": [
+      "compact_item_000091"
+    ],
+    "record:90": [
+      "compact_item_000091"
+    ],
+    "signature:f7f58e9d3f46c452d933d0b9": [
+      "compact_item_000091"
+    ],
+    "compact:compact_item_000092": [
+      "compact_item_000092"
+    ],
+    "record:91": [
+      "compact_item_000092"
+    ],
+    "signature:7e4936d1240ca821c00548bf": [
+      "compact_item_000092"
+    ],
+    "compact:compact_item_000093": [
+      "compact_item_000093"
+    ],
+    "record:92": [
+      "compact_item_000093"
+    ],
+    "signature:7c564b0bdaeab8d1ae4b10ab": [
+      "compact_item_000093"
+    ],
+    "compact:compact_item_000094": [
+      "compact_item_000094"
+    ],
+    "record:93": [
+      "compact_item_000094"
+    ],
+    "signature:5eba01af1cc55fdeaf698f38": [
+      "compact_item_000094"
+    ],
+    "compact:compact_item_000095": [
+      "compact_item_000095"
+    ],
+    "record:94": [
+      "compact_item_000095"
+    ],
+    "signature:fc623e74575232bc5574d92d": [
+      "compact_item_000095"
+    ],
+    "compact:compact_item_000096": [
+      "compact_item_000096"
+    ],
+    "record:95": [
+      "compact_item_000096"
+    ],
+    "signature:0b9a9baf27b52b60bb1ff809": [
+      "compact_item_000096"
+    ],
+    "compact:compact_item_000097": [
+      "compact_item_000097"
+    ],
+    "record:96": [
+      "compact_item_000097"
+    ],
+    "signature:e6d69dba8b0c0139b8f5a8c3": [
+      "compact_item_000097"
+    ],
+    "compact:compact_item_000098": [
+      "compact_item_000098"
+    ],
+    "record:97": [
+      "compact_item_000098"
+    ],
+    "signature:dc22e9c4d51be7c4a8b69d4d": [
+      "compact_item_000098"
+    ],
+    "compact:compact_item_000099": [
+      "compact_item_000099"
+    ],
+    "record:98": [
+      "compact_item_000099"
+    ],
+    "signature:eda747050753f5fc6eb8d485": [
+      "compact_item_000099"
+    ],
+    "compact:compact_item_000100": [
+      "compact_item_000100"
+    ],
+    "record:99": [
+      "compact_item_000100"
+    ],
+    "signature:73d9301d5257707c9b86bc9e": [
+      "compact_item_000100"
+    ],
+    "compact:compact_item_000101": [
+      "compact_item_000101"
+    ],
+    "record:100": [
+      "compact_item_000101"
+    ],
+    "signature:5fdda492c17180cb70133b25": [
+      "compact_item_000101"
+    ],
+    "compact:compact_item_000102": [
+      "compact_item_000102"
+    ],
+    "record:101": [
+      "compact_item_000102"
+    ],
+    "signature:83e9660a520c0ef165a40b9f": [
+      "compact_item_000102"
+    ],
+    "compact:compact_item_000103": [
+      "compact_item_000103"
+    ],
+    "record:102": [
+      "compact_item_000103"
+    ],
+    "signature:71e6d68e54bfa887c8a13949": [
+      "compact_item_000103"
+    ],
+    "compact:compact_item_000104": [
+      "compact_item_000104"
+    ],
+    "record:103": [
+      "compact_item_000104"
+    ],
+    "signature:1726b023aca2c9f1335f9bb6": [
+      "compact_item_000104"
+    ],
+    "compact:compact_item_000105": [
+      "compact_item_000105"
+    ],
+    "record:104": [
+      "compact_item_000105"
+    ],
+    "signature:043466b31161e6dec8e218f2": [
+      "compact_item_000105"
+    ],
+    "compact:compact_item_000106": [
+      "compact_item_000106"
+    ],
+    "record:105": [
+      "compact_item_000106"
+    ],
+    "signature:e99ee450521d87cf011cb34e": [
+      "compact_item_000106"
+    ],
+    "compact:compact_item_000107": [
+      "compact_item_000107"
+    ],
+    "record:106": [
+      "compact_item_000107"
+    ],
+    "signature:a8c9d2411ff32cfc9ff8c5c0": [
+      "compact_item_000107"
+    ],
+    "compact:compact_item_000108": [
+      "compact_item_000108"
+    ],
+    "record:107": [
+      "compact_item_000108"
+    ],
+    "signature:dd73aa579bc9664176bd2a62": [
+      "compact_item_000108"
+    ],
+    "compact:compact_item_000109": [
+      "compact_item_000109"
+    ],
+    "record:108": [
+      "compact_item_000109"
+    ],
+    "signature:6af591d3c9c9b1d147fb25f2": [
+      "compact_item_000109"
+    ],
+    "compact:compact_item_000110": [
+      "compact_item_000110"
+    ],
+    "record:109": [
+      "compact_item_000110"
+    ],
+    "signature:395a462e62593d0b2b1a2e30": [
+      "compact_item_000110"
+    ],
+    "compact:compact_item_000111": [
+      "compact_item_000111"
+    ],
+    "record:110": [
+      "compact_item_000111"
+    ],
+    "signature:3a4110632cbe79a5abb5963e": [
+      "compact_item_000111"
+    ],
+    "compact:compact_item_000112": [
+      "compact_item_000112"
+    ],
+    "record:111": [
+      "compact_item_000112"
+    ],
+    "signature:b0c2b045afc81b5d2804a7a0": [
+      "compact_item_000112"
+    ],
+    "compact:compact_item_000113": [
+      "compact_item_000113"
+    ],
+    "record:112": [
+      "compact_item_000113"
+    ],
+    "signature:0ed6a4f2acaa07231b7a3964": [
+      "compact_item_000113"
+    ],
+    "compact:compact_item_000114": [
+      "compact_item_000114"
+    ],
+    "record:113": [
+      "compact_item_000114"
+    ],
+    "signature:e0dbd691b51997099ea65937": [
+      "compact_item_000114"
+    ],
+    "compact:compact_item_000115": [
+      "compact_item_000115"
+    ],
+    "record:114": [
+      "compact_item_000115"
+    ],
+    "signature:b12a248be28d5f7d64f0ffd9": [
+      "compact_item_000115"
+    ],
+    "compact:compact_item_000116": [
+      "compact_item_000116"
+    ],
+    "record:115": [
+      "compact_item_000116"
+    ],
+    "signature:4ae36a27ed2d8ba119dc181d": [
+      "compact_item_000116"
+    ],
+    "compact:compact_item_000117": [
+      "compact_item_000117"
+    ],
+    "record:116": [
+      "compact_item_000117"
+    ],
+    "signature:83a0b969dbd616852922a5bd": [
+      "compact_item_000117"
+    ],
+    "compact:compact_item_000118": [
+      "compact_item_000118"
+    ],
+    "record:117": [
+      "compact_item_000118"
+    ],
+    "signature:60543cd23641731d77fc3e8e": [
+      "compact_item_000118"
+    ],
+    "compact:compact_item_000119": [
+      "compact_item_000119"
+    ],
+    "record:118": [
+      "compact_item_000119"
+    ],
+    "signature:9acbb11c5f1db40ae3c2353d": [
+      "compact_item_000119"
+    ],
+    "compact:compact_item_000120": [
+      "compact_item_000120"
+    ],
+    "record:119": [
+      "compact_item_000120"
+    ],
+    "signature:9892d015fa6ce7923e61874c": [
+      "compact_item_000120"
+    ],
+    "compact:compact_item_000121": [
+      "compact_item_000121"
+    ],
+    "record:120": [
+      "compact_item_000121"
+    ],
+    "shard:delta_shard_000002": [
+      "compact_item_000121",
+      "compact_item_000122",
+      "compact_item_000123",
+      "compact_item_000124",
+      "compact_item_000125",
+      "compact_item_000126",
+      "compact_item_000127",
+      "compact_item_000128",
+      "compact_item_000129",
+      "compact_item_000130",
+      "compact_item_000131",
+      "compact_item_000132",
+      "compact_item_000133",
+      "compact_item_000134",
+      "compact_item_000135",
+      "compact_item_000136",
+      "compact_item_000137",
+      "compact_item_000138",
+      "compact_item_000139",
+      "compact_item_000140",
+      "compact_item_000141",
+      "compact_item_000142",
+      "compact_item_000143",
+      "compact_item_000144",
+      "compact_item_000145",
+      "compact_item_000146",
+      "compact_item_000147",
+      "compact_item_000148",
+      "compact_item_000149",
+      "compact_item_000150",
+      "compact_item_000151",
+      "compact_item_000152",
+      "compact_item_000153",
+      "compact_item_000154",
+      "compact_item_000155",
+      "compact_item_000156",
+      "compact_item_000157",
+      "compact_item_000158",
+      "compact_item_000159",
+      "compact_item_000160",
+      "compact_item_000161",
+      "compact_item_000162",
+      "compact_item_000163",
+      "compact_item_000164",
+      "compact_item_000165",
+      "compact_item_000166",
+      "compact_item_000167",
+      "compact_item_000168",
+      "compact_item_000169",
+      "compact_item_000170"
+    ],
+    "signature:e3c20f8708b5252044764b12": [
+      "compact_item_000121"
+    ],
+    "compact:compact_item_000122": [
+      "compact_item_000122"
+    ],
+    "record:121": [
+      "compact_item_000122"
+    ],
+    "signature:6011cca19f381d5e191d475d": [
+      "compact_item_000122"
+    ],
+    "compact:compact_item_000123": [
+      "compact_item_000123"
+    ],
+    "record:122": [
+      "compact_item_000123"
+    ],
+    "signature:a31cf87a84cd2d9407a1d483": [
+      "compact_item_000123"
+    ],
+    "compact:compact_item_000124": [
+      "compact_item_000124"
+    ],
+    "record:123": [
+      "compact_item_000124"
+    ],
+    "signature:8a7ef845c97898aeb75a9b77": [
+      "compact_item_000124"
+    ],
+    "compact:compact_item_000125": [
+      "compact_item_000125"
+    ],
+    "record:124": [
+      "compact_item_000125"
+    ],
+    "signature:f52401f63159405c157ffb01": [
+      "compact_item_000125"
+    ],
+    "compact:compact_item_000126": [
+      "compact_item_000126"
+    ],
+    "record:125": [
+      "compact_item_000126"
+    ],
+    "signature:12d3d11f1b5e46a2a9f2b051": [
+      "compact_item_000126"
+    ],
+    "compact:compact_item_000127": [
+      "compact_item_000127"
+    ],
+    "record:126": [
+      "compact_item_000127"
+    ],
+    "signature:2755943a90d253f8e19bd878": [
+      "compact_item_000127"
+    ],
+    "compact:compact_item_000128": [
+      "compact_item_000128"
+    ],
+    "record:127": [
+      "compact_item_000128"
+    ],
+    "signature:5eb8bdd68d331792c91de854": [
+      "compact_item_000128"
+    ],
+    "compact:compact_item_000129": [
+      "compact_item_000129"
+    ],
+    "record:128": [
+      "compact_item_000129"
+    ],
+    "signature:3eb8c4a6e1da6295179491b3": [
+      "compact_item_000129"
+    ],
+    "compact:compact_item_000130": [
+      "compact_item_000130"
+    ],
+    "record:129": [
+      "compact_item_000130"
+    ],
+    "signature:6cf827ea593132abc3f9a25c": [
+      "compact_item_000130"
+    ],
+    "compact:compact_item_000131": [
+      "compact_item_000131"
+    ],
+    "record:130": [
+      "compact_item_000131"
+    ],
+    "signature:ccd162f41a7de3a271231991": [
+      "compact_item_000131"
+    ],
+    "compact:compact_item_000132": [
+      "compact_item_000132"
+    ],
+    "record:131": [
+      "compact_item_000132"
+    ],
+    "signature:3e76a4e3ae6f6843c13813b2": [
+      "compact_item_000132"
+    ],
+    "compact:compact_item_000133": [
+      "compact_item_000133"
+    ],
+    "record:132": [
+      "compact_item_000133"
+    ],
+    "signature:120e19c0a0664ec925db4467": [
+      "compact_item_000133"
+    ],
+    "compact:compact_item_000134": [
+      "compact_item_000134"
+    ],
+    "record:133": [
+      "compact_item_000134"
+    ],
+    "signature:0f70066fa96057a7473174ef": [
+      "compact_item_000134"
+    ],
+    "compact:compact_item_000135": [
+      "compact_item_000135"
+    ],
+    "record:134": [
+      "compact_item_000135"
+    ],
+    "signature:747168bcdb41da31180c7157": [
+      "compact_item_000135"
+    ],
+    "compact:compact_item_000136": [
+      "compact_item_000136"
+    ],
+    "record:135": [
+      "compact_item_000136"
+    ],
+    "signature:cafc6993c73b144ed2e39dee": [
+      "compact_item_000136"
+    ],
+    "compact:compact_item_000137": [
+      "compact_item_000137"
+    ],
+    "record:136": [
+      "compact_item_000137"
+    ],
+    "signature:42b6642fc7ee7311fb1cd1e1": [
+      "compact_item_000137"
+    ],
+    "compact:compact_item_000138": [
+      "compact_item_000138"
+    ],
+    "record:137": [
+      "compact_item_000138"
+    ],
+    "signature:5caa20bffd11aca3e9f6cd9e": [
+      "compact_item_000138"
+    ],
+    "compact:compact_item_000139": [
+      "compact_item_000139"
+    ],
+    "record:138": [
+      "compact_item_000139"
+    ],
+    "signature:824abf3a41c25ad05a49622c": [
+      "compact_item_000139"
+    ],
+    "compact:compact_item_000140": [
+      "compact_item_000140"
+    ],
+    "record:139": [
+      "compact_item_000140"
+    ],
+    "signature:a1c96c5ac89dd674638fb9d1": [
+      "compact_item_000140"
+    ],
+    "compact:compact_item_000141": [
+      "compact_item_000141"
+    ],
+    "record:140": [
+      "compact_item_000141"
+    ],
+    "signature:2df97dc83e51b78710600b08": [
+      "compact_item_000141"
+    ],
+    "compact:compact_item_000142": [
+      "compact_item_000142"
+    ],
+    "record:141": [
+      "compact_item_000142"
+    ],
+    "signature:65bc98c8fbbf4cb20cd1edaa": [
+      "compact_item_000142"
+    ],
+    "compact:compact_item_000143": [
+      "compact_item_000143"
+    ],
+    "record:142": [
+      "compact_item_000143"
+    ],
+    "signature:a69e1e20bba8528417515546": [
+      "compact_item_000143"
+    ],
+    "compact:compact_item_000144": [
+      "compact_item_000144"
+    ],
+    "record:143": [
+      "compact_item_000144"
+    ],
+    "signature:435a9994456ae2341d5be718": [
+      "compact_item_000144"
+    ],
+    "compact:compact_item_000145": [
+      "compact_item_000145"
+    ],
+    "record:144": [
+      "compact_item_000145"
+    ],
+    "signature:fc3894f2a5aacdb322f4893d": [
+      "compact_item_000145"
+    ],
+    "compact:compact_item_000146": [
+      "compact_item_000146"
+    ],
+    "record:145": [
+      "compact_item_000146"
+    ],
+    "signature:6109d30b1d0cac183df45708": [
+      "compact_item_000146"
+    ],
+    "compact:compact_item_000147": [
+      "compact_item_000147"
+    ],
+    "record:146": [
+      "compact_item_000147"
+    ],
+    "signature:4079e0da342119efe5b55bff": [
+      "compact_item_000147"
+    ],
+    "compact:compact_item_000148": [
+      "compact_item_000148"
+    ],
+    "record:147": [
+      "compact_item_000148"
+    ],
+    "signature:841471f4804da99d4b13b027": [
+      "compact_item_000148"
+    ],
+    "compact:compact_item_000149": [
+      "compact_item_000149"
+    ],
+    "record:148": [
+      "compact_item_000149"
+    ],
+    "signature:629ce58119d7c4a6aa0e17dd": [
+      "compact_item_000149"
+    ],
+    "compact:compact_item_000150": [
+      "compact_item_000150"
+    ],
+    "record:149": [
+      "compact_item_000150"
+    ],
+    "signature:a8841c9c54e573e2308cd5e5": [
+      "compact_item_000150"
+    ],
+    "compact:compact_item_000151": [
+      "compact_item_000151"
+    ],
+    "record:150": [
+      "compact_item_000151"
+    ],
+    "signature:1007961f43cce11be22674b2": [
+      "compact_item_000151"
+    ],
+    "compact:compact_item_000152": [
+      "compact_item_000152"
+    ],
+    "record:151": [
+      "compact_item_000152"
+    ],
+    "signature:bc8324a72c9ef03f859602d5": [
+      "compact_item_000152"
+    ],
+    "compact:compact_item_000153": [
+      "compact_item_000153"
+    ],
+    "record:152": [
+      "compact_item_000153"
+    ],
+    "signature:4b89a4b3e43cfaaa100e347c": [
+      "compact_item_000153"
+    ],
+    "compact:compact_item_000154": [
+      "compact_item_000154"
+    ],
+    "record:153": [
+      "compact_item_000154"
+    ],
+    "signature:cfbb369698ca5ac378a3f177": [
+      "compact_item_000154"
+    ],
+    "compact:compact_item_000155": [
+      "compact_item_000155"
+    ],
+    "record:154": [
+      "compact_item_000155"
+    ],
+    "signature:71545347b126528e43ed30bd": [
+      "compact_item_000155"
+    ],
+    "compact:compact_item_000156": [
+      "compact_item_000156"
+    ],
+    "record:155": [
+      "compact_item_000156"
+    ],
+    "signature:58e911c2a8d57279f30f7e92": [
+      "compact_item_000156"
+    ],
+    "compact:compact_item_000157": [
+      "compact_item_000157"
+    ],
+    "record:156": [
+      "compact_item_000157"
+    ],
+    "signature:53f08a015077ce6343168a4b": [
+      "compact_item_000157"
+    ],
+    "compact:compact_item_000158": [
+      "compact_item_000158"
+    ],
+    "record:157": [
+      "compact_item_000158"
+    ],
+    "signature:f02acaf56c1c91239a8b88ae": [
+      "compact_item_000158"
+    ],
+    "compact:compact_item_000159": [
+      "compact_item_000159"
+    ],
+    "record:158": [
+      "compact_item_000159"
+    ],
+    "signature:bf6401df88bb87db9cf44d0a": [
+      "compact_item_000159"
+    ],
+    "compact:compact_item_000160": [
+      "compact_item_000160"
+    ],
+    "record:159": [
+      "compact_item_000160"
+    ],
+    "signature:fb241bcf2b9bd8f57f4f0da5": [
+      "compact_item_000160"
+    ],
+    "compact:compact_item_000161": [
+      "compact_item_000161"
+    ],
+    "record:160": [
+      "compact_item_000161"
+    ],
+    "signature:2d52f7d12f0b6d6a976c70ae": [
+      "compact_item_000161"
+    ],
+    "compact:compact_item_000162": [
+      "compact_item_000162"
+    ],
+    "record:161": [
+      "compact_item_000162"
+    ],
+    "signature:717226c01a42405335cf6f7d": [
+      "compact_item_000162"
+    ],
+    "compact:compact_item_000163": [
+      "compact_item_000163"
+    ],
+    "record:162": [
+      "compact_item_000163"
+    ],
+    "signature:9f7e0c8bb688a8ab02780760": [
+      "compact_item_000163"
+    ],
+    "compact:compact_item_000164": [
+      "compact_item_000164"
+    ],
+    "record:163": [
+      "compact_item_000164"
+    ],
+    "signature:dcc1d930de0dfb67f5ee8b46": [
+      "compact_item_000164"
+    ],
+    "compact:compact_item_000165": [
+      "compact_item_000165"
+    ],
+    "record:164": [
+      "compact_item_000165"
+    ],
+    "signature:0221875cededf22a64678ce1": [
+      "compact_item_000165"
+    ],
+    "compact:compact_item_000166": [
+      "compact_item_000166"
+    ],
+    "record:165": [
+      "compact_item_000166"
+    ],
+    "signature:d2a531f04181fb258dc1a386": [
+      "compact_item_000166"
+    ],
+    "compact:compact_item_000167": [
+      "compact_item_000167"
+    ],
+    "record:166": [
+      "compact_item_000167"
+    ],
+    "signature:f256383b7a98ac6bdd49e143": [
+      "compact_item_000167"
+    ],
+    "compact:compact_item_000168": [
+      "compact_item_000168"
+    ],
+    "record:167": [
+      "compact_item_000168"
+    ],
+    "signature:df4563cbe4bdb63715a4f794": [
+      "compact_item_000168"
+    ],
+    "compact:compact_item_000169": [
+      "compact_item_000169"
+    ],
+    "record:168": [
+      "compact_item_000169"
+    ],
+    "signature:fda4c422a59187c1f6a820b6": [
+      "compact_item_000169"
+    ],
+    "compact:compact_item_000170": [
+      "compact_item_000170"
+    ],
+    "record:169": [
+      "compact_item_000170"
+    ],
+    "signature:0f78000bf6825e9c38ff287b": [
+      "compact_item_000170"
+    ],
+    "compact:compact_item_000171": [
+      "compact_item_000171"
+    ],
+    "record:170": [
+      "compact_item_000171"
+    ],
+    "signature:49625ad4421d7747cb90983c": [
+      "compact_item_000171"
+    ],
+    "compact:compact_item_000172": [
+      "compact_item_000172"
+    ],
+    "record:171": [
+      "compact_item_000172"
+    ],
+    "signature:a72a4c769909ef7dc417a746": [
+      "compact_item_000172"
+    ],
+    "compact:compact_item_000173": [
+      "compact_item_000173"
+    ],
+    "record:172": [
+      "compact_item_000173"
+    ],
+    "signature:a5a2788a0fd0520ef60409fe": [
+      "compact_item_000173"
+    ],
+    "compact:compact_item_000174": [
+      "compact_item_000174"
+    ],
+    "record:173": [
+      "compact_item_000174"
+    ],
+    "signature:748a86390aade7d3bb08b71f": [
+      "compact_item_000174"
+    ],
+    "compact:compact_item_000175": [
+      "compact_item_000175"
+    ],
+    "record:174": [
+      "compact_item_000175"
+    ],
+    "signature:605b618e87f0d53630c3863c": [
+      "compact_item_000175"
+    ],
+    "compact:compact_item_000176": [
+      "compact_item_000176"
+    ],
+    "record:175": [
+      "compact_item_000176"
+    ],
+    "signature:2c8fa9f63b5c60f4acc2fb4a": [
+      "compact_item_000176"
+    ],
+    "compact:compact_item_000177": [
+      "compact_item_000177"
+    ],
+    "record:176": [
+      "compact_item_000177"
+    ],
+    "signature:6ca1a7fe42d65e115908bac4": [
+      "compact_item_000177"
+    ],
+    "compact:compact_item_000178": [
+      "compact_item_000178"
+    ],
+    "record:177": [
+      "compact_item_000178"
+    ],
+    "signature:c49f0b28577459a5b628470d": [
+      "compact_item_000178"
+    ],
+    "compact:compact_item_000179": [
+      "compact_item_000179"
+    ],
+    "record:178": [
+      "compact_item_000179"
+    ],
+    "signature:e3409914ae7718d123bd0bf5": [
+      "compact_item_000179"
+    ],
+    "compact:compact_item_000180": [
+      "compact_item_000180"
+    ],
+    "record:179": [
+      "compact_item_000180"
+    ],
+    "signature:331cb6bbd8d937d5c3d92579": [
+      "compact_item_000180"
+    ],
+    "compact:compact_item_000181": [
+      "compact_item_000181"
+    ],
+    "record:180": [
+      "compact_item_000181"
+    ],
+    "signature:a00ae577a52fd77f2254517d": [
+      "compact_item_000181"
+    ],
+    "compact:compact_item_000182": [
+      "compact_item_000182"
+    ],
+    "record:181": [
+      "compact_item_000182"
+    ],
+    "signature:5ad7881e355968ead186f901": [
+      "compact_item_000182"
+    ],
+    "compact:compact_item_000183": [
+      "compact_item_000183"
+    ],
+    "record:182": [
+      "compact_item_000183"
+    ],
+    "signature:2095be0fb25494aac16948f5": [
+      "compact_item_000183"
+    ],
+    "compact:compact_item_000184": [
+      "compact_item_000184"
+    ],
+    "record:183": [
+      "compact_item_000184"
+    ],
+    "signature:ed4d1bde5ebb05372b33cf6a": [
+      "compact_item_000184"
+    ],
+    "compact:compact_item_000185": [
+      "compact_item_000185"
+    ],
+    "record:184": [
+      "compact_item_000185"
+    ],
+    "signature:c170e28ee094e7fb84790d56": [
+      "compact_item_000185"
+    ],
+    "compact:compact_item_000186": [
+      "compact_item_000186"
+    ],
+    "record:185": [
+      "compact_item_000186"
+    ],
+    "signature:0287f8f86d696355c6c7a1b0": [
+      "compact_item_000186"
+    ],
+    "compact:compact_item_000187": [
+      "compact_item_000187"
+    ],
+    "record:186": [
+      "compact_item_000187"
+    ],
+    "signature:e81f9b1f17d61d644f61b3c9": [
+      "compact_item_000187"
+    ],
+    "compact:compact_item_000188": [
+      "compact_item_000188"
+    ],
+    "record:187": [
+      "compact_item_000188"
+    ],
+    "signature:a68f82a4194679bcf76af6e3": [
+      "compact_item_000188"
+    ],
+    "compact:compact_item_000189": [
+      "compact_item_000189"
+    ],
+    "record:188": [
+      "compact_item_000189"
+    ],
+    "signature:00dcaf461c8a8226a3ac2a06": [
+      "compact_item_000189"
+    ],
+    "compact:compact_item_000190": [
+      "compact_item_000190"
+    ],
+    "record:189": [
+      "compact_item_000190"
+    ],
+    "signature:791461c1afaa41ff255a348d": [
+      "compact_item_000190"
+    ],
+    "compact:compact_item_000191": [
+      "compact_item_000191"
+    ],
+    "record:190": [
+      "compact_item_000191"
+    ],
+    "signature:20ffddd7c686f4208ca262ef": [
+      "compact_item_000191"
+    ],
+    "compact:compact_item_000192": [
+      "compact_item_000192"
+    ],
+    "record:191": [
+      "compact_item_000192"
+    ],
+    "signature:77a86695afe57767896ee3b3": [
+      "compact_item_000192"
+    ],
+    "compact:compact_item_000193": [
+      "compact_item_000193"
+    ],
+    "record:192": [
+      "compact_item_000193"
+    ],
+    "signature:ba7c3d533bf147de63cb237e": [
+      "compact_item_000193"
+    ],
+    "compact:compact_item_000194": [
+      "compact_item_000194"
+    ],
+    "record:193": [
+      "compact_item_000194"
+    ],
+    "signature:8b04655c60c5d816987b9340": [
+      "compact_item_000194"
+    ],
+    "compact:compact_item_000195": [
+      "compact_item_000195"
+    ],
+    "record:194": [
+      "compact_item_000195"
+    ],
+    "signature:19bc59e35602376c079f4b6d": [
+      "compact_item_000195"
+    ],
+    "compact:compact_item_000196": [
+      "compact_item_000196"
+    ],
+    "record:195": [
+      "compact_item_000196"
+    ],
+    "signature:4b20993ea054288d960fec1b": [
+      "compact_item_000196"
+    ],
+    "compact:compact_item_000197": [
+      "compact_item_000197"
+    ],
+    "record:196": [
+      "compact_item_000197"
+    ],
+    "signature:ea10d613631fccb0a227251f": [
+      "compact_item_000197"
+    ],
+    "compact:compact_item_000198": [
+      "compact_item_000198"
+    ],
+    "record:197": [
+      "compact_item_000198"
+    ],
+    "signature:2d8f793a46c43faa0ab8489f": [
+      "compact_item_000198"
+    ],
+    "compact:compact_item_000199": [
+      "compact_item_000199"
+    ],
+    "record:198": [
+      "compact_item_000199"
+    ],
+    "signature:900d7c7ddf9cd8d8aaf801b0": [
+      "compact_item_000199"
+    ],
+    "compact:compact_item_000200": [
+      "compact_item_000200"
+    ],
+    "record:199": [
+      "compact_item_000200"
+    ],
+    "signature:11d32753eaa319d4ede5a529": [
+      "compact_item_000200"
+    ],
+    "compact:compact_item_000201": [
+      "compact_item_000201"
+    ],
+    "record:200": [
+      "compact_item_000201"
+    ],
+    "signature:9f73f28170912c3ff0f3b893": [
+      "compact_item_000201"
+    ],
+    "compact:compact_item_000202": [
+      "compact_item_000202"
+    ],
+    "record:201": [
+      "compact_item_000202"
+    ],
+    "signature:b94bd75565bcec284e35fbc0": [
+      "compact_item_000202"
+    ],
+    "compact:compact_item_000203": [
+      "compact_item_000203"
+    ],
+    "record:202": [
+      "compact_item_000203"
+    ],
+    "signature:5a1db6153cd01e3c6566b185": [
+      "compact_item_000203"
+    ],
+    "compact:compact_item_000204": [
+      "compact_item_000204"
+    ],
+    "record:203": [
+      "compact_item_000204"
+    ],
+    "signature:452ad1a9a377d5e90b4e3398": [
+      "compact_item_000204"
+    ],
+    "compact:compact_item_000205": [
+      "compact_item_000205"
+    ],
+    "record:204": [
+      "compact_item_000205"
+    ],
+    "signature:ef36d2d1fdbfbf945599596a": [
+      "compact_item_000205"
+    ],
+    "compact:compact_item_000206": [
+      "compact_item_000206"
+    ],
+    "record:205": [
+      "compact_item_000206"
+    ],
+    "signature:49c91a00c017a571816c2543": [
+      "compact_item_000206"
+    ],
+    "compact:compact_item_000207": [
+      "compact_item_000207"
+    ],
+    "record:206": [
+      "compact_item_000207"
+    ],
+    "signature:8d142cf71cbe5791f4e63c6e": [
+      "compact_item_000207"
+    ],
+    "compact:compact_item_000208": [
+      "compact_item_000208"
+    ],
+    "record:207": [
+      "compact_item_000208"
+    ],
+    "signature:67a7cc71f7c890ebde94a7b7": [
+      "compact_item_000208"
+    ],
+    "compact:compact_item_000209": [
+      "compact_item_000209"
+    ],
+    "record:208": [
+      "compact_item_000209"
+    ],
+    "signature:0d90202772d517003e7d144e": [
+      "compact_item_000209"
+    ],
+    "compact:compact_item_000210": [
+      "compact_item_000210"
+    ],
+    "record:209": [
+      "compact_item_000210"
+    ],
+    "signature:fd1d769499c53dad5a566916": [
+      "compact_item_000210"
+    ],
+    "compact:compact_item_000211": [
+      "compact_item_000211"
+    ],
+    "record:210": [
+      "compact_item_000211"
+    ],
+    "signature:32440158e5e2c177e260712b": [
+      "compact_item_000211"
+    ],
+    "compact:compact_item_000212": [
+      "compact_item_000212"
+    ],
+    "record:211": [
+      "compact_item_000212"
+    ],
+    "signature:2962d1655ff6d41828581a58": [
+      "compact_item_000212"
+    ],
+    "compact:compact_item_000213": [
+      "compact_item_000213"
+    ],
+    "record:212": [
+      "compact_item_000213"
+    ],
+    "signature:60fbe63c866bbda31d862d54": [
+      "compact_item_000213"
+    ],
+    "compact:compact_item_000214": [
+      "compact_item_000214"
+    ],
+    "record:213": [
+      "compact_item_000214"
+    ],
+    "signature:ab208939bf852a8ffdb1a922": [
+      "compact_item_000214"
+    ],
+    "compact:compact_item_000215": [
+      "compact_item_000215"
+    ],
+    "record:214": [
+      "compact_item_000215"
+    ],
+    "signature:174b4685f56b395793dda471": [
+      "compact_item_000215"
+    ],
+    "compact:compact_item_000216": [
+      "compact_item_000216"
+    ],
+    "record:215": [
+      "compact_item_000216"
+    ],
+    "signature:bc3ea638b0c01c936c74f134": [
+      "compact_item_000216"
+    ],
+    "compact:compact_item_000217": [
+      "compact_item_000217"
+    ],
+    "record:216": [
+      "compact_item_000217"
+    ],
+    "signature:20eaccc203fec392d54d334f": [
+      "compact_item_000217"
+    ],
+    "compact:compact_item_000218": [
+      "compact_item_000218"
+    ],
+    "record:217": [
+      "compact_item_000218"
+    ],
+    "signature:7ed0200d452c9e46383513bc": [
+      "compact_item_000218"
+    ],
+    "compact:compact_item_000219": [
+      "compact_item_000219"
+    ],
+    "record:218": [
+      "compact_item_000219"
+    ],
+    "signature:d0a5a1aec6673e767f0b32b3": [
+      "compact_item_000219"
+    ],
+    "compact:compact_item_000220": [
+      "compact_item_000220"
+    ],
+    "record:219": [
+      "compact_item_000220"
+    ],
+    "signature:c832ce3049036a915e7ad204": [
+      "compact_item_000220"
+    ],
+    "compact:compact_item_000221": [
+      "compact_item_000221"
+    ],
+    "record:220": [
+      "compact_item_000221"
+    ],
+    "signature:e59fa64ee6f5ea6086964cfb": [
+      "compact_item_000221"
+    ],
+    "compact:compact_item_000222": [
+      "compact_item_000222"
+    ],
+    "record:221": [
+      "compact_item_000222"
+    ],
+    "signature:45c66e24215500228cb8ce90": [
+      "compact_item_000222"
+    ],
+    "compact:compact_item_000223": [
+      "compact_item_000223"
+    ],
+    "record:222": [
+      "compact_item_000223"
+    ],
+    "signature:ee3da711f0dea7db69be4c7e": [
+      "compact_item_000223"
+    ],
+    "compact:compact_item_000224": [
+      "compact_item_000224"
+    ],
+    "record:223": [
+      "compact_item_000224"
+    ],
+    "signature:ea833e843aeb4de0413345de": [
+      "compact_item_000224"
+    ],
+    "compact:compact_item_000225": [
+      "compact_item_000225"
+    ],
+    "record:224": [
+      "compact_item_000225"
+    ],
+    "signature:393f88d9ea65feba0518c945": [
+      "compact_item_000225"
+    ],
+    "compact:compact_item_000226": [
+      "compact_item_000226"
+    ],
+    "record:225": [
+      "compact_item_000226"
+    ],
+    "signature:004d0d44ca5a87bb4b193135": [
+      "compact_item_000226"
+    ],
+    "compact:compact_item_000227": [
+      "compact_item_000227"
+    ],
+    "record:226": [
+      "compact_item_000227"
+    ],
+    "signature:a03d556556dfdafd42ea2662": [
+      "compact_item_000227"
+    ],
+    "compact:compact_item_000228": [
+      "compact_item_000228"
+    ],
+    "record:227": [
+      "compact_item_000228"
+    ],
+    "signature:5892a8288166806c604c3d94": [
+      "compact_item_000228"
+    ],
+    "compact:compact_item_000229": [
+      "compact_item_000229"
+    ],
+    "record:228": [
+      "compact_item_000229"
+    ],
+    "signature:055d7c6e7bfdc3965514cf8d": [
+      "compact_item_000229"
+    ],
+    "compact:compact_item_000230": [
+      "compact_item_000230"
+    ],
+    "record:229": [
+      "compact_item_000230"
+    ],
+    "signature:cc2d087fa021925369e8237b": [
+      "compact_item_000230"
+    ],
+    "compact:compact_item_000231": [
+      "compact_item_000231"
+    ],
+    "record:230": [
+      "compact_item_000231"
+    ],
+    "signature:72128bb07c33eefe2bd1dd86": [
+      "compact_item_000231"
+    ],
+    "compact:compact_item_000232": [
+      "compact_item_000232"
+    ],
+    "record:231": [
+      "compact_item_000232"
+    ],
+    "signature:6f013779bd0b9d5a30dfc8ca": [
+      "compact_item_000232"
+    ],
+    "compact:compact_item_000233": [
+      "compact_item_000233"
+    ],
+    "record:232": [
+      "compact_item_000233"
+    ],
+    "signature:092a9f9578c3ea477edd922d": [
+      "compact_item_000233"
+    ],
+    "compact:compact_item_000234": [
+      "compact_item_000234"
+    ],
+    "record:233": [
+      "compact_item_000234"
+    ],
+    "signature:e610b9e881cc175ab0408508": [
+      "compact_item_000234"
+    ],
+    "compact:compact_item_000235": [
+      "compact_item_000235"
+    ],
+    "record:234": [
+      "compact_item_000235"
+    ],
+    "signature:7c86e79f37a3063058b2ece7": [
+      "compact_item_000235"
+    ],
+    "compact:compact_item_000236": [
+      "compact_item_000236"
+    ],
+    "record:235": [
+      "compact_item_000236"
+    ],
+    "signature:50860c366a6c59e47c5db85f": [
+      "compact_item_000236"
+    ],
+    "compact:compact_item_000237": [
+      "compact_item_000237"
+    ],
+    "record:236": [
+      "compact_item_000237"
+    ],
+    "signature:c90473de84115c58e2f148c8": [
+      "compact_item_000237"
+    ],
+    "compact:compact_item_000238": [
+      "compact_item_000238"
+    ],
+    "record:237": [
+      "compact_item_000238"
+    ],
+    "signature:9ab7b293e2f6c1f82f368559": [
+      "compact_item_000238"
+    ],
+    "compact:compact_item_000239": [
+      "compact_item_000239"
+    ],
+    "record:238": [
+      "compact_item_000239"
+    ],
+    "signature:beee9611fb369ec81367c402": [
+      "compact_item_000239"
+    ],
+    "compact:compact_item_000240": [
+      "compact_item_000240"
+    ],
+    "record:239": [
+      "compact_item_000240"
+    ],
+    "signature:c9ce8d1bfbc15a4adbfb477e": [
+      "compact_item_000240"
+    ]
+  },
+  "preview_token_item_count": 240,
+  "preview_token_index_key_count": 723,
+  "preview_token_source_mode": "source_field_or_structural_fallback",
+  "semantic_model_used": false,
+  "embedding_used": false,
+  "input_records_loaded": false,
+  "memory_shell_rewrite": false,
+  "record_reprocessed": false,
+  "next_primary_route": "compact_archive_recall_close",
+  "next_primary_file_expected": "COMPACT-ARCHIVE-RECALL-close.py",
+  "recall_index_ready": true
+}

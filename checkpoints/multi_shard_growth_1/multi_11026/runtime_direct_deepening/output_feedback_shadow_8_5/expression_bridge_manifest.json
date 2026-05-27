@@ -1,0 +1,17 @@
+{
+  "current_version": "OUTPUT-FEEDBACK-SHADOW-8.5",
+  "current_stage": "expression_bridge_handoff",
+  "source_gate_decision_count": 10,
+  "source_shadow_gate_passed_count": 10,
+  "expression_bridge_candidate_count": 10,
+  "expression_bridge_ready_count": 10,
+  "bridge_signal_count": 10,
+  "max_bridge_weight": 300,
+  "mean_bridge_weight": 300.0,
+  "payload_ref_only": true,
+  "real_feedback_write_allowed": false,
+  "real_feedback_learning_allowed": false,
+  "real_output_write_allowed": false,
+  "real_expression_write_allowed": false,
+  "expression_bridge_manifest_ready": true
+}

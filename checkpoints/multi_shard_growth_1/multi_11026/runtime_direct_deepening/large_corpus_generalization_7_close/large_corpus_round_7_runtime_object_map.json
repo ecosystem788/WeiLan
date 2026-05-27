@@ -1,0 +1,176 @@
+{
+  "current_version": "LARGE-CORPUS-GENERALIZATION-7.close",
+  "current_stage": "source_backed_large_corpus_protocol_close",
+  "runtime_objects": [
+    {
+      "object_name": "text_source_resolution_candidate",
+      "source_stage": "7.0",
+      "source_artifact": "text_source_resolution_candidates.json",
+      "primary_ref_field": "candidate_id",
+      "downstream_ref_field": "record_ref",
+      "payload_ref_only": false,
+      "source_backed": true,
+      "structural_fallback_free": true
+    },
+    {
+      "object_name": "large_corpus_record",
+      "source_stage": "7.1",
+      "source_artifact": "large_corpus_records.jsonl",
+      "primary_ref_field": "record_id",
+      "downstream_ref_field": "compact_item_id",
+      "payload_ref_only": false,
+      "source_backed": true,
+      "structural_fallback_free": true
+    },
+    {
+      "object_name": "delta_shard",
+      "source_stage": "7.1",
+      "source_artifact": "large_corpus_delta_shards.jsonl",
+      "primary_ref_field": "shard_id",
+      "downstream_ref_field": "recovered_from",
+      "payload_ref_only": false,
+      "source_backed": true,
+      "structural_fallback_free": true
+    },
+    {
+      "object_name": "recovered_record",
+      "source_stage": "7.2",
+      "source_artifact": "recovered_records.jsonl",
+      "primary_ref_field": "record_id",
+      "downstream_ref_field": "compact_item_id",
+      "payload_ref_only": false,
+      "source_backed": true,
+      "structural_fallback_free": true
+    },
+    {
+      "object_name": "compact_item",
+      "source_stage": "7.2",
+      "source_artifact": "large_corpus_compact_items.jsonl",
+      "primary_ref_field": "compact_item_id",
+      "downstream_ref_field": "dynamics_unit_id",
+      "payload_ref_only": false,
+      "source_backed": true,
+      "structural_fallback_free": true
+    },
+    {
+      "object_name": "runtime_schedule",
+      "source_stage": "7.3",
+      "source_artifact": "large_corpus_runtime_schedule.json",
+      "primary_ref_field": "schedule_id",
+      "downstream_ref_field": "runtime_tier",
+      "payload_ref_only": false,
+      "source_backed": true,
+      "structural_fallback_free": true
+    },
+    {
+      "object_name": "tier_index",
+      "source_stage": "7.3",
+      "source_artifact": "large_corpus_tier_index.json",
+      "primary_ref_field": "tier_name",
+      "downstream_ref_field": "tier_list",
+      "payload_ref_only": false,
+      "source_backed": true,
+      "structural_fallback_free": true
+    },
+    {
+      "object_name": "recall_index",
+      "source_stage": "7.3",
+      "source_artifact": "large_corpus_recall_index.json",
+      "primary_ref_field": "index_key",
+      "downstream_ref_field": "item_refs",
+      "payload_ref_only": false,
+      "source_backed": true,
+      "structural_fallback_free": true
+    },
+    {
+      "object_name": "recall_probe",
+      "source_stage": "7.3",
+      "source_artifact": "large_corpus_recall_probe.json",
+      "primary_ref_field": "probe_id",
+      "downstream_ref_field": "hit_ratio",
+      "payload_ref_only": false,
+      "source_backed": true,
+      "structural_fallback_free": true
+    },
+    {
+      "object_name": "dynamics_unit",
+      "source_stage": "7.4",
+      "source_artifact": "large_corpus_dynamics_units.jsonl",
+      "primary_ref_field": "dynamics_unit_id",
+      "downstream_ref_field": "semantic_candidate_id",
+      "payload_ref_only": false,
+      "source_backed": true,
+      "structural_fallback_free": true
+    },
+    {
+      "object_name": "competition_field",
+      "source_stage": "7.4",
+      "source_artifact": "large_corpus_competition_field.json",
+      "primary_ref_field": "field_id",
+      "downstream_ref_field": "dominant_unit_id",
+      "payload_ref_only": false,
+      "source_backed": true,
+      "structural_fallback_free": true
+    },
+    {
+      "object_name": "semantic_consumption_candidate",
+      "source_stage": "7.5",
+      "source_artifact": "large_corpus_semantic_consumption_candidates.jsonl",
+      "primary_ref_field": "semantic_candidate_id",
+      "downstream_ref_field": "semantic_binding_seed_id",
+      "payload_ref_only": false,
+      "source_backed": true,
+      "structural_fallback_free": true
+    },
+    {
+      "object_name": "semantic_binding_seed",
+      "source_stage": "7.5",
+      "source_artifact": "large_corpus_semantic_binding_seeds.jsonl",
+      "primary_ref_field": "semantic_binding_seed_id",
+      "downstream_ref_field": "binding_key",
+      "payload_ref_only": false,
+      "source_backed": true,
+      "structural_fallback_free": true
+    },
+    {
+      "object_name": "semantic_attractor_shadow",
+      "source_stage": "7.6",
+      "source_artifact": "large_corpus_semantic_attractor_shadow.json",
+      "primary_ref_field": "semantic_attractor_shadow_id",
+      "downstream_ref_field": "semantic_export_candidate_id",
+      "payload_ref_only": false,
+      "source_backed": true,
+      "structural_fallback_free": true
+    },
+    {
+      "object_name": "semantic_shadow_gate_decision",
+      "source_stage": "7.6",
+      "source_artifact": "large_corpus_semantic_shadow_gate_decision.json",
+      "primary_ref_field": "gate_decision",
+      "downstream_ref_field": "export_readiness_allowed",
+      "payload_ref_only": false,
+      "source_backed": true,
+      "structural_fallback_free": true
+    },
+    {
+      "object_name": "semantic_export_candidate",
+      "source_stage": "7.7",
+      "source_artifact": "large_corpus_semantic_export_candidates.jsonl",
+      "primary_ref_field": "semantic_export_candidate_id",
+      "downstream_ref_field": "export_ready",
+      "payload_ref_only": false,
+      "source_backed": true,
+      "structural_fallback_free": true
+    },
+    {
+      "object_name": "semantic_export_readiness_bridge",
+      "source_stage": "7.7",
+      "source_artifact": "large_corpus_semantic_export_readiness_bridge.json",
+      "primary_ref_field": "bridge_id",
+      "downstream_ref_field": "handoff_ready",
+      "payload_ref_only": false,
+      "source_backed": true,
+      "structural_fallback_free": true
+    }
+  ]
+}

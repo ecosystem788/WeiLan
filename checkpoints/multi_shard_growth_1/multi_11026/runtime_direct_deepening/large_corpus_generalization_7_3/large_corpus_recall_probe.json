@@ -1,0 +1,81 @@
+{
+  "current_version": "LARGE-CORPUS-GENERALIZATION-7.3",
+  "current_stage": "runtime_schedule_and_recall_generalization",
+  "recall_probe_ready": true,
+  "recall_probe_count": 10,
+  "recall_probe_hit_count": 10,
+  "recall_probe_miss_count": 0,
+  "recall_probe_hit_ratio": 1.0,
+  "probes": [
+    {
+      "compact_item_id": "lc_compact_7_2_0000",
+      "record_ref_hit": true,
+      "source_text_ref_hit": true,
+      "signature_hit": true,
+      "all_required_hits": true
+    },
+    {
+      "compact_item_id": "lc_compact_7_2_0001",
+      "record_ref_hit": true,
+      "source_text_ref_hit": true,
+      "signature_hit": true,
+      "all_required_hits": true
+    },
+    {
+      "compact_item_id": "lc_compact_7_2_0002",
+      "record_ref_hit": true,
+      "source_text_ref_hit": true,
+      "signature_hit": true,
+      "all_required_hits": true
+    },
+    {
+      "compact_item_id": "lc_compact_7_2_0003",
+      "record_ref_hit": true,
+      "source_text_ref_hit": true,
+      "signature_hit": true,
+      "all_required_hits": true
+    },
+    {
+      "compact_item_id": "lc_compact_7_2_0004",
+      "record_ref_hit": true,
+      "source_text_ref_hit": true,
+      "signature_hit": true,
+      "all_required_hits": true
+    },
+    {
+      "compact_item_id": "lc_compact_7_2_0005",
+      "record_ref_hit": true,
+      "source_text_ref_hit": true,
+      "signature_hit": true,
+      "all_required_hits": true
+    },
+    {
+      "compact_item_id": "lc_compact_7_2_0006",
+      "record_ref_hit": true,
+      "source_text_ref_hit": true,
+      "signature_hit": true,
+      "all_required_hits": true
+    },
+    {
+      "compact_item_id": "lc_compact_7_2_0007",
+      "record_ref_hit": true,
+      "source_text_ref_hit": true,
+      "signature_hit": true,
+      "all_required_hits": true
+    },
+    {
+      "compact_item_id": "lc_compact_7_2_0008",
+      "record_ref_hit": true,
+      "source_text_ref_hit": true,
+      "signature_hit": true,
+      "all_required_hits": true
+    },
+    {
+      "compact_item_id": "lc_compact_7_2_0009",
+      "record_ref_hit": true,
+      "source_text_ref_hit": true,
+      "signature_hit": true,
+      "all_required_hits": true
+    }
+  ]
+}

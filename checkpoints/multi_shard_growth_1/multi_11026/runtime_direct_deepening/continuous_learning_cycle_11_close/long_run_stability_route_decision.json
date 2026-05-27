@@ -1,0 +1,12 @@
+{
+  "route_decision_ready": true,
+  "long_run_stability_close_passed": true,
+  "backend_upgrade_required": false,
+  "backend_upgrade_reason": "no_backend_upgrade_required_before_controlled_scale_gate",
+  "round_12_route_parked": false,
+  "controlled_scale_gate_required": true,
+  "controlled_scale_gate_reason": "round_11_validated_small_scale_stability_but_large_controlled_corpus_scale_is_not_yet_verified",
+  "next_primary_route": "controlled_scale_gate_12.0",
+  "next_primary_file_expected": "CONTROLLED-CORPUS-GENERATOR-12.0.py",
+  "route_decision_note_cn": "第十一轮证明小规模长期稳定链条成立，但尚未完成受控大语料规模验证。第十二轮进入 CONTROLLED-SCALE-GATE，先用受控语料生成器建立 50MB / 100MB / 300MB / 1GB shard-only 的规模闸门；只有暴露真实 runtime/storage 瓶颈时，再进入 backend upgrade。"
+}

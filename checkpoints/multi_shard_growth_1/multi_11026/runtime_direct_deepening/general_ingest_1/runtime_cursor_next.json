@@ -1,0 +1,23 @@
+{
+  "schema_version": "general_ingest_1_runtime_cursor_next_v1",
+  "current_version": "GENERAL-INGEST-1",
+  "source_runtime_stage": "general_ingest_pending",
+  "next_runtime_stage": "storage_checkpoint_pending",
+  "batch_manifest_id": "input_batch_multi_11026_000001",
+  "batch_record_count": 11026,
+  "batch_cursor_before": 0,
+  "batch_cursor_after": 120,
+  "processed_record_count_before": 0,
+  "processed_record_count_delta": 120,
+  "processed_record_count_after": 120,
+  "pending_record_count_before": 11026,
+  "pending_record_count_after": 10906,
+  "cursor_advanced": true,
+  "record_processed": true,
+  "delta_written": true,
+  "checkpoint_written": false,
+  "full_payload_loaded": false,
+  "controlled_slice_load": true,
+  "next_primary_route": "storage_checkpoint",
+  "next_primary_file_expected": "STORAGE-CHECKPOINT-1.py"
+}

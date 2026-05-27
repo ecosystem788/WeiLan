@@ -1,0 +1,18 @@
+{
+  "schema_version": "checkpoint_n_plus_1_lineage_v1",
+  "current_version": "INCREMENTAL-RUNTIME-DIRECT-3",
+  "lineage_kind": "checkpoint_n_plus_1_shell_lineage",
+  "checkpoint_id": "runtime_direct_checkpoint_n_plus_1",
+  "base_artifact_view_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\artifact_view_0\\artifact_runtime_view.json",
+  "storage_runtime_1_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\storage_runtime_1",
+  "incremental_runtime_direct_1_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_1",
+  "incremental_runtime_direct_1_1_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_1_1",
+  "incremental_runtime_direct_2_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_2",
+  "checkpoint_n_plus_1_manifest_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_3\\checkpoint_n_plus_1_manifest.json",
+  "checkpoint_n_plus_1_payload_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_3\\checkpoint_n_plus_1_payload.json",
+  "checkpoint_n_plus_1_status": "shell_written",
+  "checkpoint_materialization_status": "shell_only",
+  "latest_applied_delta_id": "delta_000002",
+  "applied_delta_count": 2,
+  "pending_delta_count": 0
+}

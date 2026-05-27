@@ -1,0 +1,388 @@
+{
+  "artifact_view_schema_version": "artifact_runtime_view_v0",
+  "current_version": "RUNTIME-DIRECT-DEEPENING-0",
+  "source_profile": "multi_11026",
+  "corpus_source_id": "multi_shard_growth_1",
+  "artifact_root": "checkpoints\\multi_shard_growth_1\\multi_11026",
+  "structure_state_ref": {
+    "ref_kind": "checkpoint_payload_object",
+    "checkpoint_dir": "checkpoints\\multi_shard_growth_1\\multi_11026\\incremental\\corpus_incremental_1",
+    "payload_file": "checkpoints\\multi_shard_growth_1\\multi_11026\\incremental\\corpus_incremental_1\\weilan_runtime_checkpoint_payload.pkl",
+    "payload_key": "structure_runtime_state",
+    "object_present": true,
+    "object_summary": {
+      "value_type": "WIRStructureRuntimeState",
+      "value_module": "artifact_view_placeholder",
+      "has_dict": true,
+      "field_count": 18,
+      "fields_preview": [
+        "cache_available",
+        "corpus_incremental_delta_layer",
+        "corpus_incremental_real_apply_enabled",
+        "corpus_memory_state",
+        "fallback_ready",
+        "key_count_by_layer",
+        "lifecycle_signature_by_layer",
+        "memory_summary",
+        "runtime_enabled",
+        "source_corpus_scale_profile",
+        "source_lifecycle_count",
+        "source_prestate_candidate_count",
+        "source_processed_record_count",
+        "source_selected_record_count",
+        "source_stage",
+        "source_structure_key_count",
+        "state_shape_ready",
+        "state_version"
+      ],
+      "state_version": "WIR-RUNTIME-1.7",
+      "cache_version": "",
+      "source_corpus_scale_profile": "multi_11026",
+      "source_selected_record_count": 11026
+    }
+  },
+  "semantic_state_ref": {
+    "ref_kind": "checkpoint_payload_object",
+    "checkpoint_dir": "checkpoints\\multi_shard_growth_1\\multi_11026\\incremental\\corpus_incremental_1",
+    "payload_file": "checkpoints\\multi_shard_growth_1\\multi_11026\\incremental\\corpus_incremental_1\\weilan_runtime_checkpoint_payload.pkl",
+    "payload_key": "semantic_runtime_state",
+    "object_present": true,
+    "object_summary": {
+      "value_type": "WIRSemanticRuntimeState",
+      "value_module": "artifact_view_placeholder",
+      "has_dict": true,
+      "field_count": 21,
+      "fields_preview": [
+        "cache_available",
+        "corpus_incremental_delta_layer",
+        "corpus_incremental_real_apply_enabled",
+        "fallback_ready",
+        "runtime_enabled",
+        "semantic_candidates",
+        "semantic_memory",
+        "semantic_summary",
+        "source_all_candidate_count",
+        "source_corpus_scale_profile",
+        "source_processed_record_count",
+        "source_selected_record_count",
+        "source_semantic_attractor_count",
+        "source_semantic_binding_count",
+        "source_semantic_candidate_count",
+        "source_semantic_export_count",
+        "source_signature",
+        "source_source_map_count",
+        "source_stable_structure_count",
+        "state_shape_ready",
+        "state_version"
+      ],
+      "state_version": "WIR-RUNTIME-2.0",
+      "cache_version": "",
+      "source_corpus_scale_profile": "multi_11026",
+      "source_selected_record_count": 11026
+    }
+  },
+  "readout_state_ref": {
+    "ref_kind": "checkpoint_payload_object",
+    "checkpoint_dir": "checkpoints\\multi_shard_growth_1\\multi_11026\\incremental\\corpus_incremental_1",
+    "payload_file": "checkpoints\\multi_shard_growth_1\\multi_11026\\incremental\\corpus_incremental_1\\weilan_runtime_checkpoint_payload.pkl",
+    "payload_key": "readout_runtime_state",
+    "object_present": true,
+    "object_summary": {
+      "value_type": "WIRReadoutRuntimeState",
+      "value_module": "artifact_view_placeholder",
+      "has_dict": true,
+      "field_count": 24,
+      "fields_preview": [
+        "cache_available",
+        "content_profiles",
+        "corpus_incremental_delta_layer",
+        "corpus_incremental_real_apply_enabled",
+        "different_pairs",
+        "fallback_ready",
+        "readout_incremental_mode",
+        "readout_summary",
+        "record_neighborhoods",
+        "runtime_enabled",
+        "similar_pairs",
+        "source_content_profile_count",
+        "source_corpus_scale_profile",
+        "source_different_pair_count",
+        "source_record_neighborhood_count",
+        "source_selected_record_count",
+        "source_semantic_attractor_count",
+        "source_semantic_binding_count",
+        "source_semantic_candidate_count",
+        "source_semantic_export_count",
+        "source_signature",
+        "source_similar_pair_count",
+        "state_shape_ready",
+        "state_version"
+      ],
+      "state_version": "WIR-RUNTIME-3.0",
+      "cache_version": "",
+      "source_corpus_scale_profile": "multi_11026",
+      "source_selected_record_count": 11026
+    }
+  },
+  "compact_active_layers": [
+    {
+      "layer_id": "full_checkpoint_structure_runtime_state",
+      "layer_kind": "structure_runtime_state",
+      "compact_decision": "active",
+      "source_ref": "checkpoints/multi_shard_growth_1/multi_11026",
+      "candidate_count": 1
+    },
+    {
+      "layer_id": "full_checkpoint_semantic_runtime_state",
+      "layer_kind": "semantic_runtime_state",
+      "compact_decision": "active",
+      "source_ref": "checkpoints/multi_shard_growth_1/multi_11026",
+      "candidate_count": 1
+    },
+    {
+      "layer_id": "full_checkpoint_readout_runtime_state",
+      "layer_kind": "readout_runtime_state",
+      "compact_decision": "active",
+      "source_ref": "checkpoints/multi_shard_growth_1/multi_11026",
+      "candidate_count": 0
+    }
+  ],
+  "compact_slow_layers": [],
+  "compact_archive_layers": [],
+  "vector_items_ref": {
+    "ref_kind": "structure_vector_items",
+    "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\vector\\structure_vector_shadow_1\\structure_vector_items.json",
+    "exists": true,
+    "loaded": true,
+    "item_count": 3
+  },
+  "vector_index_ref": {
+    "ref_kind": "structure_vector_index_manifest",
+    "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\vector\\structure_vector_index_1\\structure_vector_index_manifest.json",
+    "exists": true,
+    "loaded": true,
+    "item_count": 0
+  },
+  "candidate_recall_ref": {
+    "ref_kind": "structure_vector_candidate_recall",
+    "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\vector\\structure_vector_index_1\\structure_vector_candidate_recall.json",
+    "exists": true,
+    "loaded": true,
+    "item_count": 3
+  },
+  "source_signature": {
+    "structure_source_signature": {
+      "value_type": "tuple",
+      "item_count": 6
+    },
+    "semantic_source_signature": {
+      "value_type": "tuple",
+      "item_count": 10
+    },
+    "readout_source_signature": {
+      "value_type": "tuple",
+      "item_count": 10
+    }
+  },
+  "artifact_lineage": {
+    "checkpoint_dir": "checkpoints\\multi_shard_growth_1\\multi_11026\\incremental\\corpus_incremental_1",
+    "compact_dir": "checkpoints\\multi_shard_growth_1\\multi_11026\\compact\\corpus_compact_1",
+    "vector_dir": "checkpoints\\multi_shard_growth_1\\multi_11026\\vector\\structure_vector_shadow_1",
+    "vector_index_dir": "checkpoints\\multi_shard_growth_1\\multi_11026\\vector\\structure_vector_index_1",
+    "artifact_view_dir": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\artifact_view_0",
+    "source_profile": "multi_11026"
+  },
+  "checkpoint_view": {
+    "checkpoint_dir": "checkpoints\\multi_shard_growth_1\\multi_11026\\incremental\\corpus_incremental_1",
+    "checkpoint_manifest_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\incremental\\corpus_incremental_1\\weilan_runtime_checkpoint_manifest.json",
+    "checkpoint_payload_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\incremental\\corpus_incremental_1\\weilan_runtime_checkpoint_payload.pkl",
+    "checkpoint_manifest_view_ready": true,
+    "checkpoint_payload_probe_ready": true,
+    "checkpoint_pickle_object_loaded": true,
+    "checkpoint_pickle_view_blocked_reason": "",
+    "checkpoint_manifest_summary": {
+      "value_type": "dict",
+      "key_count": 14,
+      "keys_preview": [
+        "checkpoint_version",
+        "code_version",
+        "corpus_scale_profile",
+        "checkpoint_kind",
+        "base_checkpoint_version",
+        "base_code_version",
+        "runtime_scope_contract",
+        "new_shard_id",
+        "new_shard_record_count",
+        "new_shard_processed_record_count",
+        "structure_delta_candidate_count",
+        "semantic_delta_candidate_count",
+        "readout_incremental_mode",
+        "incremental_real_apply_enabled"
+      ]
+    },
+    "checkpoint_payload_keys": [
+      "checkpoint_kind",
+      "incremental_checkpoint_manifest",
+      "new_shard_id",
+      "readout_incremental_mode",
+      "readout_runtime_state",
+      "readout_source_signature",
+      "semantic_delta_candidate_count",
+      "semantic_runtime_state",
+      "semantic_source_signature",
+      "structure_delta_candidate_count",
+      "structure_runtime_state",
+      "structure_source_signature"
+    ],
+    "candidate_summaries": [
+      {
+        "checkpoint_dir": "checkpoints\\multi_shard_growth_1\\multi_11026\\incremental\\corpus_incremental_1",
+        "manifest_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\incremental\\corpus_incremental_1\\weilan_runtime_checkpoint_manifest.json",
+        "payload_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\incremental\\corpus_incremental_1\\weilan_runtime_checkpoint_payload.pkl",
+        "manifest_exists": true,
+        "payload_exists": true,
+        "manifest_loaded": true
+      }
+    ]
+  },
+  "compact_view": {
+    "compact_manifest_ref": {
+      "ref_kind": "compact_manifest",
+      "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\compact\\corpus_compact_1\\compact_manifest.json",
+      "exists": true,
+      "loaded": true,
+      "item_count": 0
+    },
+    "compact_runtime_envelope_ref": {
+      "ref_kind": "compact_runtime_envelope",
+      "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\compact\\corpus_compact_1\\compact_runtime_envelope.json",
+      "exists": true,
+      "loaded": true,
+      "item_count": 0
+    },
+    "compact_manifest_summary": {
+      "value_type": "dict",
+      "key_count": 13,
+      "keys_preview": [
+        "compact_id",
+        "compact_version",
+        "code_version",
+        "corpus_source_id",
+        "corpus_scale_profile",
+        "source_incremental_checkpoint_dir",
+        "active_layer_count",
+        "slow_layer_count",
+        "archive_layer_count",
+        "active_structure_delta_candidate_count",
+        "active_semantic_delta_candidate_count",
+        "readout_compact_mode",
+        "compact_manifest_ready"
+      ]
+    },
+    "active_layer_count": 3,
+    "slow_layer_count": 0,
+    "archive_layer_count": 0
+  },
+  "vector_view": {
+    "vector_manifest_ref": {
+      "ref_kind": "structure_vector_manifest",
+      "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\vector\\structure_vector_shadow_1\\structure_vector_manifest.json",
+      "exists": true,
+      "loaded": true,
+      "item_count": 0
+    },
+    "vector_items_ref": {
+      "ref_kind": "structure_vector_items",
+      "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\vector\\structure_vector_shadow_1\\structure_vector_items.json",
+      "exists": true,
+      "loaded": true,
+      "item_count": 3
+    },
+    "vector_manifest_summary": {
+      "value_type": "dict",
+      "key_count": 16,
+      "keys_preview": [
+        "vector_shadow_id",
+        "vector_version",
+        "code_version",
+        "corpus_source_id",
+        "corpus_scale_profile",
+        "source_compact_output_dir",
+        "source_compact_receipt",
+        "source_compact_layer_count",
+        "vector_schema_version",
+        "vector_dim",
+        "vector_shadow_item_count",
+        "active_layer_vector_count",
+        "slow_layer_vector_count",
+        "archive_layer_vector_count",
+        "vector_real_index_enabled",
+        "vector_manifest_ready"
+      ]
+    },
+    "vector_item_count": 3,
+    "vector_dim": 8
+  },
+  "vector_index_view": {
+    "vector_index_manifest_ref": {
+      "ref_kind": "structure_vector_index_manifest",
+      "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\vector\\structure_vector_index_1\\structure_vector_index_manifest.json",
+      "exists": true,
+      "loaded": true,
+      "item_count": 0
+    },
+    "candidate_recall_ref": {
+      "ref_kind": "structure_vector_candidate_recall",
+      "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\vector\\structure_vector_index_1\\structure_vector_candidate_recall.json",
+      "exists": true,
+      "loaded": true,
+      "item_count": 3
+    },
+    "vector_index_manifest_summary": {
+      "value_type": "dict",
+      "key_count": 18,
+      "keys_preview": [
+        "vector_index_id",
+        "vector_index_version",
+        "code_version",
+        "corpus_source_id",
+        "corpus_scale_profile",
+        "source_vector_output_dir",
+        "source_vector_shadow_receipt",
+        "source_vector_item_count",
+        "vector_dim",
+        "index_item_count",
+        "index_group_count",
+        "active_query_count",
+        "candidate_pair_count",
+        "top_k",
+        "distance_metric",
+        "self_match_excluded",
+        "vector_index_real_apply_enabled",
+        "vector_index_manifest_ready"
+      ]
+    },
+    "index_item_count": 3,
+    "candidate_pair_count": 6,
+    "candidate_recall_count": 3
+  },
+  "runtime_only_view": {
+    "runtime_only_artifact_present": false,
+    "runtime_only_artifact_ref": {
+      "ref_kind": "runtime_only_artifact",
+      "path": "",
+      "exists": false,
+      "loaded": false,
+      "item_count": 0
+    },
+    "runtime_only_view_ready": true,
+    "runtime_only_view_source": "synthesized_from_artifact_chain",
+    "checkpoint_ref_ready": true,
+    "compact_ref_ready": true,
+    "vector_ref_ready": true,
+    "index_ref_ready": true,
+    "candidate_recall_ref_ready": true
+  },
+  "pickle_dependency_isolated": true,
+  "view_consumable_by_second_stage": true
+}

@@ -1,0 +1,15 @@
+{
+  "current_version": "LARGE-CORPUS-GENERALIZATION-7.6",
+  "current_stage": "semantic_shadow_gate_generalization",
+  "semantic_shadow_gate_ready": true,
+  "semantic_shadow_gate_decision": "shadow_pass",
+  "semantic_shadow_gate_block_reason": "",
+  "semantic_attractor_shadow_count": 3000,
+  "semantic_binding_seed_count": 3000,
+  "source_backed_shadow_count": 3000,
+  "structural_fallback_shadow_count": 0,
+  "semantic_consumption_ready": true,
+  "semantic_attractor_input_ready": true,
+  "real_semantic_write_allowed": false,
+  "semantic_export_readiness_allowed": true
+}

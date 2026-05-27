@@ -1,0 +1,42 @@
+{
+  "recall_probe_ready": true,
+  "probes": {
+    "token_probe": {
+      "query": "语义边界",
+      "hits": 471
+    },
+    "language_probe": {
+      "query": "zh",
+      "hits": 1361
+    },
+    "domain_probe": {
+      "query": "neutral_world",
+      "hits": 673
+    },
+    "topic_cluster_probe": {
+      "query": "weather_cycle_observation",
+      "hits": 67
+    },
+    "pressure_tag_probe": {
+      "query": "cross_domain_bridge_probe",
+      "hits": 580
+    },
+    "source_text_ref_probe": {
+      "query": "controlled_corpus_12_0::cc12_neutral_world_0000000000",
+      "hits": 1
+    },
+    "batch_probe": {
+      "query": "batch_000000",
+      "hits": 240
+    },
+    "mixed_bridge_probe": {
+      "query": "zh_neutral_world",
+      "hits": 471
+    }
+  },
+  "recall_probe_query_count": 8,
+  "recall_probe_empty_count": 0,
+  "recall_probe_hit_count": 8,
+  "recall_probe_max_hit_count": 1361,
+  "recall_probe_mean_hit_count": 483.0
+}

@@ -1,0 +1,28 @@
+{
+  "current_version": "CONTINUOUS-LEARNING-CYCLE-10.1",
+  "current_stage": "new_batch_input_envelope",
+  "current_stage_cn": "新增语料批次输入壳",
+  "source_continuous_learning_cycle_version": "CONTINUOUS-LEARNING-CYCLE-10.0.1",
+  "batch_input_manifest_ready": true,
+  "batch_id": "cycle_0_batch_0",
+  "cycle_index": 0,
+  "batch_index": 0,
+  "batch_mode": "empty_batch",
+  "batch_loaded": false,
+  "batch_record_count": 0,
+  "batch_payload_ref_only": true,
+  "accepted_input_modes": [
+    "empty_batch",
+    "mock_batch",
+    "existing_artifact_batch",
+    "new_text_batch"
+  ],
+  "records_path": "c:\\Users\\zy\\Desktop\\涨落\\微澜\\checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\continuous_learning_cycle_10_1\\batch_input_records.jsonl",
+  "records_written": true,
+  "records_empty": true,
+  "source_next_batch_input_slot_ready": true,
+  "source_cycle_state_envelope_ready": true,
+  "source_cycle_bias_context_ready": true,
+  "source_cycle_stage_registry_ready": true,
+  "next_expected_stage": "batch_input_guard"
+}

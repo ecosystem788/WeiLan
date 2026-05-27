@@ -1,0 +1,15 @@
+{
+  "current_version": "LARGE-CORPUS-GENERALIZATION-7.1",
+  "current_stage": "large_corpus_ingestion_and_sharding",
+  "source_version": "LARGE-CORPUS-GENERALIZATION-7.0",
+  "large_corpus_input_mode": "external_jsonl",
+  "large_corpus_record_count": 3000,
+  "delta_shard_count": 47,
+  "source_text_ref_preserved_count": 3000,
+  "lineage_preserved_count": 3000,
+  "signature_preserved_count": 3000,
+  "structural_fallback_dependency_count_from_7_0": 0,
+  "large_corpus_ingestion_ready": true,
+  "next_primary_route": "record_recovery_and_compact_generation",
+  "next_primary_file_expected": "LARGE-CORPUS-GENERALIZATION-7.2.py"
+}

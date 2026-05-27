@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "current_version": "LARGE-CORPUS-GENERALIZATION-7.0",
+  "current_stage": "text_source_recovery_and_source_normalization",
+  "candidate_count": 240,
+  "text_source_resolution_ready_count": 240,
+  "text_source_found_count": 240,
+  "text_source_missing_count": 0,
+  "normalized_text_source_count": 240,
+  "direct_text_field_count": 0,
+  "text_ref_field_count": 0,
+  "lineage_record_ref_count": 0,
+  "delta_shard_ref_count": 240,
+  "preview_token_backed_count": 0,
+  "structural_fallback_only_count": 0,
+  "structural_fallback_dependency_count": 0,
+  "source_resolution_mode_counts": {
+    "delta_shard_ref": 240
+  },
+  "text_source_recovery_success": true,
+  "source_normalization_ready": true,
+  "large_corpus_ingestion_allowed": true
+}

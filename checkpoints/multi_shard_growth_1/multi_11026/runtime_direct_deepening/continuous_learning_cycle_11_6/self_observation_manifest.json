@@ -1,0 +1,23 @@
+{
+  "manifest_ready": true,
+  "source_11_1_ready": true,
+  "source_11_2_ready": true,
+  "source_11_3_ready": true,
+  "source_11_4_ready": true,
+  "source_11_5_ready": true,
+  "source_checkpoint_resume_consistency_passed": true,
+  "self_observation_frame_count": 6,
+  "observed_ready_frame_count": 6,
+  "observed_risk_total_count": 0,
+  "positive_stability_signal_count": 6,
+  "warning_signal_count": 0,
+  "self_modulation_attempt_count": 0,
+  "parameter_adjustment_attempt_count": 0,
+  "bias_adjustment_attempt_count": 0,
+  "threshold_adjustment_attempt_count": 0,
+  "holder_adjustment_attempt_count": 0,
+  "semantic_memory_adjustment_attempt_count": 0,
+  "self_observation_scope_guard_passed": true,
+  "self_observation_readout_ready": true,
+  "readonly_self_observation_ready": true
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": "compact_archive_recall_close_handoff_v1",
+  "current_version": "COMPACT-ARCHIVE-RECALL-close",
+  "runtime_stage": "compact_archive_recall_closed",
+  "closed_chain": [
+    "COMPACT-ARCHIVE-RECALL-1",
+    "COMPACT-RUNTIME-SCHEDULE-1",
+    "COMPACT-RECALL-1"
+  ],
+  "ready_flags": {
+    "compact_archive_recall_1_ready": true,
+    "compact_runtime_schedule_1_ready": true,
+    "compact_recall_1_ready": true,
+    "compact_archive_recall_close_ready": true
+  },
+  "runtime_refs": {
+    "runtime_main_entry": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\compact_archive_recall_close\\runtime_main_entry.json",
+    "compact_items": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\compact_archive_recall_1\\compact_items.json",
+    "runtime_schedule": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\compact_runtime_schedule_1\\runtime_schedule.json",
+    "tier_index": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\compact_runtime_schedule_1\\tier_index.json",
+    "recall_index": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\compact_recall_1\\recall_index.json",
+    "recall_probe_result": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\compact_recall_1\\recall_probe_result.json"
+  },
+  "next_primary_route": "record_text_source_normalization",
+  "next_primary_file_expected": "RECORD-TEXT-SOURCE-NORMALIZATION-1.py"
+}

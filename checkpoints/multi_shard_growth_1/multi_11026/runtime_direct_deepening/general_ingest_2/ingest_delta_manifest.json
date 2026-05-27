@@ -1,0 +1,36 @@
+{
+  "schema_version": "general_ingest_2_delta_manifest_v1",
+  "current_version": "GENERAL-INGEST-2",
+  "source_checkpoint_ref": {
+    "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\storage_checkpoint_1\\checkpoint_state.json",
+    "checkpoint_id": "storage_checkpoint_1_000001"
+  },
+  "previous_delta_manifest_ref": {
+    "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\storage_checkpoint_1\\delta_manifest.json",
+    "previous_cursor_start": 0,
+    "previous_cursor_end": 120,
+    "previous_record_index_start": 0,
+    "previous_record_index_end": 119
+  },
+  "source_batch_manifest_ref": {
+    "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\wir_runtime_spine_2\\input_batch_manifest.json",
+    "batch_manifest_id": "input_batch_multi_11026_000001"
+  },
+  "delta_manifest_id": "general_ingest_2_delta_manifest_000001",
+  "delta_item_count": 120,
+  "delta_items_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\general_ingest_2\\ingest_delta_items.json",
+  "checkpoint_cursor_before": 120,
+  "resume_cursor_used": 120,
+  "batch_cursor_after": 240,
+  "record_index_start": 120,
+  "record_index_end": 239,
+  "previous_record_index_end": 119,
+  "no_record_overlap_with_previous_shard": true,
+  "processed_record_count_delta": 120,
+  "processed_record_count_after": 240,
+  "pending_record_count_after": 10786,
+  "controlled_slice_load": true,
+  "full_payload_loaded": false,
+  "payload_ref_only": true,
+  "next_primary_route": "storage_checkpoint"
+}

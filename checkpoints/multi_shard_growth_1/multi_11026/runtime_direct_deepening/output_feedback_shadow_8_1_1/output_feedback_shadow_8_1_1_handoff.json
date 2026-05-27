@@ -1,0 +1,15 @@
+{
+  "current_version": "OUTPUT-FEEDBACK-SHADOW-8.1.1",
+  "current_stage": "expression_void_boundary_check",
+  "output_feedback_shadow_8_1_1_ready": true,
+  "void_boundary_checked_count": 3000,
+  "void_boundary_passed_count": 3000,
+  "void_boundary_rejected_count": 0,
+  "expression_frame_candidates_after_void_boundary_ready": true,
+  "real_expression_write_allowed": false,
+  "real_output_write_allowed": false,
+  "real_feedback_write_allowed": false,
+  "next_primary_route": "expression_frame_grouping",
+  "next_primary_file_expected": "OUTPUT-FEEDBACK-SHADOW-8.2.py",
+  "handoff_ready": true
+}

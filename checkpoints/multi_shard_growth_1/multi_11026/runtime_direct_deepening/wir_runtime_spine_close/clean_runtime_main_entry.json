@@ -1,0 +1,51 @@
+{
+  "schema_version": "wir_runtime_spine_close_clean_runtime_main_entry_v1",
+  "current_version": "WIR-RUNTIME-SPINE-close",
+  "runtime_spine_status": "closed",
+  "runtime_entry_ready": true,
+  "active_runtime_state_ref": {
+    "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\wir_runtime_spine_3\\runtime_state_next_shell.json",
+    "runtime_state_id": "runtime_state_multi_11026_spine_next_000001",
+    "runtime_stage": "general_ingest_pending"
+  },
+  "active_batch_manifest_ref": {
+    "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\wir_runtime_spine_2\\input_batch_manifest.json",
+    "batch_manifest_id": "input_batch_multi_11026_000001"
+  },
+  "active_batch_state_ref": {
+    "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\wir_runtime_spine_2\\runtime_batch_state.json",
+    "runtime_batch_state_id": "runtime_batch_state_multi_11026_000001"
+  },
+  "active_memory_shell_ref": {
+    "artifact_name": "scale_11026_memory_shell",
+    "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\scale_ladder_2_2\\scale_11026\\scale_new_memory_shell.json",
+    "record_count": 11026,
+    "memory_item_count": 11029,
+    "write_mode": "scale_ladder_2_2_observation_shell",
+    "load_mode": "shallow_ref",
+    "full_payload_loaded": false
+  },
+  "runtime_lineage_ref": {
+    "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\wir_runtime_spine_3\\runtime_lineage_manifest.json",
+    "runtime_lineage_id": "runtime_lineage_multi_11026_spine_000001"
+  },
+  "current_runtime_stage": "general_ingest_pending",
+  "next_primary_route": "general_ingest",
+  "batch_record_count": 11026,
+  "batch_cursor": 0,
+  "processed_record_count": 0,
+  "pending_record_count": 11026,
+  "full_payload_loaded": false,
+  "cursor_advanced": false,
+  "record_processed": false,
+  "delta_written": false,
+  "checkpoint_written": false,
+  "next_allowed_routes": [
+    "general_ingest",
+    "storage_checkpoint",
+    "dynamics_runtime_direct",
+    "compact_archive_recall",
+    "semantic_runtime_direct",
+    "scale_ladder_3"
+  ]
+}

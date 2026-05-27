@@ -1,0 +1,15 @@
+{
+  "compact_id": "corpus_compact_1",
+  "compact_version": "SCALE-EXPANSION-1.1.1",
+  "code_version": "SCALE-EXPANSION-1.1.1",
+  "corpus_source_id": "multi_shard_growth_1",
+  "corpus_scale_profile": "multi_11026",
+  "source_incremental_checkpoint_dir": "checkpoints/multi_shard_growth_1/multi_11026",
+  "active_layer_count": 3,
+  "slow_layer_count": 0,
+  "archive_layer_count": 0,
+  "active_structure_delta_candidate_count": 1,
+  "active_semantic_delta_candidate_count": 1,
+  "readout_compact_mode": "full_checkpoint_source",
+  "compact_manifest_ready": true
+}

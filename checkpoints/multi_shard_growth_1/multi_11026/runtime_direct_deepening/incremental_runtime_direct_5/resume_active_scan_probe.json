@@ -1,0 +1,15 @@
+{
+  "resume_view_loaded": true,
+  "resume_probe_loaded": true,
+  "resume_view_status": "ready",
+  "resume_view_ready": true,
+  "resume_mode": "storage_runtime_resume",
+  "resume_mode_match": true,
+  "active_delta_records_present": true,
+  "active_delta_record_count": 3,
+  "active_scan_candidate_count": 3,
+  "active_scan_candidate_count_match": true,
+  "empty_text_candidate_count": 0,
+  "duplicate_candidate_id_count": 0,
+  "active_scan_probe_ready": true
+}

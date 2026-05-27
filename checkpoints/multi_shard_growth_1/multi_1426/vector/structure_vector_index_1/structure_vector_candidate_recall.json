@@ -1,0 +1,58 @@
+[
+  {
+    "query_item_id": "vector_item_active_structure_delta_layer_active",
+    "query_layer_kind": "structure_delta",
+    "query_layer_group": "active",
+    "top_candidates": [
+      {
+        "candidate_rank": 1,
+        "candidate_item_id": "vector_item_active_semantic_delta_layer_active",
+        "candidate_layer_kind": "semantic_delta",
+        "candidate_layer_group": "active",
+        "distance": 1.0
+      },
+      {
+        "candidate_rank": 2,
+        "candidate_item_id": "vector_item_base_structure_runtime_state_slow",
+        "candidate_layer_kind": "structure_runtime_state",
+        "candidate_layer_group": "slow",
+        "distance": 154.28100210487037
+      },
+      {
+        "candidate_rank": 3,
+        "candidate_item_id": "vector_item_base_semantic_runtime_state_slow",
+        "candidate_layer_kind": "semantic_runtime_state",
+        "candidate_layer_group": "slow",
+        "distance": 175.28100210487037
+      }
+    ]
+  },
+  {
+    "query_item_id": "vector_item_active_semantic_delta_layer_active",
+    "query_layer_kind": "semantic_delta",
+    "query_layer_group": "active",
+    "top_candidates": [
+      {
+        "candidate_rank": 1,
+        "candidate_item_id": "vector_item_active_structure_delta_layer_active",
+        "candidate_layer_kind": "structure_delta",
+        "candidate_layer_group": "active",
+        "distance": 1.0
+      },
+      {
+        "candidate_rank": 2,
+        "candidate_item_id": "vector_item_base_structure_runtime_state_slow",
+        "candidate_layer_kind": "structure_runtime_state",
+        "candidate_layer_group": "slow",
+        "distance": 135.28100210487037
+      },
+      {
+        "candidate_rank": 3,
+        "candidate_item_id": "vector_item_base_semantic_runtime_state_slow",
+        "candidate_layer_kind": "semantic_runtime_state",
+        "candidate_layer_group": "slow",
+        "distance": 154.28100210487037
+      }
+    ]
+  }
+]

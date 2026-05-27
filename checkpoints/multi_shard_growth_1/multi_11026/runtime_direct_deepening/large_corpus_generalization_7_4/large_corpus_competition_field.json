@@ -1,0 +1,22 @@
+{
+  "current_version": "LARGE-CORPUS-GENERALIZATION-7.4",
+  "current_stage": "dynamics_consumption_generalization",
+  "dynamics_unit_count": 3000,
+  "active_dynamics_unit_count": 3000,
+  "total_existence_q": 0.9999999999999564,
+  "max_unit_q": 0.0003333333333333333,
+  "min_unit_q": 0.0003333333333333333,
+  "mean_unit_q": 0.0003333333333333188,
+  "support_score_mean": 1.0,
+  "support_score_max": 1.0,
+  "support_score_min": 1.0,
+  "pressure_score_mean": 0.0,
+  "pressure_score_max": 0.0,
+  "fatigue_score_mean": 0.0,
+  "collapse_score_max": 0.0,
+  "dominant_unit_id": "lc_dyn_7_4_0000",
+  "dominance_margin": 0.0,
+  "source_backed_dynamics_unit_count": 3000,
+  "structural_fallback_dynamics_unit_count": 0,
+  "competition_field_ready": true
+}

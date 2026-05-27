@@ -1,0 +1,160 @@
+{
+  "current_version": "CONTINUOUS-LEARNING-CYCLE-10.3",
+  "current_stage": "incremental_stage_operator_registry",
+  "current_stage_cn": "增量运行阶段算子登记表",
+  "source_continuous_learning_cycle_version": "CONTINUOUS-LEARNING-CYCLE-10.2",
+  "incremental_stage_operator_registry_ready": true,
+  "operator_count": 7,
+  "operator_names": [
+    "guarded_batch_intake",
+    "compact_recall_readiness",
+    "dynamics_consumption_delta",
+    "semantic_consumption_delta",
+    "expression_output_shadow_delta",
+    "feedback_light_bias_delta",
+    "cycle_checkpoint_handoff"
+  ],
+  "operators": [
+    {
+      "operator_index": 1,
+      "operator_id": "guarded_batch_intake",
+      "operator_name": "guarded_batch_intake",
+      "operator_kind": "intake",
+      "operator_status": "registered",
+      "consumes": [
+        "guarded_batch_records"
+      ],
+      "produces": [
+        "guarded_batch_intake_delta"
+      ],
+      "input_required": false,
+      "empty_batch_behavior": "skip_run_keep_registered",
+      "writes_core_state": false,
+      "writes_delta_artifact": true,
+      "operator_run_allowed": false,
+      "operator_run_status": "not_run",
+      "next_operator": "compact_recall_readiness"
+    },
+    {
+      "operator_index": 2,
+      "operator_id": "compact_recall_readiness",
+      "operator_name": "compact_recall_readiness",
+      "operator_kind": "readiness",
+      "operator_status": "registered",
+      "consumes": [
+        "guarded_batch_intake_delta"
+      ],
+      "produces": [
+        "compact_recall_readiness_delta"
+      ],
+      "input_required": true,
+      "empty_batch_behavior": "skip_run_keep_registered",
+      "writes_core_state": false,
+      "writes_delta_artifact": true,
+      "operator_run_allowed": false,
+      "operator_run_status": "not_run",
+      "next_operator": "dynamics_consumption_delta"
+    },
+    {
+      "operator_index": 3,
+      "operator_id": "dynamics_consumption_delta",
+      "operator_name": "dynamics_consumption_delta",
+      "operator_kind": "dynamics_delta",
+      "operator_status": "registered",
+      "consumes": [
+        "compact_recall_readiness_delta"
+      ],
+      "produces": [
+        "dynamics_consumption_delta"
+      ],
+      "input_required": true,
+      "empty_batch_behavior": "skip_run_keep_registered",
+      "writes_core_state": false,
+      "writes_delta_artifact": true,
+      "operator_run_allowed": false,
+      "operator_run_status": "not_run",
+      "next_operator": "semantic_consumption_delta"
+    },
+    {
+      "operator_index": 4,
+      "operator_id": "semantic_consumption_delta",
+      "operator_name": "semantic_consumption_delta",
+      "operator_kind": "semantic_delta",
+      "operator_status": "registered",
+      "consumes": [
+        "dynamics_consumption_delta"
+      ],
+      "produces": [
+        "semantic_consumption_delta"
+      ],
+      "input_required": true,
+      "empty_batch_behavior": "skip_run_keep_registered",
+      "writes_core_state": false,
+      "writes_delta_artifact": true,
+      "operator_run_allowed": false,
+      "operator_run_status": "not_run",
+      "next_operator": "expression_output_shadow_delta"
+    },
+    {
+      "operator_index": 5,
+      "operator_id": "expression_output_shadow_delta",
+      "operator_name": "expression_output_shadow_delta",
+      "operator_kind": "expression_output_shadow",
+      "operator_status": "registered",
+      "consumes": [
+        "semantic_consumption_delta"
+      ],
+      "produces": [
+        "expression_output_shadow_delta"
+      ],
+      "input_required": true,
+      "empty_batch_behavior": "skip_run_keep_registered",
+      "writes_core_state": false,
+      "writes_delta_artifact": true,
+      "operator_run_allowed": false,
+      "operator_run_status": "not_run",
+      "next_operator": "feedback_light_bias_delta"
+    },
+    {
+      "operator_index": 6,
+      "operator_id": "feedback_light_bias_delta",
+      "operator_name": "feedback_light_bias_delta",
+      "operator_kind": "feedback_bias_delta",
+      "operator_status": "registered",
+      "consumes": [
+        "expression_output_shadow_delta",
+        "cycle_bias_context"
+      ],
+      "produces": [
+        "feedback_light_bias_delta"
+      ],
+      "input_required": true,
+      "empty_batch_behavior": "skip_run_keep_registered",
+      "writes_core_state": false,
+      "writes_delta_artifact": true,
+      "operator_run_allowed": false,
+      "operator_run_status": "not_run",
+      "next_operator": "cycle_checkpoint_handoff"
+    },
+    {
+      "operator_index": 7,
+      "operator_id": "cycle_checkpoint_handoff",
+      "operator_name": "cycle_checkpoint_handoff",
+      "operator_kind": "checkpoint_handoff",
+      "operator_status": "registered",
+      "consumes": [
+        "feedback_light_bias_delta"
+      ],
+      "produces": [
+        "cycle_checkpoint_handoff"
+      ],
+      "input_required": true,
+      "empty_batch_behavior": "skip_run_keep_registered",
+      "writes_core_state": false,
+      "writes_delta_artifact": true,
+      "operator_run_allowed": false,
+      "operator_run_status": "not_run",
+      "next_operator": ""
+    }
+  ]
+}

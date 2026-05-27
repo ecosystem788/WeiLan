@@ -1,0 +1,199 @@
+=== CURRENT COMPACT SUMMARY ===
+current_version = CORPUS-GROWTH-1
+n13b_pipeline_ready = True
+
+=== STRUCTURE COUNT SUMMARY ===
+selected_record_count = 11026
+processed_record_count = 11026
+prestate_candidate_count = 131635
+stable_structure_count = 21336
+semantic_candidate_count = 131635
+semantic_binding_count = 21445
+semantic_attractor_count = 8
+semantic_export_count = 8
+short_memory_count = 21336
+family_count = 21336
+slow_memory_count = 21336
+attractor_prestate_count = 21277
+
+=== GUARD COMPACT SUMMARY ===
+raw_text_leak_total_count = 0
+semantic_label_nonempty_count = 0
+candidate_scale_watch_count = 0
+stable_overfine_watch_count = 0
+stable_overmerge_watch_count = 0
+semantic_overmerge_watch_count = 0
+neighborhood_empty_watch_count = 1
+
+=== RUNTIME COMPACT SUMMARY ===
+shared_context_runtime_seconds = 10302.5578541
+top_runtime_segment_name = corpus_memory_observation
+top_runtime_segment_seconds = 8779.4730145
+corpus_memory_runtime_ratio = 0.8521643982815515
+record_frame_pipeline_runtime_ratio = 0.0179075858648616
+
+=== WIR VOID BOUNDARY CHECK ===
+wir_operator_entry_allowed = True
+raw_text_identity_violation_count = 0
+semantic_label_identity_violation_count = 0
+missing_void_rule_count = 0
+missing_identity_rule_count = 0
+missing_carrier_path_count = 0
+readout_sink_violation_count = 0
+attractor_without_transition_effect_count = 0
+
+=== WIR OPERATOR PROTOCOL CHECK ===
+wir_operator_protocol_passed = True
+wir_operator_protocol_count = 3
+operator_enabled_count = 0
+operator_missing_input_count = 0
+operator_missing_output_count = 0
+operator_missing_write_boundary_count = 0
+operator_void_entry_blocked_count = 0
+
+=== WIR OPERATOR SHADOW CHECK ===
+wir_operator_shadow_passed = True
+shadow_operator_count = 3
+shadow_observed_operator_count = 3
+shadow_missing_observed_operator_count = 0
+shadow_unmapped_structure_field_count = 0
+shadow_unmapped_semantic_field_count = 0
+shadow_guard_block_count = 0
+shadow_operator_protocol_blocked_count = 0
+
+=== WIR SNAPSHOT CHECK ===
+wir_snapshot_built = True
+snapshot_missing_core_section_count = 0
+snapshot_missing_wir_check_count = 0
+snapshot_raw_text_identity_violation_count = 0
+snapshot_semantic_label_identity_violation_count = 0
+snapshot_operator_shadow_blocked_count = 0
+
+=== WIR SNAPSHOT DIFF CHECK ===
+wir_snapshot_diff_passed = True
+snapshot_self_diff_zero = True
+snapshot_diff_section_count = 4
+snapshot_identity_added_count = 0
+snapshot_identity_removed_count = 0
+snapshot_count_delta_nonzero_count = 0
+snapshot_check_status_changed_count = 0
+snapshot_diff_raw_text_identity_violation_count = 0
+snapshot_diff_semantic_label_identity_violation_count = 0
+
+=== WIR RUNTIME CONTRACT CHECK ===
+wir_runtime_contract_passed = True
+runtime_contract_count = 3
+runtime_enabled_count = 0
+runtime_delta_candidate_count = 2
+runtime_shadow_only_count = 1
+runtime_missing_state_boundary_count = 0
+runtime_missing_operator_protocol_count = 0
+runtime_missing_snapshot_diff_signal_count = 0
+runtime_full_path_condition_count = 8
+
+=== WIR RUNTIME SHADOW CHECK ===
+wir_runtime_shadow_passed = True
+runtime_shadow_contract_count = 3
+runtime_shadow_reusable_candidate_count = 2
+runtime_shadow_full_path_required_count = 0
+runtime_shadow_delta_blocked_count = 0
+runtime_shadow_enabled_count = 0
+runtime_shadow_self_diff_zero = True
+runtime_shadow_missing_contract_count = 0
+runtime_shadow_missing_diff_signal_count = 0
+
+=== WIR RUNTIME AFFECTED CHECK ===
+wir_runtime_affected_passed = True
+affected_boundary_count = 4
+affected_changed_boundary_count = 0
+affected_touched_boundary_count = 4
+affected_lifecycle_boundary_count = 2
+affected_structural_boundary_count = 1
+affected_semantic_read_boundary_count = 2
+affected_missing_contract_count = 0
+affected_runtime_enabled_count = 0
+
+=== WIR STRUCTURE RUNTIME CHECK ===
+wir_structure_runtime_passed = True
+structure_runtime_route_installed = True
+structure_runtime_state_passed = True
+structure_runtime_path_used = False
+structure_runtime_full_path_used = True
+structure_runtime_fallback_used = True
+structure_runtime_state_key_count = 85285
+structure_runtime_state_lifecycle_count = 85285
+
+=== WIR SEMANTIC RUNTIME CHECK ===
+wir_semantic_runtime_state_passed = True
+semantic_runtime_route_installed = True
+semantic_runtime_path_used = False
+semantic_runtime_full_path_used = True
+semantic_runtime_fallback_used = False
+semantic_runtime_state_candidate_count = 131635
+semantic_runtime_state_binding_count = 21445
+semantic_runtime_state_attractor_count = 8
+semantic_runtime_state_export_count = 8
+
+=== WIR READOUT RUNTIME CHECK ===
+wir_readout_runtime_state_passed = True
+readout_runtime_route_installed = True
+readout_runtime_path_used = False
+readout_runtime_full_path_used = True
+readout_runtime_fallback_used = False
+readout_runtime_state_content_profile_count = 11026
+readout_runtime_state_similar_pair_count = 120
+readout_runtime_state_different_pair_count = 120
+readout_runtime_state_record_neighborhood_count = 11026
+
+=== WIR CHECKPOINT CHECK ===
+wir_runtime_checkpoint_ready = True
+checkpoint_manifest_ready = True
+checkpoint_payload_ready = True
+checkpoint_structure_state_ready = True
+checkpoint_semantic_state_ready = True
+checkpoint_readout_state_ready = True
+checkpoint_source_signature_ready = True
+checkpoint_same_version_ready = True
+checkpoint_package_validated = True
+
+=== WIR CHECKPOINT DISK CHECK ===
+checkpoint_disk_write_passed = True
+checkpoint_disk_read_passed = True
+checkpoint_manifest_file_exists = True
+checkpoint_payload_file_exists = True
+checkpoint_manifest_loaded = True
+checkpoint_payload_loaded = True
+checkpoint_manifest_code_version_match = True
+checkpoint_manifest_checkpoint_version_match = True
+checkpoint_payload_structure_state_ready = True
+checkpoint_payload_semantic_state_ready = True
+checkpoint_payload_readout_state_ready = True
+checkpoint_payload_source_signature_ready = True
+checkpoint_disk_roundtrip_passed = True
+
+=== WIR CHECKPOINT RESUME CHECK ===
+checkpoint_resume_read_passed = True
+checkpoint_resume_payload_loaded = True
+checkpoint_resume_payload_structure_state_ready = True
+checkpoint_resume_payload_semantic_state_ready = True
+checkpoint_resume_payload_readout_state_ready = True
+checkpoint_resume_payload_source_signature_ready = True
+checkpoint_resume_pipeline_ready = True
+checkpoint_resume_structure_guard_passed = True
+checkpoint_resume_structure_path_used = True
+checkpoint_resume_structure_full_path_used = False
+checkpoint_resume_structure_fallback_used = False
+checkpoint_resume_semantic_guard_passed = True
+checkpoint_resume_semantic_path_used = True
+checkpoint_resume_semantic_full_path_used = False
+checkpoint_resume_semantic_fallback_used = False
+checkpoint_resume_readout_guard_passed = True
+checkpoint_resume_readout_path_used = True
+checkpoint_resume_readout_full_path_used = False
+checkpoint_resume_readout_fallback_used = False
+checkpoint_resume_structure_count_match = True
+checkpoint_resume_semantic_count_match = True
+checkpoint_resume_readout_count_match = True
+checkpoint_resume_guard_count_match = True
+checkpoint_resume_passed = True
+checkpoint_resume_seconds = 148.64165169999978

@@ -1,0 +1,21 @@
+{
+  "handoff_ready": true,
+  "current_version": "CONTINUOUS-LEARNING-CYCLE-11.close.1",
+  "current_stage": "long_run_stability_close_route_fix",
+  "current_stage_cn": "长期稳定轮收口路线修正",
+  "source_continuous_learning_cycle_version": "CONTINUOUS-LEARNING-CYCLE-11.6.1",
+  "continuous_learning_cycle_11_chain_manifest_ref": "c:\\Users\\zy\\Desktop\\涨落\\微澜\\checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\continuous_learning_cycle_11_close\\continuous_learning_cycle_11_chain_manifest.json",
+  "long_run_stability_close_report_ref": "c:\\Users\\zy\\Desktop\\涨落\\微澜\\checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\continuous_learning_cycle_11_close\\long_run_stability_close_report.json",
+  "long_run_stability_route_decision_ref": "c:\\Users\\zy\\Desktop\\涨落\\微澜\\checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\continuous_learning_cycle_11_close\\long_run_stability_route_decision.json",
+  "source_11_6_handoff_ref": "c:\\Users\\zy\\Desktop\\涨落\\微澜\\checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\continuous_learning_cycle_11_6\\continuous_learning_cycle_11_6_handoff.json",
+  "source_11_6_receipt_ref": "c:\\Users\\zy\\Desktop\\涨落\\微澜\\checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\continuous_learning_cycle_11_6\\continuous_learning_cycle_11_6_receipt.json",
+  "round_11_chain_complete": true,
+  "long_run_stability_close_passed": true,
+  "backend_upgrade_required": false,
+  "controlled_scale_gate_required": true,
+  "controlled_scale_gate_reason": "round_11_validated_small_scale_stability_but_large_controlled_corpus_scale_is_not_yet_verified",
+  "round_12_route_parked": false,
+  "next_primary_route": "controlled_scale_gate_12.0",
+  "next_primary_file_expected": "CONTROLLED-CORPUS-GENERATOR-12.0.py",
+  "recommended_next_task_cn": "进入 CONTROLLED-SCALE-GATE，第十二轮先生成并审计受控大语料，再接回 runtime-direct / source-backed ingestion / compact / recall / dynamics / semantic shadow。"
+}

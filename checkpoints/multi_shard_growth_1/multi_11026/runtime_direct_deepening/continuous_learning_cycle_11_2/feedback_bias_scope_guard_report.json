@@ -1,0 +1,24 @@
+{
+  "scope_guard_report_ready": true,
+  "checked_delta_count": 3,
+  "allowed_target_scope": [
+    "readiness",
+    "recall",
+    "expansion"
+  ],
+  "blocked_target_scope": [
+    "holder",
+    "collapse",
+    "semantic_attractor",
+    "structure_selection",
+    "slow_memory",
+    "attractor_memory"
+  ],
+  "holder_modified_total_count": 0,
+  "collapse_modified_total_count": 0,
+  "semantic_attractor_modified_total_count": 0,
+  "structure_selection_modified_total_count": 0,
+  "target_scope_violation_count": 0,
+  "feedback_hijack_detected": false,
+  "feedback_scope_guard_passed": true
+}

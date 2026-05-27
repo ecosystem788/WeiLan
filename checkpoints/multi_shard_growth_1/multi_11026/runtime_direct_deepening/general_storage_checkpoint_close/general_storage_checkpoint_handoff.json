@@ -1,0 +1,47 @@
+{
+  "schema_version": "general_storage_checkpoint_close_handoff_v1",
+  "current_version": "GENERAL-STORAGE-CHECKPOINT-close",
+  "handoff_id": "general_storage_checkpoint_close_handoff_multi_11026_000001",
+  "source_round": "round_4_general_ingest_storage_checkpoint",
+  "handoff_status": "ready",
+  "source_chain": [
+    "WIR-RUNTIME-SPINE-close",
+    "GENERAL-INGEST-1",
+    "STORAGE-CHECKPOINT-1",
+    "GENERAL-INGEST-2",
+    "STORAGE-CHECKPOINT-2",
+    "GENERAL-STORAGE-CHECKPOINT-close"
+  ],
+  "main_entry_ref": {
+    "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\general_storage_checkpoint_close\\runtime_main_entry.json",
+    "runtime_entry_ready": true,
+    "runtime_stage": "general_storage_checkpoint_closed"
+  },
+  "latest_checkpoint_ref": {
+    "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\storage_checkpoint_2\\checkpoint_state.json",
+    "checkpoint_cursor": 240
+  },
+  "delta_shard_chain": [
+    "delta_shard_000001",
+    "delta_shard_000002"
+  ],
+  "next_round": "COMPACT-ARCHIVE-RECALL",
+  "next_primary_route": "compact_archive_recall",
+  "next_primary_file_expected": "COMPACT-ARCHIVE-RECALL-1.py",
+  "continue_ingest_route": "general_ingest_continue",
+  "continue_ingest_file_expected": "GENERAL-INGEST-3.py",
+  "required_read_refs": {
+    "runtime_main_entry": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\general_storage_checkpoint_close\\runtime_main_entry.json",
+    "latest_checkpoint_state": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\storage_checkpoint_2\\checkpoint_state.json",
+    "latest_delta_manifest": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\storage_checkpoint_2\\delta_manifest.json"
+  },
+  "boundary": {
+    "checkpoint_cursor": 240,
+    "delta_shard_count": 2,
+    "delta_total_item_count": 240,
+    "full_memory_shell_rewrite": false,
+    "record_reprocessed": false,
+    "input_records_loaded": false
+  },
+  "handoff_ready": true
+}

@@ -1,0 +1,213 @@
+{
+  "topic_cluster_distribution_ready": true,
+  "record_count": 13578,
+  "topic_cluster_counts": {
+    "weather_cycle_observation": 452,
+    "long_memory_recall_task_seed": 232,
+    "synonym_rewrite_cluster": 436,
+    "same_meaning_multiple_forms": 419,
+    "bank_river_bank_ambiguity": 300,
+    "software_project_process": 416,
+    "misspelling_tolerance": 299,
+    "market_supply_demand": 480,
+    "charge_electric_legal_charge": 264,
+    "memory_human_computer_memory": 301,
+    "stable_concept_surface_variation": 401,
+    "checkpoint_resume_identity": 267,
+    "feedback_light_bias": 250,
+    "instruction_response_boundary": 218,
+    "minor_detail_change": 437,
+    "water_tank_ecosystem": 470,
+    "colloquial_fragment": 260,
+    "ecology_system_balance": 475,
+    "robot_following_task": 500,
+    "city_transport_flow": 461,
+    "education_memory_practice": 492,
+    "fatigue_counterforce": 265,
+    "field_attractor_bridge": 299,
+    "hospital_pharmacy_workflow": 471,
+    "question_answer_task_seed": 229,
+    "difference_competition": 245,
+    "comparison_task_seed": 222,
+    "collapse_regroup": 248,
+    "semantic_attractor_boundary": 244,
+    "summary_task_seed": 231,
+    "partial_field_recovery": 259,
+    "punctuation_noise": 257,
+    "cell_biology_prison_cell": 296,
+    "collapse_structure_failure_event": 284,
+    "total_existence_conservation": 249,
+    "bank_liquidity_risk": 491,
+    "format_disturbance": 286,
+    "paragraph_order_variant": 393,
+    "reasoning_task_seed": 242,
+    "model_physical_ai_model": 277,
+    "readonly_self_observation": 260
+  },
+  "top_topic_clusters": [
+    {
+      "topic_cluster": "robot_following_task",
+      "count": 500
+    },
+    {
+      "topic_cluster": "education_memory_practice",
+      "count": 492
+    },
+    {
+      "topic_cluster": "bank_liquidity_risk",
+      "count": 491
+    },
+    {
+      "topic_cluster": "market_supply_demand",
+      "count": 480
+    },
+    {
+      "topic_cluster": "ecology_system_balance",
+      "count": 475
+    },
+    {
+      "topic_cluster": "hospital_pharmacy_workflow",
+      "count": 471
+    },
+    {
+      "topic_cluster": "water_tank_ecosystem",
+      "count": 470
+    },
+    {
+      "topic_cluster": "city_transport_flow",
+      "count": 461
+    },
+    {
+      "topic_cluster": "weather_cycle_observation",
+      "count": 452
+    },
+    {
+      "topic_cluster": "minor_detail_change",
+      "count": 437
+    },
+    {
+      "topic_cluster": "synonym_rewrite_cluster",
+      "count": 436
+    },
+    {
+      "topic_cluster": "same_meaning_multiple_forms",
+      "count": 419
+    },
+    {
+      "topic_cluster": "software_project_process",
+      "count": 416
+    },
+    {
+      "topic_cluster": "stable_concept_surface_variation",
+      "count": 401
+    },
+    {
+      "topic_cluster": "paragraph_order_variant",
+      "count": 393
+    },
+    {
+      "topic_cluster": "memory_human_computer_memory",
+      "count": 301
+    },
+    {
+      "topic_cluster": "bank_river_bank_ambiguity",
+      "count": 300
+    },
+    {
+      "topic_cluster": "misspelling_tolerance",
+      "count": 299
+    },
+    {
+      "topic_cluster": "field_attractor_bridge",
+      "count": 299
+    },
+    {
+      "topic_cluster": "cell_biology_prison_cell",
+      "count": 296
+    },
+    {
+      "topic_cluster": "format_disturbance",
+      "count": 286
+    },
+    {
+      "topic_cluster": "collapse_structure_failure_event",
+      "count": 284
+    },
+    {
+      "topic_cluster": "model_physical_ai_model",
+      "count": 277
+    },
+    {
+      "topic_cluster": "checkpoint_resume_identity",
+      "count": 267
+    },
+    {
+      "topic_cluster": "fatigue_counterforce",
+      "count": 265
+    },
+    {
+      "topic_cluster": "charge_electric_legal_charge",
+      "count": 264
+    },
+    {
+      "topic_cluster": "colloquial_fragment",
+      "count": 260
+    },
+    {
+      "topic_cluster": "readonly_self_observation",
+      "count": 260
+    },
+    {
+      "topic_cluster": "partial_field_recovery",
+      "count": 259
+    },
+    {
+      "topic_cluster": "punctuation_noise",
+      "count": 257
+    },
+    {
+      "topic_cluster": "feedback_light_bias",
+      "count": 250
+    },
+    {
+      "topic_cluster": "total_existence_conservation",
+      "count": 249
+    },
+    {
+      "topic_cluster": "collapse_regroup",
+      "count": 248
+    },
+    {
+      "topic_cluster": "difference_competition",
+      "count": 245
+    },
+    {
+      "topic_cluster": "semantic_attractor_boundary",
+      "count": 244
+    },
+    {
+      "topic_cluster": "reasoning_task_seed",
+      "count": 242
+    },
+    {
+      "topic_cluster": "long_memory_recall_task_seed",
+      "count": 232
+    },
+    {
+      "topic_cluster": "summary_task_seed",
+      "count": 231
+    },
+    {
+      "topic_cluster": "question_answer_task_seed",
+      "count": 229
+    },
+    {
+      "topic_cluster": "comparison_task_seed",
+      "count": 222
+    },
+    {
+      "topic_cluster": "instruction_response_boundary",
+      "count": 218
+    }
+  ]
+}

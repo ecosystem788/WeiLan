@@ -1,0 +1,39 @@
+{
+  "schema_version": "storage_checkpoint_2_delta_manifest_v1",
+  "current_version": "STORAGE-CHECKPOINT-2",
+  "source_ingest_version": "GENERAL-INGEST-2",
+  "source_delta_manifest_ref": {
+    "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\general_ingest_2\\ingest_delta_manifest.json",
+    "delta_manifest_id": "general_ingest_2_delta_manifest_000001"
+  },
+  "source_runtime_cursor_next_ref": {
+    "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\general_ingest_2\\runtime_cursor_next.json"
+  },
+  "previous_delta_manifest_ref": {
+    "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\storage_checkpoint_1\\delta_manifest.json",
+    "previous_delta_shard_id": "delta_shard_000001",
+    "previous_cursor_start": 0,
+    "previous_cursor_end": 120,
+    "previous_record_index_start": 0,
+    "previous_record_index_end": 119
+  },
+  "delta_shard_id": "delta_shard_000002",
+  "delta_shard_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\storage_checkpoint_2\\delta_shard_000002.jsonl",
+  "delta_shard_format": "jsonl",
+  "append_only": true,
+  "delta_item_count": 120,
+  "delta_shard_item_count": 120,
+  "delta_shard_size_bytes": 56748,
+  "cursor_start": 120,
+  "cursor_end": 240,
+  "record_index_start": 120,
+  "record_index_end": 239,
+  "previous_cursor_end": 120,
+  "previous_record_index_end": 119,
+  "checkpoint_continuity_ready": true,
+  "no_record_overlap_with_previous_shard": true,
+  "payload_ref_only": true,
+  "full_memory_shell_rewrite": false,
+  "input_records_loaded": false,
+  "delta_manifest_ready": true
+}

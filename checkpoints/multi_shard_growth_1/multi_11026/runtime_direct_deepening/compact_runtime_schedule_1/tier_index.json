@@ -1,0 +1,2421 @@
+{
+  "schema_version": "compact_runtime_schedule_1_tier_index_v1",
+  "current_version": "COMPACT-RUNTIME-SCHEDULE-1",
+  "schedule_policy": "all_active_bootstrap",
+  "active_item_ids": [
+    "compact_item_000001",
+    "compact_item_000002",
+    "compact_item_000003",
+    "compact_item_000004",
+    "compact_item_000005",
+    "compact_item_000006",
+    "compact_item_000007",
+    "compact_item_000008",
+    "compact_item_000009",
+    "compact_item_000010",
+    "compact_item_000011",
+    "compact_item_000012",
+    "compact_item_000013",
+    "compact_item_000014",
+    "compact_item_000015",
+    "compact_item_000016",
+    "compact_item_000017",
+    "compact_item_000018",
+    "compact_item_000019",
+    "compact_item_000020",
+    "compact_item_000021",
+    "compact_item_000022",
+    "compact_item_000023",
+    "compact_item_000024",
+    "compact_item_000025",
+    "compact_item_000026",
+    "compact_item_000027",
+    "compact_item_000028",
+    "compact_item_000029",
+    "compact_item_000030",
+    "compact_item_000031",
+    "compact_item_000032",
+    "compact_item_000033",
+    "compact_item_000034",
+    "compact_item_000035",
+    "compact_item_000036",
+    "compact_item_000037",
+    "compact_item_000038",
+    "compact_item_000039",
+    "compact_item_000040",
+    "compact_item_000041",
+    "compact_item_000042",
+    "compact_item_000043",
+    "compact_item_000044",
+    "compact_item_000045",
+    "compact_item_000046",
+    "compact_item_000047",
+    "compact_item_000048",
+    "compact_item_000049",
+    "compact_item_000050",
+    "compact_item_000051",
+    "compact_item_000052",
+    "compact_item_000053",
+    "compact_item_000054",
+    "compact_item_000055",
+    "compact_item_000056",
+    "compact_item_000057",
+    "compact_item_000058",
+    "compact_item_000059",
+    "compact_item_000060",
+    "compact_item_000061",
+    "compact_item_000062",
+    "compact_item_000063",
+    "compact_item_000064",
+    "compact_item_000065",
+    "compact_item_000066",
+    "compact_item_000067",
+    "compact_item_000068",
+    "compact_item_000069",
+    "compact_item_000070",
+    "compact_item_000071",
+    "compact_item_000072",
+    "compact_item_000073",
+    "compact_item_000074",
+    "compact_item_000075",
+    "compact_item_000076",
+    "compact_item_000077",
+    "compact_item_000078",
+    "compact_item_000079",
+    "compact_item_000080",
+    "compact_item_000081",
+    "compact_item_000082",
+    "compact_item_000083",
+    "compact_item_000084",
+    "compact_item_000085",
+    "compact_item_000086",
+    "compact_item_000087",
+    "compact_item_000088",
+    "compact_item_000089",
+    "compact_item_000090",
+    "compact_item_000091",
+    "compact_item_000092",
+    "compact_item_000093",
+    "compact_item_000094",
+    "compact_item_000095",
+    "compact_item_000096",
+    "compact_item_000097",
+    "compact_item_000098",
+    "compact_item_000099",
+    "compact_item_000100",
+    "compact_item_000101",
+    "compact_item_000102",
+    "compact_item_000103",
+    "compact_item_000104",
+    "compact_item_000105",
+    "compact_item_000106",
+    "compact_item_000107",
+    "compact_item_000108",
+    "compact_item_000109",
+    "compact_item_000110",
+    "compact_item_000111",
+    "compact_item_000112",
+    "compact_item_000113",
+    "compact_item_000114",
+    "compact_item_000115",
+    "compact_item_000116",
+    "compact_item_000117",
+    "compact_item_000118",
+    "compact_item_000119",
+    "compact_item_000120",
+    "compact_item_000121",
+    "compact_item_000122",
+    "compact_item_000123",
+    "compact_item_000124",
+    "compact_item_000125",
+    "compact_item_000126",
+    "compact_item_000127",
+    "compact_item_000128",
+    "compact_item_000129",
+    "compact_item_000130",
+    "compact_item_000131",
+    "compact_item_000132",
+    "compact_item_000133",
+    "compact_item_000134",
+    "compact_item_000135",
+    "compact_item_000136",
+    "compact_item_000137",
+    "compact_item_000138",
+    "compact_item_000139",
+    "compact_item_000140",
+    "compact_item_000141",
+    "compact_item_000142",
+    "compact_item_000143",
+    "compact_item_000144",
+    "compact_item_000145",
+    "compact_item_000146",
+    "compact_item_000147",
+    "compact_item_000148",
+    "compact_item_000149",
+    "compact_item_000150",
+    "compact_item_000151",
+    "compact_item_000152",
+    "compact_item_000153",
+    "compact_item_000154",
+    "compact_item_000155",
+    "compact_item_000156",
+    "compact_item_000157",
+    "compact_item_000158",
+    "compact_item_000159",
+    "compact_item_000160",
+    "compact_item_000161",
+    "compact_item_000162",
+    "compact_item_000163",
+    "compact_item_000164",
+    "compact_item_000165",
+    "compact_item_000166",
+    "compact_item_000167",
+    "compact_item_000168",
+    "compact_item_000169",
+    "compact_item_000170",
+    "compact_item_000171",
+    "compact_item_000172",
+    "compact_item_000173",
+    "compact_item_000174",
+    "compact_item_000175",
+    "compact_item_000176",
+    "compact_item_000177",
+    "compact_item_000178",
+    "compact_item_000179",
+    "compact_item_000180",
+    "compact_item_000181",
+    "compact_item_000182",
+    "compact_item_000183",
+    "compact_item_000184",
+    "compact_item_000185",
+    "compact_item_000186",
+    "compact_item_000187",
+    "compact_item_000188",
+    "compact_item_000189",
+    "compact_item_000190",
+    "compact_item_000191",
+    "compact_item_000192",
+    "compact_item_000193",
+    "compact_item_000194",
+    "compact_item_000195",
+    "compact_item_000196",
+    "compact_item_000197",
+    "compact_item_000198",
+    "compact_item_000199",
+    "compact_item_000200",
+    "compact_item_000201",
+    "compact_item_000202",
+    "compact_item_000203",
+    "compact_item_000204",
+    "compact_item_000205",
+    "compact_item_000206",
+    "compact_item_000207",
+    "compact_item_000208",
+    "compact_item_000209",
+    "compact_item_000210",
+    "compact_item_000211",
+    "compact_item_000212",
+    "compact_item_000213",
+    "compact_item_000214",
+    "compact_item_000215",
+    "compact_item_000216",
+    "compact_item_000217",
+    "compact_item_000218",
+    "compact_item_000219",
+    "compact_item_000220",
+    "compact_item_000221",
+    "compact_item_000222",
+    "compact_item_000223",
+    "compact_item_000224",
+    "compact_item_000225",
+    "compact_item_000226",
+    "compact_item_000227",
+    "compact_item_000228",
+    "compact_item_000229",
+    "compact_item_000230",
+    "compact_item_000231",
+    "compact_item_000232",
+    "compact_item_000233",
+    "compact_item_000234",
+    "compact_item_000235",
+    "compact_item_000236",
+    "compact_item_000237",
+    "compact_item_000238",
+    "compact_item_000239",
+    "compact_item_000240"
+  ],
+  "slow_item_ids": [],
+  "archive_item_ids": [],
+  "item_tier_by_compact_id": {
+    "compact_item_000001": "active",
+    "compact_item_000002": "active",
+    "compact_item_000003": "active",
+    "compact_item_000004": "active",
+    "compact_item_000005": "active",
+    "compact_item_000006": "active",
+    "compact_item_000007": "active",
+    "compact_item_000008": "active",
+    "compact_item_000009": "active",
+    "compact_item_000010": "active",
+    "compact_item_000011": "active",
+    "compact_item_000012": "active",
+    "compact_item_000013": "active",
+    "compact_item_000014": "active",
+    "compact_item_000015": "active",
+    "compact_item_000016": "active",
+    "compact_item_000017": "active",
+    "compact_item_000018": "active",
+    "compact_item_000019": "active",
+    "compact_item_000020": "active",
+    "compact_item_000021": "active",
+    "compact_item_000022": "active",
+    "compact_item_000023": "active",
+    "compact_item_000024": "active",
+    "compact_item_000025": "active",
+    "compact_item_000026": "active",
+    "compact_item_000027": "active",
+    "compact_item_000028": "active",
+    "compact_item_000029": "active",
+    "compact_item_000030": "active",
+    "compact_item_000031": "active",
+    "compact_item_000032": "active",
+    "compact_item_000033": "active",
+    "compact_item_000034": "active",
+    "compact_item_000035": "active",
+    "compact_item_000036": "active",
+    "compact_item_000037": "active",
+    "compact_item_000038": "active",
+    "compact_item_000039": "active",
+    "compact_item_000040": "active",
+    "compact_item_000041": "active",
+    "compact_item_000042": "active",
+    "compact_item_000043": "active",
+    "compact_item_000044": "active",
+    "compact_item_000045": "active",
+    "compact_item_000046": "active",
+    "compact_item_000047": "active",
+    "compact_item_000048": "active",
+    "compact_item_000049": "active",
+    "compact_item_000050": "active",
+    "compact_item_000051": "active",
+    "compact_item_000052": "active",
+    "compact_item_000053": "active",
+    "compact_item_000054": "active",
+    "compact_item_000055": "active",
+    "compact_item_000056": "active",
+    "compact_item_000057": "active",
+    "compact_item_000058": "active",
+    "compact_item_000059": "active",
+    "compact_item_000060": "active",
+    "compact_item_000061": "active",
+    "compact_item_000062": "active",
+    "compact_item_000063": "active",
+    "compact_item_000064": "active",
+    "compact_item_000065": "active",
+    "compact_item_000066": "active",
+    "compact_item_000067": "active",
+    "compact_item_000068": "active",
+    "compact_item_000069": "active",
+    "compact_item_000070": "active",
+    "compact_item_000071": "active",
+    "compact_item_000072": "active",
+    "compact_item_000073": "active",
+    "compact_item_000074": "active",
+    "compact_item_000075": "active",
+    "compact_item_000076": "active",
+    "compact_item_000077": "active",
+    "compact_item_000078": "active",
+    "compact_item_000079": "active",
+    "compact_item_000080": "active",
+    "compact_item_000081": "active",
+    "compact_item_000082": "active",
+    "compact_item_000083": "active",
+    "compact_item_000084": "active",
+    "compact_item_000085": "active",
+    "compact_item_000086": "active",
+    "compact_item_000087": "active",
+    "compact_item_000088": "active",
+    "compact_item_000089": "active",
+    "compact_item_000090": "active",
+    "compact_item_000091": "active",
+    "compact_item_000092": "active",
+    "compact_item_000093": "active",
+    "compact_item_000094": "active",
+    "compact_item_000095": "active",
+    "compact_item_000096": "active",
+    "compact_item_000097": "active",
+    "compact_item_000098": "active",
+    "compact_item_000099": "active",
+    "compact_item_000100": "active",
+    "compact_item_000101": "active",
+    "compact_item_000102": "active",
+    "compact_item_000103": "active",
+    "compact_item_000104": "active",
+    "compact_item_000105": "active",
+    "compact_item_000106": "active",
+    "compact_item_000107": "active",
+    "compact_item_000108": "active",
+    "compact_item_000109": "active",
+    "compact_item_000110": "active",
+    "compact_item_000111": "active",
+    "compact_item_000112": "active",
+    "compact_item_000113": "active",
+    "compact_item_000114": "active",
+    "compact_item_000115": "active",
+    "compact_item_000116": "active",
+    "compact_item_000117": "active",
+    "compact_item_000118": "active",
+    "compact_item_000119": "active",
+    "compact_item_000120": "active",
+    "compact_item_000121": "active",
+    "compact_item_000122": "active",
+    "compact_item_000123": "active",
+    "compact_item_000124": "active",
+    "compact_item_000125": "active",
+    "compact_item_000126": "active",
+    "compact_item_000127": "active",
+    "compact_item_000128": "active",
+    "compact_item_000129": "active",
+    "compact_item_000130": "active",
+    "compact_item_000131": "active",
+    "compact_item_000132": "active",
+    "compact_item_000133": "active",
+    "compact_item_000134": "active",
+    "compact_item_000135": "active",
+    "compact_item_000136": "active",
+    "compact_item_000137": "active",
+    "compact_item_000138": "active",
+    "compact_item_000139": "active",
+    "compact_item_000140": "active",
+    "compact_item_000141": "active",
+    "compact_item_000142": "active",
+    "compact_item_000143": "active",
+    "compact_item_000144": "active",
+    "compact_item_000145": "active",
+    "compact_item_000146": "active",
+    "compact_item_000147": "active",
+    "compact_item_000148": "active",
+    "compact_item_000149": "active",
+    "compact_item_000150": "active",
+    "compact_item_000151": "active",
+    "compact_item_000152": "active",
+    "compact_item_000153": "active",
+    "compact_item_000154": "active",
+    "compact_item_000155": "active",
+    "compact_item_000156": "active",
+    "compact_item_000157": "active",
+    "compact_item_000158": "active",
+    "compact_item_000159": "active",
+    "compact_item_000160": "active",
+    "compact_item_000161": "active",
+    "compact_item_000162": "active",
+    "compact_item_000163": "active",
+    "compact_item_000164": "active",
+    "compact_item_000165": "active",
+    "compact_item_000166": "active",
+    "compact_item_000167": "active",
+    "compact_item_000168": "active",
+    "compact_item_000169": "active",
+    "compact_item_000170": "active",
+    "compact_item_000171": "active",
+    "compact_item_000172": "active",
+    "compact_item_000173": "active",
+    "compact_item_000174": "active",
+    "compact_item_000175": "active",
+    "compact_item_000176": "active",
+    "compact_item_000177": "active",
+    "compact_item_000178": "active",
+    "compact_item_000179": "active",
+    "compact_item_000180": "active",
+    "compact_item_000181": "active",
+    "compact_item_000182": "active",
+    "compact_item_000183": "active",
+    "compact_item_000184": "active",
+    "compact_item_000185": "active",
+    "compact_item_000186": "active",
+    "compact_item_000187": "active",
+    "compact_item_000188": "active",
+    "compact_item_000189": "active",
+    "compact_item_000190": "active",
+    "compact_item_000191": "active",
+    "compact_item_000192": "active",
+    "compact_item_000193": "active",
+    "compact_item_000194": "active",
+    "compact_item_000195": "active",
+    "compact_item_000196": "active",
+    "compact_item_000197": "active",
+    "compact_item_000198": "active",
+    "compact_item_000199": "active",
+    "compact_item_000200": "active",
+    "compact_item_000201": "active",
+    "compact_item_000202": "active",
+    "compact_item_000203": "active",
+    "compact_item_000204": "active",
+    "compact_item_000205": "active",
+    "compact_item_000206": "active",
+    "compact_item_000207": "active",
+    "compact_item_000208": "active",
+    "compact_item_000209": "active",
+    "compact_item_000210": "active",
+    "compact_item_000211": "active",
+    "compact_item_000212": "active",
+    "compact_item_000213": "active",
+    "compact_item_000214": "active",
+    "compact_item_000215": "active",
+    "compact_item_000216": "active",
+    "compact_item_000217": "active",
+    "compact_item_000218": "active",
+    "compact_item_000219": "active",
+    "compact_item_000220": "active",
+    "compact_item_000221": "active",
+    "compact_item_000222": "active",
+    "compact_item_000223": "active",
+    "compact_item_000224": "active",
+    "compact_item_000225": "active",
+    "compact_item_000226": "active",
+    "compact_item_000227": "active",
+    "compact_item_000228": "active",
+    "compact_item_000229": "active",
+    "compact_item_000230": "active",
+    "compact_item_000231": "active",
+    "compact_item_000232": "active",
+    "compact_item_000233": "active",
+    "compact_item_000234": "active",
+    "compact_item_000235": "active",
+    "compact_item_000236": "active",
+    "compact_item_000237": "active",
+    "compact_item_000238": "active",
+    "compact_item_000239": "active",
+    "compact_item_000240": "active"
+  },
+  "signature_by_compact_id": {
+    "compact_item_000001": "3682061f01eb12501f473cb5",
+    "compact_item_000002": "af87d843cba58993d38bb5fc",
+    "compact_item_000003": "e1784efab4df4c4fcf91e56a",
+    "compact_item_000004": "80a2cf672fab190434a6f003",
+    "compact_item_000005": "d84a9b938f9cfd8fee3d1bda",
+    "compact_item_000006": "c067a34f2d3b563de69f05d4",
+    "compact_item_000007": "5012015d885af7dd25e585d6",
+    "compact_item_000008": "e9fed41662d3de3280021d3c",
+    "compact_item_000009": "965265bd379c08af6ae6ef75",
+    "compact_item_000010": "0a0b5d8799b7f494f744edee",
+    "compact_item_000011": "9d57ad3cfd9a02a77b6c8f77",
+    "compact_item_000012": "15d23c49f0dbbf53c4841748",
+    "compact_item_000013": "5cb9eeffc0cc31a20ac9b3c4",
+    "compact_item_000014": "00704ab58796143fcc4932d5",
+    "compact_item_000015": "faf467736206e433332ab909",
+    "compact_item_000016": "e9768e2e3d919cadf0157db6",
+    "compact_item_000017": "6155306c4eca6e57c614208a",
+    "compact_item_000018": "3a5f9ee1794200a0ffe41301",
+    "compact_item_000019": "0d5962d5f743f29e5024856d",
+    "compact_item_000020": "a6e765625bfb04588be1c71e",
+    "compact_item_000021": "261866605c1c1fb606d25c3f",
+    "compact_item_000022": "2d95eaf741c584e8e7115a38",
+    "compact_item_000023": "0b4b35563c98d3574646882e",
+    "compact_item_000024": "ae2f11fed4e1e45c75ff3dc9",
+    "compact_item_000025": "1f1b10fd45fa7e910fe63909",
+    "compact_item_000026": "c914660aa64e677923cf6d52",
+    "compact_item_000027": "69fc75c2583c744dff20fc2f",
+    "compact_item_000028": "baf37d6048cd48239d0f744f",
+    "compact_item_000029": "cb487d2142a625392dff8abb",
+    "compact_item_000030": "cbe16109aa9b878f0473bcd9",
+    "compact_item_000031": "546be5cdd50f6af01523c50e",
+    "compact_item_000032": "9db39c9a0de435292593790b",
+    "compact_item_000033": "2bdcf6d7924d851e615732b5",
+    "compact_item_000034": "69fdf45b4c8ff94918435a66",
+    "compact_item_000035": "13c0a2e4ef328966be356386",
+    "compact_item_000036": "4c0232c76d09c37d544c60b9",
+    "compact_item_000037": "3a8ae034a43b6c1c2966e6ef",
+    "compact_item_000038": "09d415f07bee14bddf6e2bee",
+    "compact_item_000039": "eba81cb8dbd639dae8488fd0",
+    "compact_item_000040": "7289c086cca2c5656c2ff525",
+    "compact_item_000041": "5447c9d76d2add85040309ce",
+    "compact_item_000042": "2f218a9d2a02f4efe6661d62",
+    "compact_item_000043": "00fa075288ba19aef801a711",
+    "compact_item_000044": "906075c79684f1878d26f7de",
+    "compact_item_000045": "13f2ff1cd4c834a32303916d",
+    "compact_item_000046": "4e77db653fe9c092326a740e",
+    "compact_item_000047": "d1c5e2401cc283d4941e81f9",
+    "compact_item_000048": "3a99b0d1deb7d9f5b38c7652",
+    "compact_item_000049": "947a6183724de885c891c835",
+    "compact_item_000050": "343998fd3e0b27b80e4cb041",
+    "compact_item_000051": "b5f44e675ed8cd73defea09a",
+    "compact_item_000052": "cb60cf95e00d1d1a96e56920",
+    "compact_item_000053": "4bb565e953ff841eed6fbf8b",
+    "compact_item_000054": "de9d715e710c2328584f1aed",
+    "compact_item_000055": "0a546cb9f0cfc421d9ec1886",
+    "compact_item_000056": "c13fbd2b2f07622f8bb3e074",
+    "compact_item_000057": "041206e653de6dbd11fb3e49",
+    "compact_item_000058": "de4fba9d970ba21cf31ea9b2",
+    "compact_item_000059": "00395190846c9ca378e445be",
+    "compact_item_000060": "802d6329f892f24e971519c3",
+    "compact_item_000061": "ebab131aae006322a7afe481",
+    "compact_item_000062": "59aaa50c0e4b735562f8454b",
+    "compact_item_000063": "18fc19d496502dc775d14a0b",
+    "compact_item_000064": "6174d39d375f72f80cc5b812",
+    "compact_item_000065": "56279cb2bdc80b8d7c7d325c",
+    "compact_item_000066": "d3b32f9828ae45db2ab0b8a0",
+    "compact_item_000067": "f10a658f9b1800640a903db6",
+    "compact_item_000068": "e6e881c1b24e50e08b2973c8",
+    "compact_item_000069": "8e11ec8b0ec42b689621db36",
+    "compact_item_000070": "238dd9d4ecb1a7a8f3b94f32",
+    "compact_item_000071": "473a3df71e8fd00d5b677e79",
+    "compact_item_000072": "ff29dc015aa7e717c5997c2f",
+    "compact_item_000073": "76c547543daab9a55bcd3882",
+    "compact_item_000074": "dbf00dd72a99572540b37c6d",
+    "compact_item_000075": "0a3874e17dbbb8710e35d969",
+    "compact_item_000076": "5142733be5eced7870702702",
+    "compact_item_000077": "fcadf138d9982ed666dd5e51",
+    "compact_item_000078": "1395dfc6b94888c1be72c5b5",
+    "compact_item_000079": "f40fe8290a79a170f8f435ba",
+    "compact_item_000080": "d22a6c3abff6677eb0d1d8de",
+    "compact_item_000081": "0eeb1ee54f9386b337f5ee76",
+    "compact_item_000082": "fe45010c7cd546ed5e99c243",
+    "compact_item_000083": "7b9f39e35f8966ce5ba85358",
+    "compact_item_000084": "cb359eb0ccd4c05c61ab9103",
+    "compact_item_000085": "f2eeadeaf82c0d82dae78e3a",
+    "compact_item_000086": "9373d274eb44da607f79fd1e",
+    "compact_item_000087": "83b7088772603eccf8e9cb1c",
+    "compact_item_000088": "27bef9ef78de7c8df1803f90",
+    "compact_item_000089": "b4d93a207a556c537c7e447e",
+    "compact_item_000090": "0a286df5a3781e365a625fa3",
+    "compact_item_000091": "f7f58e9d3f46c452d933d0b9",
+    "compact_item_000092": "7e4936d1240ca821c00548bf",
+    "compact_item_000093": "7c564b0bdaeab8d1ae4b10ab",
+    "compact_item_000094": "5eba01af1cc55fdeaf698f38",
+    "compact_item_000095": "fc623e74575232bc5574d92d",
+    "compact_item_000096": "0b9a9baf27b52b60bb1ff809",
+    "compact_item_000097": "e6d69dba8b0c0139b8f5a8c3",
+    "compact_item_000098": "dc22e9c4d51be7c4a8b69d4d",
+    "compact_item_000099": "eda747050753f5fc6eb8d485",
+    "compact_item_000100": "73d9301d5257707c9b86bc9e",
+    "compact_item_000101": "5fdda492c17180cb70133b25",
+    "compact_item_000102": "83e9660a520c0ef165a40b9f",
+    "compact_item_000103": "71e6d68e54bfa887c8a13949",
+    "compact_item_000104": "1726b023aca2c9f1335f9bb6",
+    "compact_item_000105": "043466b31161e6dec8e218f2",
+    "compact_item_000106": "e99ee450521d87cf011cb34e",
+    "compact_item_000107": "a8c9d2411ff32cfc9ff8c5c0",
+    "compact_item_000108": "dd73aa579bc9664176bd2a62",
+    "compact_item_000109": "6af591d3c9c9b1d147fb25f2",
+    "compact_item_000110": "395a462e62593d0b2b1a2e30",
+    "compact_item_000111": "3a4110632cbe79a5abb5963e",
+    "compact_item_000112": "b0c2b045afc81b5d2804a7a0",
+    "compact_item_000113": "0ed6a4f2acaa07231b7a3964",
+    "compact_item_000114": "e0dbd691b51997099ea65937",
+    "compact_item_000115": "b12a248be28d5f7d64f0ffd9",
+    "compact_item_000116": "4ae36a27ed2d8ba119dc181d",
+    "compact_item_000117": "83a0b969dbd616852922a5bd",
+    "compact_item_000118": "60543cd23641731d77fc3e8e",
+    "compact_item_000119": "9acbb11c5f1db40ae3c2353d",
+    "compact_item_000120": "9892d015fa6ce7923e61874c",
+    "compact_item_000121": "e3c20f8708b5252044764b12",
+    "compact_item_000122": "6011cca19f381d5e191d475d",
+    "compact_item_000123": "a31cf87a84cd2d9407a1d483",
+    "compact_item_000124": "8a7ef845c97898aeb75a9b77",
+    "compact_item_000125": "f52401f63159405c157ffb01",
+    "compact_item_000126": "12d3d11f1b5e46a2a9f2b051",
+    "compact_item_000127": "2755943a90d253f8e19bd878",
+    "compact_item_000128": "5eb8bdd68d331792c91de854",
+    "compact_item_000129": "3eb8c4a6e1da6295179491b3",
+    "compact_item_000130": "6cf827ea593132abc3f9a25c",
+    "compact_item_000131": "ccd162f41a7de3a271231991",
+    "compact_item_000132": "3e76a4e3ae6f6843c13813b2",
+    "compact_item_000133": "120e19c0a0664ec925db4467",
+    "compact_item_000134": "0f70066fa96057a7473174ef",
+    "compact_item_000135": "747168bcdb41da31180c7157",
+    "compact_item_000136": "cafc6993c73b144ed2e39dee",
+    "compact_item_000137": "42b6642fc7ee7311fb1cd1e1",
+    "compact_item_000138": "5caa20bffd11aca3e9f6cd9e",
+    "compact_item_000139": "824abf3a41c25ad05a49622c",
+    "compact_item_000140": "a1c96c5ac89dd674638fb9d1",
+    "compact_item_000141": "2df97dc83e51b78710600b08",
+    "compact_item_000142": "65bc98c8fbbf4cb20cd1edaa",
+    "compact_item_000143": "a69e1e20bba8528417515546",
+    "compact_item_000144": "435a9994456ae2341d5be718",
+    "compact_item_000145": "fc3894f2a5aacdb322f4893d",
+    "compact_item_000146": "6109d30b1d0cac183df45708",
+    "compact_item_000147": "4079e0da342119efe5b55bff",
+    "compact_item_000148": "841471f4804da99d4b13b027",
+    "compact_item_000149": "629ce58119d7c4a6aa0e17dd",
+    "compact_item_000150": "a8841c9c54e573e2308cd5e5",
+    "compact_item_000151": "1007961f43cce11be22674b2",
+    "compact_item_000152": "bc8324a72c9ef03f859602d5",
+    "compact_item_000153": "4b89a4b3e43cfaaa100e347c",
+    "compact_item_000154": "cfbb369698ca5ac378a3f177",
+    "compact_item_000155": "71545347b126528e43ed30bd",
+    "compact_item_000156": "58e911c2a8d57279f30f7e92",
+    "compact_item_000157": "53f08a015077ce6343168a4b",
+    "compact_item_000158": "f02acaf56c1c91239a8b88ae",
+    "compact_item_000159": "bf6401df88bb87db9cf44d0a",
+    "compact_item_000160": "fb241bcf2b9bd8f57f4f0da5",
+    "compact_item_000161": "2d52f7d12f0b6d6a976c70ae",
+    "compact_item_000162": "717226c01a42405335cf6f7d",
+    "compact_item_000163": "9f7e0c8bb688a8ab02780760",
+    "compact_item_000164": "dcc1d930de0dfb67f5ee8b46",
+    "compact_item_000165": "0221875cededf22a64678ce1",
+    "compact_item_000166": "d2a531f04181fb258dc1a386",
+    "compact_item_000167": "f256383b7a98ac6bdd49e143",
+    "compact_item_000168": "df4563cbe4bdb63715a4f794",
+    "compact_item_000169": "fda4c422a59187c1f6a820b6",
+    "compact_item_000170": "0f78000bf6825e9c38ff287b",
+    "compact_item_000171": "49625ad4421d7747cb90983c",
+    "compact_item_000172": "a72a4c769909ef7dc417a746",
+    "compact_item_000173": "a5a2788a0fd0520ef60409fe",
+    "compact_item_000174": "748a86390aade7d3bb08b71f",
+    "compact_item_000175": "605b618e87f0d53630c3863c",
+    "compact_item_000176": "2c8fa9f63b5c60f4acc2fb4a",
+    "compact_item_000177": "6ca1a7fe42d65e115908bac4",
+    "compact_item_000178": "c49f0b28577459a5b628470d",
+    "compact_item_000179": "e3409914ae7718d123bd0bf5",
+    "compact_item_000180": "331cb6bbd8d937d5c3d92579",
+    "compact_item_000181": "a00ae577a52fd77f2254517d",
+    "compact_item_000182": "5ad7881e355968ead186f901",
+    "compact_item_000183": "2095be0fb25494aac16948f5",
+    "compact_item_000184": "ed4d1bde5ebb05372b33cf6a",
+    "compact_item_000185": "c170e28ee094e7fb84790d56",
+    "compact_item_000186": "0287f8f86d696355c6c7a1b0",
+    "compact_item_000187": "e81f9b1f17d61d644f61b3c9",
+    "compact_item_000188": "a68f82a4194679bcf76af6e3",
+    "compact_item_000189": "00dcaf461c8a8226a3ac2a06",
+    "compact_item_000190": "791461c1afaa41ff255a348d",
+    "compact_item_000191": "20ffddd7c686f4208ca262ef",
+    "compact_item_000192": "77a86695afe57767896ee3b3",
+    "compact_item_000193": "ba7c3d533bf147de63cb237e",
+    "compact_item_000194": "8b04655c60c5d816987b9340",
+    "compact_item_000195": "19bc59e35602376c079f4b6d",
+    "compact_item_000196": "4b20993ea054288d960fec1b",
+    "compact_item_000197": "ea10d613631fccb0a227251f",
+    "compact_item_000198": "2d8f793a46c43faa0ab8489f",
+    "compact_item_000199": "900d7c7ddf9cd8d8aaf801b0",
+    "compact_item_000200": "11d32753eaa319d4ede5a529",
+    "compact_item_000201": "9f73f28170912c3ff0f3b893",
+    "compact_item_000202": "b94bd75565bcec284e35fbc0",
+    "compact_item_000203": "5a1db6153cd01e3c6566b185",
+    "compact_item_000204": "452ad1a9a377d5e90b4e3398",
+    "compact_item_000205": "ef36d2d1fdbfbf945599596a",
+    "compact_item_000206": "49c91a00c017a571816c2543",
+    "compact_item_000207": "8d142cf71cbe5791f4e63c6e",
+    "compact_item_000208": "67a7cc71f7c890ebde94a7b7",
+    "compact_item_000209": "0d90202772d517003e7d144e",
+    "compact_item_000210": "fd1d769499c53dad5a566916",
+    "compact_item_000211": "32440158e5e2c177e260712b",
+    "compact_item_000212": "2962d1655ff6d41828581a58",
+    "compact_item_000213": "60fbe63c866bbda31d862d54",
+    "compact_item_000214": "ab208939bf852a8ffdb1a922",
+    "compact_item_000215": "174b4685f56b395793dda471",
+    "compact_item_000216": "bc3ea638b0c01c936c74f134",
+    "compact_item_000217": "20eaccc203fec392d54d334f",
+    "compact_item_000218": "7ed0200d452c9e46383513bc",
+    "compact_item_000219": "d0a5a1aec6673e767f0b32b3",
+    "compact_item_000220": "c832ce3049036a915e7ad204",
+    "compact_item_000221": "e59fa64ee6f5ea6086964cfb",
+    "compact_item_000222": "45c66e24215500228cb8ce90",
+    "compact_item_000223": "ee3da711f0dea7db69be4c7e",
+    "compact_item_000224": "ea833e843aeb4de0413345de",
+    "compact_item_000225": "393f88d9ea65feba0518c945",
+    "compact_item_000226": "004d0d44ca5a87bb4b193135",
+    "compact_item_000227": "a03d556556dfdafd42ea2662",
+    "compact_item_000228": "5892a8288166806c604c3d94",
+    "compact_item_000229": "055d7c6e7bfdc3965514cf8d",
+    "compact_item_000230": "cc2d087fa021925369e8237b",
+    "compact_item_000231": "72128bb07c33eefe2bd1dd86",
+    "compact_item_000232": "6f013779bd0b9d5a30dfc8ca",
+    "compact_item_000233": "092a9f9578c3ea477edd922d",
+    "compact_item_000234": "e610b9e881cc175ab0408508",
+    "compact_item_000235": "7c86e79f37a3063058b2ece7",
+    "compact_item_000236": "50860c366a6c59e47c5db85f",
+    "compact_item_000237": "c90473de84115c58e2f148c8",
+    "compact_item_000238": "9ab7b293e2f6c1f82f368559",
+    "compact_item_000239": "beee9611fb369ec81367c402",
+    "compact_item_000240": "c9ce8d1bfbc15a4adbfb477e"
+  },
+  "lineage_by_compact_id": {
+    "compact_item_000001": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000001",
+      "source_record_index": 0
+    },
+    "compact_item_000002": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000002",
+      "source_record_index": 1
+    },
+    "compact_item_000003": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000003",
+      "source_record_index": 2
+    },
+    "compact_item_000004": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000004",
+      "source_record_index": 3
+    },
+    "compact_item_000005": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000005",
+      "source_record_index": 4
+    },
+    "compact_item_000006": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000006",
+      "source_record_index": 5
+    },
+    "compact_item_000007": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000007",
+      "source_record_index": 6
+    },
+    "compact_item_000008": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000008",
+      "source_record_index": 7
+    },
+    "compact_item_000009": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000009",
+      "source_record_index": 8
+    },
+    "compact_item_000010": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000010",
+      "source_record_index": 9
+    },
+    "compact_item_000011": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000011",
+      "source_record_index": 10
+    },
+    "compact_item_000012": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000012",
+      "source_record_index": 11
+    },
+    "compact_item_000013": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000013",
+      "source_record_index": 12
+    },
+    "compact_item_000014": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000014",
+      "source_record_index": 13
+    },
+    "compact_item_000015": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000015",
+      "source_record_index": 14
+    },
+    "compact_item_000016": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000016",
+      "source_record_index": 15
+    },
+    "compact_item_000017": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000017",
+      "source_record_index": 16
+    },
+    "compact_item_000018": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000018",
+      "source_record_index": 17
+    },
+    "compact_item_000019": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000019",
+      "source_record_index": 18
+    },
+    "compact_item_000020": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000020",
+      "source_record_index": 19
+    },
+    "compact_item_000021": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000021",
+      "source_record_index": 20
+    },
+    "compact_item_000022": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000022",
+      "source_record_index": 21
+    },
+    "compact_item_000023": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000023",
+      "source_record_index": 22
+    },
+    "compact_item_000024": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000024",
+      "source_record_index": 23
+    },
+    "compact_item_000025": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000025",
+      "source_record_index": 24
+    },
+    "compact_item_000026": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000026",
+      "source_record_index": 25
+    },
+    "compact_item_000027": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000027",
+      "source_record_index": 26
+    },
+    "compact_item_000028": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000028",
+      "source_record_index": 27
+    },
+    "compact_item_000029": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000029",
+      "source_record_index": 28
+    },
+    "compact_item_000030": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000030",
+      "source_record_index": 29
+    },
+    "compact_item_000031": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000031",
+      "source_record_index": 30
+    },
+    "compact_item_000032": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000032",
+      "source_record_index": 31
+    },
+    "compact_item_000033": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000033",
+      "source_record_index": 32
+    },
+    "compact_item_000034": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000034",
+      "source_record_index": 33
+    },
+    "compact_item_000035": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000035",
+      "source_record_index": 34
+    },
+    "compact_item_000036": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000036",
+      "source_record_index": 35
+    },
+    "compact_item_000037": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000037",
+      "source_record_index": 36
+    },
+    "compact_item_000038": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000038",
+      "source_record_index": 37
+    },
+    "compact_item_000039": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000039",
+      "source_record_index": 38
+    },
+    "compact_item_000040": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000040",
+      "source_record_index": 39
+    },
+    "compact_item_000041": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000041",
+      "source_record_index": 40
+    },
+    "compact_item_000042": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000042",
+      "source_record_index": 41
+    },
+    "compact_item_000043": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000043",
+      "source_record_index": 42
+    },
+    "compact_item_000044": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000044",
+      "source_record_index": 43
+    },
+    "compact_item_000045": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000045",
+      "source_record_index": 44
+    },
+    "compact_item_000046": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000046",
+      "source_record_index": 45
+    },
+    "compact_item_000047": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000047",
+      "source_record_index": 46
+    },
+    "compact_item_000048": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000048",
+      "source_record_index": 47
+    },
+    "compact_item_000049": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000049",
+      "source_record_index": 48
+    },
+    "compact_item_000050": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000050",
+      "source_record_index": 49
+    },
+    "compact_item_000051": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000051",
+      "source_record_index": 50
+    },
+    "compact_item_000052": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000052",
+      "source_record_index": 51
+    },
+    "compact_item_000053": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000053",
+      "source_record_index": 52
+    },
+    "compact_item_000054": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000054",
+      "source_record_index": 53
+    },
+    "compact_item_000055": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000055",
+      "source_record_index": 54
+    },
+    "compact_item_000056": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000056",
+      "source_record_index": 55
+    },
+    "compact_item_000057": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000057",
+      "source_record_index": 56
+    },
+    "compact_item_000058": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000058",
+      "source_record_index": 57
+    },
+    "compact_item_000059": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000059",
+      "source_record_index": 58
+    },
+    "compact_item_000060": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000060",
+      "source_record_index": 59
+    },
+    "compact_item_000061": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000061",
+      "source_record_index": 60
+    },
+    "compact_item_000062": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000062",
+      "source_record_index": 61
+    },
+    "compact_item_000063": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000063",
+      "source_record_index": 62
+    },
+    "compact_item_000064": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000064",
+      "source_record_index": 63
+    },
+    "compact_item_000065": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000065",
+      "source_record_index": 64
+    },
+    "compact_item_000066": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000066",
+      "source_record_index": 65
+    },
+    "compact_item_000067": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000067",
+      "source_record_index": 66
+    },
+    "compact_item_000068": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000068",
+      "source_record_index": 67
+    },
+    "compact_item_000069": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000069",
+      "source_record_index": 68
+    },
+    "compact_item_000070": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000070",
+      "source_record_index": 69
+    },
+    "compact_item_000071": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000071",
+      "source_record_index": 70
+    },
+    "compact_item_000072": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000072",
+      "source_record_index": 71
+    },
+    "compact_item_000073": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000073",
+      "source_record_index": 72
+    },
+    "compact_item_000074": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000074",
+      "source_record_index": 73
+    },
+    "compact_item_000075": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000075",
+      "source_record_index": 74
+    },
+    "compact_item_000076": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000076",
+      "source_record_index": 75
+    },
+    "compact_item_000077": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000077",
+      "source_record_index": 76
+    },
+    "compact_item_000078": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000078",
+      "source_record_index": 77
+    },
+    "compact_item_000079": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000079",
+      "source_record_index": 78
+    },
+    "compact_item_000080": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000080",
+      "source_record_index": 79
+    },
+    "compact_item_000081": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000081",
+      "source_record_index": 80
+    },
+    "compact_item_000082": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000082",
+      "source_record_index": 81
+    },
+    "compact_item_000083": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000083",
+      "source_record_index": 82
+    },
+    "compact_item_000084": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000084",
+      "source_record_index": 83
+    },
+    "compact_item_000085": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000085",
+      "source_record_index": 84
+    },
+    "compact_item_000086": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000086",
+      "source_record_index": 85
+    },
+    "compact_item_000087": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000087",
+      "source_record_index": 86
+    },
+    "compact_item_000088": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000088",
+      "source_record_index": 87
+    },
+    "compact_item_000089": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000089",
+      "source_record_index": 88
+    },
+    "compact_item_000090": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000090",
+      "source_record_index": 89
+    },
+    "compact_item_000091": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000091",
+      "source_record_index": 90
+    },
+    "compact_item_000092": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000092",
+      "source_record_index": 91
+    },
+    "compact_item_000093": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000093",
+      "source_record_index": 92
+    },
+    "compact_item_000094": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000094",
+      "source_record_index": 93
+    },
+    "compact_item_000095": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000095",
+      "source_record_index": 94
+    },
+    "compact_item_000096": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000096",
+      "source_record_index": 95
+    },
+    "compact_item_000097": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000097",
+      "source_record_index": 96
+    },
+    "compact_item_000098": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000098",
+      "source_record_index": 97
+    },
+    "compact_item_000099": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000099",
+      "source_record_index": 98
+    },
+    "compact_item_000100": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000100",
+      "source_record_index": 99
+    },
+    "compact_item_000101": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000101",
+      "source_record_index": 100
+    },
+    "compact_item_000102": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000102",
+      "source_record_index": 101
+    },
+    "compact_item_000103": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000103",
+      "source_record_index": 102
+    },
+    "compact_item_000104": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000104",
+      "source_record_index": 103
+    },
+    "compact_item_000105": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000105",
+      "source_record_index": 104
+    },
+    "compact_item_000106": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000106",
+      "source_record_index": 105
+    },
+    "compact_item_000107": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000107",
+      "source_record_index": 106
+    },
+    "compact_item_000108": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000108",
+      "source_record_index": 107
+    },
+    "compact_item_000109": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000109",
+      "source_record_index": 108
+    },
+    "compact_item_000110": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000110",
+      "source_record_index": 109
+    },
+    "compact_item_000111": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000111",
+      "source_record_index": 110
+    },
+    "compact_item_000112": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000112",
+      "source_record_index": 111
+    },
+    "compact_item_000113": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000113",
+      "source_record_index": 112
+    },
+    "compact_item_000114": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000114",
+      "source_record_index": 113
+    },
+    "compact_item_000115": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000115",
+      "source_record_index": 114
+    },
+    "compact_item_000116": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000116",
+      "source_record_index": 115
+    },
+    "compact_item_000117": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000117",
+      "source_record_index": 116
+    },
+    "compact_item_000118": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000118",
+      "source_record_index": 117
+    },
+    "compact_item_000119": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000119",
+      "source_record_index": 118
+    },
+    "compact_item_000120": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000001",
+      "source_delta_item_id": "ingest_delta_000120",
+      "source_record_index": 119
+    },
+    "compact_item_000121": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000121",
+      "source_record_index": 120
+    },
+    "compact_item_000122": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000122",
+      "source_record_index": 121
+    },
+    "compact_item_000123": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000123",
+      "source_record_index": 122
+    },
+    "compact_item_000124": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000124",
+      "source_record_index": 123
+    },
+    "compact_item_000125": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000125",
+      "source_record_index": 124
+    },
+    "compact_item_000126": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000126",
+      "source_record_index": 125
+    },
+    "compact_item_000127": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000127",
+      "source_record_index": 126
+    },
+    "compact_item_000128": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000128",
+      "source_record_index": 127
+    },
+    "compact_item_000129": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000129",
+      "source_record_index": 128
+    },
+    "compact_item_000130": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000130",
+      "source_record_index": 129
+    },
+    "compact_item_000131": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000131",
+      "source_record_index": 130
+    },
+    "compact_item_000132": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000132",
+      "source_record_index": 131
+    },
+    "compact_item_000133": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000133",
+      "source_record_index": 132
+    },
+    "compact_item_000134": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000134",
+      "source_record_index": 133
+    },
+    "compact_item_000135": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000135",
+      "source_record_index": 134
+    },
+    "compact_item_000136": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000136",
+      "source_record_index": 135
+    },
+    "compact_item_000137": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000137",
+      "source_record_index": 136
+    },
+    "compact_item_000138": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000138",
+      "source_record_index": 137
+    },
+    "compact_item_000139": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000139",
+      "source_record_index": 138
+    },
+    "compact_item_000140": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000140",
+      "source_record_index": 139
+    },
+    "compact_item_000141": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000141",
+      "source_record_index": 140
+    },
+    "compact_item_000142": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000142",
+      "source_record_index": 141
+    },
+    "compact_item_000143": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000143",
+      "source_record_index": 142
+    },
+    "compact_item_000144": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000144",
+      "source_record_index": 143
+    },
+    "compact_item_000145": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000145",
+      "source_record_index": 144
+    },
+    "compact_item_000146": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000146",
+      "source_record_index": 145
+    },
+    "compact_item_000147": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000147",
+      "source_record_index": 146
+    },
+    "compact_item_000148": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000148",
+      "source_record_index": 147
+    },
+    "compact_item_000149": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000149",
+      "source_record_index": 148
+    },
+    "compact_item_000150": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000150",
+      "source_record_index": 149
+    },
+    "compact_item_000151": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000151",
+      "source_record_index": 150
+    },
+    "compact_item_000152": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000152",
+      "source_record_index": 151
+    },
+    "compact_item_000153": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000153",
+      "source_record_index": 152
+    },
+    "compact_item_000154": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000154",
+      "source_record_index": 153
+    },
+    "compact_item_000155": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000155",
+      "source_record_index": 154
+    },
+    "compact_item_000156": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000156",
+      "source_record_index": 155
+    },
+    "compact_item_000157": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000157",
+      "source_record_index": 156
+    },
+    "compact_item_000158": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000158",
+      "source_record_index": 157
+    },
+    "compact_item_000159": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000159",
+      "source_record_index": 158
+    },
+    "compact_item_000160": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000160",
+      "source_record_index": 159
+    },
+    "compact_item_000161": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000161",
+      "source_record_index": 160
+    },
+    "compact_item_000162": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000162",
+      "source_record_index": 161
+    },
+    "compact_item_000163": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000163",
+      "source_record_index": 162
+    },
+    "compact_item_000164": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000164",
+      "source_record_index": 163
+    },
+    "compact_item_000165": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000165",
+      "source_record_index": 164
+    },
+    "compact_item_000166": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000166",
+      "source_record_index": 165
+    },
+    "compact_item_000167": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000167",
+      "source_record_index": 166
+    },
+    "compact_item_000168": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000168",
+      "source_record_index": 167
+    },
+    "compact_item_000169": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000169",
+      "source_record_index": 168
+    },
+    "compact_item_000170": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000170",
+      "source_record_index": 169
+    },
+    "compact_item_000171": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000171",
+      "source_record_index": 170
+    },
+    "compact_item_000172": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000172",
+      "source_record_index": 171
+    },
+    "compact_item_000173": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000173",
+      "source_record_index": 172
+    },
+    "compact_item_000174": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000174",
+      "source_record_index": 173
+    },
+    "compact_item_000175": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000175",
+      "source_record_index": 174
+    },
+    "compact_item_000176": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000176",
+      "source_record_index": 175
+    },
+    "compact_item_000177": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000177",
+      "source_record_index": 176
+    },
+    "compact_item_000178": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000178",
+      "source_record_index": 177
+    },
+    "compact_item_000179": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000179",
+      "source_record_index": 178
+    },
+    "compact_item_000180": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000180",
+      "source_record_index": 179
+    },
+    "compact_item_000181": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000181",
+      "source_record_index": 180
+    },
+    "compact_item_000182": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000182",
+      "source_record_index": 181
+    },
+    "compact_item_000183": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000183",
+      "source_record_index": 182
+    },
+    "compact_item_000184": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000184",
+      "source_record_index": 183
+    },
+    "compact_item_000185": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000185",
+      "source_record_index": 184
+    },
+    "compact_item_000186": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000186",
+      "source_record_index": 185
+    },
+    "compact_item_000187": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000187",
+      "source_record_index": 186
+    },
+    "compact_item_000188": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000188",
+      "source_record_index": 187
+    },
+    "compact_item_000189": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000189",
+      "source_record_index": 188
+    },
+    "compact_item_000190": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000190",
+      "source_record_index": 189
+    },
+    "compact_item_000191": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000191",
+      "source_record_index": 190
+    },
+    "compact_item_000192": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000192",
+      "source_record_index": 191
+    },
+    "compact_item_000193": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000193",
+      "source_record_index": 192
+    },
+    "compact_item_000194": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000194",
+      "source_record_index": 193
+    },
+    "compact_item_000195": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000195",
+      "source_record_index": 194
+    },
+    "compact_item_000196": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000196",
+      "source_record_index": 195
+    },
+    "compact_item_000197": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000197",
+      "source_record_index": 196
+    },
+    "compact_item_000198": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000198",
+      "source_record_index": 197
+    },
+    "compact_item_000199": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000199",
+      "source_record_index": 198
+    },
+    "compact_item_000200": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000200",
+      "source_record_index": 199
+    },
+    "compact_item_000201": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000201",
+      "source_record_index": 200
+    },
+    "compact_item_000202": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000202",
+      "source_record_index": 201
+    },
+    "compact_item_000203": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000203",
+      "source_record_index": 202
+    },
+    "compact_item_000204": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000204",
+      "source_record_index": 203
+    },
+    "compact_item_000205": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000205",
+      "source_record_index": 204
+    },
+    "compact_item_000206": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000206",
+      "source_record_index": 205
+    },
+    "compact_item_000207": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000207",
+      "source_record_index": 206
+    },
+    "compact_item_000208": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000208",
+      "source_record_index": 207
+    },
+    "compact_item_000209": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000209",
+      "source_record_index": 208
+    },
+    "compact_item_000210": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000210",
+      "source_record_index": 209
+    },
+    "compact_item_000211": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000211",
+      "source_record_index": 210
+    },
+    "compact_item_000212": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000212",
+      "source_record_index": 211
+    },
+    "compact_item_000213": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000213",
+      "source_record_index": 212
+    },
+    "compact_item_000214": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000214",
+      "source_record_index": 213
+    },
+    "compact_item_000215": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000215",
+      "source_record_index": 214
+    },
+    "compact_item_000216": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000216",
+      "source_record_index": 215
+    },
+    "compact_item_000217": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000217",
+      "source_record_index": 216
+    },
+    "compact_item_000218": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000218",
+      "source_record_index": 217
+    },
+    "compact_item_000219": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000219",
+      "source_record_index": 218
+    },
+    "compact_item_000220": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000220",
+      "source_record_index": 219
+    },
+    "compact_item_000221": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000221",
+      "source_record_index": 220
+    },
+    "compact_item_000222": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000222",
+      "source_record_index": 221
+    },
+    "compact_item_000223": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000223",
+      "source_record_index": 222
+    },
+    "compact_item_000224": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000224",
+      "source_record_index": 223
+    },
+    "compact_item_000225": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000225",
+      "source_record_index": 224
+    },
+    "compact_item_000226": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000226",
+      "source_record_index": 225
+    },
+    "compact_item_000227": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000227",
+      "source_record_index": 226
+    },
+    "compact_item_000228": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000228",
+      "source_record_index": 227
+    },
+    "compact_item_000229": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000229",
+      "source_record_index": 228
+    },
+    "compact_item_000230": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000230",
+      "source_record_index": 229
+    },
+    "compact_item_000231": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000231",
+      "source_record_index": 230
+    },
+    "compact_item_000232": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000232",
+      "source_record_index": 231
+    },
+    "compact_item_000233": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000233",
+      "source_record_index": 232
+    },
+    "compact_item_000234": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000234",
+      "source_record_index": 233
+    },
+    "compact_item_000235": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000235",
+      "source_record_index": 234
+    },
+    "compact_item_000236": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000236",
+      "source_record_index": 235
+    },
+    "compact_item_000237": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000237",
+      "source_record_index": 236
+    },
+    "compact_item_000238": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000238",
+      "source_record_index": 237
+    },
+    "compact_item_000239": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000239",
+      "source_record_index": 238
+    },
+    "compact_item_000240": {
+      "source_round": "GENERAL-STORAGE-CHECKPOINT-close",
+      "source_delta_shard_id": "delta_shard_000002",
+      "source_delta_item_id": "ingest_delta_000240",
+      "source_record_index": 239
+    }
+  },
+  "record_index_by_compact_id": {
+    "compact_item_000001": 0,
+    "compact_item_000002": 1,
+    "compact_item_000003": 2,
+    "compact_item_000004": 3,
+    "compact_item_000005": 4,
+    "compact_item_000006": 5,
+    "compact_item_000007": 6,
+    "compact_item_000008": 7,
+    "compact_item_000009": 8,
+    "compact_item_000010": 9,
+    "compact_item_000011": 10,
+    "compact_item_000012": 11,
+    "compact_item_000013": 12,
+    "compact_item_000014": 13,
+    "compact_item_000015": 14,
+    "compact_item_000016": 15,
+    "compact_item_000017": 16,
+    "compact_item_000018": 17,
+    "compact_item_000019": 18,
+    "compact_item_000020": 19,
+    "compact_item_000021": 20,
+    "compact_item_000022": 21,
+    "compact_item_000023": 22,
+    "compact_item_000024": 23,
+    "compact_item_000025": 24,
+    "compact_item_000026": 25,
+    "compact_item_000027": 26,
+    "compact_item_000028": 27,
+    "compact_item_000029": 28,
+    "compact_item_000030": 29,
+    "compact_item_000031": 30,
+    "compact_item_000032": 31,
+    "compact_item_000033": 32,
+    "compact_item_000034": 33,
+    "compact_item_000035": 34,
+    "compact_item_000036": 35,
+    "compact_item_000037": 36,
+    "compact_item_000038": 37,
+    "compact_item_000039": 38,
+    "compact_item_000040": 39,
+    "compact_item_000041": 40,
+    "compact_item_000042": 41,
+    "compact_item_000043": 42,
+    "compact_item_000044": 43,
+    "compact_item_000045": 44,
+    "compact_item_000046": 45,
+    "compact_item_000047": 46,
+    "compact_item_000048": 47,
+    "compact_item_000049": 48,
+    "compact_item_000050": 49,
+    "compact_item_000051": 50,
+    "compact_item_000052": 51,
+    "compact_item_000053": 52,
+    "compact_item_000054": 53,
+    "compact_item_000055": 54,
+    "compact_item_000056": 55,
+    "compact_item_000057": 56,
+    "compact_item_000058": 57,
+    "compact_item_000059": 58,
+    "compact_item_000060": 59,
+    "compact_item_000061": 60,
+    "compact_item_000062": 61,
+    "compact_item_000063": 62,
+    "compact_item_000064": 63,
+    "compact_item_000065": 64,
+    "compact_item_000066": 65,
+    "compact_item_000067": 66,
+    "compact_item_000068": 67,
+    "compact_item_000069": 68,
+    "compact_item_000070": 69,
+    "compact_item_000071": 70,
+    "compact_item_000072": 71,
+    "compact_item_000073": 72,
+    "compact_item_000074": 73,
+    "compact_item_000075": 74,
+    "compact_item_000076": 75,
+    "compact_item_000077": 76,
+    "compact_item_000078": 77,
+    "compact_item_000079": 78,
+    "compact_item_000080": 79,
+    "compact_item_000081": 80,
+    "compact_item_000082": 81,
+    "compact_item_000083": 82,
+    "compact_item_000084": 83,
+    "compact_item_000085": 84,
+    "compact_item_000086": 85,
+    "compact_item_000087": 86,
+    "compact_item_000088": 87,
+    "compact_item_000089": 88,
+    "compact_item_000090": 89,
+    "compact_item_000091": 90,
+    "compact_item_000092": 91,
+    "compact_item_000093": 92,
+    "compact_item_000094": 93,
+    "compact_item_000095": 94,
+    "compact_item_000096": 95,
+    "compact_item_000097": 96,
+    "compact_item_000098": 97,
+    "compact_item_000099": 98,
+    "compact_item_000100": 99,
+    "compact_item_000101": 100,
+    "compact_item_000102": 101,
+    "compact_item_000103": 102,
+    "compact_item_000104": 103,
+    "compact_item_000105": 104,
+    "compact_item_000106": 105,
+    "compact_item_000107": 106,
+    "compact_item_000108": 107,
+    "compact_item_000109": 108,
+    "compact_item_000110": 109,
+    "compact_item_000111": 110,
+    "compact_item_000112": 111,
+    "compact_item_000113": 112,
+    "compact_item_000114": 113,
+    "compact_item_000115": 114,
+    "compact_item_000116": 115,
+    "compact_item_000117": 116,
+    "compact_item_000118": 117,
+    "compact_item_000119": 118,
+    "compact_item_000120": 119,
+    "compact_item_000121": 120,
+    "compact_item_000122": 121,
+    "compact_item_000123": 122,
+    "compact_item_000124": 123,
+    "compact_item_000125": 124,
+    "compact_item_000126": 125,
+    "compact_item_000127": 126,
+    "compact_item_000128": 127,
+    "compact_item_000129": 128,
+    "compact_item_000130": 129,
+    "compact_item_000131": 130,
+    "compact_item_000132": 131,
+    "compact_item_000133": 132,
+    "compact_item_000134": 133,
+    "compact_item_000135": 134,
+    "compact_item_000136": 135,
+    "compact_item_000137": 136,
+    "compact_item_000138": 137,
+    "compact_item_000139": 138,
+    "compact_item_000140": 139,
+    "compact_item_000141": 140,
+    "compact_item_000142": 141,
+    "compact_item_000143": 142,
+    "compact_item_000144": 143,
+    "compact_item_000145": 144,
+    "compact_item_000146": 145,
+    "compact_item_000147": 146,
+    "compact_item_000148": 147,
+    "compact_item_000149": 148,
+    "compact_item_000150": 149,
+    "compact_item_000151": 150,
+    "compact_item_000152": 151,
+    "compact_item_000153": 152,
+    "compact_item_000154": 153,
+    "compact_item_000155": 154,
+    "compact_item_000156": 155,
+    "compact_item_000157": 156,
+    "compact_item_000158": 157,
+    "compact_item_000159": 158,
+    "compact_item_000160": 159,
+    "compact_item_000161": 160,
+    "compact_item_000162": 161,
+    "compact_item_000163": 162,
+    "compact_item_000164": 163,
+    "compact_item_000165": 164,
+    "compact_item_000166": 165,
+    "compact_item_000167": 166,
+    "compact_item_000168": 167,
+    "compact_item_000169": 168,
+    "compact_item_000170": 169,
+    "compact_item_000171": 170,
+    "compact_item_000172": 171,
+    "compact_item_000173": 172,
+    "compact_item_000174": 173,
+    "compact_item_000175": 174,
+    "compact_item_000176": 175,
+    "compact_item_000177": 176,
+    "compact_item_000178": 177,
+    "compact_item_000179": 178,
+    "compact_item_000180": 179,
+    "compact_item_000181": 180,
+    "compact_item_000182": 181,
+    "compact_item_000183": 182,
+    "compact_item_000184": 183,
+    "compact_item_000185": 184,
+    "compact_item_000186": 185,
+    "compact_item_000187": 186,
+    "compact_item_000188": 187,
+    "compact_item_000189": 188,
+    "compact_item_000190": 189,
+    "compact_item_000191": 190,
+    "compact_item_000192": 191,
+    "compact_item_000193": 192,
+    "compact_item_000194": 193,
+    "compact_item_000195": 194,
+    "compact_item_000196": 195,
+    "compact_item_000197": 196,
+    "compact_item_000198": 197,
+    "compact_item_000199": 198,
+    "compact_item_000200": 199,
+    "compact_item_000201": 200,
+    "compact_item_000202": 201,
+    "compact_item_000203": 202,
+    "compact_item_000204": 203,
+    "compact_item_000205": 204,
+    "compact_item_000206": 205,
+    "compact_item_000207": 206,
+    "compact_item_000208": 207,
+    "compact_item_000209": 208,
+    "compact_item_000210": 209,
+    "compact_item_000211": 210,
+    "compact_item_000212": 211,
+    "compact_item_000213": 212,
+    "compact_item_000214": 213,
+    "compact_item_000215": 214,
+    "compact_item_000216": 215,
+    "compact_item_000217": 216,
+    "compact_item_000218": 217,
+    "compact_item_000219": 218,
+    "compact_item_000220": 219,
+    "compact_item_000221": 220,
+    "compact_item_000222": 221,
+    "compact_item_000223": 222,
+    "compact_item_000224": 223,
+    "compact_item_000225": 224,
+    "compact_item_000226": 225,
+    "compact_item_000227": 226,
+    "compact_item_000228": 227,
+    "compact_item_000229": 228,
+    "compact_item_000230": 229,
+    "compact_item_000231": 230,
+    "compact_item_000232": 231,
+    "compact_item_000233": 232,
+    "compact_item_000234": 233,
+    "compact_item_000235": 234,
+    "compact_item_000236": 235,
+    "compact_item_000237": 236,
+    "compact_item_000238": 237,
+    "compact_item_000239": 238,
+    "compact_item_000240": 239
+  },
+  "tier_index_ready": true,
+  "active_default_scan_index_ready": true,
+  "slow_trigger_index_ready": true,
+  "archive_cold_ref_index_ready": true
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "frozen_runtime_handoff_1_summary_v1",
+  "current_version": "FROZEN-RUNTIME-HANDOFF-1",
+  "source_profile": "multi_11026",
+  "frozen_runtime_handoff_1_ready": true,
+  "frozen_manifest_loaded": true,
+  "frozen_receipt_loaded": true,
+  "final_memory_shell_loaded": true,
+  "second_stage_frozen": true,
+  "handoff_resume_from": "incremental_structure_memory_shell",
+  "final_memory_shell_write_mode": "shell_only",
+  "final_memory_item_count": 3,
+  "handoff_view_ready": true,
+  "handoff_view_written": true,
+  "handoff_summary_written": true,
+  "next_route": "new_semantic_line_or_larger_shard_line",
+  "frozen_runtime_handoff_1_receipt": "frozen_runtime_handoff_1_ready__manifest_entry_verified"
+}

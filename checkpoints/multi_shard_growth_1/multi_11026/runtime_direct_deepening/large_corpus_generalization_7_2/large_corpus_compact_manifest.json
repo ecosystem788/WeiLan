@@ -1,0 +1,18 @@
+{
+  "current_version": "LARGE-CORPUS-GENERALIZATION-7.2",
+  "current_stage": "record_recovery_and_compact_generation",
+  "recovered_record_count": 3000,
+  "compact_item_count": 3000,
+  "source_text_ref_preserved_count": 3000,
+  "source_text_ref_origin_counts": {
+    "text_source_ref": 3000
+  },
+  "compact_lineage_preserved_count": 3000,
+  "compact_signature_preserved_count": 3000,
+  "runtime_tier_counts": {
+    "active": 3000
+  },
+  "payload_ref_only": true,
+  "structural_fallback_dependency_count": 0,
+  "compact_generation_ready": true
+}

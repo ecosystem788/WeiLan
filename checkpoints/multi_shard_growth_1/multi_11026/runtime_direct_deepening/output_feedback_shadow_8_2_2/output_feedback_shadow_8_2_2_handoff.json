@@ -1,0 +1,20 @@
+{
+  "current_version": "OUTPUT-FEEDBACK-SHADOW-8.2.2",
+  "current_stage": "expression_group_metadata_recovery_probe",
+  "output_feedback_shadow_8_2_2_ready": true,
+  "source_candidate_count": 3000,
+  "metadata_recovered_candidate_count": 3000,
+  "domain_recovered_count": 3000,
+  "topic_cluster_recovered_count": 0,
+  "tag_recovered_count": 0,
+  "domain_group_count": 10,
+  "domain_topic_group_count": 10,
+  "tag_group_count": 1,
+  "metadata_recovery_probe_ready": true,
+  "real_expression_write_allowed": false,
+  "real_output_write_allowed": false,
+  "real_feedback_write_allowed": false,
+  "next_primary_route": "expression_group_feedback_shadow_observation",
+  "next_primary_file_expected": "OUTPUT-FEEDBACK-SHADOW-8.3.py",
+  "handoff_ready": true
+}

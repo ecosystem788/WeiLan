@@ -1,0 +1,16 @@
+{
+  "receipt_ready": true,
+  "current_version": "CONTROLLED-SCALE-INGESTION-12.2",
+  "current_stage": "controlled_scale_ingestion",
+  "current_stage_cn": "受控规模语料输入接线",
+  "controlled_scale_ingestion_ready": true,
+  "source_record_count": 13578,
+  "record_index_item_count": 13578,
+  "batch_count": 57,
+  "active_batch_count": 8,
+  "payload_ref_only": true,
+  "next_primary_route": "controlled_scale_compact_recall_12.3",
+  "next_primary_file_expected": "CONTROLLED-SCALE-COMPACT-RECALL-12.3.py",
+  "status": "controlled_scale_ingestion_ready",
+  "timestamp": "2026-05-25 15:14:43"
+}

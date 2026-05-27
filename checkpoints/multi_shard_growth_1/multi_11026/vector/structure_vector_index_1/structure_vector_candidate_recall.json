@@ -1,0 +1,65 @@
+[
+  {
+    "query_item_id": "vector_item_full_checkpoint_structure_runtime_state_active",
+    "query_layer_kind": "structure_runtime_state",
+    "query_layer_group": "active",
+    "top_candidates": [
+      {
+        "candidate_rank": 1,
+        "candidate_item_id": "vector_item_full_checkpoint_semantic_runtime_state_active",
+        "candidate_layer_kind": "semantic_runtime_state",
+        "candidate_layer_group": "active",
+        "distance": 1.0
+      },
+      {
+        "candidate_rank": 2,
+        "candidate_item_id": "vector_item_full_checkpoint_readout_runtime_state_active",
+        "candidate_layer_kind": "readout_runtime_state",
+        "candidate_layer_group": "active",
+        "distance": 4.4804530139182015
+      }
+    ]
+  },
+  {
+    "query_item_id": "vector_item_full_checkpoint_semantic_runtime_state_active",
+    "query_layer_kind": "semantic_runtime_state",
+    "query_layer_group": "active",
+    "top_candidates": [
+      {
+        "candidate_rank": 1,
+        "candidate_item_id": "vector_item_full_checkpoint_structure_runtime_state_active",
+        "candidate_layer_kind": "structure_runtime_state",
+        "candidate_layer_group": "active",
+        "distance": 1.0
+      },
+      {
+        "candidate_rank": 2,
+        "candidate_item_id": "vector_item_full_checkpoint_readout_runtime_state_active",
+        "candidate_layer_kind": "readout_runtime_state",
+        "candidate_layer_group": "active",
+        "distance": 1.4804530139182015
+      }
+    ]
+  },
+  {
+    "query_item_id": "vector_item_full_checkpoint_readout_runtime_state_active",
+    "query_layer_kind": "readout_runtime_state",
+    "query_layer_group": "active",
+    "top_candidates": [
+      {
+        "candidate_rank": 1,
+        "candidate_item_id": "vector_item_full_checkpoint_semantic_runtime_state_active",
+        "candidate_layer_kind": "semantic_runtime_state",
+        "candidate_layer_group": "active",
+        "distance": 1.4804530139182015
+      },
+      {
+        "candidate_rank": 2,
+        "candidate_item_id": "vector_item_full_checkpoint_structure_runtime_state_active",
+        "candidate_layer_kind": "structure_runtime_state",
+        "candidate_layer_group": "active",
+        "distance": 4.4804530139182015
+      }
+    ]
+  }
+]

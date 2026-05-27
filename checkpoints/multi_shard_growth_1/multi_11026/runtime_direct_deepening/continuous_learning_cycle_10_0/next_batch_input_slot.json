@@ -1,0 +1,16 @@
+{
+  "next_batch_input_slot_ready": true,
+  "cycle_index": 0,
+  "slot_kind": "new_batch_input_slot",
+  "slot_status": "empty",
+  "accepted_input_modes": [
+    "empty_batch",
+    "mock_batch",
+    "existing_artifact_batch",
+    "new_text_batch"
+  ],
+  "batch_loaded": false,
+  "batch_record_count": 0,
+  "batch_payload_ref_only": true,
+  "next_expected_stage": "batch_input_envelope"
+}

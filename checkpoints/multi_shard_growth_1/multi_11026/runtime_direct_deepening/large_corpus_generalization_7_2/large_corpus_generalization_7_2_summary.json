@@ -1,0 +1,37 @@
+{
+  "current_version": "LARGE-CORPUS-GENERALIZATION-7.2",
+  "current_stage": "record_recovery_and_compact_generation",
+  "current_stage_cn": "record 恢复与 compact 生成",
+  "source_7_1_summary_loaded": true,
+  "source_ingestion_envelope_loaded": true,
+  "source_shard_manifest_loaded": true,
+  "source_delta_shards_loaded": true,
+  "source_large_corpus_records_loaded": true,
+  "large_corpus_ingestion_ready": true,
+  "source_record_count": 3000,
+  "source_delta_shard_count": 47,
+  "source_text_ref_preserved_count": 3000,
+  "lineage_preserved_count": 3000,
+  "signature_preserved_count": 3000,
+  "recovered_record_count": 3000,
+  "compact_item_count": 3000,
+  "source_text_ref_origin_counts": {
+    "text_source_ref": 3000
+  },
+  "compact_lineage_preserved_count": 3000,
+  "compact_signature_preserved_count": 3000,
+  "runtime_tier_counts": {
+    "active": 3000
+  },
+  "payload_ref_only": true,
+  "structural_fallback_dependency_count": 0,
+  "recovered_records_written": true,
+  "large_corpus_compact_items_written": true,
+  "large_corpus_compact_manifest_written": true,
+  "large_corpus_generalization_7_2_summary_written": true,
+  "record_recovery_ready": true,
+  "compact_generation_ready": true,
+  "next_primary_route": "runtime_schedule_and_recall_generalization",
+  "next_primary_file_expected": "LARGE-CORPUS-GENERALIZATION-7.3.py",
+  "large_corpus_generalization_7_2_receipt": "large_corpus_generalization_7_2_ready__records_recovered_and_compact_items_generated"
+}

@@ -1,0 +1,17 @@
+{
+  "current_version": "OUTPUT-FEEDBACK-SHADOW-8.2.1",
+  "current_stage": "expression_group_coarsening_probe",
+  "output_feedback_shadow_8_2_ready": true,
+  "eligible_expression_frame_candidate_count": 3000,
+  "expression_frame_group_count": 3000,
+  "grouped_expression_frame_candidate_count": 3000,
+  "competition_pool_ready_group_count": 3000,
+  "group_ready_count": 3000,
+  "payload_ref_only": true,
+  "real_expression_write_allowed": false,
+  "real_output_write_allowed": false,
+  "real_feedback_write_allowed": false,
+  "next_primary_route": "expression_group_feedback_shadow_observation",
+  "next_primary_file_expected": "OUTPUT-FEEDBACK-SHADOW-8.3.py",
+  "handoff_ready": true
+}

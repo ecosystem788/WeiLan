@@ -1,0 +1,15 @@
+{
+  "current_version": "OUTPUT-FEEDBACK-SHADOW-8.close",
+  "current_stage": "output_feedback_shadow_close",
+  "round_8_closed": true,
+  "round_8_chain_complete": true,
+  "round_8_primary_result": "semantic_export_to_expression_bridge_shadow_only_chain_closed",
+  "expression_bridge_candidate_count": 10,
+  "expression_bridge_ready_count": 10,
+  "payload_ref_only": true,
+  "real_feedback_write_allowed": false,
+  "real_feedback_learning_allowed": false,
+  "real_output_write_allowed": false,
+  "real_expression_write_allowed": false,
+  "protocol_receipt": "output_feedback_shadow_round_8_closed__expression_bridge_handoff_ready"
+}

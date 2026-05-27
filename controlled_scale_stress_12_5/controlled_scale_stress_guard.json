@@ -1,0 +1,14 @@
+{
+  "stress_scenario_count": 4,
+  "raw_neighbor_candidate_stats_ready": true,
+  "neighbor_cap_hit_ratio_reported": true,
+  "source_contribution_breakdown_ready": true,
+  "bridge_hijack_breakdown_ready": true,
+  "stress_overmerge_runaway": false,
+  "stress_bridge_hijack_runaway": false,
+  "stress_pressure_overfire_runaway": false,
+  "max_neighbor_cap_hit_ratio": 1.0,
+  "max_overmerge_support_ratio": 0.0391,
+  "max_bridge_hijack_ratio": 0.0,
+  "max_pressure_overfire_watch_count": 0
+}

@@ -1,0 +1,64 @@
+{
+  "current_version": "CONTINUOUS-LEARNING-CYCLE-10.2",
+  "current_stage": "batch_input_guard",
+  "current_stage_cn": "新增批次输入边界检查",
+  "source_continuous_learning_cycle_version": "CONTINUOUS-LEARNING-CYCLE-10.1",
+  "batch_input_guard_schema_ready": true,
+  "guard_rule_count": 5,
+  "guard_rule_names": [
+    "source_guard",
+    "carrier_guard",
+    "difference_guard",
+    "transfer_effect_guard",
+    "void_boundary_guard"
+  ],
+  "guard_rules": [
+    {
+      "rule_index": 1,
+      "rule_name": "source_guard",
+      "rule_kind": "traceability",
+      "rule_ready": true,
+      "rule_scope": "record_level",
+      "rule_pass_condition_cn": "record 具备可追溯来源或 batch_mode 允许 empty_batch",
+      "rule_fail_condition_cn": "record 无来源且非 empty_batch"
+    },
+    {
+      "rule_index": 2,
+      "rule_name": "carrier_guard",
+      "rule_kind": "structure",
+      "rule_ready": true,
+      "rule_scope": "record_level",
+      "rule_pass_condition_cn": "record 具备 carrier 字段 (record_id/source_ref/payload_ref/text_ref/artifact_ref)",
+      "rule_fail_condition_cn": "record 缺失所有 carrier 字段"
+    },
+    {
+      "rule_index": 3,
+      "rule_name": "difference_guard",
+      "rule_kind": "content_signal",
+      "rule_ready": true,
+      "rule_scope": "record_level",
+      "rule_pass_condition_cn": "record 具备可形成差异的内容或结构信号",
+      "rule_fail_condition_cn": "record 无任何内容或结构信号"
+    },
+    {
+      "rule_index": 4,
+      "rule_name": "transfer_effect_guard",
+      "rule_kind": "potential_impact",
+      "rule_ready": true,
+      "rule_scope": "record_level",
+      "rule_pass_condition_cn": "record 具备进入后续 stage 的潜在转移作用",
+      "rule_fail_condition_cn": "record 无潜在转移作用"
+    },
+    {
+      "rule_index": 5,
+      "rule_name": "void_boundary_guard",
+      "rule_kind": "composite",
+      "rule_ready": true,
+      "rule_scope": "record_level",
+      "rule_pass_condition_cn": "record 不是'无承载、无差异、无转移作用'的空无输入",
+      "rule_fail_condition_cn": "record 为空无输入"
+    }
+  ],
+  "empty_batch_guard_supported": true,
+  "empty_batch_allowed": true
+}

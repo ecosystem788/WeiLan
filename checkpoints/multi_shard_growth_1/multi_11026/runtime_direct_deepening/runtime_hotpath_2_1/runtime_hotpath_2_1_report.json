@@ -1,0 +1,87 @@
+{
+  "schema_version": "runtime_hotpath_2_1_report_v1",
+  "current_version": "RUNTIME-HOTPATH-2.1",
+  "source_profile": "multi_11026",
+  "next_shard_id": "hotpath_2_synthetic_30",
+  "next_shard_record_count": 30,
+  "segments": [
+    {
+      "segment_name": "handoff_view_load",
+      "repeat_count": 1000,
+      "total_seconds": 0.9323354,
+      "mean_seconds": 0.000932335,
+      "max_seconds": 0.0040224,
+      "min_seconds": 0.0006575
+    },
+    {
+      "segment_name": "final_memory_shell_load",
+      "repeat_count": 1000,
+      "total_seconds": 0.7987983,
+      "mean_seconds": 0.000798798,
+      "max_seconds": 0.0054962,
+      "min_seconds": 0.0006331
+    },
+    {
+      "segment_name": "new_shard_input_prepare",
+      "repeat_count": 1000,
+      "total_seconds": 0.0226066,
+      "mean_seconds": 2.2607e-05,
+      "max_seconds": 8.32e-05,
+      "min_seconds": 1.91e-05
+    },
+    {
+      "segment_name": "runtime_delta_build",
+      "repeat_count": 1000,
+      "total_seconds": 0.0004051,
+      "mean_seconds": 4.05e-07,
+      "max_seconds": 1.92e-05,
+      "min_seconds": 3e-07
+    },
+    {
+      "segment_name": "runtime_intake_build",
+      "repeat_count": 1000,
+      "total_seconds": 0.0304049,
+      "mean_seconds": 3.0405e-05,
+      "max_seconds": 0.0001183,
+      "min_seconds": 2.43e-05
+    },
+    {
+      "segment_name": "structural_candidate_build",
+      "repeat_count": 1000,
+      "total_seconds": 0.0276542,
+      "mean_seconds": 2.7654e-05,
+      "max_seconds": 0.0001038,
+      "min_seconds": 2.34e-05
+    },
+    {
+      "segment_name": "memory_shell_append",
+      "repeat_count": 1000,
+      "total_seconds": 0.0188348,
+      "mean_seconds": 1.8835e-05,
+      "max_seconds": 7.5e-05,
+      "min_seconds": 1.63e-05
+    },
+    {
+      "segment_name": "artifact_write",
+      "repeat_count": 1,
+      "total_seconds": 0.0055055,
+      "mean_seconds": 0.0055055,
+      "max_seconds": 0.0055055,
+      "min_seconds": 0.0055055
+    }
+  ],
+  "top_hotpath_segment_name": "handoff_view_load",
+  "top_hotpath_segment_total_seconds": 0.9323354,
+  "top_hotpath_segment_mean_seconds": 0.000932335,
+  "total_runtime_hotpath_seconds": 1.8365448,
+  "total_runtime_hotpath_mean_seconds": 0.2295681,
+  "counts": {
+    "base_memory_item_count": 3,
+    "next_shard_record_count": 30,
+    "runtime_delta_item_count": 30,
+    "runtime_intake_item_count": 30,
+    "structural_candidate_count": 30,
+    "appended_memory_item_count": 30,
+    "new_memory_item_count": 33
+  }
+}

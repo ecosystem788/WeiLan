@@ -1,0 +1,13 @@
+{
+  "checkpoint_id_match": true,
+  "checkpoint_materialization_status": "shell_only",
+  "resume_mode": "storage_runtime_resume",
+  "resume_mode_match": true,
+  "active_delta_record_count": 3,
+  "applied_delta_count": 2,
+  "pending_delta_count": 0,
+  "pending_delta_count_zero": true,
+  "base_state_refs_present": true,
+  "storage_runtime_refs_present": true,
+  "resume_view_ready": true
+}

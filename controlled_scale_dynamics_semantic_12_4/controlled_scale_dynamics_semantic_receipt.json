@@ -1,0 +1,21 @@
+{
+  "receipt_ready": true,
+  "current_version": "CONTROLLED-SCALE-DYNAMICS-SEMANTIC-12.4",
+  "current_stage": "controlled_scale_dynamics_semantic_shadow",
+  "current_stage_cn": "受控规模语料动力学语义影子接线",
+  "controlled_scale_dynamics_semantic_ready": true,
+  "source_compact_item_count": 1920,
+  "dynamics_unit_count": 1920,
+  "recall_neighborhood_count": 1920,
+  "semantic_shadow_candidate_count": 318,
+  "corpus_backread_used": false,
+  "full_text_loaded_count": 0,
+  "semantic_growth_count": 0,
+  "semantic_memory_write_count": 0,
+  "feedback_write_count": 0,
+  "core_memory_write_count": 0,
+  "next_primary_route": "controlled_scale_stress_12.5",
+  "next_primary_file_expected": "CONTROLLED-SCALE-STRESS-12.5.py",
+  "status": "controlled_scale_dynamics_semantic_ready",
+  "timestamp": "2026-05-25 16:00:45"
+}

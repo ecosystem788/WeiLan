@@ -1,0 +1,2499 @@
+{
+  "schema_version": "scale_ladder_2_new_memory_shell_v1",
+  "current_version": "SCALE-LADDER-2",
+  "source_profile": "multi_11026",
+  "base_memory_item_count": 3,
+  "appended_memory_item_count": 120,
+  "total_memory_item_count": 123,
+  "memory_shell_write_mode": "scale_ladder_observation_shell",
+  "base_memory_items": [
+    {
+      "memory_item_id": "memory_shell::delta_000002::next_shard_000002_record_000001",
+      "source_structural_candidate_id": "structural::delta_000002::next_shard_000002_record_000001",
+      "source_intake_item_id": "intake::delta_000002::next_shard_000002_record_000001",
+      "source_record_id": "next_shard_000002_record_000001",
+      "source_delta_id": "delta_000002",
+      "next_shard_id": "next_shard_000002",
+      "text": "runtime direct nonempty shard record one",
+      "token_count": 6,
+      "char_count": 40,
+      "structure_surface_key": "runtime_delta_text_surface::delta_000002::next_shard_000002_record_000001",
+      "memory_item_status": "written_to_incremental_structure_memory_shell",
+      "memory_item_kind": "runtime_delta_text_surface"
+    },
+    {
+      "memory_item_id": "memory_shell::delta_000002::next_shard_000002_record_000002",
+      "source_structural_candidate_id": "structural::delta_000002::next_shard_000002_record_000002",
+      "source_intake_item_id": "intake::delta_000002::next_shard_000002_record_000002",
+      "source_record_id": "next_shard_000002_record_000002",
+      "source_delta_id": "delta_000002",
+      "next_shard_id": "next_shard_000002",
+      "text": "runtime direct nonempty shard record two",
+      "token_count": 6,
+      "char_count": 40,
+      "structure_surface_key": "runtime_delta_text_surface::delta_000002::next_shard_000002_record_000002",
+      "memory_item_status": "written_to_incremental_structure_memory_shell",
+      "memory_item_kind": "runtime_delta_text_surface"
+    },
+    {
+      "memory_item_id": "memory_shell::delta_000002::next_shard_000002_record_000003",
+      "source_structural_candidate_id": "structural::delta_000002::next_shard_000002_record_000003",
+      "source_intake_item_id": "intake::delta_000002::next_shard_000002_record_000003",
+      "source_record_id": "next_shard_000002_record_000003",
+      "source_delta_id": "delta_000002",
+      "next_shard_id": "next_shard_000002",
+      "text": "runtime direct nonempty shard record three",
+      "token_count": 6,
+      "char_count": 42,
+      "structure_surface_key": "runtime_delta_text_surface::delta_000002::next_shard_000002_record_000003",
+      "memory_item_status": "written_to_incremental_structure_memory_shell",
+      "memory_item_kind": "runtime_delta_text_surface"
+    }
+  ],
+  "appended_memory_items": [
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000001",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000001",
+      "source_record_id": "scale_ladder_2_record_000001",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 1: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000001",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000002",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000002",
+      "source_record_id": "scale_ladder_2_record_000002",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 2: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000002",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000003",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000003",
+      "source_record_id": "scale_ladder_2_record_000003",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 3: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000003",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000004",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000004",
+      "source_record_id": "scale_ladder_2_record_000004",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 4: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000004",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000005",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000005",
+      "source_record_id": "scale_ladder_2_record_000005",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 5: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000005",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000006",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000006",
+      "source_record_id": "scale_ladder_2_record_000006",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 6: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000006",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000007",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000007",
+      "source_record_id": "scale_ladder_2_record_000007",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 7: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000007",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000008",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000008",
+      "source_record_id": "scale_ladder_2_record_000008",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 8: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000008",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000009",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000009",
+      "source_record_id": "scale_ladder_2_record_000009",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 9: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000009",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000010",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000010",
+      "source_record_id": "scale_ladder_2_record_000010",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 10: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000010",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000011",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000011",
+      "source_record_id": "scale_ladder_2_record_000011",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 11: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000011",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000012",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000012",
+      "source_record_id": "scale_ladder_2_record_000012",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 12: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000012",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000013",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000013",
+      "source_record_id": "scale_ladder_2_record_000013",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 13: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000013",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000014",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000014",
+      "source_record_id": "scale_ladder_2_record_000014",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 14: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000014",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000015",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000015",
+      "source_record_id": "scale_ladder_2_record_000015",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 15: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000015",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000016",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000016",
+      "source_record_id": "scale_ladder_2_record_000016",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 16: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000016",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000017",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000017",
+      "source_record_id": "scale_ladder_2_record_000017",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 17: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000017",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000018",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000018",
+      "source_record_id": "scale_ladder_2_record_000018",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 18: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000018",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000019",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000019",
+      "source_record_id": "scale_ladder_2_record_000019",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 19: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000019",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000020",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000020",
+      "source_record_id": "scale_ladder_2_record_000020",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 20: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000020",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000021",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000021",
+      "source_record_id": "scale_ladder_2_record_000021",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 21: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000021",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000022",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000022",
+      "source_record_id": "scale_ladder_2_record_000022",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 22: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000022",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000023",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000023",
+      "source_record_id": "scale_ladder_2_record_000023",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 23: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000023",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000024",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000024",
+      "source_record_id": "scale_ladder_2_record_000024",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 24: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000024",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000025",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000025",
+      "source_record_id": "scale_ladder_2_record_000025",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 25: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000025",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000026",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000026",
+      "source_record_id": "scale_ladder_2_record_000026",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 26: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000026",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000027",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000027",
+      "source_record_id": "scale_ladder_2_record_000027",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 27: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000027",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000028",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000028",
+      "source_record_id": "scale_ladder_2_record_000028",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 28: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000028",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000029",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000029",
+      "source_record_id": "scale_ladder_2_record_000029",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 29: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000029",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000030",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000030",
+      "source_record_id": "scale_ladder_2_record_000030",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 30: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000030",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000031",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000031",
+      "source_record_id": "scale_ladder_2_record_000031",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 31: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000031",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000032",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000032",
+      "source_record_id": "scale_ladder_2_record_000032",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 32: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000032",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000033",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000033",
+      "source_record_id": "scale_ladder_2_record_000033",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 33: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000033",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000034",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000034",
+      "source_record_id": "scale_ladder_2_record_000034",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 34: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000034",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000035",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000035",
+      "source_record_id": "scale_ladder_2_record_000035",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 35: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000035",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000036",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000036",
+      "source_record_id": "scale_ladder_2_record_000036",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 36: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000036",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000037",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000037",
+      "source_record_id": "scale_ladder_2_record_000037",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 37: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000037",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000038",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000038",
+      "source_record_id": "scale_ladder_2_record_000038",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 38: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000038",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000039",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000039",
+      "source_record_id": "scale_ladder_2_record_000039",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 39: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000039",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000040",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000040",
+      "source_record_id": "scale_ladder_2_record_000040",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 40: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000040",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000041",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000041",
+      "source_record_id": "scale_ladder_2_record_000041",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 41: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000041",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000042",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000042",
+      "source_record_id": "scale_ladder_2_record_000042",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 42: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000042",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000043",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000043",
+      "source_record_id": "scale_ladder_2_record_000043",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 43: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000043",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000044",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000044",
+      "source_record_id": "scale_ladder_2_record_000044",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 44: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000044",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000045",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000045",
+      "source_record_id": "scale_ladder_2_record_000045",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 45: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000045",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000046",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000046",
+      "source_record_id": "scale_ladder_2_record_000046",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 46: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000046",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000047",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000047",
+      "source_record_id": "scale_ladder_2_record_000047",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 47: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000047",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000048",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000048",
+      "source_record_id": "scale_ladder_2_record_000048",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 48: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000048",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000049",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000049",
+      "source_record_id": "scale_ladder_2_record_000049",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 49: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000049",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000050",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000050",
+      "source_record_id": "scale_ladder_2_record_000050",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 50: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000050",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000051",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000051",
+      "source_record_id": "scale_ladder_2_record_000051",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 51: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000051",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000052",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000052",
+      "source_record_id": "scale_ladder_2_record_000052",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 52: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000052",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000053",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000053",
+      "source_record_id": "scale_ladder_2_record_000053",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 53: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000053",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000054",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000054",
+      "source_record_id": "scale_ladder_2_record_000054",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 54: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000054",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000055",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000055",
+      "source_record_id": "scale_ladder_2_record_000055",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 55: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000055",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000056",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000056",
+      "source_record_id": "scale_ladder_2_record_000056",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 56: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000056",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000057",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000057",
+      "source_record_id": "scale_ladder_2_record_000057",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 57: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000057",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000058",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000058",
+      "source_record_id": "scale_ladder_2_record_000058",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 58: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000058",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000059",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000059",
+      "source_record_id": "scale_ladder_2_record_000059",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 59: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000059",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000060",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000060",
+      "source_record_id": "scale_ladder_2_record_000060",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 60: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000060",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000061",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000061",
+      "source_record_id": "scale_ladder_2_record_000061",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 61: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000061",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000062",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000062",
+      "source_record_id": "scale_ladder_2_record_000062",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 62: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000062",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000063",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000063",
+      "source_record_id": "scale_ladder_2_record_000063",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 63: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000063",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000064",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000064",
+      "source_record_id": "scale_ladder_2_record_000064",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 64: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000064",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000065",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000065",
+      "source_record_id": "scale_ladder_2_record_000065",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 65: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000065",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000066",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000066",
+      "source_record_id": "scale_ladder_2_record_000066",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 66: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000066",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000067",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000067",
+      "source_record_id": "scale_ladder_2_record_000067",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 67: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000067",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000068",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000068",
+      "source_record_id": "scale_ladder_2_record_000068",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 68: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000068",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000069",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000069",
+      "source_record_id": "scale_ladder_2_record_000069",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 69: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000069",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000070",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000070",
+      "source_record_id": "scale_ladder_2_record_000070",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 70: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000070",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000071",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000071",
+      "source_record_id": "scale_ladder_2_record_000071",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 71: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000071",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000072",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000072",
+      "source_record_id": "scale_ladder_2_record_000072",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 72: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000072",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000073",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000073",
+      "source_record_id": "scale_ladder_2_record_000073",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 73: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000073",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000074",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000074",
+      "source_record_id": "scale_ladder_2_record_000074",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 74: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000074",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000075",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000075",
+      "source_record_id": "scale_ladder_2_record_000075",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 75: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000075",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000076",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000076",
+      "source_record_id": "scale_ladder_2_record_000076",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 76: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000076",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000077",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000077",
+      "source_record_id": "scale_ladder_2_record_000077",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 77: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000077",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000078",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000078",
+      "source_record_id": "scale_ladder_2_record_000078",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 78: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000078",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000079",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000079",
+      "source_record_id": "scale_ladder_2_record_000079",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 79: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000079",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000080",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000080",
+      "source_record_id": "scale_ladder_2_record_000080",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 80: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000080",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000081",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000081",
+      "source_record_id": "scale_ladder_2_record_000081",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 81: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000081",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000082",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000082",
+      "source_record_id": "scale_ladder_2_record_000082",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 82: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000082",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000083",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000083",
+      "source_record_id": "scale_ladder_2_record_000083",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 83: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000083",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000084",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000084",
+      "source_record_id": "scale_ladder_2_record_000084",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 84: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000084",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000085",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000085",
+      "source_record_id": "scale_ladder_2_record_000085",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 85: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000085",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000086",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000086",
+      "source_record_id": "scale_ladder_2_record_000086",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 86: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000086",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000087",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000087",
+      "source_record_id": "scale_ladder_2_record_000087",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 87: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000087",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000088",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000088",
+      "source_record_id": "scale_ladder_2_record_000088",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 88: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000088",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000089",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000089",
+      "source_record_id": "scale_ladder_2_record_000089",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 89: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000089",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000090",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000090",
+      "source_record_id": "scale_ladder_2_record_000090",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 90: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000090",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000091",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000091",
+      "source_record_id": "scale_ladder_2_record_000091",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 91: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000091",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000092",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000092",
+      "source_record_id": "scale_ladder_2_record_000092",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 92: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000092",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000093",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000093",
+      "source_record_id": "scale_ladder_2_record_000093",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 93: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000093",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000094",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000094",
+      "source_record_id": "scale_ladder_2_record_000094",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 94: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000094",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000095",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000095",
+      "source_record_id": "scale_ladder_2_record_000095",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 95: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000095",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000096",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000096",
+      "source_record_id": "scale_ladder_2_record_000096",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 96: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000096",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000097",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000097",
+      "source_record_id": "scale_ladder_2_record_000097",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 97: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000097",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000098",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000098",
+      "source_record_id": "scale_ladder_2_record_000098",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 98: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000098",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000099",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000099",
+      "source_record_id": "scale_ladder_2_record_000099",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 99: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000099",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000100",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000100",
+      "source_record_id": "scale_ladder_2_record_000100",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 100: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000100",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000101",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000101",
+      "source_record_id": "scale_ladder_2_record_000101",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 101: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000101",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000102",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000102",
+      "source_record_id": "scale_ladder_2_record_000102",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 102: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000102",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000103",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000103",
+      "source_record_id": "scale_ladder_2_record_000103",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 103: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000103",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000104",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000104",
+      "source_record_id": "scale_ladder_2_record_000104",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 104: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000104",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000105",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000105",
+      "source_record_id": "scale_ladder_2_record_000105",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 105: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000105",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000106",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000106",
+      "source_record_id": "scale_ladder_2_record_000106",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 106: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000106",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000107",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000107",
+      "source_record_id": "scale_ladder_2_record_000107",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 107: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000107",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000108",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000108",
+      "source_record_id": "scale_ladder_2_record_000108",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 108: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000108",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000109",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000109",
+      "source_record_id": "scale_ladder_2_record_000109",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 109: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000109",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000110",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000110",
+      "source_record_id": "scale_ladder_2_record_000110",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 110: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000110",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000111",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000111",
+      "source_record_id": "scale_ladder_2_record_000111",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 111: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000111",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000112",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000112",
+      "source_record_id": "scale_ladder_2_record_000112",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 112: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000112",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000113",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000113",
+      "source_record_id": "scale_ladder_2_record_000113",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 113: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000113",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000114",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000114",
+      "source_record_id": "scale_ladder_2_record_000114",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 114: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000114",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000115",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000115",
+      "source_record_id": "scale_ladder_2_record_000115",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 115: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000115",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000116",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000116",
+      "source_record_id": "scale_ladder_2_record_000116",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 116: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000116",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000117",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000117",
+      "source_record_id": "scale_ladder_2_record_000117",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 117: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000117",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000118",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000118",
+      "source_record_id": "scale_ladder_2_record_000118",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 118: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000118",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000119",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000119",
+      "source_record_id": "scale_ladder_2_record_000119",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 119: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000119",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000120",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000120",
+      "source_record_id": "scale_ladder_2_record_000120",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 120: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000120",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    }
+  ],
+  "incremental_memory_items": [
+    {
+      "memory_item_id": "memory_shell::delta_000002::next_shard_000002_record_000001",
+      "source_structural_candidate_id": "structural::delta_000002::next_shard_000002_record_000001",
+      "source_intake_item_id": "intake::delta_000002::next_shard_000002_record_000001",
+      "source_record_id": "next_shard_000002_record_000001",
+      "source_delta_id": "delta_000002",
+      "next_shard_id": "next_shard_000002",
+      "text": "runtime direct nonempty shard record one",
+      "token_count": 6,
+      "char_count": 40,
+      "structure_surface_key": "runtime_delta_text_surface::delta_000002::next_shard_000002_record_000001",
+      "memory_item_status": "written_to_incremental_structure_memory_shell",
+      "memory_item_kind": "runtime_delta_text_surface"
+    },
+    {
+      "memory_item_id": "memory_shell::delta_000002::next_shard_000002_record_000002",
+      "source_structural_candidate_id": "structural::delta_000002::next_shard_000002_record_000002",
+      "source_intake_item_id": "intake::delta_000002::next_shard_000002_record_000002",
+      "source_record_id": "next_shard_000002_record_000002",
+      "source_delta_id": "delta_000002",
+      "next_shard_id": "next_shard_000002",
+      "text": "runtime direct nonempty shard record two",
+      "token_count": 6,
+      "char_count": 40,
+      "structure_surface_key": "runtime_delta_text_surface::delta_000002::next_shard_000002_record_000002",
+      "memory_item_status": "written_to_incremental_structure_memory_shell",
+      "memory_item_kind": "runtime_delta_text_surface"
+    },
+    {
+      "memory_item_id": "memory_shell::delta_000002::next_shard_000002_record_000003",
+      "source_structural_candidate_id": "structural::delta_000002::next_shard_000002_record_000003",
+      "source_intake_item_id": "intake::delta_000002::next_shard_000002_record_000003",
+      "source_record_id": "next_shard_000002_record_000003",
+      "source_delta_id": "delta_000002",
+      "next_shard_id": "next_shard_000002",
+      "text": "runtime direct nonempty shard record three",
+      "token_count": 6,
+      "char_count": 42,
+      "structure_surface_key": "runtime_delta_text_surface::delta_000002::next_shard_000002_record_000003",
+      "memory_item_status": "written_to_incremental_structure_memory_shell",
+      "memory_item_kind": "runtime_delta_text_surface"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000001",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000001",
+      "source_record_id": "scale_ladder_2_record_000001",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 1: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000001",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000002",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000002",
+      "source_record_id": "scale_ladder_2_record_000002",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 2: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000002",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000003",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000003",
+      "source_record_id": "scale_ladder_2_record_000003",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 3: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000003",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000004",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000004",
+      "source_record_id": "scale_ladder_2_record_000004",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 4: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000004",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000005",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000005",
+      "source_record_id": "scale_ladder_2_record_000005",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 5: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000005",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000006",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000006",
+      "source_record_id": "scale_ladder_2_record_000006",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 6: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000006",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000007",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000007",
+      "source_record_id": "scale_ladder_2_record_000007",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 7: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000007",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000008",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000008",
+      "source_record_id": "scale_ladder_2_record_000008",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 8: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000008",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000009",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000009",
+      "source_record_id": "scale_ladder_2_record_000009",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 9: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000009",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000010",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000010",
+      "source_record_id": "scale_ladder_2_record_000010",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 10: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000010",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000011",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000011",
+      "source_record_id": "scale_ladder_2_record_000011",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 11: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000011",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000012",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000012",
+      "source_record_id": "scale_ladder_2_record_000012",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 12: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000012",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000013",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000013",
+      "source_record_id": "scale_ladder_2_record_000013",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 13: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000013",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000014",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000014",
+      "source_record_id": "scale_ladder_2_record_000014",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 14: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000014",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000015",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000015",
+      "source_record_id": "scale_ladder_2_record_000015",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 15: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000015",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000016",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000016",
+      "source_record_id": "scale_ladder_2_record_000016",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 16: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000016",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000017",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000017",
+      "source_record_id": "scale_ladder_2_record_000017",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 17: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000017",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000018",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000018",
+      "source_record_id": "scale_ladder_2_record_000018",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 18: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000018",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000019",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000019",
+      "source_record_id": "scale_ladder_2_record_000019",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 19: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000019",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000020",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000020",
+      "source_record_id": "scale_ladder_2_record_000020",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 20: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000020",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000021",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000021",
+      "source_record_id": "scale_ladder_2_record_000021",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 21: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000021",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000022",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000022",
+      "source_record_id": "scale_ladder_2_record_000022",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 22: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000022",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000023",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000023",
+      "source_record_id": "scale_ladder_2_record_000023",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 23: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000023",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000024",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000024",
+      "source_record_id": "scale_ladder_2_record_000024",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 24: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000024",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000025",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000025",
+      "source_record_id": "scale_ladder_2_record_000025",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 25: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000025",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000026",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000026",
+      "source_record_id": "scale_ladder_2_record_000026",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 26: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000026",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000027",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000027",
+      "source_record_id": "scale_ladder_2_record_000027",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 27: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000027",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000028",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000028",
+      "source_record_id": "scale_ladder_2_record_000028",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 28: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000028",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000029",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000029",
+      "source_record_id": "scale_ladder_2_record_000029",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 29: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000029",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000030",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000030",
+      "source_record_id": "scale_ladder_2_record_000030",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 30: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000030",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000031",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000031",
+      "source_record_id": "scale_ladder_2_record_000031",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 31: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000031",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000032",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000032",
+      "source_record_id": "scale_ladder_2_record_000032",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 32: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000032",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000033",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000033",
+      "source_record_id": "scale_ladder_2_record_000033",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 33: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000033",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000034",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000034",
+      "source_record_id": "scale_ladder_2_record_000034",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 34: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000034",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000035",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000035",
+      "source_record_id": "scale_ladder_2_record_000035",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 35: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000035",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000036",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000036",
+      "source_record_id": "scale_ladder_2_record_000036",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 36: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000036",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000037",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000037",
+      "source_record_id": "scale_ladder_2_record_000037",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 37: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000037",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000038",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000038",
+      "source_record_id": "scale_ladder_2_record_000038",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 38: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000038",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000039",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000039",
+      "source_record_id": "scale_ladder_2_record_000039",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 39: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000039",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000040",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000040",
+      "source_record_id": "scale_ladder_2_record_000040",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 40: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000040",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000041",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000041",
+      "source_record_id": "scale_ladder_2_record_000041",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 41: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000041",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000042",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000042",
+      "source_record_id": "scale_ladder_2_record_000042",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 42: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000042",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000043",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000043",
+      "source_record_id": "scale_ladder_2_record_000043",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 43: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000043",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000044",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000044",
+      "source_record_id": "scale_ladder_2_record_000044",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 44: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000044",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000045",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000045",
+      "source_record_id": "scale_ladder_2_record_000045",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 45: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000045",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000046",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000046",
+      "source_record_id": "scale_ladder_2_record_000046",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 46: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000046",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000047",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000047",
+      "source_record_id": "scale_ladder_2_record_000047",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 47: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000047",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000048",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000048",
+      "source_record_id": "scale_ladder_2_record_000048",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 48: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000048",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000049",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000049",
+      "source_record_id": "scale_ladder_2_record_000049",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 49: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000049",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000050",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000050",
+      "source_record_id": "scale_ladder_2_record_000050",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 50: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000050",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000051",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000051",
+      "source_record_id": "scale_ladder_2_record_000051",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 51: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000051",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000052",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000052",
+      "source_record_id": "scale_ladder_2_record_000052",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 52: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000052",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000053",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000053",
+      "source_record_id": "scale_ladder_2_record_000053",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 53: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000053",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000054",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000054",
+      "source_record_id": "scale_ladder_2_record_000054",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 54: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000054",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000055",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000055",
+      "source_record_id": "scale_ladder_2_record_000055",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 55: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000055",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000056",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000056",
+      "source_record_id": "scale_ladder_2_record_000056",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 56: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000056",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000057",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000057",
+      "source_record_id": "scale_ladder_2_record_000057",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 57: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000057",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000058",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000058",
+      "source_record_id": "scale_ladder_2_record_000058",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 58: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000058",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000059",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000059",
+      "source_record_id": "scale_ladder_2_record_000059",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 59: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000059",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000060",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000060",
+      "source_record_id": "scale_ladder_2_record_000060",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 60: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000060",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000061",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000061",
+      "source_record_id": "scale_ladder_2_record_000061",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 61: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000061",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000062",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000062",
+      "source_record_id": "scale_ladder_2_record_000062",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 62: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000062",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000063",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000063",
+      "source_record_id": "scale_ladder_2_record_000063",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 63: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000063",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000064",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000064",
+      "source_record_id": "scale_ladder_2_record_000064",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 64: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000064",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000065",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000065",
+      "source_record_id": "scale_ladder_2_record_000065",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 65: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000065",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000066",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000066",
+      "source_record_id": "scale_ladder_2_record_000066",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 66: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000066",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000067",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000067",
+      "source_record_id": "scale_ladder_2_record_000067",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 67: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000067",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000068",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000068",
+      "source_record_id": "scale_ladder_2_record_000068",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 68: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000068",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000069",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000069",
+      "source_record_id": "scale_ladder_2_record_000069",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 69: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000069",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000070",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000070",
+      "source_record_id": "scale_ladder_2_record_000070",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 70: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000070",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000071",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000071",
+      "source_record_id": "scale_ladder_2_record_000071",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 71: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000071",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000072",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000072",
+      "source_record_id": "scale_ladder_2_record_000072",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 72: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000072",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000073",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000073",
+      "source_record_id": "scale_ladder_2_record_000073",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 73: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000073",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000074",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000074",
+      "source_record_id": "scale_ladder_2_record_000074",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 74: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000074",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000075",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000075",
+      "source_record_id": "scale_ladder_2_record_000075",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 75: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000075",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000076",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000076",
+      "source_record_id": "scale_ladder_2_record_000076",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 76: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000076",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000077",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000077",
+      "source_record_id": "scale_ladder_2_record_000077",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 77: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000077",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000078",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000078",
+      "source_record_id": "scale_ladder_2_record_000078",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 78: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000078",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000079",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000079",
+      "source_record_id": "scale_ladder_2_record_000079",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 79: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000079",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000080",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000080",
+      "source_record_id": "scale_ladder_2_record_000080",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 80: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000080",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000081",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000081",
+      "source_record_id": "scale_ladder_2_record_000081",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 81: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000081",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000082",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000082",
+      "source_record_id": "scale_ladder_2_record_000082",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 82: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000082",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000083",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000083",
+      "source_record_id": "scale_ladder_2_record_000083",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 83: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000083",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000084",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000084",
+      "source_record_id": "scale_ladder_2_record_000084",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 84: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000084",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000085",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000085",
+      "source_record_id": "scale_ladder_2_record_000085",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 85: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000085",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000086",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000086",
+      "source_record_id": "scale_ladder_2_record_000086",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 86: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000086",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000087",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000087",
+      "source_record_id": "scale_ladder_2_record_000087",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 87: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000087",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000088",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000088",
+      "source_record_id": "scale_ladder_2_record_000088",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 88: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000088",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000089",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000089",
+      "source_record_id": "scale_ladder_2_record_000089",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 89: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000089",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000090",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000090",
+      "source_record_id": "scale_ladder_2_record_000090",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 90: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000090",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000091",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000091",
+      "source_record_id": "scale_ladder_2_record_000091",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 91: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000091",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000092",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000092",
+      "source_record_id": "scale_ladder_2_record_000092",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 92: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000092",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000093",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000093",
+      "source_record_id": "scale_ladder_2_record_000093",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 93: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000093",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000094",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000094",
+      "source_record_id": "scale_ladder_2_record_000094",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 94: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000094",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000095",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000095",
+      "source_record_id": "scale_ladder_2_record_000095",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 95: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000095",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000096",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000096",
+      "source_record_id": "scale_ladder_2_record_000096",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 96: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000096",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000097",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000097",
+      "source_record_id": "scale_ladder_2_record_000097",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 97: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000097",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000098",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000098",
+      "source_record_id": "scale_ladder_2_record_000098",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 98: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000098",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000099",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000099",
+      "source_record_id": "scale_ladder_2_record_000099",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 99: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000099",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000100",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000100",
+      "source_record_id": "scale_ladder_2_record_000100",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 100: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000100",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000101",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000101",
+      "source_record_id": "scale_ladder_2_record_000101",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 101: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000101",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000102",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000102",
+      "source_record_id": "scale_ladder_2_record_000102",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 102: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000102",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000103",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000103",
+      "source_record_id": "scale_ladder_2_record_000103",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 103: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000103",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000104",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000104",
+      "source_record_id": "scale_ladder_2_record_000104",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 104: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000104",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000105",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000105",
+      "source_record_id": "scale_ladder_2_record_000105",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 105: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000105",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000106",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000106",
+      "source_record_id": "scale_ladder_2_record_000106",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 106: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000106",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000107",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000107",
+      "source_record_id": "scale_ladder_2_record_000107",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 107: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000107",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000108",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000108",
+      "source_record_id": "scale_ladder_2_record_000108",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 108: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000108",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000109",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000109",
+      "source_record_id": "scale_ladder_2_record_000109",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 109: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000109",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000110",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000110",
+      "source_record_id": "scale_ladder_2_record_000110",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 110: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000110",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000111",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000111",
+      "source_record_id": "scale_ladder_2_record_000111",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 111: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000111",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000112",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000112",
+      "source_record_id": "scale_ladder_2_record_000112",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 112: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000112",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000113",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000113",
+      "source_record_id": "scale_ladder_2_record_000113",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 113: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000113",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000114",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000114",
+      "source_record_id": "scale_ladder_2_record_000114",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 114: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000114",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000115",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000115",
+      "source_record_id": "scale_ladder_2_record_000115",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 115: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000115",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000116",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000116",
+      "source_record_id": "scale_ladder_2_record_000116",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 116: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000116",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000117",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000117",
+      "source_record_id": "scale_ladder_2_record_000117",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 117: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000117",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000118",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000118",
+      "source_record_id": "scale_ladder_2_record_000118",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 118: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000118",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000119",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000119",
+      "source_record_id": "scale_ladder_2_record_000119",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 119: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000119",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    },
+    {
+      "memory_item_id": "memory_scale_ladder_2::scale_ladder_2_delta_120::scale_ladder_2_record_000120",
+      "source_structural_candidate_id": "structural::scale_ladder_2_delta_120::scale_ladder_2_record_000120",
+      "source_record_id": "scale_ladder_2_record_000120",
+      "source_delta_id": "scale_ladder_2_delta_120",
+      "next_shard_id": "scale_ladder_2_synthetic_120",
+      "text": "scale ladder runtime direct synthetic record 120: structure difference competition memory shell append scale 120.",
+      "structure_surface_key": "scale_ladder_2_surface::scale_ladder_2_delta_120::scale_ladder_2_record_000120",
+      "memory_item_status": "appended_via_scale_ladder_2"
+    }
+  ]
+}

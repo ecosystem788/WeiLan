@@ -1,0 +1,20 @@
+{
+  "handoff_ready": true,
+  "current_version": "CONTINUOUS-LEARNING-CYCLE-11.1",
+  "current_stage": "multi_batch_shadow_injection",
+  "current_stage_cn": "多批次影子注入",
+  "source_continuous_learning_cycle_version": "CONTINUOUS-LEARNING-CYCLE-11.0",
+  "multi_batch_shadow_records_ref": "c:\\Users\\zy\\Desktop\\涨落\\微澜\\checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\continuous_learning_cycle_11_1\\multi_batch_shadow_records.jsonl",
+  "multi_batch_shadow_injection_deltas_ref": "c:\\Users\\zy\\Desktop\\涨落\\微澜\\checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\continuous_learning_cycle_11_1\\multi_batch_shadow_injection_deltas.jsonl",
+  "multi_batch_shadow_injection_manifest_ref": "c:\\Users\\zy\\Desktop\\涨落\\微澜\\checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\continuous_learning_cycle_11_1\\multi_batch_shadow_injection_manifest.json",
+  "long_run_observation_schema_ref": "c:\\Users\\zy\\Desktop\\涨落\\微澜\\checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\continuous_learning_cycle_11_0\\long_run_observation_schema.json",
+  "stability_budget_ref": "c:\\Users\\zy\\Desktop\\涨落\\微澜\\checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\continuous_learning_cycle_11_0\\stability_budget.json",
+  "batch_count": 3,
+  "total_shadow_record_count": 30,
+  "non_empty_batch_count": 3,
+  "semantic_candidate_growth_count": 0,
+  "storage_growth_count": 0,
+  "next_primary_route": "continuous_learning_cycle_11.2",
+  "next_primary_file_expected": "CONTINUOUS-LEARNING-CYCLE-11.2.py",
+  "recommended_next_task_cn": "启动反馈偏置稳定性探测阶段，观察多批次注入后的偏置演化"
+}

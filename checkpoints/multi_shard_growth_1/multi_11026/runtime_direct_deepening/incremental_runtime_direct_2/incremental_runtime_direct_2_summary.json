@@ -1,0 +1,36 @@
+{
+  "incremental_runtime_direct_2_ready": true,
+  "artifact_view_loaded": true,
+  "artifact_view_consumable": true,
+  "previous_delta_catalog_loaded": true,
+  "previous_checkpoint_lineage_loaded": true,
+  "base_active_state_store_loaded": true,
+  "runtime_delta_000001_loaded": true,
+  "runtime_delta_000002_loaded": true,
+  "pending_delta_count_before_apply": 2,
+  "applied_delta_count_before_apply": 0,
+  "pending_delta_id_list": [
+    "delta_000001",
+    "delta_000002"
+  ],
+  "applied_delta_id_list": [
+    "delta_000001",
+    "delta_000002"
+  ],
+  "empty_delta_apply_count": 1,
+  "nonempty_delta_apply_count": 1,
+  "new_active_delta_record_count": 3,
+  "updated_active_state_store_ready": true,
+  "updated_active_state_store_written": true,
+  "applied_delta_report_written": true,
+  "delta_catalog_apply_updated": true,
+  "checkpoint_lineage_apply_updated": true,
+  "pending_delta_count_after_apply": 0,
+  "applied_delta_count_after_apply": 2,
+  "full_mainline_not_called": true,
+  "full_corpus_input_not_called": true,
+  "semantic_pipeline_not_called": true,
+  "vector_index_not_rebuilt": true,
+  "checkpoint_n_plus_1_not_written": true,
+  "incremental_runtime_direct_2_receipt": "incremental_runtime_direct_2_ready__all_conditions_met"
+}

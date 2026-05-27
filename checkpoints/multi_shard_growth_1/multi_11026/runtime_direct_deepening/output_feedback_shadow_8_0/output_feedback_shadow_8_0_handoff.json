@@ -1,0 +1,15 @@
+{
+  "current_version": "OUTPUT-FEEDBACK-SHADOW-8.0",
+  "current_stage": "output_feedback_shadow_entry",
+  "output_feedback_shadow_8_0_ready": true,
+  "output_shadow_candidate_count": 3000,
+  "feedback_shadow_observation_count": 3000,
+  "output_feedback_shadow_entry_ready": true,
+  "real_output_write_allowed": false,
+  "real_feedback_write_allowed": false,
+  "feedback_event_write_allowed": false,
+  "feedback_learning_write_allowed": false,
+  "next_primary_route": "expression_frame_candidate_generation",
+  "next_primary_file_expected": "OUTPUT-FEEDBACK-SHADOW-8.1.py",
+  "handoff_ready": true
+}

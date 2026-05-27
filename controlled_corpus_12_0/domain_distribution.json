@@ -1,0 +1,20 @@
+{
+  "domain_distribution_ready": true,
+  "record_count": 13578,
+  "domain_counts": {
+    "neutral_world": 4708,
+    "task_seed": 1374,
+    "near_duplicate": 2086,
+    "ambiguous_bridge": 2021,
+    "noisy_surface": 1361,
+    "core_logic": 2028
+  },
+  "domain_ratios": {
+    "neutral_world": 0.346737,
+    "task_seed": 0.101193,
+    "near_duplicate": 0.153631,
+    "ambiguous_bridge": 0.148844,
+    "noisy_surface": 0.100236,
+    "core_logic": 0.149359
+  }
+}

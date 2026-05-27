@@ -1,0 +1,699 @@
+{
+  "schema_version": "runtime_hotpath_2_new_memory_shell_v1",
+  "current_version": "RUNTIME-HOTPATH-2",
+  "source_profile": "multi_11026",
+  "base_memory_item_count": 3,
+  "appended_memory_item_count": 30,
+  "total_memory_item_count": 33,
+  "memory_shell_write_mode": "hotpath_observation_shell",
+  "base_memory_items": [
+    {
+      "memory_item_id": "memory_shell::delta_000002::next_shard_000002_record_000001",
+      "source_structural_candidate_id": "structural::delta_000002::next_shard_000002_record_000001",
+      "source_intake_item_id": "intake::delta_000002::next_shard_000002_record_000001",
+      "source_record_id": "next_shard_000002_record_000001",
+      "source_delta_id": "delta_000002",
+      "next_shard_id": "next_shard_000002",
+      "text": "runtime direct nonempty shard record one",
+      "token_count": 6,
+      "char_count": 40,
+      "structure_surface_key": "runtime_delta_text_surface::delta_000002::next_shard_000002_record_000001",
+      "memory_item_status": "written_to_incremental_structure_memory_shell",
+      "memory_item_kind": "runtime_delta_text_surface"
+    },
+    {
+      "memory_item_id": "memory_shell::delta_000002::next_shard_000002_record_000002",
+      "source_structural_candidate_id": "structural::delta_000002::next_shard_000002_record_000002",
+      "source_intake_item_id": "intake::delta_000002::next_shard_000002_record_000002",
+      "source_record_id": "next_shard_000002_record_000002",
+      "source_delta_id": "delta_000002",
+      "next_shard_id": "next_shard_000002",
+      "text": "runtime direct nonempty shard record two",
+      "token_count": 6,
+      "char_count": 40,
+      "structure_surface_key": "runtime_delta_text_surface::delta_000002::next_shard_000002_record_000002",
+      "memory_item_status": "written_to_incremental_structure_memory_shell",
+      "memory_item_kind": "runtime_delta_text_surface"
+    },
+    {
+      "memory_item_id": "memory_shell::delta_000002::next_shard_000002_record_000003",
+      "source_structural_candidate_id": "structural::delta_000002::next_shard_000002_record_000003",
+      "source_intake_item_id": "intake::delta_000002::next_shard_000002_record_000003",
+      "source_record_id": "next_shard_000002_record_000003",
+      "source_delta_id": "delta_000002",
+      "next_shard_id": "next_shard_000002",
+      "text": "runtime direct nonempty shard record three",
+      "token_count": 6,
+      "char_count": 42,
+      "structure_surface_key": "runtime_delta_text_surface::delta_000002::next_shard_000002_record_000003",
+      "memory_item_status": "written_to_incremental_structure_memory_shell",
+      "memory_item_kind": "runtime_delta_text_surface"
+    }
+  ],
+  "appended_memory_items": [
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0001",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0001",
+      "source_record_id": "hotpath_2_record_0001",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 1: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0001",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0002",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0002",
+      "source_record_id": "hotpath_2_record_0002",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 2: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0002",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0003",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0003",
+      "source_record_id": "hotpath_2_record_0003",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 3: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0003",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0004",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0004",
+      "source_record_id": "hotpath_2_record_0004",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 4: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0004",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0005",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0005",
+      "source_record_id": "hotpath_2_record_0005",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 5: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0005",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0006",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0006",
+      "source_record_id": "hotpath_2_record_0006",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 6: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0006",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0007",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0007",
+      "source_record_id": "hotpath_2_record_0007",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 7: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0007",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0008",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0008",
+      "source_record_id": "hotpath_2_record_0008",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 8: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0008",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0009",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0009",
+      "source_record_id": "hotpath_2_record_0009",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 9: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0009",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0010",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0010",
+      "source_record_id": "hotpath_2_record_0010",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 10: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0010",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0011",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0011",
+      "source_record_id": "hotpath_2_record_0011",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 11: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0011",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0012",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0012",
+      "source_record_id": "hotpath_2_record_0012",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 12: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0012",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0013",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0013",
+      "source_record_id": "hotpath_2_record_0013",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 13: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0013",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0014",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0014",
+      "source_record_id": "hotpath_2_record_0014",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 14: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0014",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0015",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0015",
+      "source_record_id": "hotpath_2_record_0015",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 15: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0015",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0016",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0016",
+      "source_record_id": "hotpath_2_record_0016",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 16: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0016",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0017",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0017",
+      "source_record_id": "hotpath_2_record_0017",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 17: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0017",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0018",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0018",
+      "source_record_id": "hotpath_2_record_0018",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 18: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0018",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0019",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0019",
+      "source_record_id": "hotpath_2_record_0019",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 19: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0019",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0020",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0020",
+      "source_record_id": "hotpath_2_record_0020",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 20: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0020",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0021",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0021",
+      "source_record_id": "hotpath_2_record_0021",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 21: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0021",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0022",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0022",
+      "source_record_id": "hotpath_2_record_0022",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 22: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0022",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0023",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0023",
+      "source_record_id": "hotpath_2_record_0023",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 23: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0023",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0024",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0024",
+      "source_record_id": "hotpath_2_record_0024",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 24: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0024",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0025",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0025",
+      "source_record_id": "hotpath_2_record_0025",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 25: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0025",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0026",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0026",
+      "source_record_id": "hotpath_2_record_0026",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 26: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0026",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0027",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0027",
+      "source_record_id": "hotpath_2_record_0027",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 27: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0027",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0028",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0028",
+      "source_record_id": "hotpath_2_record_0028",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 28: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0028",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0029",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0029",
+      "source_record_id": "hotpath_2_record_0029",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 29: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0029",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0030",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0030",
+      "source_record_id": "hotpath_2_record_0030",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 30: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0030",
+      "memory_item_status": "appended_via_hotpath_2"
+    }
+  ],
+  "incremental_memory_items": [
+    {
+      "memory_item_id": "memory_shell::delta_000002::next_shard_000002_record_000001",
+      "source_structural_candidate_id": "structural::delta_000002::next_shard_000002_record_000001",
+      "source_intake_item_id": "intake::delta_000002::next_shard_000002_record_000001",
+      "source_record_id": "next_shard_000002_record_000001",
+      "source_delta_id": "delta_000002",
+      "next_shard_id": "next_shard_000002",
+      "text": "runtime direct nonempty shard record one",
+      "token_count": 6,
+      "char_count": 40,
+      "structure_surface_key": "runtime_delta_text_surface::delta_000002::next_shard_000002_record_000001",
+      "memory_item_status": "written_to_incremental_structure_memory_shell",
+      "memory_item_kind": "runtime_delta_text_surface"
+    },
+    {
+      "memory_item_id": "memory_shell::delta_000002::next_shard_000002_record_000002",
+      "source_structural_candidate_id": "structural::delta_000002::next_shard_000002_record_000002",
+      "source_intake_item_id": "intake::delta_000002::next_shard_000002_record_000002",
+      "source_record_id": "next_shard_000002_record_000002",
+      "source_delta_id": "delta_000002",
+      "next_shard_id": "next_shard_000002",
+      "text": "runtime direct nonempty shard record two",
+      "token_count": 6,
+      "char_count": 40,
+      "structure_surface_key": "runtime_delta_text_surface::delta_000002::next_shard_000002_record_000002",
+      "memory_item_status": "written_to_incremental_structure_memory_shell",
+      "memory_item_kind": "runtime_delta_text_surface"
+    },
+    {
+      "memory_item_id": "memory_shell::delta_000002::next_shard_000002_record_000003",
+      "source_structural_candidate_id": "structural::delta_000002::next_shard_000002_record_000003",
+      "source_intake_item_id": "intake::delta_000002::next_shard_000002_record_000003",
+      "source_record_id": "next_shard_000002_record_000003",
+      "source_delta_id": "delta_000002",
+      "next_shard_id": "next_shard_000002",
+      "text": "runtime direct nonempty shard record three",
+      "token_count": 6,
+      "char_count": 42,
+      "structure_surface_key": "runtime_delta_text_surface::delta_000002::next_shard_000002_record_000003",
+      "memory_item_status": "written_to_incremental_structure_memory_shell",
+      "memory_item_kind": "runtime_delta_text_surface"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0001",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0001",
+      "source_record_id": "hotpath_2_record_0001",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 1: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0001",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0002",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0002",
+      "source_record_id": "hotpath_2_record_0002",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 2: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0002",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0003",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0003",
+      "source_record_id": "hotpath_2_record_0003",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 3: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0003",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0004",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0004",
+      "source_record_id": "hotpath_2_record_0004",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 4: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0004",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0005",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0005",
+      "source_record_id": "hotpath_2_record_0005",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 5: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0005",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0006",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0006",
+      "source_record_id": "hotpath_2_record_0006",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 6: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0006",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0007",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0007",
+      "source_record_id": "hotpath_2_record_0007",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 7: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0007",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0008",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0008",
+      "source_record_id": "hotpath_2_record_0008",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 8: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0008",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0009",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0009",
+      "source_record_id": "hotpath_2_record_0009",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 9: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0009",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0010",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0010",
+      "source_record_id": "hotpath_2_record_0010",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 10: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0010",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0011",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0011",
+      "source_record_id": "hotpath_2_record_0011",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 11: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0011",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0012",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0012",
+      "source_record_id": "hotpath_2_record_0012",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 12: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0012",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0013",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0013",
+      "source_record_id": "hotpath_2_record_0013",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 13: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0013",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0014",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0014",
+      "source_record_id": "hotpath_2_record_0014",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 14: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0014",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0015",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0015",
+      "source_record_id": "hotpath_2_record_0015",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 15: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0015",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0016",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0016",
+      "source_record_id": "hotpath_2_record_0016",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 16: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0016",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0017",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0017",
+      "source_record_id": "hotpath_2_record_0017",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 17: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0017",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0018",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0018",
+      "source_record_id": "hotpath_2_record_0018",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 18: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0018",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0019",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0019",
+      "source_record_id": "hotpath_2_record_0019",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 19: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0019",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0020",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0020",
+      "source_record_id": "hotpath_2_record_0020",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 20: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0020",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0021",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0021",
+      "source_record_id": "hotpath_2_record_0021",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 21: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0021",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0022",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0022",
+      "source_record_id": "hotpath_2_record_0022",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 22: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0022",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0023",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0023",
+      "source_record_id": "hotpath_2_record_0023",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 23: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0023",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0024",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0024",
+      "source_record_id": "hotpath_2_record_0024",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 24: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0024",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0025",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0025",
+      "source_record_id": "hotpath_2_record_0025",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 25: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0025",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0026",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0026",
+      "source_record_id": "hotpath_2_record_0026",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 26: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0026",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0027",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0027",
+      "source_record_id": "hotpath_2_record_0027",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 27: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0027",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0028",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0028",
+      "source_record_id": "hotpath_2_record_0028",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 28: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0028",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0029",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0029",
+      "source_record_id": "hotpath_2_record_0029",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 29: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0029",
+      "memory_item_status": "appended_via_hotpath_2"
+    },
+    {
+      "memory_item_id": "memory_hotpath_2::runtime_hotpath_2_delta_000001::hotpath_2_record_0030",
+      "source_structural_candidate_id": "structural::runtime_hotpath_2_delta_000001::hotpath_2_record_0030",
+      "source_record_id": "hotpath_2_record_0030",
+      "source_delta_id": "runtime_hotpath_2_delta_000001",
+      "next_shard_id": "hotpath_2_synthetic_30",
+      "text": "hotpath runtime direct synthetic record 30: structure difference competition memory shell append.",
+      "structure_surface_key": "runtime_hotpath_2_surface::runtime_hotpath_2_delta_000001::hotpath_2_record_0030",
+      "memory_item_status": "appended_via_hotpath_2"
+    }
+  ]
+}

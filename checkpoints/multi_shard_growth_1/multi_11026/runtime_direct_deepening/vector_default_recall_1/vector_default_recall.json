@@ -1,0 +1,140 @@
+{
+  "schema_version": "vector_default_recall_v1",
+  "current_version": "VECTOR-DEFAULT-RECALL-1",
+  "source_profile": "multi_11026",
+  "artifact_view_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\artifact_view_0\\artifact_runtime_view.json",
+  "compact_runtime_schedule_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\compact_runtime_schedule_1\\compact_runtime_schedule.json",
+  "vector_items_ref": {
+    "ref_kind": "structure_vector_items",
+    "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\vector\\structure_vector_shadow_1\\structure_vector_items.json",
+    "exists": true,
+    "loaded": true,
+    "item_count": 3
+  },
+  "vector_index_ref": {
+    "ref_kind": "structure_vector_index_manifest",
+    "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\vector\\structure_vector_index_1\\structure_vector_index_manifest.json",
+    "exists": true,
+    "loaded": true,
+    "item_count": 0
+  },
+  "candidate_recall_ref": {
+    "ref_kind": "structure_vector_candidate_recall",
+    "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\vector\\structure_vector_index_1\\structure_vector_candidate_recall.json",
+    "exists": true,
+    "loaded": true,
+    "item_count": 3
+  },
+  "recall_enabled_schedule_items": [
+    {
+      "schedule_item_id": "active_0_full_checkpoint_structure_runtime_state",
+      "compact_section": "active",
+      "layer_index": 0,
+      "layer_id": "full_checkpoint_structure_runtime_state",
+      "layer_kind": "structure_runtime_state",
+      "compact_decision": "active",
+      "source_ref": {
+        "compact_section": "active",
+        "layer_index": 0,
+        "layer_id": "full_checkpoint_structure_runtime_state",
+        "raw_key_count": 0,
+        "raw_keys_preview": []
+      },
+      "candidate_count": 1,
+      "participation_mode": "default_scan",
+      "load_mode": "eager_ref",
+      "scan_enabled": true,
+      "recall_enabled": true,
+      "write_enabled": false,
+      "trigger_policy": "none",
+      "index_policy": "available_for_default_recall",
+      "lineage_policy": "preserve",
+      "cold_payload_policy": "not_cold"
+    },
+    {
+      "schedule_item_id": "active_1_full_checkpoint_semantic_runtime_state",
+      "compact_section": "active",
+      "layer_index": 1,
+      "layer_id": "full_checkpoint_semantic_runtime_state",
+      "layer_kind": "semantic_runtime_state",
+      "compact_decision": "active",
+      "source_ref": {
+        "compact_section": "active",
+        "layer_index": 1,
+        "layer_id": "full_checkpoint_semantic_runtime_state",
+        "raw_key_count": 0,
+        "raw_keys_preview": []
+      },
+      "candidate_count": 1,
+      "participation_mode": "default_scan",
+      "load_mode": "eager_ref",
+      "scan_enabled": true,
+      "recall_enabled": true,
+      "write_enabled": false,
+      "trigger_policy": "none",
+      "index_policy": "available_for_default_recall",
+      "lineage_policy": "preserve",
+      "cold_payload_policy": "not_cold"
+    },
+    {
+      "schedule_item_id": "active_2_full_checkpoint_readout_runtime_state",
+      "compact_section": "active",
+      "layer_index": 2,
+      "layer_id": "full_checkpoint_readout_runtime_state",
+      "layer_kind": "readout_runtime_state",
+      "compact_decision": "active",
+      "source_ref": {
+        "compact_section": "active",
+        "layer_index": 2,
+        "layer_id": "full_checkpoint_readout_runtime_state",
+        "raw_key_count": 0,
+        "raw_keys_preview": []
+      },
+      "candidate_count": 0,
+      "participation_mode": "default_scan",
+      "load_mode": "eager_ref",
+      "scan_enabled": true,
+      "recall_enabled": true,
+      "write_enabled": false,
+      "trigger_policy": "none",
+      "index_policy": "available_for_default_recall",
+      "lineage_policy": "preserve",
+      "cold_payload_policy": "not_cold"
+    }
+  ],
+  "baseline_candidate_count": 3,
+  "default_recall_candidate_count": 3,
+  "deduped_recall_candidate_count": 3,
+  "candidate_scan_reduction_ratio": 0.0,
+  "candidate_recall_used": true,
+  "semantic_judgment_preserved": true,
+  "candidate_recall_sample_keys": [
+    [
+      "query_item_id",
+      "query_layer_group",
+      "query_layer_kind",
+      "top_candidates"
+    ],
+    [
+      "query_item_id",
+      "query_layer_group",
+      "query_layer_kind",
+      "top_candidates"
+    ],
+    [
+      "query_item_id",
+      "query_layer_group",
+      "query_layer_kind",
+      "top_candidates"
+    ]
+  ],
+  "candidate_recall_id_extraction_fallback_used_count": 0,
+  "lineage": {
+    "artifact_view_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\artifact_view_0\\artifact_runtime_view.json",
+    "compact_runtime_schedule_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\compact_runtime_schedule_1\\compact_runtime_schedule.json",
+    "source_profile": "multi_11026",
+    "corpus_source_id": "multi_shard_growth_1",
+    "schema_version": "vector_default_recall_v1",
+    "current_version": "VECTOR-DEFAULT-RECALL-1"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "stability_budget_ready": true,
+  "current_version": "CONTINUOUS-LEARNING-CYCLE-11.0",
+  "current_stage": "long_run_stability_entry",
+  "max_batch_count": 3,
+  "max_cycle_count": 3,
+  "max_records_per_batch": 10,
+  "max_operator_count_per_cycle": 10,
+  "max_delta_artifact_count": 50,
+  "max_storage_growth_ratio": 0.05,
+  "max_runtime_budget_seconds": 300,
+  "feedback_bias_strength_cap": 0.1,
+  "collapse_trigger_cap": 2,
+  "semantic_growth_cap": 0.02
+}

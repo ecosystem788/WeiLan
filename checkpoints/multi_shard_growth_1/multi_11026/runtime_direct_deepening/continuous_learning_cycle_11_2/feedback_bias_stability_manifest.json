@@ -1,0 +1,18 @@
+{
+  "manifest_ready": true,
+  "source_11_1_ready": true,
+  "source_multi_batch_shadow_injection_ready": true,
+  "batch_count": 3,
+  "checked_batch_count": 3,
+  "feedback_bias_delta_count": 3,
+  "cycle_bias_item_count": 10,
+  "feedback_bias_visible_count": 3,
+  "readiness_bias_delta_count": 3,
+  "recall_bias_delta_count": 3,
+  "expansion_bias_delta_count": 3,
+  "target_scope_violation_count": 0,
+  "feedback_hijack_detected": false,
+  "bias_strength_cap": 0.1,
+  "bias_strength_cap_respected": true,
+  "feedback_bias_stability_ready": true
+}

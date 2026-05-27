@@ -1,0 +1,120 @@
+{
+  "schema_version": "dynamics_semantic_consumption_6_close_v1",
+  "current_version": "DYNAMICS-SEMANTIC-CONSUMPTION-6.close",
+  "current_stage": "dynamics_semantic_consumption_6_close",
+  "close_policy": "dynamics_semantic_consumption_6_close_v1",
+  "chain_complete": true,
+  "chain_node_count": 10,
+  "chain_nodes": [
+    {
+      "node_order": 1,
+      "node_name": "compact_item",
+      "source_version": "COMPACT-ARCHIVE-RECALL-close",
+      "ready_flag_name": "source_close_ready",
+      "ready": true,
+      "main_count_field": "compact_item_count",
+      "main_count": 240,
+      "state_field": "compact_state",
+      "state_value": ""
+    },
+    {
+      "node_order": 2,
+      "node_name": "consumption_candidate",
+      "source_version": "DYNAMICS-SEMANTIC-CONSUMPTION-0",
+      "ready_flag_name": "dynamics_semantic_consumption_0_ready",
+      "ready": true,
+      "main_count_field": "consumption_candidate_count",
+      "main_count": 240,
+      "state_field": "consumption_input_state",
+      "state_value": ""
+    },
+    {
+      "node_order": 3,
+      "node_name": "dynamics_unit",
+      "source_version": "DYNAMICS-SEMANTIC-CONSUMPTION-1",
+      "ready_flag_name": "dynamics_semantic_consumption_1_ready",
+      "ready": true,
+      "main_count_field": "dynamics_unit_count",
+      "main_count": 240,
+      "state_field": "dynamics_unit_projection_state",
+      "state_value": ""
+    },
+    {
+      "node_order": 4,
+      "node_name": "competition_unit",
+      "source_version": "DYNAMICS-SEMANTIC-CONSUMPTION-6.2",
+      "ready_flag_name": "dynamics_semantic_consumption_6_2_ready",
+      "ready": true,
+      "main_count_field": "competition_unit_count",
+      "main_count": 240,
+      "state_field": "competition_field_state",
+      "state_value": "flat_uniform_bootstrap"
+    },
+    {
+      "node_order": 5,
+      "node_name": "semantic_consumption_candidate",
+      "source_version": "DYNAMICS-SEMANTIC-CONSUMPTION-6.3",
+      "ready_flag_name": "dynamics_semantic_consumption_6_3_ready",
+      "ready": true,
+      "main_count_field": "semantic_consumption_candidate_count",
+      "main_count": 240,
+      "state_field": "semantic_consumption_state",
+      "state_value": "structural_seed_adapter_ready"
+    },
+    {
+      "node_order": 6,
+      "node_name": "semantic_binding_seed",
+      "source_version": "DYNAMICS-SEMANTIC-CONSUMPTION-6.3",
+      "ready_flag_name": "dynamics_semantic_consumption_6_3_ready",
+      "ready": true,
+      "main_count_field": "semantic_binding_seed_count",
+      "main_count": 240,
+      "state_field": "semantic_input_state",
+      "state_value": "flat_structural_seed_bootstrap"
+    },
+    {
+      "node_order": 7,
+      "node_name": "semantic_attractor_input_shell",
+      "source_version": "DYNAMICS-SEMANTIC-CONSUMPTION-6.3",
+      "ready_flag_name": "dynamics_semantic_consumption_6_3_ready",
+      "ready": true,
+      "main_count_field": "semantic_binding_seed_count",
+      "main_count": 240,
+      "state_field": "semantic_input_state",
+      "state_value": "flat_structural_seed_bootstrap"
+    },
+    {
+      "node_order": 8,
+      "node_name": "semantic_attractor_shadow",
+      "source_version": "DYNAMICS-SEMANTIC-CONSUMPTION-6.4",
+      "ready_flag_name": "dynamics_semantic_consumption_6_4_ready",
+      "ready": true,
+      "main_count_field": "semantic_attractor_shadow_item_count",
+      "main_count": 240,
+      "state_field": "semantic_attractor_shadow_state",
+      "state_value": "flat_structural_seed_shadow"
+    },
+    {
+      "node_order": 9,
+      "node_name": "semantic_attractor_shadow_gate",
+      "source_version": "DYNAMICS-SEMANTIC-CONSUMPTION-6.5",
+      "ready_flag_name": "semantic_attractor_shadow_gate_ready",
+      "ready": true,
+      "main_count_field": "shadow_item_count",
+      "main_count": 240,
+      "state_field": "semantic_attractor_gate_decision",
+      "state_value": "blocked"
+    },
+    {
+      "node_order": 10,
+      "node_name": "blocked_real_write",
+      "source_version": "DYNAMICS-SEMANTIC-CONSUMPTION-6.5",
+      "ready_flag_name": "semantic_attractor_real_write_allowed",
+      "ready": true,
+      "main_count_field": "shadow_item_count",
+      "main_count": 240,
+      "state_field": "semantic_attractor_gate_block_reason",
+      "state_value": "flat_structural_seed_shadow"
+    }
+  ]
+}

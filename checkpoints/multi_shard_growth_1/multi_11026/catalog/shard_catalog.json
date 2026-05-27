@@ -1,0 +1,86 @@
+{
+  "active_shard_count": 11,
+  "active_shards": [
+    {
+      "format": "jsonl",
+      "path": "weilan_core_principle_shard_1_220.jsonl",
+      "shard_id": "core_principle_1_220",
+      "shard_order": 1
+    },
+    {
+      "format": "jsonl",
+      "path": "weilan_literary_prose_shard_1_6.jsonl",
+      "shard_id": "literary_prose_1_6",
+      "shard_order": 2
+    },
+    {
+      "format": "jsonl",
+      "path": "weilan_corpus_growth_1_1200.jsonl",
+      "shard_id": "growth_1_1200",
+      "shard_order": 3
+    },
+    {
+      "format": "jsonl",
+      "path": "weilan_growth_2_world_structure_1200.jsonl",
+      "shard_id": "growth_2_world_structure_1200",
+      "shard_order": 4
+    },
+    {
+      "format": "jsonl",
+      "path": "weilan_growth_2_language_semantic_1200.jsonl",
+      "shard_id": "growth_2_language_semantic_1200",
+      "shard_order": 5
+    },
+    {
+      "format": "jsonl",
+      "path": "weilan_growth_2_rule_conflict_1200.jsonl",
+      "shard_id": "growth_2_rule_conflict_1200",
+      "shard_order": 6
+    },
+    {
+      "format": "jsonl",
+      "path": "weilan_growth_2_economics_risk_1200.jsonl",
+      "shard_id": "growth_2_economics_risk_1200",
+      "shard_order": 7
+    },
+    {
+      "format": "jsonl",
+      "path": "weilan_growth_2_engineering_runtime_1200.jsonl",
+      "shard_id": "growth_2_engineering_runtime_1200",
+      "shard_order": 8
+    },
+    {
+      "format": "jsonl",
+      "path": "weilan_growth_2_robot_embodiment_1200.jsonl",
+      "shard_id": "growth_2_robot_embodiment_1200",
+      "shard_order": 9
+    },
+    {
+      "format": "jsonl",
+      "path": "weilan_growth_2_health_observation_1200.jsonl",
+      "shard_id": "growth_2_health_observation_1200",
+      "shard_order": 10
+    },
+    {
+      "format": "jsonl",
+      "path": "weilan_growth_2_self_correction_1200.jsonl",
+      "shard_id": "growth_2_self_correction_1200",
+      "shard_order": 11
+    }
+  ],
+  "catalog_ready": true,
+  "catalog_version": "storage_runtime_0_shard_catalog",
+  "corpus_scale_profile": "multi_11026",
+  "corpus_source_id": "multi_shard_growth_1",
+  "processed_record_count": 11026,
+  "runtime_scope_contract": {
+    "checkpoint_scope": "language_structure_semantic_readout",
+    "runtime_layer_id": "semantic_corpus_runtime",
+    "runtime_layer_order": 1,
+    "runtime_scope": "semantic_corpus_runtime",
+    "runtime_scope_schema_version": "wir_runtime_scope_contract_v1",
+    "runtime_state_scope": "structure_semantic_readout_state",
+    "source_signature_scope": "corpus_shard_language_semantic_readout"
+  },
+  "selected_record_count": 11026
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "checkpoint_n_plus_1_manifest_v1",
+  "current_version": "INCREMENTAL-RUNTIME-DIRECT-3",
+  "checkpoint_id": "runtime_direct_checkpoint_n_plus_1",
+  "checkpoint_kind": "runtime_direct_checkpoint_shell",
+  "checkpoint_materialization_status": "shell_only",
+  "base_source_profile": "multi_11026",
+  "base_checkpoint_ref": "checkpoints\\multi_shard_growth_1\\multi_11026",
+  "artifact_view_ref": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\artifact_view_0\\artifact_runtime_view.json",
+  "updated_active_state_store_ref": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_2\\updated_active_state_store.json",
+  "updated_delta_catalog_ref": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_2\\updated_delta_catalog.json",
+  "updated_checkpoint_lineage_ref": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_2\\updated_checkpoint_lineage_manifest.json",
+  "applied_delta_report_ref": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_2\\applied_delta_report.json",
+  "semantic_pipeline_status": "not_run",
+  "vector_index_status": "not_rebuilt",
+  "full_mainline_status": "not_called",
+  "pickle_checkpoint_status": "not_written",
+  "resume_mode": "storage_runtime_resume"
+}

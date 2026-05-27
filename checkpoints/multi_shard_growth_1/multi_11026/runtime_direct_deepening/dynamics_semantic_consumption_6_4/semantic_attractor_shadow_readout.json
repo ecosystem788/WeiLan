@@ -1,0 +1,21 @@
+{
+  "schema_version": "structural_seed_attractor_shadow_readout_v1",
+  "current_version": "DYNAMICS-SEMANTIC-CONSUMPTION-6.4",
+  "current_stage": "semantic_attractor_shadow_readout",
+  "source_semantic_consumption_version": "DYNAMICS-SEMANTIC-CONSUMPTION-6.3",
+  "semantic_attractor_shadow_item_count": 240,
+  "semantic_attractor_shadow_ready_count": 240,
+  "total_shadow_support": 0.9999999999999981,
+  "shadow_support_min": 0.004166666666666676,
+  "shadow_support_max": 0.004166666666666676,
+  "shadow_support_mean": 0.004166666666666659,
+  "shadow_support_entropy": 5.4806389233420365,
+  "shadow_support_entropy_normalized": 1.0000000000000082,
+  "shadow_holder_candidate_count": 240,
+  "shadow_dominance_lift": 1.0000000000000042,
+  "shadow_dominance_margin": 0.0,
+  "semantic_attractor_shadow_state": "flat_structural_seed_shadow",
+  "semantic_attractor_shadow_readout_ready": true,
+  "semantic_attractor_write_allowed": false,
+  "semantic_attractor_write_performed": false
+}

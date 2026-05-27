@@ -1,0 +1,92 @@
+{
+  "schema_version": "wir_runtime_spine_1_1_artifact_manifest_v1",
+  "current_version": "WIR-RUNTIME-SPINE-1.1",
+  "source_profile": "multi_11026",
+  "source_scale_version": "SCALE-LADDER-2.2",
+  "artifact_refs": {
+    "frozen_runtime_handoff_view": {
+      "artifact_name": "frozen_runtime_handoff_view",
+      "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\frozen_runtime_handoff_1\\frozen_runtime_handoff_view.json",
+      "exists": true,
+      "ref_ready": true,
+      "load_mode": "full_metadata",
+      "full_json_loaded": true,
+      "size_bytes": 3746,
+      "modified_time": 1779499201.3589199,
+      "schema_version": "frozen_runtime_handoff_view_v1",
+      "current_version": "FROZEN-RUNTIME-HANDOFF-1",
+      "load_error": ""
+    },
+    "scale_ladder_2_2_summary": {
+      "artifact_name": "scale_ladder_2_2_summary",
+      "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\scale_ladder_2_2\\scale_ladder_2_2_summary.json",
+      "exists": true,
+      "ref_ready": true,
+      "load_mode": "full_metadata",
+      "full_json_loaded": true,
+      "size_bytes": 2079,
+      "modified_time": 1779503686.5116336,
+      "schema_version": "scale_ladder_2_2_summary_v1",
+      "current_version": "SCALE-LADDER-2.2",
+      "load_error": ""
+    },
+    "scale_ladder_2_2_report": {
+      "artifact_name": "scale_ladder_2_2_report",
+      "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\scale_ladder_2_2\\scale_ladder_2_2_report.json",
+      "exists": true,
+      "ref_ready": true,
+      "load_mode": "full_metadata",
+      "full_json_loaded": true,
+      "size_bytes": 2848,
+      "modified_time": 1779503686.508634,
+      "schema_version": "scale_ladder_2_2_report_v1",
+      "current_version": "SCALE-LADDER-2.2",
+      "load_error": ""
+    },
+    "scale_11026_memory_shell": {
+      "artifact_name": "scale_11026_memory_shell",
+      "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\scale_ladder_2_2\\scale_11026\\scale_new_memory_shell.json",
+      "exists": true,
+      "ref_ready": true,
+      "load_mode": "shallow_ref",
+      "full_json_loaded": false,
+      "size_bytes": 15241517,
+      "modified_time": 1779503686.4920952,
+      "schema_version": "",
+      "current_version": "",
+      "load_error": ""
+    },
+    "scale_11026_input_records": {
+      "artifact_name": "scale_11026_input_records",
+      "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\scale_ladder_2_2\\scale_11026\\scale_input_records.json",
+      "exists": true,
+      "ref_ready": true,
+      "load_mode": "shallow_ref",
+      "full_json_loaded": false,
+      "size_bytes": 4106849,
+      "modified_time": 1779503685.9251628,
+      "schema_version": "",
+      "current_version": "",
+      "load_error": ""
+    },
+    "scale_11026_runtime_report": {
+      "artifact_name": "scale_11026_runtime_report",
+      "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\scale_ladder_2_2\\scale_11026\\scale_runtime_report.json",
+      "exists": true,
+      "ref_ready": true,
+      "load_mode": "full_metadata",
+      "full_json_loaded": true,
+      "size_bytes": 1042,
+      "modified_time": 1779503686.4931006,
+      "schema_version": "scale_ladder_2_2_runtime_report_v1",
+      "current_version": "SCALE-LADDER-2.2",
+      "load_error": ""
+    }
+  },
+  "artifact_ref_count": 6,
+  "artifact_all_exist": true,
+  "artifact_all_ref_ready": true,
+  "shallow_ref_artifact_count": 2,
+  "full_metadata_artifact_count": 4,
+  "large_payload_full_load_blocked": true
+}

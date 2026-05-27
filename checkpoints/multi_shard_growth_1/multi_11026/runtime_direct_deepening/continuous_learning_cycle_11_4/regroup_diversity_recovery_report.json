@@ -1,0 +1,12 @@
+{
+  "report_ready": true,
+  "collapse_shadow_event_count": 0,
+  "collapse_overfire_watch_count": 0,
+  "regroup_candidate_count": 0,
+  "diversity_before": 0.0,
+  "diversity_after_shadow": 0.0,
+  "diversity_recovery_candidate_count": 0,
+  "diversity_recovery_ratio": 1.0,
+  "holder_monopoly_after_regroup_watch_count": 0,
+  "regroup_diversity_recovery_passed": true
+}

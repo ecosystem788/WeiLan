@@ -1,0 +1,17 @@
+{
+  "current_version": "OUTPUT-FEEDBACK-RUNTIME-9.0",
+  "current_stage": "output_runtime_shadow_from_expression_bridge",
+  "source_output_feedback_shadow_version": "OUTPUT-FEEDBACK-SHADOW-8.close",
+  "source_next_primary_route": "expression_bridge_consumption",
+  "current_primary_route": "output_feedback_runtime",
+  "route_renamed_from_bridge_consumption": true,
+  "expression_bridge_candidate_count": 10,
+  "output_runtime_shadow_count": 10,
+  "output_runtime_shadow_ready_count": 10,
+  "runtime_shadow_signal_count": 10,
+  "payload_ref_only": true,
+  "real_feedback_write_allowed": false,
+  "real_feedback_learning_allowed": false,
+  "real_output_write_allowed": false,
+  "real_expression_write_allowed": false
+}

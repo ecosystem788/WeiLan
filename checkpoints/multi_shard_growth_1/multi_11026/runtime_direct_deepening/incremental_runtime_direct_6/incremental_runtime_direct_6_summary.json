@@ -1,0 +1,22 @@
+{
+  "incremental_runtime_direct_6_ready": true,
+  "resume_active_scan_candidates_loaded": true,
+  "resume_active_scan_probe_loaded": true,
+  "active_scan_candidate_count": 3,
+  "runtime_intake_item_count": 3,
+  "runtime_intake_count_match": true,
+  "empty_text_intake_item_count": 0,
+  "duplicate_intake_item_id_count": 0,
+  "runtime_intake_items_ready": true,
+  "runtime_intake_items_written": true,
+  "runtime_intake_bridge_probe_written": true,
+  "structural_candidate_boundary_preserved": true,
+  "full_mainline_not_called": true,
+  "full_corpus_input_not_called": true,
+  "semantic_pipeline_not_called": true,
+  "vector_index_not_rebuilt": true,
+  "structural_candidate_not_built": true,
+  "memory_write_not_called": true,
+  "pickle_checkpoint_not_loaded": true,
+  "incremental_runtime_direct_6_receipt": "incremental_runtime_direct_6_ready__all_conditions_met"
+}

@@ -1,0 +1,38 @@
+{
+  "active_shard_count": 3,
+  "active_shards": [
+    {
+      "format": "jsonl",
+      "path": "weilan_core_principle_shard_1_220.jsonl",
+      "shard_id": "core_principle_1_220",
+      "shard_order": 1
+    },
+    {
+      "format": "jsonl",
+      "path": "weilan_literary_prose_shard_1_6.jsonl",
+      "shard_id": "literary_prose_1_6",
+      "shard_order": 2
+    },
+    {
+      "format": "jsonl",
+      "path": "weilan_corpus_growth_1_1200.jsonl",
+      "shard_id": "growth_1_1200",
+      "shard_order": 3
+    }
+  ],
+  "catalog_ready": true,
+  "catalog_version": "storage_runtime_0_shard_catalog",
+  "corpus_scale_profile": "multi_1426",
+  "corpus_source_id": "multi_shard_growth_1",
+  "processed_record_count": 1426,
+  "runtime_scope_contract": {
+    "checkpoint_scope": "language_structure_semantic_readout",
+    "runtime_layer_id": "semantic_corpus_runtime",
+    "runtime_layer_order": 1,
+    "runtime_scope": "semantic_corpus_runtime",
+    "runtime_scope_schema_version": "wir_runtime_scope_contract_v1",
+    "runtime_state_scope": "structure_semantic_readout_state",
+    "source_signature_scope": "corpus_shard_language_semantic_readout"
+  },
+  "selected_record_count": 1426
+}

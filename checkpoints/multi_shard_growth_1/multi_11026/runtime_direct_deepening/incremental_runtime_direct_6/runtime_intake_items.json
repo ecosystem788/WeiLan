@@ -1,0 +1,52 @@
+{
+  "schema_version": "incremental_runtime_direct_v1",
+  "current_version": "INCREMENTAL-RUNTIME-DIRECT-6",
+  "intake_source": "resume_active_scan_candidates",
+  "intake_kind": "runtime_delta_record",
+  "runtime_intake_items": [
+    {
+      "intake_item_id": "intake::delta_000002::next_shard_000002_record_000001",
+      "source_candidate_id": "scan::delta_000002::next_shard_000002_record_000001",
+      "source_record_id": "next_shard_000002_record_000001",
+      "source_delta_id": "delta_000002",
+      "next_shard_id": "next_shard_000002",
+      "text": "runtime direct nonempty shard record one",
+      "source": "incremental_runtime_direct_1_1",
+      "intake_status": "bridged_from_resume_active_scan",
+      "intake_kind": "runtime_delta_record",
+      "intake_source_stage": "resume_active_scan",
+      "intake_ready_for_structural_candidate": true
+    },
+    {
+      "intake_item_id": "intake::delta_000002::next_shard_000002_record_000002",
+      "source_candidate_id": "scan::delta_000002::next_shard_000002_record_000002",
+      "source_record_id": "next_shard_000002_record_000002",
+      "source_delta_id": "delta_000002",
+      "next_shard_id": "next_shard_000002",
+      "text": "runtime direct nonempty shard record two",
+      "source": "incremental_runtime_direct_1_1",
+      "intake_status": "bridged_from_resume_active_scan",
+      "intake_kind": "runtime_delta_record",
+      "intake_source_stage": "resume_active_scan",
+      "intake_ready_for_structural_candidate": true
+    },
+    {
+      "intake_item_id": "intake::delta_000002::next_shard_000002_record_000003",
+      "source_candidate_id": "scan::delta_000002::next_shard_000002_record_000003",
+      "source_record_id": "next_shard_000002_record_000003",
+      "source_delta_id": "delta_000002",
+      "next_shard_id": "next_shard_000002",
+      "text": "runtime direct nonempty shard record three",
+      "source": "incremental_runtime_direct_1_1",
+      "intake_status": "bridged_from_resume_active_scan",
+      "intake_kind": "runtime_delta_record",
+      "intake_source_stage": "resume_active_scan",
+      "intake_ready_for_structural_candidate": true
+    }
+  ],
+  "runtime_intake_item_count": 3,
+  "lineage": {
+    "source_resume_active_scan_candidates": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_5\\resume_active_scan_candidates.json",
+    "created_at_version": "INCREMENTAL-RUNTIME-DIRECT-6"
+  }
+}

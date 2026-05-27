@@ -1,0 +1,60 @@
+{
+  "schema_version": "general_storage_checkpoint_close_runtime_main_entry_v1",
+  "current_version": "GENERAL-STORAGE-CHECKPOINT-close",
+  "runtime_stage": "general_storage_checkpoint_closed",
+  "runtime_entry_ready": true,
+  "source_spine_entry_ref": {
+    "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\wir_runtime_spine_close\\clean_runtime_main_entry.json"
+  },
+  "latest_checkpoint_ref": {
+    "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\storage_checkpoint_2\\checkpoint_state.json",
+    "checkpoint_id": "storage_checkpoint_2_000001",
+    "checkpoint_cursor": 240
+  },
+  "latest_delta_manifest_ref": {
+    "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\storage_checkpoint_2\\delta_manifest.json",
+    "delta_shard_id": "delta_shard_000002"
+  },
+  "checkpoint_cursor": 240,
+  "checkpoint_processed_record_count": 240,
+  "checkpoint_pending_record_count": 10786,
+  "delta_shard_count": 2,
+  "delta_total_item_count": 240,
+  "delta_shard_chain": [
+    "delta_shard_000001",
+    "delta_shard_000002"
+  ],
+  "delta_manifest_refs": [
+    {
+      "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\storage_checkpoint_1\\delta_manifest.json",
+      "delta_shard_id": "delta_shard_000001",
+      "cursor_start": 0,
+      "cursor_end": 120,
+      "record_index_start": 0,
+      "record_index_end": 119
+    },
+    {
+      "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\storage_checkpoint_2\\delta_manifest.json",
+      "delta_shard_id": "delta_shard_000002",
+      "cursor_start": 120,
+      "cursor_end": 240,
+      "record_index_start": 120,
+      "record_index_end": 239
+    }
+  ],
+  "checkpoint_continuity_ready": true,
+  "delta_shard_chain_ready": true,
+  "no_record_overlap_ready": true,
+  "full_memory_shell_rewrite": false,
+  "record_reprocessed": false,
+  "input_records_loaded": false,
+  "next_primary_route": "compact_archive_recall",
+  "next_primary_file_expected": "COMPACT-ARCHIVE-RECALL-1.py",
+  "next_allowed_routes": [
+    "compact_archive_recall",
+    "general_ingest_continue",
+    "dynamics_runtime_direct",
+    "semantic_runtime_direct",
+    "scale_ladder_3"
+  ]
+}

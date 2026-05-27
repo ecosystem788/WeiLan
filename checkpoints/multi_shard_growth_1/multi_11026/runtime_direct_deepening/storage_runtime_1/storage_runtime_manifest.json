@@ -1,0 +1,46 @@
+{
+  "schema_version": "storage_runtime_v1",
+  "current_version": "STORAGE-RUNTIME-1",
+  "source_profile": "multi_11026",
+  "storage_runtime_root": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\storage_runtime_1",
+  "storage_files": {
+    "delta_catalog": {
+      "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\storage_runtime_1\\delta_catalog.json",
+      "ready": true
+    },
+    "checkpoint_lineage_manifest": {
+      "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\storage_runtime_1\\checkpoint_lineage_manifest.json",
+      "ready": true
+    },
+    "active_state_store": {
+      "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\storage_runtime_1\\active_state_store.json",
+      "ready": true
+    },
+    "slow_state_store": {
+      "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\storage_runtime_1\\slow_state_store.json",
+      "ready": true
+    },
+    "archive_state_store": {
+      "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\storage_runtime_1\\archive_state_store.json",
+      "ready": true
+    }
+  },
+  "storage_summary": {
+    "active_state_ref_count": 3,
+    "slow_state_ref_count": 0,
+    "archive_state_ref_count": 0,
+    "pending_delta_count": 0,
+    "applied_delta_count": 0,
+    "checkpoint_n_plus_1_status": "not_written"
+  },
+  "lineage": {
+    "artifact_view_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\artifact_view_0\\artifact_runtime_view.json",
+    "compact_runtime_schedule_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\compact_runtime_schedule_1\\compact_runtime_schedule.json",
+    "vector_default_recall_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\vector_default_recall_1\\vector_default_recall.json",
+    "storage_runtime_root": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\storage_runtime_1",
+    "source_profile": "multi_11026",
+    "corpus_source_id": "multi_shard_growth_1",
+    "schema_version": "storage_runtime_v1",
+    "current_version": "STORAGE-RUNTIME-1"
+  }
+}

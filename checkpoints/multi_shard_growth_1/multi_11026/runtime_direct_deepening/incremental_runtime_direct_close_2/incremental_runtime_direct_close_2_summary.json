@@ -1,0 +1,20 @@
+{
+  "schema_version": "second_stage_frozen_handoff_summary_v1",
+  "current_version": "INCREMENTAL-RUNTIME-DIRECT-close-2",
+  "source_profile": "multi_11026",
+  "incremental_runtime_direct_close_2_ready": true,
+  "close_1_summary_loaded": true,
+  "close_1_receipt_loaded": true,
+  "final_memory_shell_loaded": true,
+  "final_memory_report_loaded": true,
+  "second_stage_chain_closed": true,
+  "final_memory_shell_write_mode": "shell_only",
+  "final_memory_item_count": 3,
+  "frozen_manifest_ready": true,
+  "frozen_manifest_written": true,
+  "frozen_receipt_written": true,
+  "close_2_summary_written": true,
+  "second_stage_frozen_status": "frozen_minimal_runtime_direct",
+  "next_route": "new_semantic_line_or_larger_shard_line",
+  "incremental_runtime_direct_close_2_receipt": "incremental_runtime_direct_close_2_ready__second_stage_frozen"
+}

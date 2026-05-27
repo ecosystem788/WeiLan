@@ -1,0 +1,41 @@
+{
+  "schema_version": "storage_runtime_v1",
+  "current_version": "STORAGE-RUNTIME-1",
+  "source_profile": "multi_11026",
+  "catalog_kind": "delta_catalog",
+  "base_artifact_view_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\artifact_view_0\\artifact_runtime_view.json",
+  "base_vector_default_recall_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\vector_default_recall_1\\vector_default_recall.json",
+  "pending_delta_count": 2,
+  "applied_delta_count": 0,
+  "next_delta_id": "delta_000003",
+  "delta_entries": [
+    {
+      "delta_id": "delta_000001",
+      "delta_kind": "next_shard_registration",
+      "delta_status": "registered",
+      "delta_apply_status": "not_applied",
+      "checkpoint_n_plus_1_status": "not_written",
+      "next_shard_id": "next_shard_000001",
+      "next_shard_record_count": 0,
+      "runtime_delta_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_1\\runtime_delta_000001.json"
+    },
+    {
+      "delta_id": "delta_000002",
+      "delta_kind": "next_shard_registration",
+      "delta_status": "registered",
+      "delta_apply_status": "not_applied",
+      "checkpoint_n_plus_1_status": "not_written",
+      "next_shard_id": "next_shard_000002",
+      "next_shard_record_count": 3,
+      "runtime_delta_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_1_1\\runtime_delta_000002.json"
+    }
+  ],
+  "lineage": {
+    "artifact_view_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\artifact_view_0\\artifact_runtime_view.json",
+    "vector_default_recall_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\vector_default_recall_1\\vector_default_recall.json",
+    "source_profile": "multi_11026",
+    "corpus_source_id": "multi_shard_growth_1",
+    "schema_version": "storage_runtime_v1",
+    "current_version": "STORAGE-RUNTIME-1"
+  }
+}

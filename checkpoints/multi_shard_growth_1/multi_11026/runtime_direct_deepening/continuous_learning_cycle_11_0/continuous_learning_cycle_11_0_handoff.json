@@ -1,0 +1,15 @@
+{
+  "handoff_ready": true,
+  "current_version": "CONTINUOUS-LEARNING-CYCLE-11.0",
+  "current_stage": "long_run_stability_entry",
+  "current_stage_cn": "长期稳定验证入口",
+  "source_continuous_learning_cycle_version": "CONTINUOUS-LEARNING-CYCLE-10.close",
+  "long_run_stability_plan_ref": "c:\\Users\\zy\\Desktop\\涨落\\微澜\\checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\continuous_learning_cycle_11_0\\long_run_stability_plan.json",
+  "long_run_observation_schema_ref": "c:\\Users\\zy\\Desktop\\涨落\\微澜\\checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\continuous_learning_cycle_11_0\\long_run_observation_schema.json",
+  "stability_budget_ref": "c:\\Users\\zy\\Desktop\\涨落\\微澜\\checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\continuous_learning_cycle_11_0\\stability_budget.json",
+  "source_10_close_handoff_ref": "c:\\Users\\zy\\Desktop\\涨落\\微澜\\checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\continuous_learning_cycle_10_close\\continuous_learning_cycle_10_close_handoff.json",
+  "source_10_chain_manifest_ref": "c:\\Users\\zy\\Desktop\\涨落\\微澜\\checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\continuous_learning_cycle_10_close\\continuous_learning_cycle_10_chain_manifest.json",
+  "next_primary_route": "continuous_learning_cycle_11.1",
+  "next_primary_file_expected": "CONTINUOUS-LEARNING-CYCLE-11.1.py",
+  "recommended_next_task_cn": "启动多批次影子注入阶段，开始长期稳定验证的第一阶段"
+}

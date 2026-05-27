@@ -1,0 +1,19 @@
+{
+  "receipt_ready": true,
+  "current_version": "CONTROLLED-SCALE-STRESS-12.5",
+  "current_stage": "controlled_scale_stress",
+  "current_stage_cn": "受控规模语义动力学压力测试",
+  "controlled_scale_stress_ready": true,
+  "source_dynamics_unit_count": 1920,
+  "stress_scenario_count": 4,
+  "corpus_backread_used": false,
+  "full_text_loaded_count": 0,
+  "semantic_growth_count": 0,
+  "semantic_memory_write_count": 0,
+  "feedback_write_count": 0,
+  "core_memory_write_count": 0,
+  "next_primary_route": "controlled_scale_expansion_12.6",
+  "next_primary_file_expected": "CONTROLLED-SCALE-EXPANSION-12.6.py",
+  "status": "controlled_scale_stress_ready",
+  "timestamp": "2026-05-26 07:01:31"
+}

@@ -1,0 +1,102 @@
+{
+  "manifest_ready": true,
+  "generator_version": "CONTROLLED-CORPUS-GENERATOR-12.0.2",
+  "current_stage": "controlled_corpus_generator_manifest_summary_fix",
+  "current_stage_cn": "受控语料生成器清单与摘要口径修正",
+  "schema_version": "weilan_controlled_corpus_v1",
+  "source_id": "controlled_corpus_12_0",
+  "target_size_mb": 50,
+  "actual_size_bytes": 52429695,
+  "actual_size_mb": 50.0009,
+  "record_count": 13578,
+  "average_record_bytes": 3861.37,
+  "max_record_bytes": 6947,
+  "shard_count": 6,
+  "shards": [
+    {
+      "shard_index": 0,
+      "path": "controlled_corpus_12_0\\controlled_records_shard_0000.jsonl",
+      "file_name": "controlled_records_shard_0000.jsonl",
+      "byte_size": 10483337,
+      "record_count": 2726
+    },
+    {
+      "shard_index": 1,
+      "path": "controlled_corpus_12_0\\controlled_records_shard_0001.jsonl",
+      "file_name": "controlled_records_shard_0001.jsonl",
+      "byte_size": 10483253,
+      "record_count": 2719
+    },
+    {
+      "shard_index": 2,
+      "path": "controlled_corpus_12_0\\controlled_records_shard_0002.jsonl",
+      "file_name": "controlled_records_shard_0002.jsonl",
+      "byte_size": 10484624,
+      "record_count": 2704
+    },
+    {
+      "shard_index": 3,
+      "path": "controlled_corpus_12_0\\controlled_records_shard_0003.jsonl",
+      "file_name": "controlled_records_shard_0003.jsonl",
+      "byte_size": 10483138,
+      "record_count": 2721
+    },
+    {
+      "shard_index": 4,
+      "path": "controlled_corpus_12_0\\controlled_records_shard_0004.jsonl",
+      "file_name": "controlled_records_shard_0004.jsonl",
+      "byte_size": 10481383,
+      "record_count": 2705
+    },
+    {
+      "shard_index": 5,
+      "path": "controlled_corpus_12_0\\controlled_records_shard_0005.jsonl",
+      "file_name": "controlled_records_shard_0005.jsonl",
+      "byte_size": 13960,
+      "record_count": 3
+    }
+  ],
+  "domain_count": 6,
+  "topic_cluster_count": 41,
+  "pressure_tag_count": 25,
+  "language_count": 3,
+  "language_mix": {
+    "zh": 0.7,
+    "en": 0.2,
+    "mixed": 0.1
+  },
+  "mixed_bridge_record_count": 1362,
+  "zh_term_record_count": 10891,
+  "en_term_record_count": 4049,
+  "translation_bridge_record_count": 1362,
+  "schema_version_count": {
+    "weilan_controlled_corpus_v1": 13578
+  },
+  "source_text_ref_missing_count": 0,
+  "signature_missing_count": 0,
+  "empty_text_count": 0,
+  "duplicate_text_hash_count": 325,
+  "duplicate_record_total": 703,
+  "duplicate_record_ratio": 0.051775,
+  "exact_duplicate_ratio": 0.051775,
+  "duplicate_budget_exact_ratio": 0.02,
+  "duplicate_budget_near_ratio": 0.12,
+  "duplicate_budget_bridge_ratio": 0.12,
+  "duplicate_budget_respected": false,
+  "elapsed_seconds": 4.2204,
+  "records_per_second": 3217.22,
+  "bytes_per_second": 12422895.27,
+  "source_backed_corpus_ready": true,
+  "controlled_corpus_generation_ready": true,
+  "language_support_ready": true,
+  "mixed_language_bridge_ready": true,
+  "diversity_density_fix_ready": true,
+  "language_distribution_ref": "controlled_corpus_12_0\\language_distribution.json",
+  "duplicate_probe_ref": "controlled_corpus_12_0\\duplicate_probe.json",
+  "schema_report_ref": "controlled_corpus_12_0\\schema_report.json",
+  "domain_distribution_ref": "controlled_corpus_12_0\\domain_distribution.json",
+  "topic_cluster_distribution_ref": "controlled_corpus_12_0\\topic_cluster_distribution.json",
+  "pressure_tag_distribution_ref": "controlled_corpus_12_0\\pressure_tag_distribution.json",
+  "source_text_ref_report_ref": "controlled_corpus_12_0\\source_text_ref_report.json",
+  "signature_report_ref": "controlled_corpus_12_0\\signature_report.json"
+}

@@ -1,0 +1,32 @@
+{
+  "compact_id": "corpus_compact_1",
+  "compact_version": "SCALE-EXPANSION-1.1.1",
+  "source_incremental_checkpoint_dir": "checkpoints/multi_shard_growth_1/multi_11026",
+  "active_layers": [
+    {
+      "layer_id": "full_checkpoint_structure_runtime_state",
+      "layer_kind": "structure_runtime_state",
+      "compact_decision": "active",
+      "source_ref": "checkpoints/multi_shard_growth_1/multi_11026",
+      "candidate_count": 1
+    },
+    {
+      "layer_id": "full_checkpoint_semantic_runtime_state",
+      "layer_kind": "semantic_runtime_state",
+      "compact_decision": "active",
+      "source_ref": "checkpoints/multi_shard_growth_1/multi_11026",
+      "candidate_count": 1
+    },
+    {
+      "layer_id": "full_checkpoint_readout_runtime_state",
+      "layer_kind": "readout_runtime_state",
+      "compact_decision": "active",
+      "source_ref": "checkpoints/multi_shard_growth_1/multi_11026",
+      "candidate_count": 0
+    }
+  ],
+  "slow_layers": [],
+  "archive_layers": [],
+  "readout_compact_mode": "full_checkpoint_source",
+  "runtime_envelope_ready": true
+}

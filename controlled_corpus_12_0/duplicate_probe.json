@@ -1,0 +1,95 @@
+{
+  "duplicate_probe_ready": true,
+  "record_count": 13578,
+  "unique_text_hash_count": 13200,
+  "duplicate_text_hash_count": 325,
+  "duplicate_record_total": 703,
+  "duplicate_record_ratio": 0.051775,
+  "exact_duplicate_ratio": 0.051775,
+  "duplicate_budget_exact_ratio": 0.02,
+  "duplicate_budget_near_ratio": 0.12,
+  "duplicate_budget_bridge_ratio": 0.12,
+  "duplicate_budget_respected": false,
+  "top_duplicate_hashes": [
+    {
+      "text_hash": "e5bdf493971dd6a9",
+      "count": 5
+    },
+    {
+      "text_hash": "cce71c6c6f8d1c96",
+      "count": 4
+    },
+    {
+      "text_hash": "c3bab6342b3b8cdc",
+      "count": 4
+    },
+    {
+      "text_hash": "00f6795d2e720e5d",
+      "count": 4
+    },
+    {
+      "text_hash": "4e4f1d68eac1f777",
+      "count": 4
+    },
+    {
+      "text_hash": "3609fb220d8ce2d1",
+      "count": 4
+    },
+    {
+      "text_hash": "fb3affd85b550394",
+      "count": 4
+    },
+    {
+      "text_hash": "afb5ac0b67170203",
+      "count": 4
+    },
+    {
+      "text_hash": "b49095b2bdfecb04",
+      "count": 3
+    },
+    {
+      "text_hash": "5be340d7460b07b0",
+      "count": 3
+    },
+    {
+      "text_hash": "ef905a750b7da78d",
+      "count": 3
+    },
+    {
+      "text_hash": "938ffb02074199b7",
+      "count": 3
+    },
+    {
+      "text_hash": "ee864e59b6a9bc6e",
+      "count": 3
+    },
+    {
+      "text_hash": "377fb075d955e717",
+      "count": 3
+    },
+    {
+      "text_hash": "d85f3d0651b8c917",
+      "count": 3
+    },
+    {
+      "text_hash": "43e349c0c08c5cbc",
+      "count": 3
+    },
+    {
+      "text_hash": "5d933440cb82cccd",
+      "count": 3
+    },
+    {
+      "text_hash": "f0293912f65ec4e5",
+      "count": 3
+    },
+    {
+      "text_hash": "4586d1d7b176d3e5",
+      "count": 3
+    },
+    {
+      "text_hash": "17ea97ced6fcc2cf",
+      "count": 3
+    }
+  ]
+}

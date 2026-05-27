@@ -1,0 +1,76 @@
+{
+  "schema_version": "second_stage_runtime_direct_receipt_v1",
+  "current_version": "INCREMENTAL-RUNTIME-DIRECT-close-1",
+  "source_profile": "multi_11026",
+  "second_stage_runtime_direct_closed": true,
+  "second_stage_runtime_direct_status": "minimal_closed",
+  "stage_ready_map": {
+    "artifact_view_0": true,
+    "compact_runtime_schedule_1": true,
+    "vector_default_recall_1": true,
+    "storage_runtime_1": true,
+    "incremental_runtime_direct_1": true,
+    "incremental_runtime_direct_1_1": true,
+    "incremental_runtime_direct_2": true,
+    "incremental_runtime_direct_3": true,
+    "incremental_runtime_direct_4": true,
+    "incremental_runtime_direct_5": true,
+    "incremental_runtime_direct_6": true,
+    "incremental_runtime_direct_7": true,
+    "incremental_runtime_direct_8": true
+  },
+  "stage_artifact_map": {
+    "artifact_runtime_view": {
+      "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\artifact_view_0\\artifact_runtime_view.json",
+      "exists": true
+    },
+    "compact_runtime_schedule": {
+      "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\compact_runtime_schedule_1\\compact_runtime_schedule.json",
+      "exists": true
+    },
+    "vector_default_recall": {
+      "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\vector_default_recall_1\\vector_default_recall.json",
+      "exists": true
+    },
+    "storage_runtime_manifest": {
+      "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\storage_runtime_1\\storage_runtime_manifest.json",
+      "exists": true
+    },
+    "delta_catalog": {
+      "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\storage_runtime_1\\delta_catalog.json",
+      "exists": true
+    },
+    "checkpoint_n_plus_1_manifest": {
+      "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_3\\checkpoint_n_plus_1_manifest.json",
+      "exists": true
+    },
+    "checkpoint_shell_resume_view": {
+      "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_4\\checkpoint_shell_resume_view.json",
+      "exists": true
+    },
+    "resume_active_scan_candidates": {
+      "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_5\\resume_active_scan_candidates.json",
+      "exists": true
+    },
+    "runtime_intake_items": {
+      "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_6\\runtime_intake_items.json",
+      "exists": true
+    },
+    "minimal_structural_candidates": {
+      "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_7\\minimal_structural_candidates.json",
+      "exists": true
+    },
+    "incremental_structure_memory_shell": {
+      "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_8\\incremental_structure_memory_shell.json",
+      "exists": true
+    },
+    "incremental_memory_write_report": {
+      "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_8\\incremental_memory_write_report.json",
+      "exists": true
+    }
+  },
+  "final_memory_shell_write_mode": "shell_only",
+  "final_memory_item_count": 3,
+  "second_stage_final_artifact": "incremental_structure_memory_shell.json",
+  "next_route": "close_2_slim_or_new_semantic_line"
+}

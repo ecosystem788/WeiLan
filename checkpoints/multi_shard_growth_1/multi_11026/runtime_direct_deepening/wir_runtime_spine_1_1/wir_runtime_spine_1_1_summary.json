@@ -1,0 +1,33 @@
+{
+  "schema_version": "wir_runtime_spine_1_1_summary_v1",
+  "current_version": "WIR-RUNTIME-SPINE-1.1",
+  "source_profile": "multi_11026",
+  "wir_runtime_spine_1_1_ready": true,
+  "handoff_view_loaded": true,
+  "scale_ladder_2_2_summary_loaded": true,
+  "scale_ladder_2_2_report_loaded": true,
+  "artifact_ref_count": 6,
+  "artifact_all_exist": true,
+  "artifact_all_ref_ready": true,
+  "shallow_ref_artifact_count": 2,
+  "full_metadata_artifact_count": 4,
+  "large_payload_full_load_blocked": true,
+  "scale_11026_memory_shell_ref_ready": true,
+  "scale_11026_input_records_ref_ready": true,
+  "scale_11026_runtime_report_ref_ready": true,
+  "pure_real_multi_11026_verified": true,
+  "current_record_count": 11026,
+  "current_memory_item_count": 11029,
+  "unified_runtime_state_written": true,
+  "runtime_artifact_manifest_written": true,
+  "wir_runtime_spine_1_1_summary_written": true,
+  "next_allowed_routes": [
+    "general_ingest",
+    "storage_checkpoint",
+    "dynamics_runtime_direct",
+    "compact_archive_recall",
+    "semantic_runtime_direct",
+    "scale_ladder_3"
+  ],
+  "wir_runtime_spine_1_1_receipt": "wir_runtime_spine_1_1_ready__shallow_artifact_refs_initialized"
+}

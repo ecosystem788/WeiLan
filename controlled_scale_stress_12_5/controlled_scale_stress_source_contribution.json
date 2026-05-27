@@ -1,0 +1,58 @@
+{
+  "max_neighbors_16": {
+    "source_raw_candidate_count": 24978420,
+    "source_unique_candidate_count": 3308986,
+    "source_unique_ratio": 0.1325,
+    "dominant_neighbor_source_distribution": {
+      "token": 1920
+    },
+    "language_dominance_ratio": 0.0809,
+    "domain_dominance_ratio": 0.031,
+    "topic_dominance_ratio": 0.004,
+    "bridge_dominance_ratio": 0.0026,
+    "pressure_dominance_ratio": 0.1228,
+    "token_dominance_ratio": 0.7587
+  },
+  "max_neighbors_32": {
+    "source_raw_candidate_count": 24978420,
+    "source_unique_candidate_count": 3308986,
+    "source_unique_ratio": 0.1325,
+    "dominant_neighbor_source_distribution": {
+      "token": 1920
+    },
+    "language_dominance_ratio": 0.0809,
+    "domain_dominance_ratio": 0.031,
+    "topic_dominance_ratio": 0.004,
+    "bridge_dominance_ratio": 0.0026,
+    "pressure_dominance_ratio": 0.1228,
+    "token_dominance_ratio": 0.7587
+  },
+  "max_neighbors_64": {
+    "source_raw_candidate_count": 24978420,
+    "source_unique_candidate_count": 3308986,
+    "source_unique_ratio": 0.1325,
+    "dominant_neighbor_source_distribution": {
+      "token": 1920
+    },
+    "language_dominance_ratio": 0.0809,
+    "domain_dominance_ratio": 0.031,
+    "topic_dominance_ratio": 0.004,
+    "bridge_dominance_ratio": 0.0026,
+    "pressure_dominance_ratio": 0.1228,
+    "token_dominance_ratio": 0.7587
+  },
+  "max_neighbors_128": {
+    "source_raw_candidate_count": 24978420,
+    "source_unique_candidate_count": 3308986,
+    "source_unique_ratio": 0.1325,
+    "dominant_neighbor_source_distribution": {
+      "token": 1920
+    },
+    "language_dominance_ratio": 0.0809,
+    "domain_dominance_ratio": 0.031,
+    "topic_dominance_ratio": 0.004,
+    "bridge_dominance_ratio": 0.0026,
+    "pressure_dominance_ratio": 0.1228,
+    "token_dominance_ratio": 0.7587
+  }
+}

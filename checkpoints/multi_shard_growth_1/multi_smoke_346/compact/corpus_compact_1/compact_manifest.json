@@ -1,0 +1,28 @@
+{
+  "compact_id": "corpus_compact_1",
+  "compact_version": "STRUCTURE-VECTOR-SHADOW-1",
+  "code_version": "STRUCTURE-VECTOR-SHADOW-1",
+  "corpus_source_id": "multi_shard_growth_1",
+  "corpus_scale_profile": "multi_smoke_346",
+  "source_incremental_checkpoint_dir": "checkpoints/multi_shard_growth_1/multi_smoke_346/incremental/corpus_incremental_1",
+  "source_incremental_checkpoint_fingerprint": {
+    "checkpoint_dir": "checkpoints/multi_shard_growth_1/multi_smoke_346/incremental/corpus_incremental_1",
+    "checkpoint_kind": "corpus_incremental_1",
+    "checkpoint_version": "STRUCTURE-VECTOR-SHADOW-1",
+    "code_version": "STRUCTURE-VECTOR-SHADOW-1",
+    "new_shard_id": "growth_2_world_structure_1200",
+    "structure_delta_candidate_count": 1200,
+    "semantic_delta_candidate_count": 1200,
+    "readout_incremental_mode": "preserved_from_old",
+    "structure_state_version": "WIR-RUNTIME-1.7",
+    "semantic_state_version": "WIR-RUNTIME-2.0",
+    "readout_state_version": "WIR-RUNTIME-3.0"
+  },
+  "active_layer_count": 2,
+  "slow_layer_count": 3,
+  "archive_layer_count": 3,
+  "active_structure_delta_candidate_count": 1200,
+  "active_semantic_delta_candidate_count": 1200,
+  "readout_compact_mode": "preserved_from_old",
+  "compact_manifest_ready": true
+}

@@ -1,0 +1,20 @@
+{
+  "vector_index_id": "structure_vector_index_1",
+  "vector_index_version": "SCALE-EXPANSION-1.1.1",
+  "code_version": "SCALE-EXPANSION-1.1.1",
+  "corpus_source_id": "multi_shard_growth_1",
+  "corpus_scale_profile": "multi_11026",
+  "source_vector_output_dir": "checkpoints/multi_shard_growth_1/multi_11026/vector/structure_vector_shadow_1",
+  "source_vector_shadow_receipt": true,
+  "source_vector_item_count": 3,
+  "vector_dim": 8,
+  "index_item_count": 3,
+  "index_group_count": 1,
+  "active_query_count": 3,
+  "candidate_pair_count": 6,
+  "top_k": 3,
+  "distance_metric": "squared_l2",
+  "self_match_excluded": true,
+  "vector_index_real_apply_enabled": false,
+  "vector_index_manifest_ready": true
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": "wir_runtime_spine_2_input_batch_manifest_v1",
+  "current_version": "WIR-RUNTIME-SPINE-2",
+  "source_spine_version": "WIR-RUNTIME-SPINE-1.1",
+  "source_runtime_state_ref": {
+    "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\wir_runtime_spine_1_1\\unified_runtime_state.json",
+    "runtime_state_id": "runtime_state_multi_11026_spine_000001",
+    "state_ready": true
+  },
+  "batch_manifest_id": "input_batch_multi_11026_000001",
+  "batch_profile": "multi_11026",
+  "batch_kind": "real_jsonl_batch",
+  "batch_source_type": "spine_1_1_input_batch_ref",
+  "batch_record_count": 11026,
+  "batch_input_mode": "real_jsonl",
+  "synthetic_fallback_count": 0,
+  "batch_payload_refs": {
+    "input_records_ref": {
+      "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\scale_ladder_2_2\\scale_11026\\scale_input_records.json",
+      "load_mode": "shallow_ref",
+      "full_payload_loaded": false
+    },
+    "active_memory_shell_ref": {
+      "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\scale_ladder_2_2\\scale_11026\\scale_new_memory_shell.json",
+      "load_mode": "shallow_ref",
+      "full_payload_loaded": false
+    }
+  },
+  "lineage_refs": {
+    "source_runtime_state_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\wir_runtime_spine_1_1\\unified_runtime_state.json",
+    "source_artifact_manifest_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\wir_runtime_spine_1_1\\runtime_artifact_manifest.json",
+    "source_summary_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\wir_runtime_spine_1_1\\wir_runtime_spine_1_1_summary.json",
+    "handoff_view_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\frozen_runtime_handoff_1\\frozen_runtime_handoff_view.json",
+    "scale_summary_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\scale_ladder_2_2\\scale_ladder_2_2_summary.json",
+    "scale_report_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\scale_ladder_2_2\\scale_ladder_2_2_report.json",
+    "runtime_report_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\scale_ladder_2_2\\scale_11026\\scale_runtime_report.json"
+  },
+  "batch_ready": true,
+  "next_route": "general_ingest"
+}

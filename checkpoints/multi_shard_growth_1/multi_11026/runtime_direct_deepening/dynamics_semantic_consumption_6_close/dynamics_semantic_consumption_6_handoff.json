@@ -1,0 +1,23 @@
+{
+  "schema_version": "dynamics_semantic_consumption_6_close_v1",
+  "current_version": "DYNAMICS-SEMANTIC-CONSUMPTION-6.close",
+  "current_stage": "dynamics_semantic_consumption_6_close",
+  "handoff_ready": true,
+  "source_close_ready": true,
+  "completed_round": "DYNAMICS-SEMANTIC-CONSUMPTION-6",
+  "completed_round_cn": "动力学语义消费第六轮",
+  "final_gate_decision": "blocked",
+  "semantic_attractor_real_write_allowed": false,
+  "semantic_attractor_gate_block_reason": "flat_structural_seed_shadow",
+  "semantic_attractor_write_performed": false,
+  "round_6_final_conclusion": "runtime_direct_compact_items_reconnected_to_dynamics_and_semantic_consumption_shadow_gate",
+  "round_6_blocked_reason_summary": "flat_structural_seed_shadow_blocked_real_semantic_attractor_write",
+  "next_primary_route": "large_corpus_generalization",
+  "next_primary_file_expected": "LARGE-CORPUS-GENERALIZATION-7.0.py",
+  "next_round_name": "LARGE-CORPUS-GENERALIZATION",
+  "next_round_name_cn": "大规模语料泛化轮",
+  "next_round_primary_entry": "text_source_recovery_and_source_normalization",
+  "recommended_first_task": "text_source_recovery_or_semantic_signal_injection",
+  "recommended_first_task_cn": "正文源恢复 / 语义信号接入",
+  "handoff_receipt": "dynamics_semantic_consumption_6_handoff_ready__to_large_corpus_generalization"
+}

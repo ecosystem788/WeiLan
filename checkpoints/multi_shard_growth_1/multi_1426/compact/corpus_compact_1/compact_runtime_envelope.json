@@ -1,0 +1,69 @@
+{
+  "compact_id": "corpus_compact_1",
+  "compact_version": "SCALE-GATE-2",
+  "source_incremental_checkpoint_dir": "checkpoints/multi_shard_growth_1/multi_1426/incremental/corpus_incremental_1",
+  "active_layers": [
+    {
+      "layer_id": "active_structure_delta_layer",
+      "layer_kind": "structure_delta",
+      "compact_decision": "active",
+      "source_ref": "checkpoints/multi_shard_growth_1/multi_1426/incremental/corpus_incremental_1",
+      "candidate_count": 1200
+    },
+    {
+      "layer_id": "active_semantic_delta_layer",
+      "layer_kind": "semantic_delta",
+      "compact_decision": "active",
+      "source_ref": "checkpoints/multi_shard_growth_1/multi_1426/incremental/corpus_incremental_1",
+      "candidate_count": 1200
+    }
+  ],
+  "slow_layers": [
+    {
+      "layer_id": "base_structure_runtime_state",
+      "layer_kind": "structure_runtime_state",
+      "compact_decision": "slow",
+      "source_ref": "checkpoints/multi_shard_growth_1/multi_1426/incremental/corpus_incremental_1",
+      "candidate_count": 0
+    },
+    {
+      "layer_id": "base_semantic_runtime_state",
+      "layer_kind": "semantic_runtime_state",
+      "compact_decision": "slow",
+      "source_ref": "checkpoints/multi_shard_growth_1/multi_1426/incremental/corpus_incremental_1",
+      "candidate_count": 0
+    },
+    {
+      "layer_id": "preserved_readout_runtime_state",
+      "layer_kind": "readout_runtime_state",
+      "compact_decision": "slow",
+      "source_ref": "checkpoints/multi_shard_growth_1/multi_1426/incremental/corpus_incremental_1",
+      "candidate_count": 0
+    }
+  ],
+  "archive_layers": [
+    {
+      "layer_id": "base_checkpoint_lineage",
+      "layer_kind": "checkpoint_lineage",
+      "compact_decision": "archive",
+      "source_ref": "checkpoints/multi_shard_growth_1/multi_1426/incremental/corpus_incremental_1",
+      "candidate_count": 0
+    },
+    {
+      "layer_id": "source_signature_manifest",
+      "layer_kind": "source_signature",
+      "compact_decision": "archive",
+      "source_ref": "checkpoints/multi_shard_growth_1/multi_1426/incremental/corpus_incremental_1",
+      "candidate_count": 0
+    },
+    {
+      "layer_id": "storage_catalog_manifest",
+      "layer_kind": "catalog_manifest",
+      "compact_decision": "archive",
+      "source_ref": "checkpoints/multi_shard_growth_1/multi_1426/incremental/corpus_incremental_1",
+      "candidate_count": 0
+    }
+  ],
+  "readout_compact_mode": "preserved_from_old",
+  "runtime_envelope_ready": true
+}

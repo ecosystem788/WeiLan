@@ -1,0 +1,136 @@
+{
+  "bridge_term_count": 22,
+  "bridge_candidate_count": 22,
+  "bridge_hijack_watch_count": 0,
+  "bridge_hijack_ratio": 0.0,
+  "max_bridge_support_count": 62,
+  "max_bridge_support_ratio": 0.0323,
+  "max_bridge_domain_span": 6,
+  "max_bridge_topic_span": 31,
+  "top_bridge_terms_by_support": [
+    {
+      "term": "source-backed",
+      "support": 62
+    },
+    {
+      "term": "正文源支撑",
+      "support": 62
+    },
+    {
+      "term": "resume",
+      "support": 58
+    },
+    {
+      "term": "恢复",
+      "support": 58
+    },
+    {
+      "term": "checkpoint",
+      "support": 57
+    },
+    {
+      "term": "检查点",
+      "support": 57
+    },
+    {
+      "term": "feedback",
+      "support": 56
+    },
+    {
+      "term": "反馈",
+      "support": 56
+    },
+    {
+      "term": "signature",
+      "support": 54
+    },
+    {
+      "term": "签名",
+      "support": 54
+    }
+  ],
+  "top_bridge_terms_by_domain_span": [
+    {
+      "term": "checkpoint",
+      "domain_span": 6
+    },
+    {
+      "term": "检查点",
+      "domain_span": 6
+    },
+    {
+      "term": "source-backed",
+      "domain_span": 6
+    },
+    {
+      "term": "正文源支撑",
+      "domain_span": 6
+    },
+    {
+      "term": "collapse",
+      "domain_span": 6
+    },
+    {
+      "term": "崩溃",
+      "domain_span": 6
+    },
+    {
+      "term": "lineage",
+      "domain_span": 6
+    },
+    {
+      "term": "血缘",
+      "domain_span": 6
+    },
+    {
+      "term": "signature",
+      "domain_span": 6
+    },
+    {
+      "term": "签名",
+      "domain_span": 6
+    }
+  ],
+  "top_bridge_terms_by_topic_span": [
+    {
+      "term": "checkpoint",
+      "topic_span": 31
+    },
+    {
+      "term": "检查点",
+      "topic_span": 31
+    },
+    {
+      "term": "lineage",
+      "topic_span": 30
+    },
+    {
+      "term": "血缘",
+      "topic_span": 30
+    },
+    {
+      "term": "signature",
+      "topic_span": 30
+    },
+    {
+      "term": "签名",
+      "topic_span": 30
+    },
+    {
+      "term": "resume",
+      "topic_span": 29
+    },
+    {
+      "term": "恢复",
+      "topic_span": 29
+    },
+    {
+      "term": "attractor",
+      "topic_span": 29
+    },
+    {
+      "term": "吸引子",
+      "topic_span": 29
+    }
+  ]
+}

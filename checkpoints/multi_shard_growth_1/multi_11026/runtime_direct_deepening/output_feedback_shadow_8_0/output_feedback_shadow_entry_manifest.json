@@ -1,0 +1,21 @@
+{
+  "current_version": "OUTPUT-FEEDBACK-SHADOW-8.0",
+  "current_stage": "output_feedback_shadow_entry",
+  "semantic_export_candidate_count": 3000,
+  "output_shadow_candidate_count": 3000,
+  "output_shadow_ready_count": 3000,
+  "feedback_shadow_observation_count": 3000,
+  "feedback_shadow_ready_count": 3000,
+  "source_backed_output_count": 3000,
+  "source_backed_feedback_count": 3000,
+  "source_traceable_output_count": 3000,
+  "signature_traceable_output_count": 3000,
+  "structural_fallback_output_count": 0,
+  "structural_fallback_feedback_count": 0,
+  "real_output_write_allowed": false,
+  "real_feedback_write_allowed": false,
+  "feedback_event_write_allowed": false,
+  "feedback_learning_write_allowed": false,
+  "payload_ref_only": true,
+  "output_feedback_shadow_entry_manifest_ready": true
+}

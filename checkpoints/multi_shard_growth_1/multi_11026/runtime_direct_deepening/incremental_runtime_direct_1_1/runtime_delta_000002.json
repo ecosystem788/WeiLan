@@ -1,0 +1,36 @@
+{
+  "schema_version": "incremental_runtime_direct_v1",
+  "current_version": "INCREMENTAL-RUNTIME-DIRECT-1.1",
+  "delta_id": "delta_000002",
+  "delta_kind": "next_shard_registration",
+  "delta_status": "registered",
+  "delta_apply_status": "not_applied",
+  "checkpoint_n_plus_1_status": "not_written",
+  "base_source_profile": "multi_11026",
+  "next_shard_id": "next_shard_000002",
+  "next_shard_ref": {
+    "next_shard_input_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_1_1\\next_shard_runtime_input.json",
+    "records_ref": "",
+    "record_count": 3
+  },
+  "next_shard_record_count": 3,
+  "active_state_store_ref": {
+    "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\storage_runtime_1\\active_state_store.json",
+    "active_state_ref_count": 3
+  },
+  "storage_runtime_manifest_ref": {
+    "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\storage_runtime_1\\storage_runtime_manifest.json"
+  },
+  "lineage": {
+    "artifact_view_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\artifact_view_0\\artifact_runtime_view.json",
+    "storage_runtime_manifest_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\storage_runtime_1\\storage_runtime_manifest.json",
+    "delta_catalog_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_1_1\\updated_delta_catalog.json",
+    "checkpoint_lineage_manifest_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_1_1\\updated_checkpoint_lineage_manifest.json",
+    "active_state_store_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\storage_runtime_1\\active_state_store.json",
+    "next_shard_input_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_1_1\\next_shard_runtime_input.json",
+    "source_profile": "multi_11026",
+    "corpus_source_id": "multi_shard_growth_1",
+    "schema_version": "incremental_runtime_direct_v1",
+    "current_version": "INCREMENTAL-RUNTIME-DIRECT-1.1"
+  }
+}

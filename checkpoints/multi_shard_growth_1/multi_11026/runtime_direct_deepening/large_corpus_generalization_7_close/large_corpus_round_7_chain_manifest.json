@@ -1,0 +1,28 @@
+{
+  "current_version": "LARGE-CORPUS-GENERALIZATION-7.close",
+  "current_stage": "source_backed_large_corpus_protocol_close",
+  "stage_summary_loaded_count": 8,
+  "stage_summary_expected_count": 8,
+  "stage_ready_count": 8,
+  "stage_ready_expected_count": 8,
+  "stage_ready_map": {
+    "7_0_source_normalization_ready": true,
+    "7_1_ingestion_ready": true,
+    "7_2_compact_generation_ready": true,
+    "7_3_recall_generalization_ready": true,
+    "7_4_dynamics_consumption_ready": true,
+    "7_5_semantic_consumption_ready": true,
+    "7_6_shadow_gate_ready": true,
+    "7_7_export_readiness_ready": true
+  },
+  "round_7_chain_complete": true,
+  "source_text_ref_traceable_count": 3000,
+  "lineage_preserved_count": 3000,
+  "signature_traceable_count": 3000,
+  "structural_fallback_dependency_count": 0,
+  "payload_ref_only": true,
+  "real_semantic_write_allowed": false,
+  "semantic_export_readiness_bridge_ready": true,
+  "source_backed_large_corpus_protocol_closed": true,
+  "runtime_direct_consumption_chain_ready": true
+}

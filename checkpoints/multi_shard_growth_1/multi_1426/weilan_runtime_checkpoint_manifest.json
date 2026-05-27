@@ -1,0 +1,15 @@
+{
+  "checkpoint_version": "SCALE-GATE-2",
+  "code_version": "SCALE-GATE-2",
+  "corpus_scale_profile": "",
+  "selected_record_count": 1426,
+  "processed_record_count": 1426,
+  "stable_structure_count": 4291,
+  "semantic_binding_count": 4351,
+  "semantic_attractor_count": 8,
+  "semantic_export_count": 8,
+  "readout_content_profile_count": 0,
+  "readout_record_neighborhood_count": 0,
+  "raw_text_leak_total_count": 0,
+  "semantic_label_nonempty_count": 0
+}

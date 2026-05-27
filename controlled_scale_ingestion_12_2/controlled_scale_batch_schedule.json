@@ -1,0 +1,524 @@
+{
+  "batch_schedule_ready": true,
+  "batch_size": 240,
+  "batch_count": 57,
+  "active_batch_count": 8,
+  "inactive_batch_count": 49,
+  "scheduled_record_count": 13578,
+  "active_scheduled_record_count": 1920,
+  "batches": [
+    {
+      "batch_id": "batch_000000",
+      "batch_index": 0,
+      "start_record_index": 0,
+      "end_record_index": 240,
+      "record_count": 240,
+      "active": true,
+      "batch_envelope_ref": "batch_000000"
+    },
+    {
+      "batch_id": "batch_000001",
+      "batch_index": 1,
+      "start_record_index": 240,
+      "end_record_index": 480,
+      "record_count": 240,
+      "active": true,
+      "batch_envelope_ref": "batch_000001"
+    },
+    {
+      "batch_id": "batch_000002",
+      "batch_index": 2,
+      "start_record_index": 480,
+      "end_record_index": 720,
+      "record_count": 240,
+      "active": true,
+      "batch_envelope_ref": "batch_000002"
+    },
+    {
+      "batch_id": "batch_000003",
+      "batch_index": 3,
+      "start_record_index": 720,
+      "end_record_index": 960,
+      "record_count": 240,
+      "active": true,
+      "batch_envelope_ref": "batch_000003"
+    },
+    {
+      "batch_id": "batch_000004",
+      "batch_index": 4,
+      "start_record_index": 960,
+      "end_record_index": 1200,
+      "record_count": 240,
+      "active": true,
+      "batch_envelope_ref": "batch_000004"
+    },
+    {
+      "batch_id": "batch_000005",
+      "batch_index": 5,
+      "start_record_index": 1200,
+      "end_record_index": 1440,
+      "record_count": 240,
+      "active": true,
+      "batch_envelope_ref": "batch_000005"
+    },
+    {
+      "batch_id": "batch_000006",
+      "batch_index": 6,
+      "start_record_index": 1440,
+      "end_record_index": 1680,
+      "record_count": 240,
+      "active": true,
+      "batch_envelope_ref": "batch_000006"
+    },
+    {
+      "batch_id": "batch_000007",
+      "batch_index": 7,
+      "start_record_index": 1680,
+      "end_record_index": 1920,
+      "record_count": 240,
+      "active": true,
+      "batch_envelope_ref": "batch_000007"
+    },
+    {
+      "batch_id": "batch_000008",
+      "batch_index": 8,
+      "start_record_index": 1920,
+      "end_record_index": 2160,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000008"
+    },
+    {
+      "batch_id": "batch_000009",
+      "batch_index": 9,
+      "start_record_index": 2160,
+      "end_record_index": 2400,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000009"
+    },
+    {
+      "batch_id": "batch_000010",
+      "batch_index": 10,
+      "start_record_index": 2400,
+      "end_record_index": 2640,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000010"
+    },
+    {
+      "batch_id": "batch_000011",
+      "batch_index": 11,
+      "start_record_index": 2640,
+      "end_record_index": 2880,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000011"
+    },
+    {
+      "batch_id": "batch_000012",
+      "batch_index": 12,
+      "start_record_index": 2880,
+      "end_record_index": 3120,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000012"
+    },
+    {
+      "batch_id": "batch_000013",
+      "batch_index": 13,
+      "start_record_index": 3120,
+      "end_record_index": 3360,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000013"
+    },
+    {
+      "batch_id": "batch_000014",
+      "batch_index": 14,
+      "start_record_index": 3360,
+      "end_record_index": 3600,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000014"
+    },
+    {
+      "batch_id": "batch_000015",
+      "batch_index": 15,
+      "start_record_index": 3600,
+      "end_record_index": 3840,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000015"
+    },
+    {
+      "batch_id": "batch_000016",
+      "batch_index": 16,
+      "start_record_index": 3840,
+      "end_record_index": 4080,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000016"
+    },
+    {
+      "batch_id": "batch_000017",
+      "batch_index": 17,
+      "start_record_index": 4080,
+      "end_record_index": 4320,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000017"
+    },
+    {
+      "batch_id": "batch_000018",
+      "batch_index": 18,
+      "start_record_index": 4320,
+      "end_record_index": 4560,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000018"
+    },
+    {
+      "batch_id": "batch_000019",
+      "batch_index": 19,
+      "start_record_index": 4560,
+      "end_record_index": 4800,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000019"
+    },
+    {
+      "batch_id": "batch_000020",
+      "batch_index": 20,
+      "start_record_index": 4800,
+      "end_record_index": 5040,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000020"
+    },
+    {
+      "batch_id": "batch_000021",
+      "batch_index": 21,
+      "start_record_index": 5040,
+      "end_record_index": 5280,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000021"
+    },
+    {
+      "batch_id": "batch_000022",
+      "batch_index": 22,
+      "start_record_index": 5280,
+      "end_record_index": 5520,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000022"
+    },
+    {
+      "batch_id": "batch_000023",
+      "batch_index": 23,
+      "start_record_index": 5520,
+      "end_record_index": 5760,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000023"
+    },
+    {
+      "batch_id": "batch_000024",
+      "batch_index": 24,
+      "start_record_index": 5760,
+      "end_record_index": 6000,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000024"
+    },
+    {
+      "batch_id": "batch_000025",
+      "batch_index": 25,
+      "start_record_index": 6000,
+      "end_record_index": 6240,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000025"
+    },
+    {
+      "batch_id": "batch_000026",
+      "batch_index": 26,
+      "start_record_index": 6240,
+      "end_record_index": 6480,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000026"
+    },
+    {
+      "batch_id": "batch_000027",
+      "batch_index": 27,
+      "start_record_index": 6480,
+      "end_record_index": 6720,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000027"
+    },
+    {
+      "batch_id": "batch_000028",
+      "batch_index": 28,
+      "start_record_index": 6720,
+      "end_record_index": 6960,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000028"
+    },
+    {
+      "batch_id": "batch_000029",
+      "batch_index": 29,
+      "start_record_index": 6960,
+      "end_record_index": 7200,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000029"
+    },
+    {
+      "batch_id": "batch_000030",
+      "batch_index": 30,
+      "start_record_index": 7200,
+      "end_record_index": 7440,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000030"
+    },
+    {
+      "batch_id": "batch_000031",
+      "batch_index": 31,
+      "start_record_index": 7440,
+      "end_record_index": 7680,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000031"
+    },
+    {
+      "batch_id": "batch_000032",
+      "batch_index": 32,
+      "start_record_index": 7680,
+      "end_record_index": 7920,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000032"
+    },
+    {
+      "batch_id": "batch_000033",
+      "batch_index": 33,
+      "start_record_index": 7920,
+      "end_record_index": 8160,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000033"
+    },
+    {
+      "batch_id": "batch_000034",
+      "batch_index": 34,
+      "start_record_index": 8160,
+      "end_record_index": 8400,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000034"
+    },
+    {
+      "batch_id": "batch_000035",
+      "batch_index": 35,
+      "start_record_index": 8400,
+      "end_record_index": 8640,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000035"
+    },
+    {
+      "batch_id": "batch_000036",
+      "batch_index": 36,
+      "start_record_index": 8640,
+      "end_record_index": 8880,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000036"
+    },
+    {
+      "batch_id": "batch_000037",
+      "batch_index": 37,
+      "start_record_index": 8880,
+      "end_record_index": 9120,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000037"
+    },
+    {
+      "batch_id": "batch_000038",
+      "batch_index": 38,
+      "start_record_index": 9120,
+      "end_record_index": 9360,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000038"
+    },
+    {
+      "batch_id": "batch_000039",
+      "batch_index": 39,
+      "start_record_index": 9360,
+      "end_record_index": 9600,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000039"
+    },
+    {
+      "batch_id": "batch_000040",
+      "batch_index": 40,
+      "start_record_index": 9600,
+      "end_record_index": 9840,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000040"
+    },
+    {
+      "batch_id": "batch_000041",
+      "batch_index": 41,
+      "start_record_index": 9840,
+      "end_record_index": 10080,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000041"
+    },
+    {
+      "batch_id": "batch_000042",
+      "batch_index": 42,
+      "start_record_index": 10080,
+      "end_record_index": 10320,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000042"
+    },
+    {
+      "batch_id": "batch_000043",
+      "batch_index": 43,
+      "start_record_index": 10320,
+      "end_record_index": 10560,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000043"
+    },
+    {
+      "batch_id": "batch_000044",
+      "batch_index": 44,
+      "start_record_index": 10560,
+      "end_record_index": 10800,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000044"
+    },
+    {
+      "batch_id": "batch_000045",
+      "batch_index": 45,
+      "start_record_index": 10800,
+      "end_record_index": 11040,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000045"
+    },
+    {
+      "batch_id": "batch_000046",
+      "batch_index": 46,
+      "start_record_index": 11040,
+      "end_record_index": 11280,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000046"
+    },
+    {
+      "batch_id": "batch_000047",
+      "batch_index": 47,
+      "start_record_index": 11280,
+      "end_record_index": 11520,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000047"
+    },
+    {
+      "batch_id": "batch_000048",
+      "batch_index": 48,
+      "start_record_index": 11520,
+      "end_record_index": 11760,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000048"
+    },
+    {
+      "batch_id": "batch_000049",
+      "batch_index": 49,
+      "start_record_index": 11760,
+      "end_record_index": 12000,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000049"
+    },
+    {
+      "batch_id": "batch_000050",
+      "batch_index": 50,
+      "start_record_index": 12000,
+      "end_record_index": 12240,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000050"
+    },
+    {
+      "batch_id": "batch_000051",
+      "batch_index": 51,
+      "start_record_index": 12240,
+      "end_record_index": 12480,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000051"
+    },
+    {
+      "batch_id": "batch_000052",
+      "batch_index": 52,
+      "start_record_index": 12480,
+      "end_record_index": 12720,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000052"
+    },
+    {
+      "batch_id": "batch_000053",
+      "batch_index": 53,
+      "start_record_index": 12720,
+      "end_record_index": 12960,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000053"
+    },
+    {
+      "batch_id": "batch_000054",
+      "batch_index": 54,
+      "start_record_index": 12960,
+      "end_record_index": 13200,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000054"
+    },
+    {
+      "batch_id": "batch_000055",
+      "batch_index": 55,
+      "start_record_index": 13200,
+      "end_record_index": 13440,
+      "record_count": 240,
+      "active": false,
+      "batch_envelope_ref": "batch_000055"
+    },
+    {
+      "batch_id": "batch_000056",
+      "batch_index": 56,
+      "start_record_index": 13440,
+      "end_record_index": 13578,
+      "record_count": 138,
+      "active": false,
+      "batch_envelope_ref": "batch_000056"
+    }
+  ]
+}

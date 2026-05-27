@@ -1,0 +1,9 @@
+{
+  "receipt_version": "CONTINUOUS-LEARNING-CYCLE-11.0",
+  "receipt_stage": "long_run_stability_entry",
+  "long_run_entry_ready": true,
+  "long_run_entry_shadow_only": true,
+  "next_primary_route": "continuous_learning_cycle_11.1",
+  "next_primary_file_expected": "CONTINUOUS-LEARNING-CYCLE-11.1.py",
+  "receipt_text": "long_run_stability_entry_ready"
+}

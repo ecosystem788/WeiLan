@@ -1,0 +1,15 @@
+{
+  "scope_guard_report_ready": true,
+  "self_modulation_attempt_count": 0,
+  "parameter_adjustment_attempt_count": 0,
+  "bias_adjustment_attempt_count": 0,
+  "threshold_adjustment_attempt_count": 0,
+  "holder_adjustment_attempt_count": 0,
+  "semantic_memory_adjustment_attempt_count": 0,
+  "core_runtime_modified_count": 0,
+  "core_memory_modified_count": 0,
+  "semantic_memory_modified_count": 0,
+  "semantic_attractor_modified_count": 0,
+  "holder_modified_count": 0,
+  "self_observation_scope_guard_passed": true
+}

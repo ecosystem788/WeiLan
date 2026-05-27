@@ -1,0 +1,23 @@
+{
+  "next_shard_id": "next_shard_000002",
+  "source_profile": "multi_11026",
+  "record_count": 3,
+  "records_ref": "",
+  "records": [
+    {
+      "record_id": "next_shard_000002_record_000001",
+      "text": "runtime direct nonempty shard record one",
+      "source": "incremental_runtime_direct_1_1"
+    },
+    {
+      "record_id": "next_shard_000002_record_000002",
+      "text": "runtime direct nonempty shard record two",
+      "source": "incremental_runtime_direct_1_1"
+    },
+    {
+      "record_id": "next_shard_000002_record_000003",
+      "text": "runtime direct nonempty shard record three",
+      "source": "incremental_runtime_direct_1_1"
+    }
+  ]
+}

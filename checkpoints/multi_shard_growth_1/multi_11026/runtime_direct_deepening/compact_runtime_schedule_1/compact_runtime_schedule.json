@@ -1,0 +1,104 @@
+{
+  "schema_version": "compact_runtime_schedule_v1",
+  "current_version": "RUNTIME-DIRECT-DEEPENING-1",
+  "source_profile": "multi_11026",
+  "artifact_view_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\artifact_view_0\\artifact_runtime_view.json",
+  "schedule_id": "compact_runtime_schedule_1_multi_11026",
+  "active_schedule": [
+    {
+      "schedule_item_id": "active_0_full_checkpoint_structure_runtime_state",
+      "compact_section": "active",
+      "layer_index": 0,
+      "layer_id": "full_checkpoint_structure_runtime_state",
+      "layer_kind": "structure_runtime_state",
+      "compact_decision": "active",
+      "source_ref": {
+        "compact_section": "active",
+        "layer_index": 0,
+        "layer_id": "full_checkpoint_structure_runtime_state",
+        "raw_key_count": 0,
+        "raw_keys_preview": []
+      },
+      "candidate_count": 1,
+      "participation_mode": "default_scan",
+      "load_mode": "eager_ref",
+      "scan_enabled": true,
+      "recall_enabled": true,
+      "write_enabled": false,
+      "trigger_policy": "none",
+      "index_policy": "available_for_default_recall",
+      "lineage_policy": "preserve",
+      "cold_payload_policy": "not_cold"
+    },
+    {
+      "schedule_item_id": "active_1_full_checkpoint_semantic_runtime_state",
+      "compact_section": "active",
+      "layer_index": 1,
+      "layer_id": "full_checkpoint_semantic_runtime_state",
+      "layer_kind": "semantic_runtime_state",
+      "compact_decision": "active",
+      "source_ref": {
+        "compact_section": "active",
+        "layer_index": 1,
+        "layer_id": "full_checkpoint_semantic_runtime_state",
+        "raw_key_count": 0,
+        "raw_keys_preview": []
+      },
+      "candidate_count": 1,
+      "participation_mode": "default_scan",
+      "load_mode": "eager_ref",
+      "scan_enabled": true,
+      "recall_enabled": true,
+      "write_enabled": false,
+      "trigger_policy": "none",
+      "index_policy": "available_for_default_recall",
+      "lineage_policy": "preserve",
+      "cold_payload_policy": "not_cold"
+    },
+    {
+      "schedule_item_id": "active_2_full_checkpoint_readout_runtime_state",
+      "compact_section": "active",
+      "layer_index": 2,
+      "layer_id": "full_checkpoint_readout_runtime_state",
+      "layer_kind": "readout_runtime_state",
+      "compact_decision": "active",
+      "source_ref": {
+        "compact_section": "active",
+        "layer_index": 2,
+        "layer_id": "full_checkpoint_readout_runtime_state",
+        "raw_key_count": 0,
+        "raw_keys_preview": []
+      },
+      "candidate_count": 0,
+      "participation_mode": "default_scan",
+      "load_mode": "eager_ref",
+      "scan_enabled": true,
+      "recall_enabled": true,
+      "write_enabled": false,
+      "trigger_policy": "none",
+      "index_policy": "available_for_default_recall",
+      "lineage_policy": "preserve",
+      "cold_payload_policy": "not_cold"
+    }
+  ],
+  "slow_schedule": [],
+  "archive_schedule": [],
+  "schedule_summary": {
+    "active_schedule_count": 3,
+    "slow_schedule_count": 0,
+    "archive_schedule_count": 0,
+    "active_scan_item_count": 3,
+    "slow_recall_candidate_count": 0,
+    "archive_cold_item_count": 0,
+    "active_default_scan_ready": true,
+    "slow_recall_boundary_ready": false,
+    "archive_cold_boundary_ready": false
+  },
+  "lineage": {
+    "artifact_view_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\artifact_view_0\\artifact_runtime_view.json",
+    "source_profile": "multi_11026",
+    "corpus_source_id": "multi_shard_growth_1",
+    "schema_version": "compact_runtime_schedule_v1",
+    "current_version": "RUNTIME-DIRECT-DEEPENING-1"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema_audit_ready": true,
+  "schema_version_mismatch_count": 0,
+  "required_field_missing_count": 0,
+  "malformed_json_line_count": 0,
+  "empty_text_count": 0,
+  "source_text_ref_missing_count": 0,
+  "source_text_ref_format_error_count": 0,
+  "signature_missing_count": 0,
+  "preview_mismatch_count": 0,
+  "consistency_checks": {
+    "paragraphs_invalid_count": 0,
+    "sentences_invalid_count": 0,
+    "tokens_invalid_count": 0,
+    "pressure_tags_invalid_count": 0,
+    "lineage_invalid_count": 0
+  }
+}

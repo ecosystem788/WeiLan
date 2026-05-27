@@ -1,0 +1,84 @@
+{
+  "schema_version": "updated_active_state_store_v1",
+  "current_version": "INCREMENTAL-RUNTIME-DIRECT-2",
+  "store_kind": "updated_active_state_store",
+  "base_active_state_store_ref": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\storage_runtime_1\\active_state_store.json",
+  "base_active_state_refs": [
+    {
+      "schedule_item_id": "active_0_full_checkpoint_structure_runtime_state",
+      "layer_id": "full_checkpoint_structure_runtime_state",
+      "layer_kind": "structure_runtime_state",
+      "participation_mode": "default_scan",
+      "load_mode": "eager_ref",
+      "scan_enabled": true,
+      "recall_enabled": true
+    },
+    {
+      "schedule_item_id": "active_1_full_checkpoint_semantic_runtime_state",
+      "layer_id": "full_checkpoint_semantic_runtime_state",
+      "layer_kind": "semantic_runtime_state",
+      "participation_mode": "default_scan",
+      "load_mode": "eager_ref",
+      "scan_enabled": true,
+      "recall_enabled": true
+    },
+    {
+      "schedule_item_id": "active_2_full_checkpoint_readout_runtime_state",
+      "layer_id": "full_checkpoint_readout_runtime_state",
+      "layer_kind": "readout_runtime_state",
+      "participation_mode": "default_scan",
+      "load_mode": "eager_ref",
+      "scan_enabled": true,
+      "recall_enabled": true
+    }
+  ],
+  "applied_delta_refs": [
+    {
+      "delta_id": "delta_000001",
+      "next_shard_id": "next_shard_000001",
+      "record_count": 0
+    },
+    {
+      "delta_id": "delta_000002",
+      "next_shard_id": "next_shard_000002",
+      "record_count": 3
+    }
+  ],
+  "active_delta_records": [
+    {
+      "record_id": "next_shard_000002_record_000001",
+      "source_delta_id": "delta_000002",
+      "next_shard_id": "next_shard_000002",
+      "text": "runtime direct nonempty shard record one",
+      "source": "incremental_runtime_direct_1_1",
+      "apply_status": "applied_to_active_store"
+    },
+    {
+      "record_id": "next_shard_000002_record_000002",
+      "source_delta_id": "delta_000002",
+      "next_shard_id": "next_shard_000002",
+      "text": "runtime direct nonempty shard record two",
+      "source": "incremental_runtime_direct_1_1",
+      "apply_status": "applied_to_active_store"
+    },
+    {
+      "record_id": "next_shard_000002_record_000003",
+      "source_delta_id": "delta_000002",
+      "next_shard_id": "next_shard_000002",
+      "text": "runtime direct nonempty shard record three",
+      "source": "incremental_runtime_direct_1_1",
+      "apply_status": "applied_to_active_store"
+    }
+  ],
+  "active_state_ref_count": 3,
+  "active_delta_record_count": 3,
+  "active_total_runtime_item_count": 6,
+  "lineage": {
+    "base_active_state_store": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\storage_runtime_1\\active_state_store.json",
+    "applied_deltas": [
+      "delta_000001",
+      "delta_000002"
+    ],
+    "created_at_version": "INCREMENTAL-RUNTIME-DIRECT-2"
+  }
+}

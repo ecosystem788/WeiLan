@@ -1,0 +1,140 @@
+微澜大规模语料通用化注入路线：轮次版
+
+第 1 轮：旧主链 WIR / artifact 化【已完成】
+
+目标：
+在 SCALE-EXPANSION-1.1.2 中把旧主链跑通，并沉淀 checkpoint、compact、vector、runtime-only、handoff 等中间产物。
+
+结果：
+旧主链可以产出可外部读取的结构，但旧大文件太重，不适合作为后续主运行文件。
+
+
+第 2 轮：runtime-direct carrier 验证【已完成】
+
+目标：
+不再 import 旧大文件，只读取第一轮产物和 handoff，验证新路径能独立承载输入。
+
+结果：
+完成 frozen handoff、hotpath、scale ladder、pure real multi_11026 IO。
+SCALE-LADDER-2.2 已做到 11026 条真实 JSONL 输入，synthetic_fallback_count = 0，pure_real_input_ready = True。
+
+结论：
+新路径 carrier 成立，但还只是浅层承载，不是完整主干。
+
+
+第 3 轮：WIR-RUNTIME-SPINE 轮
+
+目标：
+把第二轮的一串验证脚本收敛成 clean runtime 主干。
+
+要解决：
+- 统一 runtime 入口
+- 统一 handoff / manifest / memory shell / input batch
+- 生成 unified_runtime_state
+- 建立主运行文件雏形
+- 后续版本不再直接读 scale_ladder_2_2 的测试产物
+
+完成标志：
+有一个新的 clean 主干文件，可以作为后续 dynamics、storage、checkpoint、semantic、scale 的共同入口。
+
+
+第 4 轮：GENERAL-INGEST / STORAGE-CHECKPOINT 轮
+
+目标：
+把单次输入测试改成可持续增量注入机制。
+
+要解决：
+- 通用 JSONL / shard / batch manifest
+- append-only delta store
+- processed record 去重
+- checkpoint resume
+- 中断后继续
+- 每批只写新增 delta，不重写全量 memory shell
+- lineage / batch id / shard id 固定化
+
+完成标志：
+可以连续注入多个 batch，不需要为每个规模单独写测试脚本。
+
+
+第 5 轮：COMPACT-ARCHIVE-RECALL 轮
+
+目标：
+解决总语料增长后 active 扫描和写盘爆炸问题。
+
+要解决：
+- active / slow / archive 分层
+- cold payload 外置
+- compact schedule
+- vector / index recall
+- active 默认扫描
+- slow 触发唤回
+- archive 只保留 lineage / signature / payload ref
+
+完成标志：
+运行时处理对象不随总语料线性增长。
+
+
+第 6 轮：DYNAMICS-SEMANTIC-CONSUMPTION 轮
+
+目标：
+让大规模输入不只是被存储，而是被微澜消化。
+
+要解决：
+- dynamics units
+- competition field
+- holder / pressure / fatigue
+- collapse candidate
+- regroup shell
+- semantic binding / semantic attractor runtime-direct 接线
+- 输入批次如何沉淀为结构记忆和语义结构
+
+完成标志：
+新增语料进入后，能够形成可观测的竞争、压力、collapse 候选、语义吸引子，而不是只成为 memory shell 里的文本项。
+
+
+第 7 轮：LARGE-CORPUS-GENERALIZATION 轮
+
+目标：
+从单点测试变成通用大规模注入测试。
+
+要解决：
+- 10MB / 50MB / 100MB
+- 1GB 连续 batch
+- 多 shard manifest
+- crash / resume
+- compact 后继续注入
+- recall 后继续处理
+- dynamics / semantic 后继续写回
+- 观察 input / processing / write / compact / recall / dynamics 的比例
+
+完成标志：
+任意新增 corpus batch 可以按统一协议注入、分层、checkpoint、恢复、召回和消化，不再需要为每个规模写专门脚本。
+
+
+阶段判断：
+
+已完成：
+第 1 轮、第 2 轮。
+
+第 3 轮后：
+有 clean runtime 主干。
+
+第 4 轮后：
+可以开始通用化注入小到中规模语料。
+
+第 5 轮后：
+具备持续注入和分层承载基础，可以向 GB 级推进。
+
+第 6 轮后：
+大规模语料不只是存入，而是开始被微澜机制消化。
+
+第 7 轮后：
+比较接近“通用化注入大规模语料”，不再是单点测试。
+
+
+补充：
+
+RUNTIME-ACCEL-2 不单列为一轮。
+它是条件触发项：等第 6 或第 7 轮中出现明确数值热点后，再考虑 NumPy / Numba / C++ / GPU。
+Python 继续控制对象、语义、checkpoint、runtime state；
+底层 kernel 只处理纯数值任务。

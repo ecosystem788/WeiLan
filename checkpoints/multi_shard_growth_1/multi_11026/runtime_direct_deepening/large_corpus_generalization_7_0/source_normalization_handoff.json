@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "current_version": "LARGE-CORPUS-GENERALIZATION-7.0",
+  "current_stage": "text_source_recovery_and_source_normalization",
+  "handoff_ready": true,
+  "source_normalization_ready": true,
+  "text_source_recovery_success": true,
+  "large_corpus_ingestion_allowed": true,
+  "candidate_count": 240,
+  "text_source_found_count": 240,
+  "normalized_text_source_count": 240,
+  "structural_fallback_dependency_count": 0,
+  "source_resolution_mode_counts": {
+    "delta_shard_ref": 240
+  },
+  "next_primary_route": "large_corpus_ingestion_and_sharding",
+  "next_primary_file_expected": "LARGE-CORPUS-GENERALIZATION-7.1.py",
+  "fallback_route": "",
+  "fallback_file_expected": "",
+  "recommended_first_task": "large_corpus_ingestion_and_sharding",
+  "recommended_first_task_cn": "大规模语料注入与分片",
+  "handoff_receipt": "large_corpus_generalization_7_0_ready__text_source_normalized_and_handoff_to_large_corpus_ingestion"
+}

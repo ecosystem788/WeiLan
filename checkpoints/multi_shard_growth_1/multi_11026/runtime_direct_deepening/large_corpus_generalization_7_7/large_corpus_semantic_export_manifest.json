@@ -1,0 +1,17 @@
+{
+  "current_version": "LARGE-CORPUS-GENERALIZATION-7.7",
+  "current_stage": "semantic_export_readiness_bridge",
+  "semantic_export_candidate_count": 3000,
+  "export_ready_candidate_count": 3000,
+  "binding_scope_counts": {
+    "large_corpus_runtime_direct": 3000
+  },
+  "semantic_weight_total": 1.9999999999999127,
+  "semantic_weight_mean": 0.0006666666666666376,
+  "semantic_weight_max": 0.0006666666666666666,
+  "semantic_weight_min": 0.0006666666666666666,
+  "source_text_ref_traceable_count": 3000,
+  "signature_traceable_count": 3000,
+  "payload_ref_only": true,
+  "semantic_export_manifest_ready": true
+}

@@ -1,0 +1,13 @@
+{
+  "report_ready": true,
+  "attractor_shadow_count": 3,
+  "total_candidate_count": 30,
+  "max_holder_candidate_count": 10,
+  "max_holder_share": 0.333333,
+  "holder_monopoly_threshold": 0.7,
+  "holder_monopoly_watch_count": 0,
+  "stable_winner_count": 0,
+  "structure_diversity_score": 0.1,
+  "semantic_monopoly_watch_count": 0,
+  "holder_monopoly_watch_passed": true
+}

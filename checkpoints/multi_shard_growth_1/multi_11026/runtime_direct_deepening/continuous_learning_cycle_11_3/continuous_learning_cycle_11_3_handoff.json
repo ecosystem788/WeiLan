@@ -1,0 +1,21 @@
+{
+  "handoff_ready": true,
+  "current_version": "CONTINUOUS-LEARNING-CYCLE-11.3.1",
+  "current_stage": "semantic_shadow_candidate_identity_fix",
+  "current_stage_cn": "语义影子候选身份修复",
+  "source_continuous_learning_cycle_version": "CONTINUOUS-LEARNING-CYCLE-11.3",
+  "semantic_growth_shadow_candidates_ref": "c:\\Users\\zy\\Desktop\\涨落\\微澜\\checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\continuous_learning_cycle_11_3\\semantic_growth_shadow_candidates.jsonl",
+  "semantic_attractor_growth_deltas_ref": "c:\\Users\\zy\\Desktop\\涨落\\微澜\\checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\continuous_learning_cycle_11_3\\semantic_attractor_growth_deltas.jsonl",
+  "semantic_pollution_guard_report_ref": "c:\\Users\\zy\\Desktop\\涨落\\微澜\\checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\continuous_learning_cycle_11_3\\semantic_pollution_guard_report.json",
+  "semantic_attractor_growth_manifest_ref": "c:\\Users\\zy\\Desktop\\涨落\\微澜\\checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\continuous_learning_cycle_11_3\\semantic_attractor_growth_manifest.json",
+  "source_feedback_bias_stability_manifest_ref": "c:\\Users\\zy\\Desktop\\涨落\\微澜\\checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\continuous_learning_cycle_11_2\\feedback_bias_stability_manifest.json",
+  "long_run_observation_schema_ref": "c:\\Users\\zy\\Desktop\\涨落\\微澜\\checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\continuous_learning_cycle_11_0\\long_run_observation_schema.json",
+  "stability_budget_ref": "c:\\Users\\zy\\Desktop\\涨落\\微澜\\checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\continuous_learning_cycle_11_0\\stability_budget.json",
+  "semantic_candidate_count": 30,
+  "semantic_attractor_shadow_count": 3,
+  "semantic_attractor_growth_total_count": 30,
+  "semantic_pollution_guard_passed": true,
+  "next_primary_route": "continuous_learning_cycle_11.4",
+  "next_primary_file_expected": "CONTINUOUS-LEARNING-CYCLE-11.4.py",
+  "recommended_next_task_cn": "启动语义吸引子深度探测阶段，观察长期运行下的语义收敛与分化行为"
+}

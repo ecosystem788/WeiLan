@@ -1,0 +1,23 @@
+{
+  "current_version": "OUTPUT-FEEDBACK-SHADOW-8.2.1",
+  "current_stage": "expression_group_coarsening_probe",
+  "eligible_expression_frame_candidate_count": 3000,
+  "expression_frame_group_count": 3000,
+  "grouped_expression_frame_candidate_count": 3000,
+  "ungrouped_expression_frame_candidate_count": 0,
+  "single_member_group_count": 3000,
+  "multi_member_group_count": 0,
+  "max_group_size": 1,
+  "mean_group_size": 1.0,
+  "source_backed_group_count": 3000,
+  "source_traceable_group_count": 3000,
+  "signature_traceable_group_count": 3000,
+  "shadow_only_group_count": 3000,
+  "competition_pool_ready_group_count": 3000,
+  "group_ready_count": 3000,
+  "payload_ref_only": true,
+  "real_expression_write_allowed": false,
+  "real_output_write_allowed": false,
+  "real_feedback_write_allowed": false,
+  "expression_frame_group_manifest_ready": true
+}

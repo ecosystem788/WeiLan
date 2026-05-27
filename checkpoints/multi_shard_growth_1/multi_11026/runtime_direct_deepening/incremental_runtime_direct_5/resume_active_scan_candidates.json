@@ -1,0 +1,40 @@
+{
+  "schema_version": "resume_active_scan_candidates_v1",
+  "current_version": "INCREMENTAL-RUNTIME-DIRECT-5",
+  "scan_source": "checkpoint_shell_resume_view",
+  "resume_mode": "storage_runtime_resume",
+  "active_scan_candidates": [
+    {
+      "candidate_id": "scan::delta_000002::next_shard_000002_record_000001",
+      "source_record_id": "next_shard_000002_record_000001",
+      "source_delta_id": "delta_000002",
+      "next_shard_id": "next_shard_000002",
+      "text": "runtime direct nonempty shard record one",
+      "source": "incremental_runtime_direct_1_1",
+      "scan_status": "scanned_from_resume_active_store"
+    },
+    {
+      "candidate_id": "scan::delta_000002::next_shard_000002_record_000002",
+      "source_record_id": "next_shard_000002_record_000002",
+      "source_delta_id": "delta_000002",
+      "next_shard_id": "next_shard_000002",
+      "text": "runtime direct nonempty shard record two",
+      "source": "incremental_runtime_direct_1_1",
+      "scan_status": "scanned_from_resume_active_store"
+    },
+    {
+      "candidate_id": "scan::delta_000002::next_shard_000002_record_000003",
+      "source_record_id": "next_shard_000002_record_000003",
+      "source_delta_id": "delta_000002",
+      "next_shard_id": "next_shard_000002",
+      "text": "runtime direct nonempty shard record three",
+      "source": "incremental_runtime_direct_1_1",
+      "scan_status": "scanned_from_resume_active_store"
+    }
+  ],
+  "active_scan_candidate_count": 3,
+  "lineage": {
+    "source_resume_view": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_4\\checkpoint_shell_resume_view.json",
+    "created_at_version": "INCREMENTAL-RUNTIME-DIRECT-5"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "receipt_version": "CONTINUOUS-LEARNING-CYCLE-11.2.1",
+  "receipt_stage": "feedback_bias_visibility_fix",
+  "continuous_learning_cycle_11_2_ready": true,
+  "feedback_bias_delta_count": 3,
+  "feedback_scope_guard_passed": true,
+  "next_primary_route": "continuous_learning_cycle_11.3",
+  "next_primary_file_expected": "CONTINUOUS-LEARNING-CYCLE-11.3.py",
+  "receipt_text": "feedback_bias_stability_ready"
+}

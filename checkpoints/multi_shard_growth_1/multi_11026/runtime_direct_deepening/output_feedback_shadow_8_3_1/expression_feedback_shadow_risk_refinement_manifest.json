@@ -1,0 +1,21 @@
+{
+  "current_version": "OUTPUT-FEEDBACK-SHADOW-8.3.1",
+  "current_stage": "feedback_shadow_risk_refinement",
+  "source_candidate_count": 3000,
+  "domain_observation_count": 10,
+  "observed_candidate_count": 3000,
+  "domain_feedback_shadow_ready_count": 10,
+  "feedback_shadow_signal_count": 10,
+  "self_echo_risk_count": 0,
+  "output_feedback_loop_risk_count": 0,
+  "over_amplification_risk_count": 0,
+  "feedback_shadow_allowed_count": 10,
+  "max_domain_candidate_count": 300,
+  "mean_domain_candidate_count": 300.0,
+  "payload_ref_only": true,
+  "real_feedback_write_allowed": false,
+  "real_feedback_learning_allowed": false,
+  "real_output_write_allowed": false,
+  "real_expression_write_allowed": false,
+  "expression_feedback_shadow_observation_manifest_ready": true
+}

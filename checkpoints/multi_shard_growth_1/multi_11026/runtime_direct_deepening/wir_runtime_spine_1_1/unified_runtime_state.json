@@ -1,0 +1,62 @@
+{
+  "schema_version": "wir_runtime_spine_1_1_unified_runtime_state_v1",
+  "runtime_state_id": "runtime_state_multi_11026_spine_000001",
+  "current_version": "WIR-RUNTIME-SPINE-1.1",
+  "source_profile": "multi_11026",
+  "created_from": "SCALE-LADDER-2.2",
+  "runtime_stage": "spine_initialized",
+  "active_memory_shell_ref": {
+    "artifact_name": "scale_11026_memory_shell",
+    "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\scale_ladder_2_2\\scale_11026\\scale_new_memory_shell.json",
+    "record_count": 11026,
+    "memory_item_count": 11029,
+    "write_mode": "scale_ladder_2_2_observation_shell",
+    "load_mode": "shallow_ref",
+    "full_payload_loaded": false
+  },
+  "input_batch_refs": [
+    {
+      "batch_id": "multi_11026_real_jsonl_batch_000001",
+      "source": "scale_ladder_2_2",
+      "input_records_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\scale_ladder_2_2\\scale_11026\\scale_input_records.json",
+      "record_count": 11026,
+      "input_mode": "real_jsonl",
+      "synthetic_fallback_count": 0,
+      "input_records_load_mode": "shallow_ref",
+      "full_payload_loaded": false
+    }
+  ],
+  "artifact_manifest_ref": {
+    "path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\wir_runtime_spine_1_1\\runtime_artifact_manifest.json",
+    "artifact_ref_count": 6
+  },
+  "lineage_refs": {
+    "handoff_view_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\frozen_runtime_handoff_1\\frozen_runtime_handoff_view.json",
+    "scale_summary_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\scale_ladder_2_2\\scale_ladder_2_2_summary.json",
+    "scale_report_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\scale_ladder_2_2\\scale_ladder_2_2_report.json",
+    "runtime_report_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\scale_ladder_2_2\\scale_11026\\scale_runtime_report.json"
+  },
+  "current_record_count": 11026,
+  "current_memory_item_count": 11029,
+  "next_allowed_routes": [
+    "general_ingest",
+    "storage_checkpoint",
+    "dynamics_runtime_direct",
+    "compact_archive_recall",
+    "semantic_runtime_direct",
+    "scale_ladder_3"
+  ],
+  "state_ready": true,
+  "state_health": {
+    "health_check_ready": true,
+    "handoff_view_loaded": true,
+    "scale_ladder_2_2_summary_loaded": true,
+    "scale_ladder_2_2_report_loaded": true,
+    "scale_11026_memory_shell_ref_ready": true,
+    "scale_11026_input_records_ref_ready": true,
+    "scale_11026_runtime_report_ref_ready": true,
+    "pure_real_multi_11026_verified": true,
+    "old_full_path_not_called": true,
+    "health_fail_reasons": []
+  }
+}

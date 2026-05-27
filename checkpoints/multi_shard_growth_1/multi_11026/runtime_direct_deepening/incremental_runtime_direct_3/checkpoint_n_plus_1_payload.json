@@ -1,0 +1,280 @@
+{
+  "schema_version": "checkpoint_n_plus_1_payload_v1",
+  "current_version": "INCREMENTAL-RUNTIME-DIRECT-3",
+  "payload_kind": "runtime_direct_checkpoint_shell_payload",
+  "checkpoint_id": "runtime_direct_checkpoint_n_plus_1",
+  "checkpoint_materialization_status": "shell_only",
+  "structure_state_ref": {
+    "ref_kind": "checkpoint_payload_object",
+    "checkpoint_dir": "checkpoints\\multi_shard_growth_1\\multi_11026\\incremental\\corpus_incremental_1",
+    "payload_file": "checkpoints\\multi_shard_growth_1\\multi_11026\\incremental\\corpus_incremental_1\\weilan_runtime_checkpoint_payload.pkl",
+    "payload_key": "structure_runtime_state",
+    "object_present": true,
+    "object_summary": {
+      "value_type": "WIRStructureRuntimeState",
+      "value_module": "artifact_view_placeholder",
+      "has_dict": true,
+      "field_count": 18,
+      "fields_preview": [
+        "cache_available",
+        "corpus_incremental_delta_layer",
+        "corpus_incremental_real_apply_enabled",
+        "corpus_memory_state",
+        "fallback_ready",
+        "key_count_by_layer",
+        "lifecycle_signature_by_layer",
+        "memory_summary",
+        "runtime_enabled",
+        "source_corpus_scale_profile",
+        "source_lifecycle_count",
+        "source_prestate_candidate_count",
+        "source_processed_record_count",
+        "source_selected_record_count",
+        "source_stage",
+        "source_structure_key_count",
+        "state_shape_ready",
+        "state_version"
+      ],
+      "state_version": "WIR-RUNTIME-1.7",
+      "cache_version": "",
+      "source_corpus_scale_profile": "multi_11026",
+      "source_selected_record_count": 11026
+    }
+  },
+  "semantic_state_ref": {
+    "ref_kind": "checkpoint_payload_object",
+    "checkpoint_dir": "checkpoints\\multi_shard_growth_1\\multi_11026\\incremental\\corpus_incremental_1",
+    "payload_file": "checkpoints\\multi_shard_growth_1\\multi_11026\\incremental\\corpus_incremental_1\\weilan_runtime_checkpoint_payload.pkl",
+    "payload_key": "semantic_runtime_state",
+    "object_present": true,
+    "object_summary": {
+      "value_type": "WIRSemanticRuntimeState",
+      "value_module": "artifact_view_placeholder",
+      "has_dict": true,
+      "field_count": 21,
+      "fields_preview": [
+        "cache_available",
+        "corpus_incremental_delta_layer",
+        "corpus_incremental_real_apply_enabled",
+        "fallback_ready",
+        "runtime_enabled",
+        "semantic_candidates",
+        "semantic_memory",
+        "semantic_summary",
+        "source_all_candidate_count",
+        "source_corpus_scale_profile",
+        "source_processed_record_count",
+        "source_selected_record_count",
+        "source_semantic_attractor_count",
+        "source_semantic_binding_count",
+        "source_semantic_candidate_count",
+        "source_semantic_export_count",
+        "source_signature",
+        "source_source_map_count",
+        "source_stable_structure_count",
+        "state_shape_ready",
+        "state_version"
+      ],
+      "state_version": "WIR-RUNTIME-2.0",
+      "cache_version": "",
+      "source_corpus_scale_profile": "multi_11026",
+      "source_selected_record_count": 11026
+    }
+  },
+  "readout_state_ref": {
+    "ref_kind": "checkpoint_payload_object",
+    "checkpoint_dir": "checkpoints\\multi_shard_growth_1\\multi_11026\\incremental\\corpus_incremental_1",
+    "payload_file": "checkpoints\\multi_shard_growth_1\\multi_11026\\incremental\\corpus_incremental_1\\weilan_runtime_checkpoint_payload.pkl",
+    "payload_key": "readout_runtime_state",
+    "object_present": true,
+    "object_summary": {
+      "value_type": "WIRReadoutRuntimeState",
+      "value_module": "artifact_view_placeholder",
+      "has_dict": true,
+      "field_count": 24,
+      "fields_preview": [
+        "cache_available",
+        "content_profiles",
+        "corpus_incremental_delta_layer",
+        "corpus_incremental_real_apply_enabled",
+        "different_pairs",
+        "fallback_ready",
+        "readout_incremental_mode",
+        "readout_summary",
+        "record_neighborhoods",
+        "runtime_enabled",
+        "similar_pairs",
+        "source_content_profile_count",
+        "source_corpus_scale_profile",
+        "source_different_pair_count",
+        "source_record_neighborhood_count",
+        "source_selected_record_count",
+        "source_semantic_attractor_count",
+        "source_semantic_binding_count",
+        "source_semantic_candidate_count",
+        "source_semantic_export_count",
+        "source_signature",
+        "source_similar_pair_count",
+        "state_shape_ready",
+        "state_version"
+      ],
+      "state_version": "WIR-RUNTIME-3.0",
+      "cache_version": "",
+      "source_corpus_scale_profile": "multi_11026",
+      "source_selected_record_count": 11026
+    }
+  },
+  "updated_active_state_store": {
+    "schema_version": "updated_active_state_store_v1",
+    "current_version": "INCREMENTAL-RUNTIME-DIRECT-2",
+    "store_kind": "updated_active_state_store",
+    "base_active_state_store_ref": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\storage_runtime_1\\active_state_store.json",
+    "base_active_state_refs": [
+      {
+        "schedule_item_id": "active_0_full_checkpoint_structure_runtime_state",
+        "layer_id": "full_checkpoint_structure_runtime_state",
+        "layer_kind": "structure_runtime_state",
+        "participation_mode": "default_scan",
+        "load_mode": "eager_ref",
+        "scan_enabled": true,
+        "recall_enabled": true
+      },
+      {
+        "schedule_item_id": "active_1_full_checkpoint_semantic_runtime_state",
+        "layer_id": "full_checkpoint_semantic_runtime_state",
+        "layer_kind": "semantic_runtime_state",
+        "participation_mode": "default_scan",
+        "load_mode": "eager_ref",
+        "scan_enabled": true,
+        "recall_enabled": true
+      },
+      {
+        "schedule_item_id": "active_2_full_checkpoint_readout_runtime_state",
+        "layer_id": "full_checkpoint_readout_runtime_state",
+        "layer_kind": "readout_runtime_state",
+        "participation_mode": "default_scan",
+        "load_mode": "eager_ref",
+        "scan_enabled": true,
+        "recall_enabled": true
+      }
+    ],
+    "applied_delta_refs": [
+      {
+        "delta_id": "delta_000001",
+        "next_shard_id": "next_shard_000001",
+        "record_count": 0
+      },
+      {
+        "delta_id": "delta_000002",
+        "next_shard_id": "next_shard_000002",
+        "record_count": 3
+      }
+    ],
+    "active_delta_records": [
+      {
+        "record_id": "next_shard_000002_record_000001",
+        "source_delta_id": "delta_000002",
+        "next_shard_id": "next_shard_000002",
+        "text": "runtime direct nonempty shard record one",
+        "source": "incremental_runtime_direct_1_1",
+        "apply_status": "applied_to_active_store"
+      },
+      {
+        "record_id": "next_shard_000002_record_000002",
+        "source_delta_id": "delta_000002",
+        "next_shard_id": "next_shard_000002",
+        "text": "runtime direct nonempty shard record two",
+        "source": "incremental_runtime_direct_1_1",
+        "apply_status": "applied_to_active_store"
+      },
+      {
+        "record_id": "next_shard_000002_record_000003",
+        "source_delta_id": "delta_000002",
+        "next_shard_id": "next_shard_000002",
+        "text": "runtime direct nonempty shard record three",
+        "source": "incremental_runtime_direct_1_1",
+        "apply_status": "applied_to_active_store"
+      }
+    ],
+    "active_state_ref_count": 3,
+    "active_delta_record_count": 3,
+    "active_total_runtime_item_count": 6,
+    "lineage": {
+      "base_active_state_store": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\storage_runtime_1\\active_state_store.json",
+      "applied_deltas": [
+        "delta_000001",
+        "delta_000002"
+      ],
+      "created_at_version": "INCREMENTAL-RUNTIME-DIRECT-2"
+    }
+  },
+  "updated_delta_catalog": {
+    "schema_version": "storage_runtime_v1",
+    "current_version": "STORAGE-RUNTIME-1",
+    "source_profile": "multi_11026",
+    "catalog_kind": "delta_catalog",
+    "base_artifact_view_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\artifact_view_0\\artifact_runtime_view.json",
+    "base_vector_default_recall_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\vector_default_recall_1\\vector_default_recall.json",
+    "pending_delta_count": 0,
+    "applied_delta_count": 2,
+    "next_delta_id": "delta_000003",
+    "delta_entries": [
+      {
+        "delta_id": "delta_000001",
+        "delta_kind": "next_shard_registration",
+        "delta_status": "registered",
+        "delta_apply_status": "applied",
+        "checkpoint_n_plus_1_status": "not_written",
+        "next_shard_id": "next_shard_000001",
+        "next_shard_record_count": 0,
+        "runtime_delta_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_1\\runtime_delta_000001.json",
+        "applied_record_count": 0,
+        "applied_active_store_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_2\\updated_active_state_store.json"
+      },
+      {
+        "delta_id": "delta_000002",
+        "delta_kind": "next_shard_registration",
+        "delta_status": "registered",
+        "delta_apply_status": "applied",
+        "checkpoint_n_plus_1_status": "not_written",
+        "next_shard_id": "next_shard_000002",
+        "next_shard_record_count": 3,
+        "runtime_delta_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_1_1\\runtime_delta_000002.json",
+        "applied_record_count": 3,
+        "applied_active_store_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_2\\updated_active_state_store.json"
+      }
+    ],
+    "lineage": {
+      "artifact_view_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\artifact_view_0\\artifact_runtime_view.json",
+      "vector_default_recall_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\vector_default_recall_1\\vector_default_recall.json",
+      "source_profile": "multi_11026",
+      "corpus_source_id": "multi_shard_growth_1",
+      "schema_version": "storage_runtime_v1",
+      "current_version": "STORAGE-RUNTIME-1"
+    }
+  },
+  "applied_delta_report": {
+    "schema_version": "applied_delta_report_v1",
+    "current_version": "INCREMENTAL-RUNTIME-DIRECT-2",
+    "apply_kind": "storage_level_delta_apply",
+    "pending_delta_id_list": [
+      "delta_000001",
+      "delta_000002"
+    ],
+    "applied_delta_id_list": [
+      "delta_000001",
+      "delta_000002"
+    ],
+    "empty_delta_apply_count": 1,
+    "nonempty_delta_apply_count": 1,
+    "new_active_delta_record_count": 3,
+    "updated_active_state_store_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_2\\updated_active_state_store.json",
+    "delta_catalog_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_2\\updated_delta_catalog.json",
+    "checkpoint_lineage_manifest_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\incremental_runtime_direct_2\\updated_checkpoint_lineage_manifest.json",
+    "checkpoint_n_plus_1_status": "not_written"
+  },
+  "active_delta_record_count": 3,
+  "applied_delta_count": 2,
+  "pending_delta_count": 0,
+  "resume_mode": "storage_runtime_resume"
+}

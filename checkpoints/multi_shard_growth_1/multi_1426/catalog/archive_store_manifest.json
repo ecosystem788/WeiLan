@@ -1,0 +1,15 @@
+{
+  "archive_store_enabled": false,
+  "archive_store_manifest_ready": true,
+  "archive_store_manifest_version": "storage_runtime_0_archive_store_manifest",
+  "future_role": "active_slow_archive_catalog",
+  "runtime_scope_contract": {
+    "checkpoint_scope": "language_structure_semantic_readout",
+    "runtime_layer_id": "semantic_corpus_runtime",
+    "runtime_layer_order": 1,
+    "runtime_scope": "semantic_corpus_runtime",
+    "runtime_scope_schema_version": "wir_runtime_scope_contract_v1",
+    "runtime_state_scope": "structure_semantic_readout_state",
+    "source_signature_scope": "corpus_shard_language_semantic_readout"
+  }
+}

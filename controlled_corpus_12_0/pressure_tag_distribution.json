@@ -1,0 +1,133 @@
+{
+  "pressure_tag_distribution_ready": true,
+  "record_count": 13578,
+  "pressure_tag_counts": {
+    "cross_domain_bridge_probe": 4128,
+    "domain_diversity_probe": 4708,
+    "long_tail_topic_probe": 4708,
+    "world_knowledge_grounding": 4708,
+    "controlled_renderer_input_probe": 1374,
+    "output_boundary_probe": 1374,
+    "semantic_export_probe": 1374,
+    "task_adaptation_seed": 1374,
+    "overfine_probe": 2086,
+    "recall_similarity_probe": 2086,
+    "semantic_near_duplicate": 2086,
+    "near_duplicate_probe": 3160,
+    "ambiguous_token_probe": 2021,
+    "boundary_conflict_probe": 2021,
+    "long_context_pressure_probe": 1359,
+    "semantic_overmerge_probe": 2021,
+    "noise_tolerance_probe": 1361,
+    "preview_token_fallback_probe": 1361,
+    "recall_drift_probe": 1361,
+    "source_normalization_probe": 1361,
+    "collapse_concept_repetition": 2028,
+    "core_logic_reinforcement": 2028,
+    "feedback_boundary_probe": 2028,
+    "holder_monopoly_probe": 2028,
+    "task_seed_probe": 387
+  },
+  "top_pressure_tags": [
+    {
+      "pressure_tag": "domain_diversity_probe",
+      "count": 4708
+    },
+    {
+      "pressure_tag": "long_tail_topic_probe",
+      "count": 4708
+    },
+    {
+      "pressure_tag": "world_knowledge_grounding",
+      "count": 4708
+    },
+    {
+      "pressure_tag": "cross_domain_bridge_probe",
+      "count": 4128
+    },
+    {
+      "pressure_tag": "near_duplicate_probe",
+      "count": 3160
+    },
+    {
+      "pressure_tag": "overfine_probe",
+      "count": 2086
+    },
+    {
+      "pressure_tag": "recall_similarity_probe",
+      "count": 2086
+    },
+    {
+      "pressure_tag": "semantic_near_duplicate",
+      "count": 2086
+    },
+    {
+      "pressure_tag": "collapse_concept_repetition",
+      "count": 2028
+    },
+    {
+      "pressure_tag": "core_logic_reinforcement",
+      "count": 2028
+    },
+    {
+      "pressure_tag": "feedback_boundary_probe",
+      "count": 2028
+    },
+    {
+      "pressure_tag": "holder_monopoly_probe",
+      "count": 2028
+    },
+    {
+      "pressure_tag": "ambiguous_token_probe",
+      "count": 2021
+    },
+    {
+      "pressure_tag": "boundary_conflict_probe",
+      "count": 2021
+    },
+    {
+      "pressure_tag": "semantic_overmerge_probe",
+      "count": 2021
+    },
+    {
+      "pressure_tag": "controlled_renderer_input_probe",
+      "count": 1374
+    },
+    {
+      "pressure_tag": "output_boundary_probe",
+      "count": 1374
+    },
+    {
+      "pressure_tag": "semantic_export_probe",
+      "count": 1374
+    },
+    {
+      "pressure_tag": "task_adaptation_seed",
+      "count": 1374
+    },
+    {
+      "pressure_tag": "noise_tolerance_probe",
+      "count": 1361
+    },
+    {
+      "pressure_tag": "preview_token_fallback_probe",
+      "count": 1361
+    },
+    {
+      "pressure_tag": "recall_drift_probe",
+      "count": 1361
+    },
+    {
+      "pressure_tag": "source_normalization_probe",
+      "count": 1361
+    },
+    {
+      "pressure_tag": "long_context_pressure_probe",
+      "count": 1359
+    },
+    {
+      "pressure_tag": "task_seed_probe",
+      "count": 387
+    }
+  ]
+}

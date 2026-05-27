@@ -1,0 +1,16 @@
+{
+  "schema_version": "storage_runtime_v1",
+  "current_version": "STORAGE-RUNTIME-1",
+  "source_profile": "multi_11026",
+  "store_kind": "archive_state_store",
+  "archive_state_refs": [],
+  "archive_state_ref_count": 0,
+  "lineage": {
+    "artifact_view_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\artifact_view_0\\artifact_runtime_view.json",
+    "compact_runtime_schedule_path": "checkpoints\\multi_shard_growth_1\\multi_11026\\runtime_direct_deepening\\compact_runtime_schedule_1\\compact_runtime_schedule.json",
+    "source_profile": "multi_11026",
+    "corpus_source_id": "multi_shard_growth_1",
+    "schema_version": "storage_runtime_v1",
+    "current_version": "STORAGE-RUNTIME-1"
+  }
+}

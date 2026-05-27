@@ -1,0 +1,13 @@
+{
+  "current_version": "LARGE-CORPUS-GENERALIZATION-7.close",
+  "round_7_protocol_receipt": "large_corpus_generalization_7_close_ready__source_backed_protocol_closed_and_handoff_to_output_feedback_shadow",
+  "source_backed_large_corpus_protocol_closed": true,
+  "record_to_compact_closed": true,
+  "compact_to_runtime_schedule_closed": true,
+  "runtime_schedule_to_recall_closed": true,
+  "recall_to_dynamics_closed": true,
+  "dynamics_to_semantic_closed": true,
+  "semantic_to_shadow_gate_closed": true,
+  "shadow_gate_to_export_readiness_closed": true,
+  "output_feedback_shadow_entry_ready": true
+}

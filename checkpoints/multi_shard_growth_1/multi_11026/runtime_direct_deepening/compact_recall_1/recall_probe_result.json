@@ -1,0 +1,49 @@
+{
+  "schema_version": "compact_recall_1_recall_probe_v1",
+  "current_version": "COMPACT-RECALL-1",
+  "probe_samples": [
+    "compact_item_000001",
+    "compact_item_000120",
+    "compact_item_000240"
+  ],
+  "probes": {
+    "compact_item_000001": {
+      "sample_id": "compact_item_000001",
+      "by_compact_id": true,
+      "by_signature": true,
+      "by_record_index": true,
+      "by_lineage": true,
+      "by_source_delta_shard": true,
+      "by_runtime_tier": true,
+      "by_preview_token": true,
+      "preview_token_checked_count": 5,
+      "matched_preview_token": "compact:compact_item_000001"
+    },
+    "compact_item_000120": {
+      "sample_id": "compact_item_000120",
+      "by_compact_id": true,
+      "by_signature": true,
+      "by_record_index": true,
+      "by_lineage": true,
+      "by_source_delta_shard": true,
+      "by_runtime_tier": true,
+      "by_preview_token": true,
+      "preview_token_checked_count": 5,
+      "matched_preview_token": "compact:compact_item_000120"
+    },
+    "compact_item_000240": {
+      "sample_id": "compact_item_000240",
+      "by_compact_id": true,
+      "by_signature": true,
+      "by_record_index": true,
+      "by_lineage": true,
+      "by_source_delta_shard": true,
+      "by_runtime_tier": true,
+      "by_preview_token": true,
+      "preview_token_checked_count": 5,
+      "matched_preview_token": "compact:compact_item_000240"
+    }
+  },
+  "all_probes_pass": true,
+  "recall_probe_ready": true
+}

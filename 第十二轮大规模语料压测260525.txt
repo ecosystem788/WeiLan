@@ -1,0 +1,39 @@
+第十二轮大规模语料压测260525
+
+12.0：CONTROLLED-CORPUS-GENERATOR
+生成器本体、schema、manifest、50MB 样本。
+
+12.1：CONTROLLED-CORPUS-AUDIT
+只审计，不进主链。
+检查 record_count、字段完整、重复率、分布、source_text_ref、signature。
+
+12.2：
+CONTROLLED-SCALE-INGESTION
+建立大语料 source-backed 输入层、record index、batch schedule、payload_ref envelope。
+
+12.3：
+CONTROLLED-SCALE-COMPACT-RECALL
+让 active batches 进入 compact / schedule / recall，但不做 semantic growth。
+
+12.4：
+CONTROLLED-SCALE-DYNAMICS-SEMANTIC
+让 active compact items 进入 dynamics / semantic shadow。
+
+12.5：
+CONTROLLED-SCALE-STRESS
+扩大 active batch 数，观察 runtime / storage / overmerge / recall drift。
+
+12.close：
+判断进入 13 task adaptation，还是进入 backend 支线。
+
+GENERATOR本地运行示例：
+
+python CONTROLLED-CORPUS-GENERATOR-12.0.py --target-size-mb 50 --shard-size-mb 10 --output-dir controlled_corpus_50mb
+
+生成 100MB：
+
+python CONTROLLED-CORPUS-GENERATOR-12.0.py --target-size-mb 100 --shard-size-mb 10 --output-dir controlled_corpus_100mb
+
+生成 300MB：
+
+python CONTROLLED-CORPUS-GENERATOR-12.0.py --target-size-mb 300 --shard-size-mb 20 --output-dir controlled_c

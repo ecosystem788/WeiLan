@@ -1,0 +1,21 @@
+{
+  "schema_version": "flat_shadow_semantic_attractor_gate_v1",
+  "current_version": "DYNAMICS-SEMANTIC-CONSUMPTION-6.5",
+  "current_stage": "minimal_semantic_attractor_shadow_gate",
+  "source_semantic_shadow_version": "DYNAMICS-SEMANTIC-CONSUMPTION-6.4",
+  "gate_decision": "blocked",
+  "semantic_attractor_real_write_allowed": false,
+  "primary_block_reason": "flat_structural_seed_shadow",
+  "secondary_block_reasons": [
+    "flat_structural_seed_shadow",
+    "text_semantic_signal_missing",
+    "semantic_competition_not_ready",
+    "no_shadow_dominance_margin",
+    "all_shadow_items_are_holder_candidates"
+  ],
+  "secondary_block_reason_count": 5,
+  "semantic_attractor_write_performed": false,
+  "recommended_next_route": "dynamics_semantic_consumption_6_close",
+  "recommended_next_file_expected": "DYNAMICS-SEMANTIC-CONSUMPTION-6.close.py",
+  "gate_receipt_ready": true
+}
