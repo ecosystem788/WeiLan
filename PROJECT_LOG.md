@@ -1,0 +1,52 @@
+# WeiLan Project Log
+
+## 20260527
+
+### 当前判断
+
+微澜项目后续回到核心主干收束路线。
+
+当前不再继续扩展 ARTIFACT-HANDOFF-RUNTIME 产物接力路线。handoff 阶段产物只作为机制验证证据，不作为新内核基底。
+
+CARE6.48.py 是 CORE-SPINE-INTEGRATION 的首选核心来源。
+
+AI.N13b.8b-a.py 用于回看 N0-N13 原始主干机制。
+
+SCALE-EXPANSION-1.1.2.py 用于回收 checkpoint、compact、vector recall、runtime-direct、scale gate 等外挂机制。
+
+第 12 轮 controlled scale gate 已完成门禁验证，但仍属于 shadow / guard / stress 层，不是真实核心写入层。
+
+### 阶段边界
+
+微澜代码备份分为三个阶段：
+
+1. N0-N13 / WIR-PERF 阶段  
+代表文件：AI.N13b.8b-a.py、WIR-PERF-R2b-3.py。  
+性质：原始主干机制完整，但大文件庞杂，不再作为继续开发基底。
+
+2. CARE / SCALE-EXPANSION 阶段  
+代表文件：CARE6.48.py、SCALE-EXPANSION-1.1.2.py。  
+性质：CARE6.48 是清理后的干净微澜内核；SCALE-EXPANSION-1.1.2 是在干净内核上继续叠加 runtime / vector / checkpoint / scale gate 的扩展综合版。
+
+3. ARTIFACT-HANDOFF-RUNTIME 阶段  
+起点：RUNTIME-DIRECT-DEEPENING-0。  
+性质：产物接力运行化阶段，用于机制验证和工程协同。
+
+### 下一步
+
+进入 CORE-SPINE-INTEGRATION。
+
+第一版只建立核心主干和接口壳：
+
+- 从 CARE6.48.py 抽核心对象、状态和 pipeline。
+- 从 SCALE-EXPANSION-1.1.2.py 抽 checkpoint / compact / vector / runtime-direct / scale gate 的 port / adapter 候选。
+- handoff 产物只作为 evidence 读取。
+
+### 关键文件
+
+- YUANJI_PLAN.md：主项目路线文件。
+- 说明.txt：备份目录阶段说明。
+- CARE6.48.py：干净核心来源。
+- AI.N13b.8b-a.py：N0-N13 原始主干参考。
+- SCALE-EXPANSION-1.1.2.py：外挂机制回收来源。
+- REPOSITORY_TREE.md：仓库目录树。
