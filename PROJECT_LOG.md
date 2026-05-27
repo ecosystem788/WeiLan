@@ -52,6 +52,12 @@ SCALE-EXPANSION-1.1.2.py 用于回收 checkpoint、compact、vector recall、run
 
 CORE-SPINE-INTEGRATION-0 用于建立薄骨架：核心状态、结构记忆、语义记忆、语言 pipeline shell、port registry、guard summary。第一版不迁移旧大函数，不读取大语料，不写入 checkpoint。
 
+### CORE-SPINE-INTEGRATION-1
+
+登记 CARE6.48 的语言主链阶段到 CORE-SPINE pipeline shell。
+
+本版只登记阶段顺序和输入输出对象，不读取语料，不执行旧大函数，不写入记忆。
+
 ### 关键文件
 
 - YUANJI_PLAN.md：主项目路线文件。
