@@ -68,6 +68,10 @@ CORE-RUNTIME-REENTRY：让 CORE-SPINE 读取小规模真实语料，验证核心
 
 CORE-SCALE-REENTRY：把第 12 轮 controlled scale gate 的成果作为门禁重新接入，不作为内核基底。
 
+### CORE-SPINE-INTEGRATION-3
+
+接通 ShortMemoryItem → FamilyMemoryItem；继续使用 mock short memory，不读语料，不触发 slow / attractor / semantic。
+
 ### 关键文件
 
 - YUANJI_PLAN.md：主项目路线文件。
