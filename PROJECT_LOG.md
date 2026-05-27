@@ -50,6 +50,8 @@ SCALE-EXPANSION-1.1.2.py 用于回收 checkpoint、compact、vector recall、run
 - 从 SCALE-EXPANSION-1.1.2.py 抽 checkpoint / compact / vector / runtime-direct / scale gate 的 port / adapter 候选。
 - handoff 产物只作为 evidence 读取。
 
+CORE-SPINE-INTEGRATION-0 用于建立薄骨架：核心状态、结构记忆、语义记忆、语言 pipeline shell、port registry、guard summary。第一版不迁移旧大函数，不读取大语料，不写入 checkpoint。
+
 ### 关键文件
 
 - YUANJI_PLAN.md：主项目路线文件。
