@@ -58,6 +58,12 @@ CORE-SPINE-INTEGRATION-0 用于建立薄骨架：核心状态、结构记忆、�
 
 本版只登记阶段顺序和输入输出对象，不读取语料，不执行旧大函数，不写入记忆。
 
+### CORE-SPINE-INTEGRATION-2
+
+接入 CARE6.48 主链中的最小真实结构函数：LanguagePrestateCandidate → ShortMemoryItem。
+
+本版只使用一条内置 mock candidate 验证 short memory builder，不读取语料，不接 family / slow / attractor / semantic，不启用外部 port 写入。
+
 ### 关键文件
 
 - YUANJI_PLAN.md：主项目路线文件。
