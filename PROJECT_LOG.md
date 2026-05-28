@@ -19,6 +19,9 @@ CORE-SPINE-INTEGRATION-5：接通 SlowMemoryItem → AttractorPrestateItem。
 CORE-SPINE-INTEGRATION-6：接通 StableLanguageStructureItem / AttractorPrestateItem → LanguageSemanticBindingCandidate → SemanticBindingItem。  
 本版只接 semantic binding builder，不接 semantic attractor / export，不读取语料，semantic_label 保持为空，raw_text 不进入 semantic memory。
 
+CORE-SPINE-INTEGRATION-7：接通 SemanticBindingItem → SemanticAttractorItem → SemanticExportItem。  
+本版只做 semantic memory 最小闭合，不读取语料，不做真实多样本聚合，不启用外部 port 写入。
+
 ## 20260527
 
 ### 当前判断
