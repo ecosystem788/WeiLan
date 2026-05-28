@@ -16,6 +16,9 @@ CORE-SPINE-INTEGRATION-4：接通 FamilyMemoryItem → SlowMemoryItem。
 CORE-SPINE-INTEGRATION-5：接通 SlowMemoryItem → AttractorPrestateItem。  
 本版只接 attractor prestate builder，不接 collect gate，不读取语料，不触发 semantic。
 
+CORE-SPINE-INTEGRATION-6：接通 StableLanguageStructureItem / AttractorPrestateItem → LanguageSemanticBindingCandidate → SemanticBindingItem。  
+本版只接 semantic binding builder，不接 semantic attractor / export，不读取语料，semantic_label 保持为空，raw_text 不进入 semantic memory。
+
 ## 20260527
 
 ### 当前判断
