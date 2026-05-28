@@ -1,61 +1,91 @@
 # Repository Tree
 
+本文件由 generate_repo_tree.py 自动生成。
+
 ## Current Root
 
 ```
+_archive_unused/
+checkpoints/
+corpus/
+微澜过程代码文件备份/
 .gitattributes
 .gitignore
-convert_docx.py
 CORE-SPINE-INTEGRATION-close.py
-generate_repo_tree.py
 PROJECT_LOG.md
 REPOSITORY_TREE.md
 YUANJI_PLAN.md
+convert_docx.py
+generate_repo_tree.py
 元寂计划.docx
-checkpoints/
-corpus/
-_archive_unused/
-微澜过程代码文件备份/
 ```
 
-## Current Corpus / Controlled Scale Files
+## Tree
 
-- corpus/
-
-说明：
-corpus/ 保存语料、语料 manifest、语料生成/审计工具、受控规模语料接入工具、compact / recall / dynamics semantic / stress 工具，以及对应运行产物。
-
-## Current Core File
-
-- CORE-SPINE-INTEGRATION-close.py
-
-## Current Planning / Log Files
-
-- PROJECT_LOG.md
-- YUANJI_PLAN.md
-- REPOSITORY_TREE.md
-
-## Current Source Reference
-
-- 微澜过程代码文件备份/CARE6.48.py
-- 微澜过程代码文件备份/SCALE-EXPANSION-1.1.2.py
-
-## Current Runtime / Checkpoint / Evidence Directories
-
-- checkpoints/multi_shard_growth_1/
-- corpus/controlled_corpus_12_0/
-- corpus/controlled_corpus_audit_12_1/
-- corpus/controlled_scale_compact_recall_12_3/
-- corpus/controlled_scale_dynamics_semantic_12_4/
-- corpus/controlled_scale_ingestion_12_2/
-- corpus/controlled_scale_stress_12_5/
-- corpus/weilan_growth_2_shards_9600/
-
-## Archive / Unused
-
-- _archive_unused/core_spine_integration_steps/
-- _archive_unused/root_text_outputs/
-- _archive_unused/__pycache__/
-- _archive_unused/CONTINUOUS-LEARNING-CYCLE-11.close.1.py
-- _archive_unused/CONTROLLED-SCALE-COMPACT-RECALL-12.3.py
-- _archive_unused/CONTROLLED-SCALE-COMPACT-RECALL-12.3.1.py
+```
+_archive_unused/
+├── core_spine_integration_steps/
+├── root_text_outputs/
+├── CONTINUOUS-LEARNING-CYCLE-11.close.1.py
+├── CONTROLLED-SCALE-COMPACT-RECALL-12.3.1.py
+└── CONTROLLED-SCALE-COMPACT-RECALL-12.3.py
+checkpoints/
+└── multi_shard_growth_1/
+corpus/
+├── controlled_corpus_12_0/
+├── controlled_corpus_audit_12_1/
+├── controlled_scale_compact_recall_12_3/
+├── controlled_scale_dynamics_semantic_12_4/
+├── controlled_scale_ingestion_12_2/
+├── controlled_scale_stress_12_5/
+├── weilan_growth_2_shards_9600/
+├── CONTROLLED-CORPUS-AUDIT-12.1.1.py
+├── CONTROLLED-CORPUS-GENERATOR-12.0.2.py
+├── CONTROLLED-SCALE-COMPACT-RECALL-12.3.2.py
+├── CONTROLLED-SCALE-DYNAMICS-SEMANTIC-12.4.py
+├── CONTROLLED-SCALE-INGESTION-12.2.py
+├── CONTROLLED-SCALE-STRESS-12.5.py
+├── README.md
+├── large_corpus_input.jsonl
+├── weilan_core_principle_shard_1_220.jsonl
+├── weilan_corpus_growth_1_1200.jsonl
+├── weilan_growth_2_economics_risk_1200.jsonl
+├── weilan_growth_2_engineering_runtime_1200.jsonl
+├── weilan_growth_2_health_observation_1200.jsonl
+├── weilan_growth_2_language_semantic_1200.jsonl
+├── weilan_growth_2_manifest.json
+├── weilan_growth_2_robot_embodiment_1200.jsonl
+├── weilan_growth_2_rule_conflict_1200.jsonl
+├── weilan_growth_2_self_correction_1200.jsonl
+├── weilan_growth_2_world_structure_1200.jsonl
+└── weilan_literary_prose_shard_1_6.jsonl
+微澜过程代码文件备份/
+├── AI.N13b.8b-a.py
+├── CARE6.48.py
+├── COMPACT-ARCHIVE-RECALL-close.py
+├── CONTINUOUS-LEARNING-CYCLE-10.close.py
+├── CONTINUOUS-LEARNING-CYCLE-11.close.py
+├── DYNAMICS-SEMANTIC-CONSUMPTION-6.close.py
+├── GENERAL-STORAGE-CHECKPOINT-close.py
+├── INCREMENTAL-RUNTIME-DIRECT-8.py
+├── INCREMENTAL-RUNTIME-DIRECT-close-2.py
+├── LARGE-CORPUS-GENERALIZATION-7.close.py
+├── OUTPUT-FEEDBACK-RUNTIME-9.1.2.py
+├── OUTPUT-FEEDBACK-RUNTIME-9.close.py
+├── OUTPUT-FEEDBACK-SHADOW-8.close.py
+├── RUNTIME-DIRECT-DEEPENING-0.py
+├── SCALE-EXPANSION-1.1.2.py
+├── VECTOR-DEFAULT-RECALL-1.py
+├── WIR-PERF-R2b-3.py
+├── WIR-RUNTIME-SPINE-close.py
+└── 说明.txt
+.gitattributes
+.gitignore
+CORE-SPINE-INTEGRATION-close.py
+PROJECT_LOG.md
+REPOSITORY_TREE.md
+YUANJI_PLAN.md
+convert_docx.py
+generate_repo_tree.py
+元寂计划.docx
+```
