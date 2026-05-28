@@ -44,15 +44,23 @@ CORE-SPINE-INTEGRATION-close：完成核心脊柱接入收口。
 
 闭环判定：真实语料输入 → core 生成结构记忆 → semantic memory 形成导出 → checkpoint 可恢复 → compact 可压缩 → recall / vector 可加速候选搜索 → runtime-direct 可跳过旧主链 → scale gate 控制扩容。全过程保持 raw_text_leak=0、semantic_label_nonempty=0，外部机制由 port 受控进入。
 
-### 文件架构结论
+### GitHub 文件架构结论
 
-当前架构采用“一个核心主文件 + 阶段层文件 + 归档区”的方式推进。
+文件架构只服务微澜实现，不服务形式化模块化。后续拆分以运行链路为准：语料进入 → frame / trace / prestate → structure memory → semantic memory → WIR readout → port contract → checkpoint / compact / recall / vector / runtime-direct → scale gate → evidence summary。
 
-CORE-SPINE-INTEGRATION-close.py 是当前唯一核心主文件，承载微澜本体主链：CoreState / SystemState / StructureMemoryState / SemanticMemoryState / language prestate / short / family / slow / attractor_prestate / semantic binding / semantic attractor / semantic export / guard summary / port registry shell。short、family、slow、attractor、semantic binding、semantic attractor、semantic export 暂时不拆成多个文件，避免核心归属重新分叉。
+当前原则是核心集中、外围分层。CORE-SPINE-INTEGRATION-close.py 是当前唯一 CORE 主链文件，承载 CoreState / SystemState / StructureMemoryState / SemanticMemoryState / language prestate / short / family / slow / attractor_prestate / semantic binding / semantic attractor / semantic export / guard summary / port registry shell。short、family、slow、attractor、semantic binding、semantic attractor、semantic export 暂时不拆成多个核心文件，避免核心归属重新分叉。
 
-后续阶段文件单独推进：WIR-SPINE-MAP-*.py 只读 CORE-SPINE，映射 CoreObject / CoreRelation / CoreTransition / CoreGuard / CorePortContract / CoreRuntimeSnapshot；CORE-PORT-INTEGRATION-*.py 接 checkpoint / compact / recall / vector / runtime-direct / scale gate / void guard 等 port；CORE-RUNTIME-REENTRY-*.py 做小规模真实语料重新进入核心；CORE-SCALE-REENTRY-*.py 做受控扩容验证。
+WIR-SPINE-MAP-*.py 是独立读出层，只读 CORE，不复制 CORE，不修改 CORE。WIR 映射 CoreObject / CoreRelation / CoreTransition / CoreGuard / CorePortContract / CoreRuntimeSnapshot。WIR 的作用是让后续 port、runtime、scale 不靠全文搜索和字符串猜测接线，而是通过稳定对象、关系、transition、guard、signature、snapshot 读取核心。
 
-长期稳定后可再收敛为 weilan_core.py、weilan_wir.py、weilan_ports.py、weilan_runtime_reentry.py、weilan_scale_gate.py 等命名。当前验证阶段继续使用阶段文件，不急于最终拆包。
+CORE-PORT-INTEGRATION-*.py 只处理外部机制接入：checkpoint / compact / recall / vector / runtime-direct / scale gate / evidence。port 只能通过 contract 接触 CORE，不能直接污染 CoreState、StructureMemoryState、SemanticMemoryState。vector / recall 只作为候选召回和加速工具，不替代核心判断。
+
+CORE-RUNTIME-REENTRY-*.py 负责真实语料重新进入核心。大语料进入时优先修改 ingest / runtime / scale 相关入口，不把语料读取、cursor、shard、profile、resume 逻辑塞回 CORE 主链。
+
+CORE-SCALE-REENTRY-*.py 负责扩容门禁。120 / 240 / 480 / 1MB / 更大规模的扩容由 scale gate 控制；扩容失败时优先检查 runtime profile、scale config、guard contract、port contract，而不是直接改核心判断链。
+
+后续若进入稳定工程结构，可再收敛为目录：weilan/core、weilan/wir、weilan/ports、weilan/runtime、weilan/scale、weilan/evidence。当前阶段不急于拆包，先用 WIR-SPINE-MAP 验证“一个核心文件 + 一个独立只读层 + port contract”的新协作方式。
+
+调试定位规则：语料进入问题看 runtime / ingest；结构链问题看 CORE；语义过合并 / 过细分看 semantic chain 与 guard contract；checkpoint / compact 问题看 ports 与 snapshot；vector / recall 问题看 ports 与 WIR signature；扩容问题看 scale gate 与 profile；summary / manifest / receipt 问题看 evidence。
 
 ## 20260527
 
