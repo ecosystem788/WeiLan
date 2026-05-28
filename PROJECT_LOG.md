@@ -44,6 +44,16 @@ CORE-SPINE-INTEGRATION-close：完成核心脊柱接入收口。
 
 闭环判定：真实语料输入 → core 生成结构记忆 → semantic memory 形成导出 → checkpoint 可恢复 → compact 可压缩 → recall / vector 可加速候选搜索 → runtime-direct 可跳过旧主链 → scale gate 控制扩容。全过程保持 raw_text_leak=0、semantic_label_nonempty=0，外部机制由 port 受控进入。
 
+### 文件架构结论
+
+当前架构采用“一个核心主文件 + 阶段层文件 + 归档区”的方式推进。
+
+CORE-SPINE-INTEGRATION-close.py 是当前唯一核心主文件，承载微澜本体主链：CoreState / SystemState / StructureMemoryState / SemanticMemoryState / language prestate / short / family / slow / attractor_prestate / semantic binding / semantic attractor / semantic export / guard summary / port registry shell。short、family、slow、attractor、semantic binding、semantic attractor、semantic export 暂时不拆成多个文件，避免核心归属重新分叉。
+
+后续阶段文件单独推进：WIR-SPINE-MAP-*.py 只读 CORE-SPINE，映射 CoreObject / CoreRelation / CoreTransition / CoreGuard / CorePortContract / CoreRuntimeSnapshot；CORE-PORT-INTEGRATION-*.py 接 checkpoint / compact / recall / vector / runtime-direct / scale gate / void guard 等 port；CORE-RUNTIME-REENTRY-*.py 做小规模真实语料重新进入核心；CORE-SCALE-REENTRY-*.py 做受控扩容验证。
+
+长期稳定后可再收敛为 weilan_core.py、weilan_wir.py、weilan_ports.py、weilan_runtime_reentry.py、weilan_scale_gate.py 等命名。当前验证阶段继续使用阶段文件，不急于最终拆包。
+
 ## 20260527
 
 ### 当前判断
