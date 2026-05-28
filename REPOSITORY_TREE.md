@@ -14,6 +14,7 @@ corpus/
 CORE-SPINE-INTEGRATION-close.py
 PROJECT_LOG.md
 REPOSITORY_TREE.md
+WIR-SPINE-MAP-0.py
 YUANJI_PLAN.md
 convert_docx.py
 generate_repo_tree.py
@@ -84,6 +85,7 @@ corpus/
 CORE-SPINE-INTEGRATION-close.py
 PROJECT_LOG.md
 REPOSITORY_TREE.md
+WIR-SPINE-MAP-0.py
 YUANJI_PLAN.md
 convert_docx.py
 generate_repo_tree.py
