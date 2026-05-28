@@ -512,7 +512,23 @@ weilan_growth_2_shards_9600/weilan_growth_2_world_structure_1200.jsonl
 weilan_growth_2_world_structure_1200.jsonl
 weilan_literary_prose_shard_1_6.jsonl
 weilan_literary_prose_shard_1_6_raw.txt
+CORE-SPINE-INTEGRATION-0.py
+CORE-SPINE-INTEGRATION-1.py
+CORE-SPINE-INTEGRATION-2.py
+CORE-SPINE-INTEGRATION-3.py
+CORE-SPINE-INTEGRATION-4.py
+CORE-SPINE-INTEGRATION-5.py
+CORE-SPINE-INTEGRATION-6.py
+CORE-SPINE-INTEGRATION-7.py
+CORE-SPINE-INTEGRATION-close.py
 ```
+
+当前核心主链文件：
+- CORE-SPINE-INTEGRATION-close.py：核心脊柱接入收口文件，已闭合 structure memory 与 semantic memory 最小主链。
+- PROJECT_LOG.md：项目路线与阶段说明。
+- YUANJI_PLAN.md：主项目路线文件。
+- 微澜过程代码文件备份/CARE6.48.py：CORE-SPINE 来源文件。
+- 微澜过程代码文件备份/SCALE-EXPANSION-1.1.2.py：后续 CORE-PORT 回收来源文件。
 
 ## Full File Tree
 
