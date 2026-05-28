@@ -43,13 +43,13 @@ corpus/ 保存语料、语料 manifest、语料生成/审计工具、受控规�
 ## Current Runtime / Checkpoint / Evidence Directories
 
 - checkpoints/multi_shard_growth_1/
-- controlled_corpus_12_0/
-- controlled_corpus_audit_12_1/
-- controlled_scale_compact_recall_12_3/
-- controlled_scale_dynamics_semantic_12_4/
-- controlled_scale_ingestion_12_2/
-- controlled_scale_stress_12_5/
-- weilan_growth_2_shards_9600/
+- corpus/controlled_corpus_12_0/
+- corpus/controlled_corpus_audit_12_1/
+- corpus/controlled_scale_compact_recall_12_3/
+- corpus/controlled_scale_dynamics_semantic_12_4/
+- corpus/controlled_scale_ingestion_12_2/
+- corpus/controlled_scale_stress_12_5/
+- corpus/weilan_growth_2_shards_9600/
 
 ## Archive / Unused
 
