@@ -27,6 +27,8 @@ CORE-SPINE-INTEGRATION-close：完成核心脊柱接入收口。
 语义记忆链闭合：SemanticBindingItem → SemanticAttractorItem → SemanticExportItem。  
 本阶段不读取语料，不启用外部 port 写入，handoff 只作为 evidence。
 
+完成根目录整理：当前不用的根目录文件统一归档到 _archive_unused/；CORE-SPINE-INTEGRATION-0 到 7 已归档到 _archive_unused/core_spine_integration_steps/；根目录保留 CORE-SPINE-INTEGRATION-close.py 作为当前主链文件。
+
 ## 20260527
 
 ### 当前判断
