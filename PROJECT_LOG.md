@@ -29,6 +29,14 @@ CORE-SPINE-INTEGRATION-close：完成核心脊柱接入收口。
 
 完成根目录整理：当前不用的根目录文件统一归档到 _archive_unused/；CORE-SPINE-INTEGRATION-0 到 7 已归档到 _archive_unused/core_spine_integration_steps/；根目录保留 CORE-SPINE-INTEGRATION-close.py 作为当前主链文件。
 
+### 目录树维护规则
+
+REPOSITORY_TREE.md 由 generate_repo_tree.py 自动生成，不再手写维护。generate_repo_tree.py 从仓库根目录扫描，忽略 .git / __pycache__ / .pyc 等无关内容，对 corpus、_archive_unused、checkpoints、微澜过程代码文件备份 等大目录只做浅展开。
+
+REPOSITORY_TREE.md 只保存当前目录结构，不写项目判断、路线说明和阶段解释。项目判断写入 PROJECT_LOG.md；目录说明写入各目录 README。
+
+corpus/ 作为语料与受控规模工具区，保存语料、manifest、语料生成/审计工具、受控规模语料接入工具、compact / recall / dynamics semantic / stress 工具，以及对应运行产物。语料保留，后续 CORE-RUNTIME-REENTRY / CORE-SCALE-REENTRY 按需要选用。
+
 ### 中远期规划与判定标准
 
 中期目标：让微澜形成一个稳定的、可恢复的、可压缩的、可召回的、可增量运行的结构记忆—语义导出核心。
