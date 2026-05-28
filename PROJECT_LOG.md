@@ -29,6 +29,21 @@ CORE-SPINE-INTEGRATION-close：完成核心脊柱接入收口。
 
 完成根目录整理：当前不用的根目录文件统一归档到 _archive_unused/；CORE-SPINE-INTEGRATION-0 到 7 已归档到 _archive_unused/core_spine_integration_steps/；根目录保留 CORE-SPINE-INTEGRATION-close.py 作为当前主链文件。
 
+### 中远期规划与判定标准
+
+中期目标：让微澜形成一个稳定的、可恢复的、可压缩的、可召回的、可增量运行的结构记忆—语义导出核心。
+
+长期目标：微澜成为一个以结构差异、竞争、collapse、重组为底层动力学的通用世界建模内核。
+
+阶段顺序：
+1. CORE-SPINE-INTEGRATION：已完成。闭合本体主链，形成 structure memory 与 semantic memory 的最小闭环。
+2. WIR-SPINE-MAP：把 CORE-SPINE 的对象、关系、阶段、guard、port contract 映射成 WIR 表示。WIR 只读核心，不改核心，不形成旁路主线。
+3. CORE-PORT-INTEGRATION：checkpoint / compact / recall / vector / runtime-direct / scale gate 只能通过 port 接入。顺序为 port shell → port contract → read-only probe → guarded apply → limited real write。
+4. CORE-RUNTIME-REENTRY：用小规模真实语料重新进入 CORE-SPINE，验证真实输入能走完 record / frame / trace / prestate → short / family / slow / attractor → semantic binding / attractor / export。
+5. CORE-SCALE-REENTRY：受控扩容，从 120 / 240 / 480 / 1MB 逐级放大，不直接跳大规模。
+
+闭环判定：真实语料输入 → core 生成结构记忆 → semantic memory 形成导出 → checkpoint 可恢复 → compact 可压缩 → recall / vector 可加速候选搜索 → runtime-direct 可跳过旧主链 → scale gate 控制扩容。全过程保持 raw_text_leak=0、semantic_label_nonempty=0，外部机制由 port 受控进入。
+
 ## 20260527
 
 ### 当前判断
