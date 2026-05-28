@@ -60,6 +60,16 @@ CORE-SCALE-REENTRY-*.py 负责扩容门禁。120 / 240 / 480 / 1MB / 更大规�
 
 后续若进入稳定工程结构，可再收敛为目录：weilan/core、weilan/wir、weilan/ports、weilan/runtime、weilan/scale、weilan/evidence。当前阶段不急于拆包，先用 WIR-SPINE-MAP 验证“一个核心文件 + 一个独立只读层 + port contract”的新协作方式。
 
+### 后续扩展边界
+
+交互前端属于显化层 / interface 层，不直接读写 CORE。前端只通过 runtime runner、WIR readout、evidence summary、port contract 触发运行、展示结构和读取结果。
+
+自进化属于 self proposal / sandbox / guard review 层，不直接修改 CORE。自进化先读取 WIR、runtime profile、guard summary、scale report，生成 proposal，再经过 guard contract、branch / sandbox、summary 对照后决定是否沉淀。
+
+空无工程化属于 guard 边界，不作为稳定对象本身。无承载、无差异、无转移影响的候选不生成 CoreObject，不写入 structure memory / semantic memory。VoidGuard 后续应进入 CORE object creation、WIR readout、PORT / RUNTIME 输入守门三个位置。
+
+前端、自进化、空无工程化都服务 CORE，但不替代 CORE。CORE 保持最终裁决权。
+
 调试定位规则：语料进入问题看 runtime / ingest；结构链问题看 CORE；语义过合并 / 过细分看 semantic chain 与 guard contract；checkpoint / compact 问题看 ports 与 snapshot；vector / recall 问题看 ports 与 WIR signature；扩容问题看 scale gate 与 profile；summary / manifest / receipt 问题看 evidence。
 
 ## 20260527
