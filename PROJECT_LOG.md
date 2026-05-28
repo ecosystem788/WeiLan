@@ -29,6 +29,12 @@ CORE-SPINE-INTEGRATION-close：完成核心脊柱接入收口。
 
 完成根目录整理：当前不用的根目录文件统一归档到 _archive_unused/；CORE-SPINE-INTEGRATION-0 到 7 已归档到 _archive_unused/core_spine_integration_steps/；根目录保留 CORE-SPINE-INTEGRATION-close.py 作为当前主链文件。
 
+WIR-SPINE-MAP-0 完成 CORE 只读映射。通过 importlib 加载 CORE-SPINE-INTEGRATION-close.py，创建 runtime 实例并运行 core probes，构建 CoreObject / CoreRelation / CoreTransition / CoreGuard / CorePortContract / CoreRuntimeSnapshot 映射体系。保持 wir_read_only=True、core_modified_by_wir=False、runtime_created_by_wir=True、port_real_apply_allowed=False。
+
+WIR-SPINE-MAP-1-close 完成 source signature / source anchor 映射并收口。为 CoreObject、CoreTransition、CorePortContract 增加 source_file、source_layer、source_anchor、source_signature 字段，使用 hashlib.sha256 生成稳定签名。source_anchor 从 registry 名、probe 函数名、port name 等生成。summary 增加 source_signature_mapped、core_object_signature_count、core_transition_signature_count、core_port_contract_signature_count、source_anchor_ready、wir_spine_map_close_ready 字段。next_step 指向 CORE-PORT-INTEGRATION-0。
+
+WIR readout layer 到此停止扩展，下一步进入 CORE-PORT-INTEGRATION-0。
+
 ### 目录树维护规则
 
 REPOSITORY_TREE.md 由 generate_repo_tree.py 自动生成，不再手写维护。generate_repo_tree.py 从仓库根目录扫描，忽略 .git / __pycache__ / .pyc 等无关内容，对 corpus、_archive_unused、checkpoints、微澜过程代码文件备份 等大目录只做浅展开。
