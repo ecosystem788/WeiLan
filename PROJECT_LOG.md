@@ -22,6 +22,11 @@ CORE-SPINE-INTEGRATION-6：接通 StableLanguageStructureItem / AttractorPrestat
 CORE-SPINE-INTEGRATION-7：接通 SemanticBindingItem → SemanticAttractorItem → SemanticExportItem。  
 本版只做 semantic memory 最小闭合，不读取语料，不做真实多样本聚合，不启用外部 port 写入。
 
+CORE-SPINE-INTEGRATION-close：完成核心脊柱接入收口。  
+结构记忆链闭合：LanguagePrestateCandidate → ShortMemoryItem → FamilyMemoryItem → SlowMemoryItem → AttractorPrestateItem。  
+语义记忆链闭合：SemanticBindingItem → SemanticAttractorItem → SemanticExportItem。  
+本阶段不读取语料，不启用外部 port 写入，handoff 只作为 evidence。
+
 ## 20260527
 
 ### 当前判断
@@ -54,8 +59,6 @@ SCALE-EXPANSION-1.1.2.py 用于回收 checkpoint、compact、vector recall、run
 - 0：建立核心脊柱薄骨架，含 CoreState / SystemState / StructureMemoryState / SemanticMemoryState / PortRegistry / GuardSummary。
 - 1：登记 CARE6.48 语言主链阶段，含 record_input → language_frame → occurrence → exposure → trace → context_bundle → prestate → stable_structure → semantic_binding_candidate。
 - 2：接通 LanguagePrestateCandidate → ShortMemoryItem；只用 mock candidate，不读语料，不触发 family / slow / attractor / semantic。
-
-后续规划：
 - 3：接通 ShortMemoryItem → FamilyMemoryItem。
 - 4：接通 FamilyMemoryItem → SlowMemoryItem。
 - 5：接通 SlowMemoryItem → AttractorPrestateItem，完成 structure memory 四层沉淀链。
