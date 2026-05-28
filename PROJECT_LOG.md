@@ -8,6 +8,11 @@
 
 REPOSITORY_TREE.md 只保存目录树和文件清单，不承载项目判断。
 
+## 20260528
+
+CORE-SPINE-INTEGRATION-4：接通 FamilyMemoryItem → SlowMemoryItem。  
+本版只接 slow builder，不接 collect gate，不读取语料，不触发 attractor / semantic。
+
 ## 20260527
 
 ### 当前判断
