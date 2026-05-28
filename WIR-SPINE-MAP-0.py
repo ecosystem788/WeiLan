@@ -630,7 +630,7 @@ def print_summary(summary: WirSpineMapSummary):
     print("=" * 80)
     print(f"WIR-SPINE-MAP-0 Summary")
     print("=" * 80)
-    print(f"Version:              {summary.wir_spine_map_0_ready}")
+    print(f"Version:              {CURRENT_VERSION}")
     print(f"Stage:                {CURRENT_STAGE}")
     print(f"WIR Read Only:        {summary.wir_read_only}")
     print(f"Core Modified by WIR: {summary.core_modified_by_wir}")
