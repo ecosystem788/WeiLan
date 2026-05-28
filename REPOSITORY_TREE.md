@@ -15,6 +15,7 @@ CORE-SPINE-INTEGRATION-close.py
 PROJECT_LOG.md
 REPOSITORY_TREE.md
 WIR-SPINE-MAP-0.py
+WIR-SPINE-MAP-1-close.py
 YUANJI_PLAN.md
 convert_docx.py
 generate_repo_tree.py
@@ -86,6 +87,7 @@ CORE-SPINE-INTEGRATION-close.py
 PROJECT_LOG.md
 REPOSITORY_TREE.md
 WIR-SPINE-MAP-0.py
+WIR-SPINE-MAP-1-close.py
 YUANJI_PLAN.md
 convert_docx.py
 generate_repo_tree.py
