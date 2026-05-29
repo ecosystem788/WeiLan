@@ -1,11 +1,13 @@
-"""
-WIR - 守卫模块
-"""
+"""WIR: guard schema."""
+
 from dataclasses import dataclass
 
 
 @dataclass
-class WIRGuard:
-    """WIR守卫基础结构"""
-    id: str
-    condition: str
+class WirGuard:
+    """WIR guard contract."""
+
+    guard_id: str
+    guard_type: str
+    expected: str = ""
+    passed: bool = False
