@@ -5,6 +5,12 @@ from weilan.semantic_dynamics.carrier import (
     SemanticCarrierProjection,
     SemanticDynamicsOverlay,
 )
+from weilan.semantic_dynamics.collapse_apply import (
+    COLLAPSE_APPLY_MODE,
+    CURRENT_COLLAPSE_APPLY_VERSION,
+    SemanticCollapseApplyResult,
+    apply_semantic_overlay_collapse,
+)
 from weilan.semantic_dynamics.collapse_candidate import (
     COLLAPSE_CANDIDATE_MODE,
     CURRENT_COLLAPSE_CANDIDATE_VERSION,
@@ -48,8 +54,10 @@ from weilan.semantic_dynamics.readout import (
 )
 
 __all__ = [
+    "COLLAPSE_APPLY_MODE",
     "COLLAPSE_CANDIDATE_MODE",
     "COLLAPSE_MODE",
+    "CURRENT_COLLAPSE_APPLY_VERSION",
     "CURRENT_COLLAPSE_CANDIDATE_VERSION",
     "CURRENT_COLLAPSE_READOUT_VERSION",
     "CURRENT_COLLAPSE_SHADOW_VERSION",
@@ -61,10 +69,12 @@ __all__ = [
     "SHADOW_TRANSITION_MODE",
     "SemanticCarrier",
     "SemanticCarrierProjection",
+    "SemanticCollapseApplyResult",
     "SemanticCollapseCandidate",
     "SemanticCollapseReadiness",
     "SemanticCollapseShadowTransition",
     "SemanticDynamicsOverlay",
+    "apply_semantic_overlay_collapse",
     "build_semantic_collapse_candidate",
     "build_semantic_collapse_readiness",
     "build_semantic_collapse_shadow_transition",
