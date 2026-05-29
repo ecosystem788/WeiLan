@@ -1,9 +1,9 @@
-"""SEMANTIC-DYNAMICS-1.6 receipt.
+"""SEMANTIC-DYNAMICS-1.7 receipt.
 
-This receipt verifies gated real overlay collapse. It checks that the normal
-sample is blocked by readiness while a triggered sample applies collapse into a
-new overlay. It does not mutate the source overlay, create CollapseEvent,
-regroup, load corpus, or write back to semantic memory.
+This receipt verifies gated real overlay collapse and post-collapse regroup
+candidate schema. Regroup candidates are new competition-entry slots; source
+carriers are lineage only. It does not select a new holder, start real
+competition, create CollapseEvent, load corpus, or write back to semantic memory.
 """
 
 from dataclasses import asdict, dataclass
@@ -26,11 +26,12 @@ from weilan.semantic_dynamics.readout import (
     semantic_dominant_carrier_key,
     semantic_pressure_score,
 )
+from weilan.semantic_dynamics.regroup_candidate import build_semantic_regroup_candidates
 
 
 @dataclass
 class SemanticDynamicsReceipt:
-    """Receipt for SEMANTIC-DYNAMICS-1.6."""
+    """Receipt for SEMANTIC-DYNAMICS-1.7."""
 
     current_version: str
     semantic_attractor_to_carrier_ready: bool
@@ -47,6 +48,7 @@ class SemanticDynamicsReceipt:
     semantic_collapse_candidate_schema_ready: bool
     semantic_collapse_shadow_ready: bool
     semantic_real_overlay_collapse_ready: bool
+    semantic_regroup_candidate_schema_ready: bool
     normal_collapse_blocked_by_readiness: bool
     triggered_collapse_applied: bool
     dominant_carrier_key: str
@@ -76,6 +78,17 @@ class SemanticDynamicsReceipt:
     triggered_pre_entropy_score: float
     triggered_post_entropy_score: float
     triggered_entropy_increased: bool
+    source_apply_result_key: str
+    regroup_candidate_count: int
+    regroup_candidate_total_q: float
+    regroup_q_conserved: bool
+    regroup_candidate_keys: Tuple[str, ...]
+    regroup_candidate_q_distribution: Dict[str, float]
+    candidate_identity_mode: str
+    source_carrier_lineage_only: bool
+    next_competition_required: bool
+    real_competition_not_started: bool
+    new_holder_not_selected: bool
     collapse_mode: str
     shadow_transition_mode: str
     apply_mode: str
@@ -96,6 +109,7 @@ class SemanticDynamicsReceipt:
     collapse_candidate_schema_started: bool
     collapse_shadow_transition_started: bool
     real_overlay_collapse_started: bool
+    regroup_candidate_schema_started: bool
     collapse_event_created: bool
     regroup_not_started: bool
     corpus_not_loaded: bool
@@ -196,6 +210,10 @@ def _build_chain(attractors: Dict[Tuple[Any, ...], SemanticAttractorItem], ref: 
         competition_field,
         collapse_candidate,
     )
+    regroup_candidates = build_semantic_regroup_candidates(
+        collapsed_overlay,
+        collapse_apply,
+    )
     return {
         "budget": budget,
         "overlay": overlay,
@@ -212,15 +230,16 @@ def _build_chain(attractors: Dict[Tuple[Any, ...], SemanticAttractorItem], ref: 
         "collapse_shadow": collapse_shadow,
         "collapsed_overlay": collapsed_overlay,
         "collapse_apply": collapse_apply,
+        "regroup_candidates": regroup_candidates,
     }
 
 
 def generate_semantic_dynamics_receipt() -> Dict[str, Any]:
-    """Generate SEMANTIC-DYNAMICS-1.6 receipt data."""
+    """Generate SEMANTIC-DYNAMICS-1.7 receipt data."""
 
     sample_attractors = _build_sample_semantic_attractors()
-    normal = _build_chain(sample_attractors, "SEMANTIC-DYNAMICS-1.6.normal.receipt")
-    triggered = _build_chain(_build_triggered_semantic_attractors(), "SEMANTIC-DYNAMICS-1.6.triggered.receipt")
+    normal = _build_chain(sample_attractors, "SEMANTIC-DYNAMICS-1.7.normal.receipt")
+    triggered = _build_chain(_build_triggered_semantic_attractors(), "SEMANTIC-DYNAMICS-1.7.triggered.receipt")
 
     carriers = normal["carriers"]
     projection = normal["projection"]
@@ -230,6 +249,7 @@ def generate_semantic_dynamics_receipt() -> Dict[str, Any]:
     collapse_shadow = normal["collapse_shadow"]
     collapse_apply = normal["collapse_apply"]
     triggered_apply = triggered["collapse_apply"]
+    regroup_candidates = triggered["regroup_candidates"]
     semantic_total_q = sum(normal["carrier_q_distribution"].values())
 
     carrier_support_preserved = all(
@@ -258,6 +278,7 @@ def generate_semantic_dynamics_receipt() -> Dict[str, Any]:
         semantic_collapse_candidate_schema_ready=collapse_candidate.collapse_mode == "discrete_jump_candidate_only",
         semantic_collapse_shadow_ready=collapse_shadow.shadow_transition_mode == "discrete_jump_shadow_only",
         semantic_real_overlay_collapse_ready=triggered_apply.real_overlay_collapsed,
+        semantic_regroup_candidate_schema_ready=regroup_candidates.regroup_candidate_count > 0,
         normal_collapse_blocked_by_readiness=collapse_apply.collapse_apply_blocked_by_readiness,
         triggered_collapse_applied=triggered_apply.real_overlay_collapsed,
         dominant_carrier_key=normal["dominant_carrier_key"],
@@ -287,19 +308,30 @@ def generate_semantic_dynamics_receipt() -> Dict[str, Any]:
         triggered_pre_entropy_score=triggered_apply.pre_entropy_score,
         triggered_post_entropy_score=triggered_apply.post_entropy_score,
         triggered_entropy_increased=triggered_apply.entropy_increased,
+        source_apply_result_key=regroup_candidates.source_apply_result_key,
+        regroup_candidate_count=regroup_candidates.regroup_candidate_count,
+        regroup_candidate_total_q=regroup_candidates.regroup_candidate_total_q,
+        regroup_q_conserved=regroup_candidates.regroup_q_conserved,
+        regroup_candidate_keys=regroup_candidates.regroup_candidate_keys,
+        regroup_candidate_q_distribution=regroup_candidates.regroup_candidate_q_distribution,
+        candidate_identity_mode=regroup_candidates.candidate_identity_mode,
+        source_carrier_lineage_only=regroup_candidates.source_carrier_lineage_only,
+        next_competition_required=regroup_candidates.next_competition_required,
+        real_competition_not_started=regroup_candidates.real_competition_not_started,
+        new_holder_not_selected=regroup_candidates.new_holder_not_selected,
         collapse_mode=collapse_candidate.collapse_mode,
         shadow_transition_mode=collapse_shadow.shadow_transition_mode,
         apply_mode=triggered_apply.apply_mode,
-        identity_reset_scope=collapse_candidate.identity_reset_scope,
-        stable_semantic_memory_preserved=triggered_apply.stable_semantic_memory_preserved,
+        identity_reset_scope=regroup_candidates.identity_reset_scope,
+        stable_semantic_memory_preserved=regroup_candidates.stable_semantic_memory_preserved,
         active_holder_identity_reset_required=collapse_candidate.active_holder_identity_reset_required,
-        old_holder_active_identity_continues=triggered_apply.old_holder_active_identity_continues,
+        old_holder_active_identity_continues=regroup_candidates.old_holder_active_identity_continues,
         regroup_required=collapse_candidate.regroup_required,
         regroup_candidate_generation_required=collapse_candidate.regroup_candidate_generation_required,
         carrier_support_preserved=carrier_support_preserved,
         carrier_lineage_preserved=carrier_lineage_preserved,
         real_semantic_memory_write_allowed=normal["overlay"].real_semantic_memory_write_allowed,
-        semantic_memory_not_mutated=triggered_apply.semantic_memory_not_mutated,
+        semantic_memory_not_mutated=regroup_candidates.semantic_memory_not_mutated,
         q_normalization_started=True,
         competition_readout_started=True,
         competition_not_started_as_mutation=True,
@@ -307,6 +339,7 @@ def generate_semantic_dynamics_receipt() -> Dict[str, Any]:
         collapse_candidate_schema_started=True,
         collapse_shadow_transition_started=True,
         real_overlay_collapse_started=True,
+        regroup_candidate_schema_started=True,
         collapse_event_created=triggered_apply.collapse_event_created,
         regroup_not_started=triggered_apply.regroup_not_started,
         corpus_not_loaded=True,
