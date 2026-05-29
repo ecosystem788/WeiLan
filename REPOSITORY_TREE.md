@@ -86,6 +86,7 @@ weilan/
 │   ├── carrier.py
 │   ├── collapse_candidate.py
 │   ├── collapse_readout.py
+│   ├── collapse_shadow.py
 │   ├── projection.py
 │   └── readout.py
 ├── wir/
