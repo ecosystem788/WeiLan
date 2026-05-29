@@ -78,11 +78,13 @@ weilan/
 │   ├── README.md
 │   ├── __init__.py
 │   ├── architecture.py
+│   ├── semantic_dynamics.py
 │   └── wir_kernel.py
 ├── semantic_dynamics/
 │   ├── README.md
 │   ├── __init__.py
-│   └── carrier.py
+│   ├── carrier.py
+│   └── projection.py
 ├── wir/
 │   ├── README.md
 │   ├── __init__.py
