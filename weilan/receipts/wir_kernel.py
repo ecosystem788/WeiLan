@@ -98,7 +98,8 @@ def generate_wir_kernel_receipt() -> Dict[str, Any]:
     guard_registry = build_kernel_guard_registry_spec()
     projection_targets = get_projection_target_names(plan)
     minimal_state = _build_receipt_sample_state()
-    verifier_result = WirVerifier.verify_minimal_state(minimal_state)
+    verifier = WirVerifier()
+    verifier_result = verifier.verify_minimal_state(minimal_state)
 
     minimal_wir_state_built = (
         len(minimal_state.objects) >= 1
