@@ -36,6 +36,13 @@ from weilan.semantic_dynamics.collapse_shadow import (
     build_semantic_collapse_shadow_transition,
     build_shadow_post_q_distribution,
 )
+from weilan.semantic_dynamics.next_competition import (
+    CURRENT_NEXT_COMPETITION_VERSION,
+    DEFAULT_EFFECTIVE_DELTA_THRESHOLD,
+    NEXT_COMPETITION_MODE,
+    SemanticNextCompetitionReadout,
+    build_semantic_next_competition_readout,
+)
 from weilan.semantic_dynamics.projection import (
     CURRENT_VERSION,
     build_semantic_dynamics_overlay,
@@ -68,10 +75,13 @@ __all__ = [
     "CURRENT_COLLAPSE_CANDIDATE_VERSION",
     "CURRENT_COLLAPSE_READOUT_VERSION",
     "CURRENT_COLLAPSE_SHADOW_VERSION",
+    "CURRENT_NEXT_COMPETITION_VERSION",
     "CURRENT_REGROUP_CANDIDATE_VERSION",
     "CURRENT_VERSION",
     "DEFAULT_COLLAPSE_READINESS_THRESHOLD",
+    "DEFAULT_EFFECTIVE_DELTA_THRESHOLD",
     "IDENTITY_RESET_SCOPE",
+    "NEXT_COMPETITION_MODE",
     "Q_CONSERVATION_TOLERANCE",
     "Q_RELEASE_MODE",
     "REGROUP_CANDIDATE_IDENTITY_MODE",
@@ -83,6 +93,7 @@ __all__ = [
     "SemanticCollapseReadiness",
     "SemanticCollapseShadowTransition",
     "SemanticDynamicsOverlay",
+    "SemanticNextCompetitionReadout",
     "SemanticRegroupCandidate",
     "SemanticRegroupCandidateSet",
     "apply_semantic_overlay_collapse",
@@ -91,6 +102,7 @@ __all__ = [
     "build_semantic_collapse_shadow_transition",
     "build_semantic_competition_field",
     "build_semantic_dynamics_overlay",
+    "build_semantic_next_competition_readout",
     "build_semantic_regroup_candidates",
     "build_shadow_post_q_distribution",
     "normalize_semantic_carrier_q",
