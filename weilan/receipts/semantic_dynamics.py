@@ -1,8 +1,9 @@
-"""SEMANTIC-DYNAMICS-1.1 receipt.
+"""SEMANTIC-DYNAMICS-1.2 receipt.
 
 This receipt verifies that semantic attractors can be projected into semantic
-dynamics carriers with conserved q. It does not compute competition, collapse,
-regroup, load corpus, or write back to semantic memory.
+dynamics carriers with conserved q, then read out as semantic competition
+pressure. It does not mutate carriers, collapse, regroup, load corpus, or write
+back to semantic memory.
 """
 
 from dataclasses import asdict, dataclass
@@ -15,11 +16,17 @@ from weilan.semantic_dynamics.projection import (
     build_semantic_dynamics_overlay,
     stable_semantic_key,
 )
+from weilan.semantic_dynamics.readout import (
+    build_semantic_competition_field,
+    semantic_dominance_distribution,
+    semantic_dominant_carrier_key,
+    semantic_pressure_score,
+)
 
 
 @dataclass
 class SemanticDynamicsReceipt:
-    """Receipt for SEMANTIC-DYNAMICS-1.1."""
+    """Receipt for SEMANTIC-DYNAMICS-1.2."""
 
     current_version: str
     semantic_attractor_to_carrier_ready: bool
@@ -30,12 +37,19 @@ class SemanticDynamicsReceipt:
     semantic_q_normalized: bool
     semantic_q_conserved: bool
     semantic_total_q: float
+    semantic_competition_readout_ready: bool
+    semantic_pressure_readout_ready: bool
+    dominant_carrier_key: str
+    dominance_score: float
+    pressure_score: float
+    entropy_score: float
     carrier_support_preserved: bool
     carrier_lineage_preserved: bool
     real_semantic_memory_write_allowed: bool
     semantic_memory_not_mutated: bool
     q_normalization_started: bool
-    competition_not_started: bool
+    competition_readout_started: bool
+    competition_not_started_as_mutation: bool
     collapse_not_started: bool
     regroup_not_started: bool
     corpus_not_loaded: bool
@@ -45,6 +59,7 @@ class SemanticDynamicsReceipt:
     projection_total_q: float
     sample_source_keys: Tuple[str, ...]
     carrier_q_distribution: Dict[str, float]
+    dominance_distribution: Dict[str, float]
 
 
 def _build_sample_semantic_attractors() -> Dict[Tuple[Any, ...], SemanticAttractorItem]:
@@ -77,13 +92,13 @@ def _build_sample_semantic_attractors() -> Dict[Tuple[Any, ...], SemanticAttract
 
 
 def generate_semantic_dynamics_receipt() -> Dict[str, Any]:
-    """Generate SEMANTIC-DYNAMICS-1.1 receipt data."""
+    """Generate SEMANTIC-DYNAMICS-1.2 receipt data."""
 
     sample_attractors = _build_sample_semantic_attractors()
     budget = ExistenceBudget(total_q=1.0)
     overlay, projection = build_semantic_dynamics_overlay(
         sample_attractors,
-        source_memory_ref="SEMANTIC-DYNAMICS-1.1.receipt",
+        source_memory_ref="SEMANTIC-DYNAMICS-1.2.receipt",
         normalize_q=True,
         budget=budget,
     )
@@ -94,6 +109,10 @@ def generate_semantic_dynamics_receipt() -> Dict[str, Any]:
         for carrier_key in projected_carrier_keys
     }
     semantic_total_q = sum(carrier_q_distribution.values())
+    competition_field = build_semantic_competition_field(carriers)
+    dominance_distribution = semantic_dominance_distribution(carriers)
+    dominant_carrier_key = semantic_dominant_carrier_key(carriers)
+    pressure_score = semantic_pressure_score(carriers)
 
     carrier_support_preserved = all(
         carriers[f"semantic_carrier:{stable_semantic_key(key)}"].support_strength
@@ -115,12 +134,19 @@ def generate_semantic_dynamics_receipt() -> Dict[str, Any]:
         semantic_q_normalized=all(carrier.q > 0.0 for carrier in carriers.values()),
         semantic_q_conserved=budget.check_conserved(carrier_q_distribution),
         semantic_total_q=semantic_total_q,
+        semantic_competition_readout_ready=competition_field.carrier_count == len(carriers),
+        semantic_pressure_readout_ready=pressure_score == competition_field.pressure_score,
+        dominant_carrier_key=dominant_carrier_key,
+        dominance_score=competition_field.dominance_score,
+        pressure_score=competition_field.pressure_score,
+        entropy_score=competition_field.entropy_score,
         carrier_support_preserved=carrier_support_preserved,
         carrier_lineage_preserved=carrier_lineage_preserved,
         real_semantic_memory_write_allowed=overlay.real_semantic_memory_write_allowed,
         semantic_memory_not_mutated=True,
         q_normalization_started=True,
-        competition_not_started=True,
+        competition_readout_started=True,
+        competition_not_started_as_mutation=True,
         collapse_not_started=True,
         regroup_not_started=True,
         corpus_not_loaded=True,
@@ -130,6 +156,7 @@ def generate_semantic_dynamics_receipt() -> Dict[str, Any]:
         projection_total_q=projection.total_q,
         sample_source_keys=tuple(stable_semantic_key(key) for key in sample_attractors.keys()),
         carrier_q_distribution=carrier_q_distribution,
+        dominance_distribution=dominance_distribution,
     )
     return asdict(receipt)
 
