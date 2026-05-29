@@ -139,3 +139,55 @@ checkpoint、compact、recall、vector、runtime-direct、scale gate 后续作�
 进入 WIR-KERNEL-1。
 
 先建立 kernel object 到 WIR object / relation / operator / event / guard 的最小转换，不接语料，不接 port，不做大规模运行。
+
+### WIR-KERNEL 阶段完成记录
+
+#### WIR-KERNEL-1.0（已完成）
+
+建立了 kernel 到 WIR 的最小投影计划。声明了以下映射关系：
+- Carrier -> WirObject
+- CollapseEvent -> WirEvent
+- RegroupEvent -> WirEvent
+- VoidGuard -> WirGuard
+- ConservationGuard -> WirGuard
+
+定义了操作符类型：normalize, compete, collapse, regroup
+定义了关系类型：carried_by, competes_with, collapses_from, regroups_into, guarded_by
+
+当前状态：projection_plan_ready = True，但 real_projection_implemented = False
+
+#### WIR-KERNEL-1.1（已完成）
+
+实现了真实的 kernel 到 WIR 投影。构建了最小 WIR state，包含：
+- 1 个 WirObject（来自 Carrier）
+- 2 个 WirEvent（来自 CollapseEvent 和 RegroupEvent）
+- 4 个 WirOperator（normalize, compete, collapse, regroup）
+- 2 个 WirGuard（VoidGuard, ConservationGuard）
+- 3 个 WirRelation
+
+验证器确认所有注册表就绪：wir_state_ready = True
+
+当前状态：real_projection_implemented = True, minimal_wir_state_built = True, minimal_wir_state_verified = True
+
+#### WIR-KERNEL-1.2（已完成）
+
+在 WIR state 基础上增加了 WIR dump 功能。实现了：
+- wir_state_to_dump：将 WIR state 转换为可序列化的 dump 格式
+- dump_verifier：验证 dump 的完整性和一致性
+
+Dump 统计与 state 完全一致：
+- dump_object_count: 1
+- dump_relation_count: 3
+- dump_event_count: 2
+- dump_operator_count: 4
+- dump_guard_count: 2
+
+验证器确认 dump 就绪：wir_dump_ready = True
+
+当前状态：minimal_wir_dump_built = True, minimal_wir_dump_verified = True
+
+### WIR-KERNEL-1.close 判定
+
+WIR-KERNEL 阶段已收口。kernel 对象可以完整投影为 WIR 结构语言，并能稳定导出为 dump 格式。
+
+下一阶段应进入 SEMANTIC-DYNAMICS-1，将 SemanticAttractorItem 投影为 SemanticCarrier，建立 competition / pressure / fatigue / collapse / regroup 的 overlay 运行层。
