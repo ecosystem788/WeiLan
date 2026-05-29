@@ -14,10 +14,11 @@ weilan/
 .gitignore
 PROJECT_LOG.md
 REPOSITORY_TREE.md
+WIR.md
 YUANJI_PLAN.md
 convert_docx.py
 generate_repo_tree.py
-元寂计划.docx
+元寂计划.md
 ```
 
 ## Tree
@@ -130,8 +131,9 @@ weilan/
 .gitignore
 PROJECT_LOG.md
 REPOSITORY_TREE.md
+WIR.md
 YUANJI_PLAN.md
 convert_docx.py
 generate_repo_tree.py
-元寂计划.docx
+元寂计划.md
 ```
