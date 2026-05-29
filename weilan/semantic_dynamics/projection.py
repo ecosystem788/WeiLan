@@ -1,7 +1,7 @@
-"""SEMANTIC-DYNAMICS-1.2: semantic attractor to conserved carrier projection.
+"""SEMANTIC-DYNAMICS-1.3: semantic attractor to conserved carrier projection.
 
 This module projects stable semantic attractors into SemanticCarrier objects and
-normalizes carrier q under ExistenceBudget. It does not compute competition,
+normalizes carrier q under ExistenceBudget. It does not compute mutation,
 does not collapse, and does not write back into semantic memory.
 """
 
@@ -17,7 +17,7 @@ from weilan.semantic_dynamics.carrier import (
 )
 
 
-CURRENT_VERSION = "SEMANTIC-DYNAMICS-1.2"
+CURRENT_VERSION = "SEMANTIC-DYNAMICS-1.3"
 
 
 def stable_semantic_key(key: Any) -> str:
@@ -59,7 +59,7 @@ def semantic_attractor_to_carrier(
 ) -> SemanticCarrier:
     """Project one SemanticAttractorItem into one SemanticCarrier.
 
-    The carrier is created before q allocation. SEMANTIC-DYNAMICS-1.2 assigns
+    The carrier is created before q allocation. SEMANTIC-DYNAMICS-1.3 assigns
     conserved q after all carriers are known.
     """
 
