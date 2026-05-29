@@ -1,11 +1,22 @@
+"""WIR: object schema.
+
+WIR is WeiLan's structural intermediate language. A WirObject describes a
+stable structural identity, not a Python runtime object and not a natural
+language label.
 """
-WIR - 对象模块
-"""
+
 from dataclasses import dataclass
+from typing import Tuple, Any
 
 
 @dataclass
-class WIRObject:
-    """WIR对象基础结构"""
-    id: str
-    name: str
+class WirObject:
+    """WIR structural object."""
+
+    object_id: str
+    object_type: str
+    identity: Tuple[Any, ...] = ()
+    carrier_key: str = ""
+    q: float = 0.0
+    source: str = ""
+    signature: Tuple[Any, ...] = ()
