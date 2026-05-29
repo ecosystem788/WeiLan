@@ -61,6 +61,7 @@ corpus/
 └── weilan_literary_prose_shard_1_6.jsonl
 weilan/
 ├── kernel/
+│   ├── README.md
 │   ├── __init__.py
 │   ├── carrier.py
 │   ├── collapse.py
@@ -69,25 +70,32 @@ weilan/
 │   ├── guards.py
 │   └── regroup.py
 ├── memory/
+│   ├── README.md
 │   ├── __init__.py
 │   ├── semantic.py
 │   └── structure.py
 ├── receipts/
+│   ├── README.md
 │   ├── __init__.py
-│   └── architecture.py
+│   ├── architecture.py
+│   └── wir_kernel.py
 ├── semantic_dynamics/
+│   ├── README.md
 │   ├── __init__.py
 │   └── carrier.py
 ├── wir/
+│   ├── README.md
 │   ├── __init__.py
 │   ├── dump.py
 │   ├── event.py
 │   ├── guard.py
+│   ├── kernel_projection.py
 │   ├── object.py
 │   ├── operator.py
 │   ├── relation.py
 │   ├── state.py
 │   └── verifier.py
+├── README.md
 └── __init__.py
 微澜过程代码文件备份/
 ├── AI.N13b.8b-a.py
