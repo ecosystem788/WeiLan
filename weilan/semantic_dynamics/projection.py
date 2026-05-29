@@ -6,7 +6,7 @@ does not collapse, and does not write back into semantic memory.
 """
 
 from dataclasses import replace
-from typing import Any, Dict, Tuple
+from typing import Any, Dict, Optional, Tuple
 
 from weilan.kernel.existence import ExistenceBudget
 from weilan.memory.semantic import SemanticAttractorItem
@@ -87,7 +87,7 @@ def semantic_attractor_to_carrier(
 
 def normalize_semantic_carrier_q(
     carriers: Dict[str, SemanticCarrier],
-    budget: ExistenceBudget | None = None,
+    budget: Optional[ExistenceBudget] = None,
 ) -> Dict[str, SemanticCarrier]:
     """Return carriers with q normalized from support_strength."""
 
@@ -107,7 +107,7 @@ def project_semantic_attractors_to_carriers(
     semantic_attractors: Dict[Any, SemanticAttractorItem],
     source_memory_ref: str = "",
     normalize_q: bool = True,
-    budget: ExistenceBudget | None = None,
+    budget: Optional[ExistenceBudget] = None,
 ) -> Tuple[Dict[str, SemanticCarrier], SemanticCarrierProjection]:
     """Project semantic attractor registry into semantic carriers."""
 
@@ -135,7 +135,7 @@ def build_semantic_dynamics_overlay(
     semantic_attractors: Dict[Any, SemanticAttractorItem],
     source_memory_ref: str = "",
     normalize_q: bool = True,
-    budget: ExistenceBudget | None = None,
+    budget: Optional[ExistenceBudget] = None,
 ) -> Tuple[SemanticDynamicsOverlay, SemanticCarrierProjection]:
     """Build a non-destructive semantic dynamics overlay from attractors."""
 
