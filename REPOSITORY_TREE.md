@@ -84,7 +84,8 @@ weilan/
 │   ├── README.md
 │   ├── __init__.py
 │   ├── carrier.py
-│   └── projection.py
+│   ├── projection.py
+│   └── readout.py
 ├── wir/
 │   ├── README.md
 │   ├── __init__.py
