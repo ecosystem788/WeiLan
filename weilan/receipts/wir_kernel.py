@@ -1,27 +1,32 @@
-"""WIR-KERNEL-1.0 receipt.
+"""WIR-KERNEL-1.1 receipt.
 
-This receipt confirms that the kernel-to-WIR projection boundary exists as a
-schema-level contract. Executable conversion functions are added in
-WIR-KERNEL-1.1.
+This receipt confirms that the kernel-to-WIR projection boundary is executable
+for minimal kernel objects. It does not load corpus, connect ports, or start
+runtime.
 """
 
 from dataclasses import asdict, dataclass
 from typing import Any, Dict, Tuple
 
+from weilan.kernel.carrier import Carrier
+from weilan.kernel.collapse import CollapseEvent
+from weilan.kernel.regroup import RegroupEvent
 from weilan.wir.kernel_projection import (
     CURRENT_VERSION,
     KERNEL_OPERATOR_TYPES,
     KERNEL_RELATION_TYPES,
     build_kernel_guard_registry_spec,
     build_kernel_operator_registry_spec,
+    build_minimal_kernel_wir_state,
     build_wir_kernel_projection_plan,
     get_projection_target_names,
 )
+from weilan.wir.verifier import WirVerifier
 
 
 @dataclass
 class WirKernelReceipt:
-    """Receipt for WIR-KERNEL-1.0."""
+    """Receipt for WIR-KERNEL-1.1."""
 
     current_version: str
     projection_plan_ready: bool
@@ -33,23 +38,74 @@ class WirKernelReceipt:
     kernel_relation_types_declared: bool
     real_projection_implemented: bool
     minimal_wir_state_built: bool
+    minimal_wir_state_verified: bool
     corpus_not_loaded: bool
     port_not_connected: bool
     runtime_not_started: bool
     projection_targets: Tuple[str, ...]
     operator_types: Tuple[str, ...]
     relation_types: Tuple[str, ...]
+    object_count: int
+    relation_count: int
+    event_count: int
     operator_count: int
     guard_count: int
+    verifier_result: Dict[str, Any]
+
+
+def _build_receipt_sample_state():
+    """Build a deterministic minimal sample state for receipt verification."""
+
+    carrier = Carrier(
+        carrier_key="receipt.carrier.alpha",
+        carrier_type="receipt_sample",
+        q=1.0,
+        signature=("receipt", "carrier", "alpha"),
+        source_ref="WIR-KERNEL-1.1.receipt",
+        relations=("receipt.relation.self",),
+        active=True,
+    )
+    collapse_event = CollapseEvent(
+        event_id="receipt.collapse.alpha",
+        collapsed_carrier_key=carrier.carrier_key,
+        pre_q=1.0,
+        post_q=0.4,
+        released_q=0.6,
+        collapse_score=0.6,
+        released_trace_keys=("receipt.trace.alpha",),
+    )
+    regroup_event = RegroupEvent(
+        event_id="receipt.regroup.alpha",
+        source_collapse_event_id=collapse_event.event_id,
+        regroup_candidate_keys=("receipt.regroup.candidate.alpha",),
+        regroup_total_q=0.6,
+        next_cycle_ready=True,
+    )
+    return build_minimal_kernel_wir_state(
+        carriers=(carrier,),
+        collapse_events=(collapse_event,),
+        regroup_events=(regroup_event,),
+        void_guard_passed=True,
+        conservation_guard_passed=True,
+    )
 
 
 def generate_wir_kernel_receipt() -> Dict[str, Any]:
-    """Generate WIR-KERNEL-1.0 receipt data."""
+    """Generate WIR-KERNEL-1.1 receipt data."""
 
     plan = build_wir_kernel_projection_plan()
     operator_registry = build_kernel_operator_registry_spec()
     guard_registry = build_kernel_guard_registry_spec()
     projection_targets = get_projection_target_names(plan)
+    minimal_state = _build_receipt_sample_state()
+    verifier_result = WirVerifier.verify_minimal_state(minimal_state)
+
+    minimal_wir_state_built = (
+        len(minimal_state.objects) >= 1
+        and len(minimal_state.events) >= 2
+        and len(minimal_state.operators) == len(operator_registry)
+        and len(minimal_state.guards) == len(guard_registry)
+    )
 
     receipt = WirKernelReceipt(
         current_version=CURRENT_VERSION,
@@ -63,16 +119,21 @@ def generate_wir_kernel_receipt() -> Dict[str, Any]:
         ),
         kernel_operator_registry_declared=True,
         kernel_relation_types_declared=True,
-        real_projection_implemented=False,
-        minimal_wir_state_built=False,
+        real_projection_implemented=True,
+        minimal_wir_state_built=minimal_wir_state_built,
+        minimal_wir_state_verified=bool(verifier_result.get("wir_state_ready")),
         corpus_not_loaded=True,
         port_not_connected=True,
         runtime_not_started=True,
         projection_targets=projection_targets,
         operator_types=KERNEL_OPERATOR_TYPES,
         relation_types=KERNEL_RELATION_TYPES,
-        operator_count=len(operator_registry),
-        guard_count=len(guard_registry),
+        object_count=len(minimal_state.objects),
+        relation_count=len(minimal_state.relations),
+        event_count=len(minimal_state.events),
+        operator_count=len(minimal_state.operators),
+        guard_count=len(minimal_state.guards),
+        verifier_result=verifier_result,
     )
     return asdict(receipt)
 
