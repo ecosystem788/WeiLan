@@ -5,6 +5,14 @@ from weilan.semantic_dynamics.carrier import (
     SemanticCarrierProjection,
     SemanticDynamicsOverlay,
 )
+from weilan.semantic_dynamics.collapse_candidate import (
+    COLLAPSE_CANDIDATE_MODE,
+    CURRENT_COLLAPSE_CANDIDATE_VERSION,
+    Q_RELEASE_MODE,
+    SemanticCollapseCandidate,
+    build_semantic_collapse_candidate,
+    semantic_released_q_estimate,
+)
 from weilan.semantic_dynamics.collapse_readout import (
     COLLAPSE_MODE,
     CURRENT_COLLAPSE_READOUT_VERSION,
@@ -32,15 +40,20 @@ from weilan.semantic_dynamics.readout import (
 )
 
 __all__ = [
+    "COLLAPSE_CANDIDATE_MODE",
     "COLLAPSE_MODE",
+    "CURRENT_COLLAPSE_CANDIDATE_VERSION",
     "CURRENT_COLLAPSE_READOUT_VERSION",
     "CURRENT_VERSION",
     "DEFAULT_COLLAPSE_READINESS_THRESHOLD",
     "IDENTITY_RESET_SCOPE",
+    "Q_RELEASE_MODE",
     "SemanticCarrier",
     "SemanticCarrierProjection",
+    "SemanticCollapseCandidate",
     "SemanticCollapseReadiness",
     "SemanticDynamicsOverlay",
+    "build_semantic_collapse_candidate",
     "build_semantic_collapse_readiness",
     "build_semantic_competition_field",
     "build_semantic_dynamics_overlay",
@@ -53,5 +66,6 @@ __all__ = [
     "semantic_dominant_carrier_key",
     "semantic_pressure_score",
     "semantic_q_distribution",
+    "semantic_released_q_estimate",
     "stable_semantic_key",
 ]
