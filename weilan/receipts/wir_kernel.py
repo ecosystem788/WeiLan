@@ -1,8 +1,8 @@
-"""WIR-KERNEL-1.1 receipt.
+"""WIR-KERNEL-1.2 receipt.
 
-This receipt confirms that the kernel-to-WIR projection boundary is executable
-for minimal kernel objects. It does not load corpus, connect ports, or start
-runtime.
+This receipt confirms that the kernel-to-WIR projection can build a minimal
+WIR state and a stable WIR dump. It does not load corpus, connect ports, or
+start runtime.
 """
 
 from dataclasses import asdict, dataclass
@@ -11,6 +11,7 @@ from typing import Any, Dict, Tuple
 from weilan.kernel.carrier import Carrier
 from weilan.kernel.collapse import CollapseEvent
 from weilan.kernel.regroup import RegroupEvent
+from weilan.wir.dump import wir_state_to_dump
 from weilan.wir.kernel_projection import (
     CURRENT_VERSION,
     KERNEL_OPERATOR_TYPES,
@@ -26,7 +27,7 @@ from weilan.wir.verifier import WirVerifier
 
 @dataclass
 class WirKernelReceipt:
-    """Receipt for WIR-KERNEL-1.1."""
+    """Receipt for WIR-KERNEL-1.2."""
 
     current_version: str
     projection_plan_ready: bool
@@ -39,6 +40,8 @@ class WirKernelReceipt:
     real_projection_implemented: bool
     minimal_wir_state_built: bool
     minimal_wir_state_verified: bool
+    minimal_wir_dump_built: bool
+    minimal_wir_dump_verified: bool
     corpus_not_loaded: bool
     port_not_connected: bool
     runtime_not_started: bool
@@ -50,7 +53,14 @@ class WirKernelReceipt:
     event_count: int
     operator_count: int
     guard_count: int
+    dump_version: str
+    dump_object_count: int
+    dump_relation_count: int
+    dump_event_count: int
+    dump_operator_count: int
+    dump_guard_count: int
     verifier_result: Dict[str, Any]
+    dump_verifier_result: Dict[str, Any]
 
 
 def _build_receipt_sample_state():
@@ -61,7 +71,7 @@ def _build_receipt_sample_state():
         carrier_type="receipt_sample",
         q=1.0,
         signature=("receipt", "carrier", "alpha"),
-        source_ref="WIR-KERNEL-1.1.receipt",
+        source_ref="WIR-KERNEL-1.2.receipt",
         relations=("receipt.relation.self",),
         active=True,
     )
@@ -91,21 +101,31 @@ def _build_receipt_sample_state():
 
 
 def generate_wir_kernel_receipt() -> Dict[str, Any]:
-    """Generate WIR-KERNEL-1.1 receipt data."""
+    """Generate WIR-KERNEL-1.2 receipt data."""
 
     plan = build_wir_kernel_projection_plan()
     operator_registry = build_kernel_operator_registry_spec()
     guard_registry = build_kernel_guard_registry_spec()
     projection_targets = get_projection_target_names(plan)
     minimal_state = _build_receipt_sample_state()
+    minimal_dump = wir_state_to_dump(minimal_state, dump_version=CURRENT_VERSION)
     verifier = WirVerifier()
     verifier_result = verifier.verify_minimal_state(minimal_state)
+    dump_verifier_result = verifier.verify_minimal_dump(minimal_dump)
 
     minimal_wir_state_built = (
         len(minimal_state.objects) >= 1
         and len(minimal_state.events) >= 2
         and len(minimal_state.operators) == len(operator_registry)
         and len(minimal_state.guards) == len(guard_registry)
+    )
+    minimal_wir_dump_built = (
+        minimal_dump.dump_version == CURRENT_VERSION
+        and len(minimal_dump.objects) == len(minimal_state.objects)
+        and len(minimal_dump.relations) == len(minimal_state.relations)
+        and len(minimal_dump.events) == len(minimal_state.events)
+        and len(minimal_dump.operators) == len(minimal_state.operators)
+        and len(minimal_dump.guards) == len(minimal_state.guards)
     )
 
     receipt = WirKernelReceipt(
@@ -123,6 +143,8 @@ def generate_wir_kernel_receipt() -> Dict[str, Any]:
         real_projection_implemented=True,
         minimal_wir_state_built=minimal_wir_state_built,
         minimal_wir_state_verified=bool(verifier_result.get("wir_state_ready")),
+        minimal_wir_dump_built=minimal_wir_dump_built,
+        minimal_wir_dump_verified=bool(dump_verifier_result.get("wir_dump_ready")),
         corpus_not_loaded=True,
         port_not_connected=True,
         runtime_not_started=True,
@@ -134,7 +156,14 @@ def generate_wir_kernel_receipt() -> Dict[str, Any]:
         event_count=len(minimal_state.events),
         operator_count=len(minimal_state.operators),
         guard_count=len(minimal_state.guards),
+        dump_version=minimal_dump.dump_version,
+        dump_object_count=len(minimal_dump.objects),
+        dump_relation_count=len(minimal_dump.relations),
+        dump_event_count=len(minimal_dump.events),
+        dump_operator_count=len(minimal_dump.operators),
+        dump_guard_count=len(minimal_dump.guards),
         verifier_result=verifier_result,
+        dump_verifier_result=dump_verifier_result,
     )
     return asdict(receipt)
 
