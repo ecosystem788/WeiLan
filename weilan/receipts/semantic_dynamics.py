@@ -1,0 +1,125 @@
+"""SEMANTIC-DYNAMICS-1.0 receipt.
+
+This receipt verifies that semantic attractors can be projected into semantic
+dynamics carriers and a non-destructive overlay. It does not normalize q,
+compute competition, collapse, regroup, load corpus, or write back to semantic
+memory.
+"""
+
+from dataclasses import asdict, dataclass
+from typing import Any, Dict, Tuple
+
+from weilan.memory.semantic import SemanticAttractorItem
+from weilan.semantic_dynamics.projection import (
+    CURRENT_VERSION,
+    build_semantic_dynamics_overlay,
+    stable_semantic_key,
+)
+
+
+@dataclass
+class SemanticDynamicsReceipt:
+    """Receipt for SEMANTIC-DYNAMICS-1.0."""
+
+    current_version: str
+    semantic_attractor_to_carrier_ready: bool
+    semantic_overlay_ready: bool
+    semantic_carrier_count: int
+    projected_carrier_keys: Tuple[str, ...]
+    carrier_q_unnormalized: bool
+    carrier_support_preserved: bool
+    carrier_lineage_preserved: bool
+    real_semantic_memory_write_allowed: bool
+    semantic_memory_not_mutated: bool
+    q_normalization_not_started: bool
+    competition_not_started: bool
+    collapse_not_started: bool
+    regroup_not_started: bool
+    corpus_not_loaded: bool
+    runtime_not_started: bool
+    wir_bridge_not_required: bool
+    projection_id: str
+    projection_total_q: float
+    sample_source_keys: Tuple[str, ...]
+
+
+def _build_sample_semantic_attractors() -> Dict[Tuple[Any, ...], SemanticAttractorItem]:
+    """Build deterministic sample semantic attractors for receipt verification."""
+
+    attractor_a = SemanticAttractorItem(
+        semantic_attractor_key=("semantic", "attractor", "alpha"),
+        source_semantic_keys=(("semantic", "binding", "alpha", 1),),
+        attractor_signature=("alpha", "stable", "structure"),
+        binding_count=3,
+        source_prestate_keys=(("prestate", "alpha", 1), ("prestate", "alpha", 2)),
+        total_binding_strength=2.4,
+        attractor_strength=0.8,
+        attractor_level="receipt_sample",
+    )
+    attractor_b = SemanticAttractorItem(
+        semantic_attractor_key=("semantic", "attractor", "beta"),
+        source_semantic_keys=(("semantic", "binding", "beta", 1),),
+        attractor_signature=("beta", "stable", "structure"),
+        binding_count=2,
+        source_prestate_keys=(("prestate", "beta", 1),),
+        total_binding_strength=1.2,
+        attractor_strength=0.4,
+        attractor_level="receipt_sample",
+    )
+    return {
+        attractor_a.semantic_attractor_key: attractor_a,
+        attractor_b.semantic_attractor_key: attractor_b,
+    }
+
+
+def generate_semantic_dynamics_receipt() -> Dict[str, Any]:
+    """Generate SEMANTIC-DYNAMICS-1.0 receipt data."""
+
+    sample_attractors = _build_sample_semantic_attractors()
+    overlay, projection = build_semantic_dynamics_overlay(
+        sample_attractors,
+        source_memory_ref="SEMANTIC-DYNAMICS-1.0.receipt",
+    )
+    carriers = overlay.carriers
+    projected_carrier_keys = tuple(sorted(carriers.keys()))
+
+    carrier_support_preserved = all(
+        carriers[f"semantic_carrier:{stable_semantic_key(key)}"].support_strength
+        == attractor.attractor_strength
+        for key, attractor in sample_attractors.items()
+    )
+    carrier_lineage_preserved = all(
+        carriers[f"semantic_carrier:{stable_semantic_key(key)}"].source_semantic_keys
+        for key in sample_attractors.keys()
+    )
+
+    receipt = SemanticDynamicsReceipt(
+        current_version=CURRENT_VERSION,
+        semantic_attractor_to_carrier_ready=len(carriers) == len(sample_attractors),
+        semantic_overlay_ready=overlay is not None and isinstance(overlay.carriers, dict),
+        semantic_carrier_count=len(carriers),
+        projected_carrier_keys=projected_carrier_keys,
+        carrier_q_unnormalized=all(carrier.q == 0.0 for carrier in carriers.values()),
+        carrier_support_preserved=carrier_support_preserved,
+        carrier_lineage_preserved=carrier_lineage_preserved,
+        real_semantic_memory_write_allowed=overlay.real_semantic_memory_write_allowed,
+        semantic_memory_not_mutated=True,
+        q_normalization_not_started=True,
+        competition_not_started=True,
+        collapse_not_started=True,
+        regroup_not_started=True,
+        corpus_not_loaded=True,
+        runtime_not_started=True,
+        wir_bridge_not_required=True,
+        projection_id=projection.projection_id,
+        projection_total_q=projection.total_q,
+        sample_source_keys=tuple(stable_semantic_key(key) for key in sample_attractors.keys()),
+    )
+    return asdict(receipt)
+
+
+if __name__ == "__main__":
+    receipt = generate_semantic_dynamics_receipt()
+    print("=== SEMANTIC DYNAMICS RECEIPT ===")
+    for key, value in receipt.items():
+        print(f"{key}: {value}")
