@@ -1,9 +1,8 @@
-"""SEMANTIC-DYNAMICS-1.2 receipt.
+"""SEMANTIC-DYNAMICS-1.3 receipt.
 
-This receipt verifies that semantic attractors can be projected into semantic
-dynamics carriers with conserved q, then read out as semantic competition
-pressure. It does not mutate carriers, collapse, regroup, load corpus, or write
-back to semantic memory.
+This receipt verifies conserved semantic q, competition readout, and discrete
+collapse readiness readout. It does not create CollapseEvent, reset stable
+semantic memory, regroup, load corpus, or write back to semantic memory.
 """
 
 from dataclasses import asdict, dataclass
@@ -11,6 +10,9 @@ from typing import Any, Dict, Tuple
 
 from weilan.kernel.existence import ExistenceBudget
 from weilan.memory.semantic import SemanticAttractorItem
+from weilan.semantic_dynamics.collapse_readout import (
+    build_semantic_collapse_readiness,
+)
 from weilan.semantic_dynamics.projection import (
     CURRENT_VERSION,
     build_semantic_dynamics_overlay,
@@ -26,7 +28,7 @@ from weilan.semantic_dynamics.readout import (
 
 @dataclass
 class SemanticDynamicsReceipt:
-    """Receipt for SEMANTIC-DYNAMICS-1.2."""
+    """Receipt for SEMANTIC-DYNAMICS-1.3."""
 
     current_version: str
     semantic_attractor_to_carrier_ready: bool
@@ -39,10 +41,18 @@ class SemanticDynamicsReceipt:
     semantic_total_q: float
     semantic_competition_readout_ready: bool
     semantic_pressure_readout_ready: bool
+    semantic_collapse_readiness_ready: bool
     dominant_carrier_key: str
     dominance_score: float
     pressure_score: float
     entropy_score: float
+    collapse_readiness_score: float
+    collapse_candidate_ready: bool
+    collapse_mode: str
+    identity_reset_scope: str
+    stable_semantic_memory_preserved: bool
+    active_holder_identity_reset_required: bool
+    regroup_required: bool
     carrier_support_preserved: bool
     carrier_lineage_preserved: bool
     real_semantic_memory_write_allowed: bool
@@ -50,7 +60,9 @@ class SemanticDynamicsReceipt:
     q_normalization_started: bool
     competition_readout_started: bool
     competition_not_started_as_mutation: bool
-    collapse_not_started: bool
+    collapse_readout_started: bool
+    real_collapse_not_started: bool
+    collapse_event_not_created: bool
     regroup_not_started: bool
     corpus_not_loaded: bool
     runtime_not_started: bool
@@ -92,13 +104,13 @@ def _build_sample_semantic_attractors() -> Dict[Tuple[Any, ...], SemanticAttract
 
 
 def generate_semantic_dynamics_receipt() -> Dict[str, Any]:
-    """Generate SEMANTIC-DYNAMICS-1.2 receipt data."""
+    """Generate SEMANTIC-DYNAMICS-1.3 receipt data."""
 
     sample_attractors = _build_sample_semantic_attractors()
     budget = ExistenceBudget(total_q=1.0)
     overlay, projection = build_semantic_dynamics_overlay(
         sample_attractors,
-        source_memory_ref="SEMANTIC-DYNAMICS-1.2.receipt",
+        source_memory_ref="SEMANTIC-DYNAMICS-1.3.receipt",
         normalize_q=True,
         budget=budget,
     )
@@ -113,6 +125,7 @@ def generate_semantic_dynamics_receipt() -> Dict[str, Any]:
     dominance_distribution = semantic_dominance_distribution(carriers)
     dominant_carrier_key = semantic_dominant_carrier_key(carriers)
     pressure_score = semantic_pressure_score(carriers)
+    collapse_readiness = build_semantic_collapse_readiness(competition_field)
 
     carrier_support_preserved = all(
         carriers[f"semantic_carrier:{stable_semantic_key(key)}"].support_strength
@@ -136,18 +149,28 @@ def generate_semantic_dynamics_receipt() -> Dict[str, Any]:
         semantic_total_q=semantic_total_q,
         semantic_competition_readout_ready=competition_field.carrier_count == len(carriers),
         semantic_pressure_readout_ready=pressure_score == competition_field.pressure_score,
+        semantic_collapse_readiness_ready=collapse_readiness.collapse_mode == "discrete_jump_readout_only",
         dominant_carrier_key=dominant_carrier_key,
         dominance_score=competition_field.dominance_score,
         pressure_score=competition_field.pressure_score,
         entropy_score=competition_field.entropy_score,
+        collapse_readiness_score=collapse_readiness.collapse_readiness_score,
+        collapse_candidate_ready=collapse_readiness.collapse_candidate_ready,
+        collapse_mode=collapse_readiness.collapse_mode,
+        identity_reset_scope=collapse_readiness.identity_reset_scope,
+        stable_semantic_memory_preserved=collapse_readiness.stable_semantic_memory_preserved,
+        active_holder_identity_reset_required=collapse_readiness.active_holder_identity_reset_required,
+        regroup_required=collapse_readiness.regroup_required,
         carrier_support_preserved=carrier_support_preserved,
         carrier_lineage_preserved=carrier_lineage_preserved,
         real_semantic_memory_write_allowed=overlay.real_semantic_memory_write_allowed,
-        semantic_memory_not_mutated=True,
+        semantic_memory_not_mutated=collapse_readiness.semantic_memory_not_mutated,
         q_normalization_started=True,
         competition_readout_started=True,
         competition_not_started_as_mutation=True,
-        collapse_not_started=True,
+        collapse_readout_started=True,
+        real_collapse_not_started=collapse_readiness.real_collapse_not_started,
+        collapse_event_not_created=collapse_readiness.collapse_event_not_created,
         regroup_not_started=True,
         corpus_not_loaded=True,
         runtime_not_started=True,
