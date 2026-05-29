@@ -8,6 +8,7 @@
 _archive_unused/
 checkpoints/
 corpus/
+weilan/
 微澜过程代码文件备份/
 .gitattributes
 .gitignore
@@ -61,6 +62,36 @@ corpus/
 ├── weilan_growth_2_self_correction_1200.jsonl
 ├── weilan_growth_2_world_structure_1200.jsonl
 └── weilan_literary_prose_shard_1_6.jsonl
+weilan/
+├── kernel/
+│   ├── __init__.py
+│   ├── carrier.py
+│   ├── collapse.py
+│   ├── dynamics.py
+│   ├── existence.py
+│   ├── guards.py
+│   └── regroup.py
+├── memory/
+│   ├── __init__.py
+│   ├── semantic.py
+│   └── structure.py
+├── receipts/
+│   ├── __init__.py
+│   └── architecture.py
+├── semantic_dynamics/
+│   ├── __init__.py
+│   └── carrier.py
+├── wir/
+│   ├── __init__.py
+│   ├── dump.py
+│   ├── event.py
+│   ├── guard.py
+│   ├── object.py
+│   ├── operator.py
+│   ├── relation.py
+│   ├── state.py
+│   └── verifier.py
+└── __init__.py
 微澜过程代码文件备份/
 ├── AI.N13b.8b-a.py
 ├── CARE6.48.py
