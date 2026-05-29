@@ -1,4 +1,4 @@
-"""WIR-KERNEL-1.1: executable kernel to WIR projection.
+"""WIR-KERNEL-1.2: executable kernel to WIR projection.
 
 This module translates the current kernel schemas into minimal WIR structures.
 It does not run corpus, does not connect ports, and does not start runtime.
@@ -19,7 +19,7 @@ from weilan.wir.relation import WirRelation
 from weilan.wir.state import WirState
 
 
-CURRENT_VERSION = "WIR-KERNEL-1.1"
+CURRENT_VERSION = "WIR-KERNEL-1.2"
 
 KERNEL_TO_WIR_OBJECT_TARGETS: Dict[str, str] = {
     "Carrier": "WirObject",
@@ -65,7 +65,7 @@ class KernelProjectionTarget:
 
 @dataclass
 class KernelWirProjectionPlan:
-    """Executable WIR-KERNEL-1.1 projection plan."""
+    """Executable WIR-KERNEL-1.2 projection plan."""
 
     current_version: str = CURRENT_VERSION
     source_layer: str = "kernel"
@@ -179,7 +179,7 @@ def build_kernel_projection_targets() -> Tuple[KernelProjectionTarget, ...]:
 
 
 def build_wir_kernel_projection_plan() -> KernelWirProjectionPlan:
-    """Build the WIR-KERNEL-1.1 executable projection plan."""
+    """Build the WIR-KERNEL-1.2 executable projection plan."""
 
     return KernelWirProjectionPlan(
         projection_targets=build_kernel_projection_targets(),
