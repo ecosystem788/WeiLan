@@ -84,11 +84,14 @@ weilan/
 │   ├── README.md
 │   ├── __init__.py
 │   ├── carrier.py
+│   ├── collapse_apply.py
 │   ├── collapse_candidate.py
 │   ├── collapse_readout.py
 │   ├── collapse_shadow.py
+│   ├── next_competition.py
 │   ├── projection.py
-│   └── readout.py
+│   ├── readout.py
+│   └── regroup_candidate.py
 ├── wir/
 │   ├── README.md
 │   ├── __init__.py
