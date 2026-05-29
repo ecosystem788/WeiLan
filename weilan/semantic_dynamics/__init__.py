@@ -52,6 +52,13 @@ from weilan.semantic_dynamics.readout import (
     semantic_pressure_score,
     semantic_q_distribution,
 )
+from weilan.semantic_dynamics.regroup_candidate import (
+    CURRENT_REGROUP_CANDIDATE_VERSION,
+    REGROUP_CANDIDATE_IDENTITY_MODE,
+    SemanticRegroupCandidate,
+    SemanticRegroupCandidateSet,
+    build_semantic_regroup_candidates,
+)
 
 __all__ = [
     "COLLAPSE_APPLY_MODE",
@@ -61,11 +68,13 @@ __all__ = [
     "CURRENT_COLLAPSE_CANDIDATE_VERSION",
     "CURRENT_COLLAPSE_READOUT_VERSION",
     "CURRENT_COLLAPSE_SHADOW_VERSION",
+    "CURRENT_REGROUP_CANDIDATE_VERSION",
     "CURRENT_VERSION",
     "DEFAULT_COLLAPSE_READINESS_THRESHOLD",
     "IDENTITY_RESET_SCOPE",
     "Q_CONSERVATION_TOLERANCE",
     "Q_RELEASE_MODE",
+    "REGROUP_CANDIDATE_IDENTITY_MODE",
     "SHADOW_TRANSITION_MODE",
     "SemanticCarrier",
     "SemanticCarrierProjection",
@@ -74,12 +83,15 @@ __all__ = [
     "SemanticCollapseReadiness",
     "SemanticCollapseShadowTransition",
     "SemanticDynamicsOverlay",
+    "SemanticRegroupCandidate",
+    "SemanticRegroupCandidateSet",
     "apply_semantic_overlay_collapse",
     "build_semantic_collapse_candidate",
     "build_semantic_collapse_readiness",
     "build_semantic_collapse_shadow_transition",
     "build_semantic_competition_field",
     "build_semantic_dynamics_overlay",
+    "build_semantic_regroup_candidates",
     "build_shadow_post_q_distribution",
     "normalize_semantic_carrier_q",
     "project_semantic_attractors_to_carriers",
