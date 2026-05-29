@@ -10,6 +10,8 @@ REPOSITORY_TREE.md 只保存目录树和文件清单，不承载项目判断。
 
 目录边界写入各目录 README。
 
+日志和说明类文档保持简洁但信息量完整，确保换窗口后只读取本文件、目录 README 和 REPOSITORY_TREE.md，也能理解当前架构、阶段边界和下一步。
+
 ## 20260529
 
 ### 当前判断
@@ -19,6 +21,18 @@ REPOSITORY_TREE.md 只保存目录树和文件清单，不承载项目判断。
 当前主线从单文件连续验证转为 `weilan/` 目录化工程结构。
 
 当前重点不是继续扩展验证脚本，而是建立稳定的底层动力学、WIR 结构语言、记忆 schema、语义动力学承载层和阶段 receipt。
+
+### 换窗口接续说明
+
+新窗口接续时，先读本文件，再读 `weilan/README.md` 与各一级目录 README，最后看 `REPOSITORY_TREE.md` 确认文件位置。
+
+当前应把 `weilan/` 作为新工程主线入口。
+
+当前主线不是继续堆叠单文件，也不是继续扩展旧读出脚本，而是按 `kernel → WIR → memory → semantic_dynamics → ingest / ports / runtime / scale` 的顺序推进。
+
+ARCH-RESET-1.1 已完成工程骨架与 schema 纠偏；下一步进入 WIR-KERNEL-1。
+
+接续时不要先接语料、port、vector、checkpoint 或 runtime，先完成 kernel object 到 WIR object / relation / operator / event / guard 的最小转换。
 
 ### 当前工程主线
 
