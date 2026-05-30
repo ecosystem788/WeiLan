@@ -44,15 +44,7 @@ SemanticAttractorItem
 - 当前还没有真实输出对象、真实 next language frame、真实 holder commit。
 - `semantic_dynamics_yield_allowed` 只表示语义动力学层在无有效差异时可以让出控制权，避免空转。
 - 后续仍按多轮动力学路线推进，不因 1.8 出现 yield gate 而提前收口。
-
-当前下一步：
-
-```text
-SEMANTIC-DYNAMICS-1.9 regroup perturbation
-SEMANTIC-DYNAMICS-1.10 cycle closure
-SEMANTIC-DYNAMICS-1.11 multi-cycle dry run
-SEMANTIC-DYNAMICS-1.close
-```
+- 当前暂缓直接推进 `SEMANTIC-DYNAMICS-1.9`，先做 `ARCH-POLISH` 架构口径回填。
 
 ## 当前工程主线
 
@@ -60,15 +52,67 @@ SEMANTIC-DYNAMICS-1.close
 
 目录职责：
 
-- `weilan/kernel/`：底层动力学对象，包括存在量守恒、carrier、competition field、collapse event、regroup event、VoidGuard、ConservationGuard。
+- `weilan/kernel/`：底层动力学契约层，包括存在量守恒、carrier、competition field、holder / oligarch、pressure、collapse gate、collapse event、trace、regroup、next competition、VoidGuard、ConservationGuard。
 - `weilan/wir/`：WIR，WeiLan Intermediate Representation，微澜中间表示，用于表达 object / relation / operator / event / guard / state / dump / verifier。
 - `weilan/memory/`：结构记忆与语义记忆 schema，包括 ShortMemoryItem、FamilyMemoryItem、SlowMemoryItem、AttractorPrestateItem、SemanticBindingItem、SemanticAttractorItem、SemanticExportItem。
-- `weilan/semantic_dynamics/`：语义动力学 overlay 层，当前负责把 stable semantic memory 投影为可竞争 carrier，并在 overlay 内读出 competition / collapse / regroup / next competition。
+- `weilan/semantic_dynamics/`：语义动力学 overlay 层，负责把 stable semantic memory 投影为 SemanticCarrier，并运行 kernel dynamics 在语义层的 overlay 投影。
 - `weilan/receipts/`：阶段 receipt 生成器，用于运行当前模块链条并打印事实证明。
 
 当前不接真实语料、不接 checkpoint、不接 compact / recall / vector、不启动 runtime、不写回 semantic memory。
 
 `微澜过程代码文件备份/` 中的旧文件只作为机制参考和 port 来源，不作为当前 `weilan/` 新主线基底。
+
+## ARCH-POLISH 阶段判断
+
+当前决定：先做 `ARCH-POLISH`，不继续直接推进 `SEMANTIC-DYNAMICS-1.9`。
+
+原因：这两天形成的 `weilan/` 骨架方向正确，但 kernel 层仍偏薄；`semantic_dynamics` 已经在 overlay 层跑出 competition / pressure / collapse / regroup / next competition 的链条。现在需要把旧元量子竞争层的抽象原则回填为 kernel 一级动力学契约，再继续推进语义层多轮循环。
+
+当前判断不是恢复旧 4000 步模拟代码，而是恢复旧元量子竞争层的发动机原理。
+
+核心运行架构固定为：
+
+```text
+Carrier / 可承载差异个体
+→ ExistenceBudget / 总存在量守恒
+→ CompetitionOperator / 守恒竞争
+→ Holder / OligarchState / 主导持有
+→ PressureState / 压力积累
+→ CollapseGate / 崩溃判定
+→ CollapseEvent / 离散跳变
+→ TraceState / 断裂痕迹
+→ RegroupOperator / 分散重组
+→ NextCompetition / 下一轮竞争
+→ Readout / 高层读出
+```
+
+本阶段的“极致抽象”不是哲学备注，而是后续 schema、operator、function 和 receipt 的生成依据。
+
+抽象落地顺序：
+
+```text
+先定抽象边界
+→ 再定 schema
+→ 再定 operator 接口
+→ 再写最小函数
+→ 再用 receipt 验证守恒、差异、collapse、regroup 是否符合底层逻辑
+```
+
+ARCH-POLISH 优先顺序：
+
+1. 更新 `weilan/README.md`，写入核心运行架构总锚点。
+2. 更新 `weilan/kernel/README.md`，固定 competition / oligarch / collapse / regroup 四个一级算子。
+3. 补 kernel schema：HolderState、PressureState、OligarchState、TraceState、CollapseGateDecision、RegroupTransition、CompetitionTransition。
+4. 更新 `weilan/wir/README.md`，使 WIR 首先表达 kernel 闭环。
+5. 更新 `weilan/semantic_dynamics/README.md`，明确它只是 kernel dynamics 在 SemanticCarrier 上的 overlay 投影。
+6. 更新 `weilan/receipts/architecture.py`，增加架构字段证明。
+
+当前已完成文档口径回填：
+
+- `weilan/README.md`
+- `weilan/kernel/README.md`
+- `weilan/wir/README.md`
+- `weilan/semantic_dynamics/README.md`
 
 ## ARCH-RESET 阶段记录
 
@@ -260,11 +304,39 @@ WIR-KERNEL 阶段已收口。kernel 对象可以投影为 WIR 结构语言，并
 
 ## 后续路线
 
+### ARCH-POLISH-3
+
+补 kernel schema，不写复杂算法。
+
+建议对象：
+
+- `HolderState`
+- `PressureState`
+- `OligarchState`
+- `TraceState`
+- `CompetitionTransition`
+- `CollapseGateDecision`
+- `RegroupTransition`
+
+### ARCH-POLISH-4
+
+更新 `weilan/receipts/architecture.py`，增加架构字段证明。
+
+建议字段：
+
+- `kernel_core_chain_declared`
+- `competition_operator_schema_ready`
+- `oligarch_detector_schema_ready`
+- `collapse_gate_schema_ready`
+- `regroup_operator_schema_ready`
+- `wir_kernel_core_vocab_ready`
+- `semantic_dynamics_overlay_boundary_ready`
+
 ### SEMANTIC-DYNAMICS-1.9
 
-做 regroup perturbation / difference injection。
+完成 ARCH-POLISH 后，再做 regroup perturbation / difference injection。
 
-目的：证明 1.8 的 yield 状态在加入新差异后可以被重新激活。
+作用：证明 1.8 的 yield 状态在加入新差异后可以被重新激活。
 
 预期对照：
 
@@ -282,13 +354,13 @@ cycle_continue_required = True
 
 做 cycle closure。
 
-目的：把 next competition 重新接回 collapse readiness / collapse candidate / collapse apply / regroup 的链条，形成单轮完整闭环。
+作用：把 next competition 重新接回 collapse readiness / collapse candidate / collapse apply / regroup 的链条，形成单轮完整闭环。
 
 ### SEMANTIC-DYNAMICS-1.11
 
 做 multi-cycle dry run。
 
-目的：在 overlay 层跑多轮，确认 q 不漂移、holder 不垄断、collapse 不乱触发、yield gate 能正常阻止空转。
+作用：在 overlay 层跑多轮，确认 q 不漂移、holder 不垄断、collapse 不乱触发、yield gate 能正常阻止空转。
 
 ### SEMANTIC-DYNAMICS-1.close
 
