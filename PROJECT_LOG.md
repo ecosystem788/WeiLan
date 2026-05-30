@@ -139,31 +139,32 @@ perturbed regroup candidates
 
 结论：1.10 单轮闭环接线成立；readiness 正常读出，collapse 被 gate 正常阻止。详细结果由 `python -m weilan.receipts.semantic_dynamics_1_10` 复现。
 
+### SEMANTIC-DYNAMICS-1.11 完成
+
+新增：
+
+```text
+weilan/semantic_dynamics/multi_cycle.py
+weilan/receipts/semantic_dynamics_1_11.py
+```
+
+完成 5 轮 semantic overlay multi-cycle dry run。
+
+结论：多轮干跑通过；q 守恒；distribution 未漂移；collapse gate 无误触发；cycle_continue 保持打开。详细结果由 `python -m weilan.receipts.semantic_dynamics_1_11` 复现。
+
 边界沿用 semantic_dynamics 当前 overlay-only 约束。
 
 ### SEMANTIC-DYNAMICS 剩余规划
 
-剩余路线先按三步收束：
+剩余路线先按两步收束：
 
 ```text
-SEMANTIC-DYNAMICS-1.11
-multi-cycle dry run / 多轮干跑
-
 SEMANTIC-DYNAMICS-1.12
 cycle control summary / 循环控制口径整理
 
 SEMANTIC-DYNAMICS-1.close
 第一段收口
 ```
-
-如果 1.11 跑出需要修正的问题，再增加：
-
-```text
-SEMANTIC-DYNAMICS-1.11.1
-multi-cycle repair / 多轮干跑修正
-```
-
-1.11 只验证多轮 overlay dry run：q 是否守恒、dominance 是否异常放大、pressure 是否异常、collapse gate 是否乱触发、yield gate 是否阻止空转、perturbation 是否重新打开循环。
 
 1.12 固定循环控制口径：yield 不是终止，cycle_continue 是局部信号，collapse gate 只负责 collapse 判定，perturbation 只负责重新引入差异，自适应 runtime control 不在 semantic_dynamics 第一段启动。
 
