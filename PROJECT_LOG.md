@@ -30,7 +30,7 @@
 
 昨天日志中的 `ARCH-POLISH-3` 和 `ARCH-POLISH-4` 原本处于后续路线状态。今天已经执行并通过 receipt。
 
-当前判断：暂缓直接推进 `SEMANTIC-DYNAMICS-1.9` 是正确的。先把 kernel schema、WIR kernel 词表和 architecture receipt 补齐后，再推进 regroup perturbation / difference injection。
+当前判断：先把 kernel schema、WIR kernel 词表和 architecture receipt 补齐，再推进 semantic dynamics 后续循环，是正确路线。
 
 ### 当日完成
 
@@ -52,8 +52,6 @@ RegroupTransition
 CollapseEvent
 RegroupEvent
 ```
-
-已补入 identity reset、trace、regroup、next competition 相关字段。
 
 完成 VoidGuard 三条件边界：
 
@@ -78,42 +76,19 @@ regroup
 readout
 ```
 
-完成 architecture receipt 更新，receipt 运行结果全 True：
-
-```text
-current_version: ARCH-POLISH-4
-kernel_core_chain_declared: True
-holder_state_schema_ready: True
-pressure_state_schema_ready: True
-oligarch_state_schema_ready: True
-trace_state_schema_ready: True
-competition_transition_schema_ready: True
-collapse_gate_decision_schema_ready: True
-regroup_transition_schema_ready: True
-competition_operator_schema_ready: True
-oligarch_detector_schema_ready: True
-collapse_gate_schema_ready: True
-regroup_operator_schema_ready: True
-wir_kernel_core_vocab_ready: True
-semantic_dynamics_overlay_boundary_ready: True
-```
+完成 architecture receipt 更新，`ARCH-POLISH-4` 全部关键字段为 True。
 
 ### 1.8 前代码审计
 
 已做接口级审计，不做大规模重构。
 
-判断：`semantic_dynamics` 1.0–1.8 主链整体健康，仍作为已跑通的 overlay 证据保留。当前不删除、不重写 collapse / regroup / yield gate 主链。
+`semantic_dynamics` 1.0–1.8 主链保持通过。
 
-已做一处小对齐：
-
-`weilan/semantic_dynamics/next_competition.py` 中的有效差异基线从固定 `0.5` 改为按候选数量计算：
+`weilan/semantic_dynamics/next_competition.py` 已把有效差异基线从固定 `0.5` 改为：
 
 ```text
 uniform_baseline = 1.0 / next_candidate_count
-next_effective_delta = max(next_dominance - uniform_baseline, 0.0) + next_pressure
 ```
-
-原因：kernel 已经转为通用 carrier 竞争契约，next competition 不应默认只有两个 regroup candidate。
 
 本地确认已通过：
 
@@ -121,7 +96,7 @@ next_effective_delta = max(next_dominance - uniform_baseline, 0.0) + next_pressu
 python -m weilan.receipts.semantic_dynamics
 ```
 
-结论：1.8 主链保持通过。1.8 固定为局部 yield / 防空转门，不作为最终终止条件。
+结论：1.8 固定为局部 yield / 防空转门，不作为最终终止条件。
 
 ### SEMANTIC-DYNAMICS-1.9 完成
 
@@ -132,63 +107,73 @@ weilan/semantic_dynamics/perturbation.py
 weilan/receipts/semantic_dynamics_1_9.py
 ```
 
-1.9 只做 regroup perturbation / difference injection，不做真实竞争、不选择 holder、不输出、不写回 semantic memory、不启动 runtime。
+完成 regroup perturbation / difference injection。
 
-核心证明：1.8 的 yield 不是死停机。regroup candidate 在局部均衡后，如果注入新差异，语义动力学 overlay 可以重新打开循环。
-
-Receipt 结果：
+结果：
 
 ```text
 source_1_8_yield_allowed: True
 source_1_8_cycle_continue_required: False
-source_1_8_next_holder_candidate_ready: False
-source_1_8_effective_delta_score: 5.551115123125783e-17
-
-perturbation_ready: True
 perturbation_applied: True
-perturbation_strength: 0.05
-applied_perturbation_strength: 0.05
-pre_perturbation_total_q: 1.0
-post_perturbation_total_q: 1.0
 perturbation_q_conserved: True
 difference_injected: True
-source_regroup_candidates_not_mutated: True
-
-pre_q_distribution: 0.5 / 0.49999999999999994
-post_q_distribution: 0.55 / 0.44999999999999996
-
-pre_effective_delta_below_output_relevance: True
 post_effective_delta_below_output_relevance: False
-post_effective_delta_score: 0.15000000000000013
 post_cycle_continue_required: True
 post_semantic_dynamics_yield_allowed: False
-post_next_holder_candidate_ready: True
-
-real_holder_not_selected: True
-real_competition_not_committed: True
-real_competition_not_started: True
-new_holder_not_selected: True
-next_holder_not_committed: True
-semantic_memory_not_mutated: True
-runtime_not_started: True
-corpus_not_loaded: True
-output_not_created: True
-stable_semantic_memory_preserved: True
-old_holder_active_identity_continues: False
 q_conserved_through_chain: True
 ```
 
-当前结论：
+结论：1.8 的 yield 不是死停机；新差异可重新激活循环。
+
+### SEMANTIC-DYNAMICS-1.10 完成
+
+新增：
 
 ```text
-SEMANTIC-DYNAMICS-1.8 = 局部 yield / 防空转
-SEMANTIC-DYNAMICS-1.9 = 新差异可重新激活循环
+weilan/semantic_dynamics/cycle_closure.py
+weilan/receipts/semantic_dynamics_1_10.py
 ```
+
+完成：
+
+```text
+perturbed regroup candidates
+→ transient overlay
+→ competition readout
+→ collapse readiness
+→ collapse candidate
+→ gated collapse apply
+→ regroup candidates
+→ next competition readout
+```
+
+结果：
+
+```text
+source_1_9_cycle_continue_required: True
+source_1_9_yield_allowed: False
+transient_overlay_ready: True
+transient_q_conserved: True
+closure_competition_readout_ready: True
+closure_collapse_readiness_ready: True
+closure_collapse_candidate_schema_ready: True
+closure_collapse_candidate_ready: False
+closure_apply_blocked_by_readiness: True
+closure_regroup_candidate_ready: True
+closure_next_competition_readout_ready: True
+closure_next_cycle_continue_required: True
+closure_next_yield_allowed: False
+closure_q_conserved: True
+```
+
+结论：1.10 单轮闭环接线成立；readiness 正常读出，collapse 被 gate 正常阻止。
+
+边界沿用 semantic_dynamics 当前 overlay-only 约束。
 
 ### 当前下一步
 
-1. 讨论并推进 `SEMANTIC-DYNAMICS-1.10 cycle closure`。
-2. 1.10 只把 1.9 后的 perturbed next competition 接回 collapse readiness / collapse candidate / collapse apply / regroup 的下一轮 readout，不启动 runtime，不写 memory，不输出。
+1. 讨论 `SEMANTIC-DYNAMICS-1.11 multi-cycle dry run`。
+2. 1.11 只做多轮 dry run，不接 runtime、不写 memory、不输出。
 3. `REPOSITORY_TREE.md` 由 Copilot 运行 `generate_repo_tree.py` 更新。
 
 ## 当前状态（20260529）
