@@ -13,6 +13,7 @@ weilan/
 .gitattributes
 .gitignore
 PROJECT_LOG.md
+PROJECT_LOG_20260530_NEXT_PLAN.md
 REPOSITORY_TREE.md
 WIR.md
 YUANJI_PLAN.md
@@ -139,6 +140,7 @@ weilan/
 .gitattributes
 .gitignore
 PROJECT_LOG.md
+PROJECT_LOG_20260530_NEXT_PLAN.md
 REPOSITORY_TREE.md
 WIR.md
 YUANJI_PLAN.md
