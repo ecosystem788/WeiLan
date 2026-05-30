@@ -25,9 +25,54 @@ q 是否守恒？
 
 `semantic_dynamics.py`：SEMANTIC-DYNAMICS 阶段 receipt，确认 semantic attractor 到 overlay dynamics 的链条是否跑通。
 
+`semantic_dynamics_1_close.py`：SEMANTIC-DYNAMICS 第一段收口 receipt。
+
+`wir_semantic_spine_2_0.py`：semantic dynamics 第一段到 WIR 的 mapping plan receipt。
+
+`wir_semantic_spine_2_1.py`：mapping plan 到 in-memory WIR state 的 receipt。
+
+`wir_semantic_spine_2_2.py`：WIR state 到 serializable WIR dump 的 receipt。
+
+`wir_semantic_spine_2_3.py`：WIR dump read-only verifier receipt。
+
+`wir_semantic_spine_2_close.py`：WIR-SEMANTIC-SPINE-2 收口 receipt，组合 2.0 / 2.1 / 2.2 / 2.3。
+
+## 当前主线 receipt
+
+当前主线已经推进到：
+
+```text
+WIR-SEMANTIC-SPINE-2.close
+```
+
+运行：
+
+```bash
+python -m weilan.receipts.wir_semantic_spine_2_close
+```
+
+关键字段：
+
+```text
+source_2_0_ready
+source_2_1_ready
+source_2_2_ready
+source_2_3_ready
+mapping_plan_ready
+wir_state_ready
+wir_dump_ready
+wir_dump_verified
+semantic_dynamics_to_wir_spine_closed
+boundary_verified
+next_stage_ready
+wir_semantic_spine_2_close_ready
+```
+
 ## semantic_dynamics receipt 当前覆盖范围
 
-当前 `semantic_dynamics.py` 覆盖到 `SEMANTIC-DYNAMICS-1.8`：
+`semantic_dynamics.py` 覆盖到 `SEMANTIC-DYNAMICS-1.8`。
+
+`semantic_dynamics_1_close.py` 覆盖第一段完整收口：
 
 ```text
 SemanticAttractorItem
@@ -41,33 +86,31 @@ SemanticAttractorItem
 → regroup candidate schema
 → next competition readout
 → effective delta yield gate
+→ perturbation reactivation
+→ single-cycle closure
+→ multi-cycle dry run
+→ cycle control summary
+→ first segment close
 ```
 
-当前关键 receipt 字段包括：
+## WIR-SEMANTIC-SPINE receipt 当前覆盖范围
 
 ```text
-semantic_q_conserved
-semantic_competition_readout_ready
-semantic_collapse_readiness_ready
-semantic_collapse_candidate_schema_ready
-semantic_collapse_shadow_ready
-semantic_real_overlay_collapse_ready
-semantic_regroup_candidate_schema_ready
-semantic_next_competition_readout_ready
-next_q_conserved
-effective_delta_below_output_relevance
-cycle_continue_required
-semantic_dynamics_yield_allowed
-real_holder_not_selected
-real_competition_not_committed
-semantic_memory_not_mutated
-runtime_not_started
-corpus_not_loaded
+SEMANTIC-DYNAMICS-1.close
+→ WIR-SEMANTIC-SPINE-2.0 mapping plan
+→ WIR-SEMANTIC-SPINE-2.1 in-memory WIR state
+→ WIR-SEMANTIC-SPINE-2.2 serializable WIR dump
+→ WIR-SEMANTIC-SPINE-2.3 read-only dump verifier
+→ WIR-SEMANTIC-SPINE-2.close
 ```
+
+当前边界：不启动 runtime，不写 memory，不创建 output，不读取 corpus，不连接 vector，不接 frontend。
 
 ## 与 PROJECT_LOG 和 README 的分工
 
 `PROJECT_LOG.md` 记录阶段时间线、当前状态和下一步。
+
+`logs/` 保存当日阶段记录，避免主日志过长时发生覆盖风险。
 
 各目录 README 记录目录职责、核心文件、接口边界和禁止越界的契约。
 
@@ -75,10 +118,16 @@ corpus_not_loaded
 
 ## 使用方式
 
-运行 semantic dynamics receipt：
+运行当前 close receipt：
 
 ```bash
-python -m weilan.receipts.semantic_dynamics
+python -m weilan.receipts.wir_semantic_spine_2_close
 ```
 
-关键版本可以把完整输出另存为 evidence，但默认只需要把关键字段摘要写入 `PROJECT_LOG.md`。
+运行 semantic dynamics close receipt：
+
+```bash
+python -m weilan.receipts.semantic_dynamics_1_close
+```
+
+关键版本可以把完整输出另存为 evidence，但默认只需要把关键字段摘要写入 `PROJECT_LOG.md` 或 `logs/` 当日阶段记录。
