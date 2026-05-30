@@ -165,18 +165,23 @@ weilan/receipts/semantic_dynamics_1_12.py
 
 结论：1.8 yield gate、1.9 reactivation、1.10 cycle closure、1.11 multi-cycle dry run 均已接入控制口径；yield 不是最终终止，cycle_continue 是局部信号，collapse gate 只负责 collapse 判定，perturbation 只负责差异重入。详细结果由 `python -m weilan.receipts.semantic_dynamics_1_12` 复现。
 
-边界沿用 semantic_dynamics 当前 overlay-only 约束。
+### SEMANTIC-DYNAMICS-1.close 完成
 
-### SEMANTIC-DYNAMICS 剩余规划
-
-剩余路线按一步收束：
+新增：
 
 ```text
-SEMANTIC-DYNAMICS-1.close
-第一段收口
+weilan/receipts/semantic_dynamics_1_close.py
 ```
 
-1.close 收口 semantic dynamics 第一段：确认 projection、q normalization、competition readout、collapse readiness、collapse candidate、gated overlay collapse、regroup candidate、next competition readout、yield gate、perturbation reactivation、single-cycle closure、multi-cycle dry run、cycle control summary 已闭合。
+更新：
+
+```text
+weilan/semantic_dynamics/README.md
+```
+
+完成 semantic dynamics 第一段收口。
+
+结论：projection、q normalization、competition readout、collapse readiness、collapse candidate、gated overlay collapse、regroup candidate、next competition、yield gate、perturbation reactivation、single-cycle closure、multi-cycle dry run、cycle control summary 已闭合。第一段仍保持 overlay-only 边界：semantic memory 未写入、runtime 未启动、corpus 未加载、output 未创建、真实 holder 未选择、真实 competition 未提交。详细结果由 `python -m weilan.receipts.semantic_dynamics_1_close` 复现。
 
 ## 当前状态（20260529）
 
