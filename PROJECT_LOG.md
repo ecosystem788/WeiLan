@@ -6,6 +6,8 @@
 
 本文件负责记录：当前阶段、已完成版本、关键工程判断、阶段边界、下一步路线。目录职责与接口契约写入各目录 README。`REPOSITORY_TREE.md` 只保存目录树和文件清单，不承载项目判断。receipt 负责生成可运行的事实证明。
 
+日志采用一日一志。每天新增当日记录；如果前期规划、判断或路线需要修正，在当天日志中说明，不倒回改写旧日志。
+
 换窗口接续时，建议阅读顺序：
 
 1. `PROJECT_LOG.md`
@@ -15,6 +17,118 @@
 5. `REPOSITORY_TREE.md`
 
 窗口小结只补充下一窗口的临时接续信息，不重复本日志和 README 已经固定的内容。
+
+## 20260530 日志
+
+### 当日维护规则确认
+
+从今天开始，`PROJECT_LOG.md` 按一日一志维护。
+
+旧日志保持原样。前一日规划若在今天被完成、修正或废止，在今天日志中记录，不倒回修改昨天的判断段。
+
+### 当日路线修正
+
+昨天日志中的 `ARCH-POLISH-3` 和 `ARCH-POLISH-4` 原本处于后续路线状态。今天已经执行并通过 receipt。
+
+当前判断：暂缓直接推进 `SEMANTIC-DYNAMICS-1.9` 是正确的。先把 kernel schema、WIR kernel 词表和 architecture receipt 补齐后，再推进 regroup perturbation / difference injection。
+
+### 当日完成
+
+完成 kernel schema 回填：
+
+```text
+HolderState
+PressureState
+OligarchState
+CompetitionTransition
+CollapseGateDecision
+TraceState
+RegroupTransition
+```
+
+完成 kernel event 扩展：
+
+```text
+CollapseEvent
+RegroupEvent
+```
+
+已补入 identity reset、trace、regroup、next competition 相关字段。
+
+完成 VoidGuard 三条件边界：
+
+```text
+has_carrier
+has_difference
+has_transfer_effect
+```
+
+完成 `weilan/kernel/__init__.py` 核心 schema 导出。
+
+完成 WIR kernel 词表扩展：
+
+```text
+normalize
+compete
+detect_oligarch
+collapse_gate
+collapse
+emit_trace
+regroup
+readout
+```
+
+完成 architecture receipt 更新，receipt 运行结果全 True：
+
+```text
+current_version: ARCH-POLISH-4
+kernel_core_chain_declared: True
+holder_state_schema_ready: True
+pressure_state_schema_ready: True
+oligarch_state_schema_ready: True
+trace_state_schema_ready: True
+competition_transition_schema_ready: True
+collapse_gate_decision_schema_ready: True
+regroup_transition_schema_ready: True
+competition_operator_schema_ready: True
+oligarch_detector_schema_ready: True
+collapse_gate_schema_ready: True
+regroup_operator_schema_ready: True
+wir_kernel_core_vocab_ready: True
+semantic_dynamics_overlay_boundary_ready: True
+```
+
+### 1.8 前代码审计
+
+已做接口级审计，不做大规模重构。
+
+判断：`semantic_dynamics` 1.0–1.8 主链整体健康，仍作为已跑通的 overlay 证据保留。当前不删除、不重写 collapse / regroup / yield gate 主链。
+
+已做一处小对齐：
+
+`weilan/semantic_dynamics/next_competition.py` 中的有效差异基线从固定 `0.5` 改为按候选数量计算：
+
+```text
+uniform_baseline = 1.0 / next_candidate_count
+next_effective_delta = max(next_dominance - uniform_baseline, 0.0) + next_pressure
+```
+
+原因：kernel 已经转为通用 carrier 竞争契约，next competition 不应默认只有两个 regroup candidate。
+
+当前需要本地确认：
+
+```text
+python -m weilan.receipts.semantic_dynamics
+```
+
+当前预计：在现有两个候选样本下，结果应与之前一致，因为 `1 / 2 = 0.5`。
+
+### 当前下一步
+
+1. 跑通 `python -m weilan.receipts.semantic_dynamics`。
+2. 如通过，记录 `SEMANTIC-DYNAMICS-AUDIT-1` 完成。
+3. 再推进 `SEMANTIC-DYNAMICS-1.9 regroup perturbation / difference injection`。
+4. `REPOSITORY_TREE.md` 由 Copilot 运行 `generate_repo_tree.py` 更新。
 
 ## 当前状态（20260529）
 
