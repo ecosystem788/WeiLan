@@ -15,25 +15,31 @@ class VoidBoundaryCheck:
 
 
 class VoidGuard:
-    """Block candidates without carrier, difference, or transfer effect."""
+    """Block candidates without carrier, difference, or transfer effect.
+
+    Void is not modeled as an object. It is represented only as the boundary
+    condition for content that cannot be carried, cannot express a difference,
+    or cannot produce a transfer effect.
+    """
 
     def inspect(self, candidate: object) -> VoidBoundaryCheck:
         """Return the three-part void boundary readout.
 
-        A candidate is allowed to stabilize only when it has a carrier, some
-        difference-bearing signature, and a possible transfer effect.
+        A candidate is allowed to stabilize only when it has a carrier, an
+        explicit difference-bearing signature, and a reproducible transfer
+        effect through relation, source, or trace. Positive q alone is not
+        enough to turn void content into a stable object.
         """
 
         carrier_key = getattr(candidate, "carrier_key", "")
         signature = getattr(candidate, "signature", ())
-        q_value = float(getattr(candidate, "q", 0.0) or 0.0)
         relations = getattr(candidate, "relations", ())
         source_ref = getattr(candidate, "source_ref", "")
         trace_refs = getattr(candidate, "trace_refs", ())
 
         has_carrier = bool(carrier_key)
-        has_difference = bool(signature) or q_value > 0.0
-        has_transfer_effect = bool(relations or source_ref or trace_refs or q_value > 0.0)
+        has_difference = bool(signature)
+        has_transfer_effect = bool(relations or source_ref or trace_refs)
         return VoidBoundaryCheck(
             has_carrier=has_carrier,
             has_difference=has_difference,
