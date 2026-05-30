@@ -8,6 +8,7 @@
 _archive_unused/
 checkpoints/
 corpus/
+logs/
 weilan/
 微澜过程代码文件备份/
 .gitattributes
@@ -61,6 +62,8 @@ corpus/
 ├── weilan_growth_2_self_correction_1200.jsonl
 ├── weilan_growth_2_world_structure_1200.jsonl
 └── weilan_literary_prose_shard_1_6.jsonl
+logs/
+└── 20260530_wir_semantic_spine_2_close.md
 weilan/
 ├── kernel/
 │   ├── README.md
@@ -90,7 +93,8 @@ weilan/
 │   ├── wir_semantic_spine_2_0.py
 │   ├── wir_semantic_spine_2_1.py
 │   ├── wir_semantic_spine_2_2.py
-│   └── wir_semantic_spine_2_3.py
+│   ├── wir_semantic_spine_2_3.py
+│   └── wir_semantic_spine_2_close.py
 ├── semantic_dynamics/
 │   ├── README.md
 │   ├── __init__.py
