@@ -80,6 +80,9 @@ weilan/
 │   ├── __init__.py
 │   ├── architecture.py
 │   ├── semantic_dynamics.py
+│   ├── semantic_dynamics_1_10.py
+│   ├── semantic_dynamics_1_11.py
+│   ├── semantic_dynamics_1_9.py
 │   └── wir_kernel.py
 ├── semantic_dynamics/
 │   ├── README.md
@@ -89,7 +92,10 @@ weilan/
 │   ├── collapse_candidate.py
 │   ├── collapse_readout.py
 │   ├── collapse_shadow.py
+│   ├── cycle_closure.py
+│   ├── multi_cycle.py
 │   ├── next_competition.py
+│   ├── perturbation.py
 │   ├── projection.py
 │   ├── readout.py
 │   └── regroup_candidate.py
