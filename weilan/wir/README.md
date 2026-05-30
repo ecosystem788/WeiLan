@@ -2,7 +2,7 @@
 
 本目录保存 WIR：WeiLan Intermediate Representation，微澜中间表示。
 
-WIR 不是旧 WIR-SPINE-MAP 的 Python readout。
+WIR 不是旧 WIR-SPINE-MAP 的 Python readout，也不是自然语言总结。
 
 WIR 是微澜自己的结构中间语言，用来表达 object / relation / operator / event / guard / state / dump / verifier。
 
@@ -28,6 +28,20 @@ Carrier
 
 Python 是当前工程载体；WIR 是微澜未来可读、可验证、可运行、可自修改的结构载体。
 
+## 当前判断
+
+`WIR-KERNEL` 已完成最小 kernel → WIR 投影和 dump。
+
+`SEMANTIC-DYNAMICS-1.close` 已完成语义动力学 overlay 第一段。
+
+下一步不直接进入 runtime control，而是先做：
+
+```text
+WIR-SEMANTIC-SPINE-2
+```
+
+这一段的作用是把已闭合的 semantic dynamics 第一段转写为 WIR state / WIR dump / WIR verifier，使 runtime 后续读取 WIR，而不是直接绑定 semantic_dynamics 的 Python 内部对象。
+
 ## 核心词表
 
 `WirObject` 优先表达：
@@ -40,6 +54,13 @@ oligarch_state
 pressure_state
 trace
 readout
+semantic_carrier
+semantic_overlay
+competition_readout
+collapse_candidate
+regroup_candidate
+next_competition_readout
+cycle_control_summary
 ```
 
 `WirRelation` 优先表达：
@@ -55,6 +76,9 @@ leaves_trace
 regroups_from
 projects_to
 guarded_by
+yields_to
+reactivated_by
+continues_as
 ```
 
 `WirOperator` 优先表达：
@@ -67,6 +91,10 @@ collapse_gate
 collapse
 regroup
 readout
+yield_gate
+perturb
+close_cycle
+run_dry_cycle
 ```
 
 `WirEvent` 优先表达：
@@ -79,6 +107,10 @@ collapse_triggered
 trace_emitted
 regroup_created
 next_cycle_opened
+yield_allowed
+difference_reentered
+cycle_closed
+multi_cycle_completed
 ```
 
 `WirGuard` 优先表达：
@@ -91,12 +123,56 @@ trace_not_direct_holder
 semantic_memory_not_mutated
 runtime_not_started
 corpus_not_loaded
+output_not_created
+real_holder_not_selected
+real_competition_not_committed
+memory_write_control_not_started
+output_control_not_started
 ```
+
+## 空无工程化在 WIR 中的位置
+
+空无不能成为 `WirObject`。
+
+空无只作为 `WirGuard` / boundary condition 表达：
+
+```text
+void_blocked
+has_carrier
+has_difference
+has_transfer_effect
+```
+
+它不阻止微澜表达、试探性语言或自说自话；它只决定某个候选能否稳定化、写入 memory 或成为 committed structure。
+
+## WIR-SEMANTIC-SPINE-2 预期边界
+
+这一段只做结构转写、dump 和 verifier。
+
+它应覆盖：
+
+```text
+SemanticCarrier
+SemanticDynamicsOverlay
+CompetitionReadout
+CollapseReadiness
+CollapseCandidate
+GatedCollapseApply
+RegroupCandidate
+NextCompetitionReadout
+YieldGate
+Perturbation
+CycleClosure
+MultiCycleDryRun
+CycleControlSummary
+```
+
+它不启动 runtime，不写 memory，不创建 output，不接 corpus，不接 vector。
 
 ## 当前边界
 
 这里不负责读取语料，也不直接修改 core memory。
 
-后续 kernel、memory、semantic_dynamics 的运行对象都应能被转写为 WIR 结构。
+后续 kernel、memory、semantic_dynamics、runtime、output、feedback 的运行对象都应能被转写为 WIR 结构。
 
 WIR 的价值不是多一层 schema，而是把对象、关系、演化、约束、验证和运行契约从 Python 里抽出来，降低漂移风险，并为后续 WIR-runtime 和自修改准备结构语言。
