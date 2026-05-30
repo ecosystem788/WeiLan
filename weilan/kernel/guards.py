@@ -6,7 +6,7 @@ from typing import Any, Dict
 
 @dataclass
 class VoidBoundaryCheck:
-    """Three-part boundary for blocking non-carried void content."""
+    """Three-part boundary for blocking non-carried stabilization."""
 
     has_carrier: bool
     has_difference: bool
@@ -15,11 +15,15 @@ class VoidBoundaryCheck:
 
 
 class VoidGuard:
-    """Block candidates without carrier, difference, or transfer effect.
+    """Block stabilization without carrier, difference, or transfer effect.
 
     Void is not modeled as an object. It is represented only as the boundary
     condition for content that cannot be carried, cannot express a difference,
     or cannot produce a transfer effect.
+
+    This guard does not block transient expression, exploratory wording, or
+    self-talk. It only decides whether a candidate may stabilize as an object,
+    write into memory, or become a committed structure.
     """
 
     def inspect(self, candidate: object) -> VoidBoundaryCheck:
@@ -48,7 +52,7 @@ class VoidGuard:
         )
 
     def check(self, candidate: object) -> bool:
-        """Return whether a candidate passes the void boundary."""
+        """Return whether a candidate may stabilize past the void boundary."""
 
         return self.inspect(candidate).passed
 
