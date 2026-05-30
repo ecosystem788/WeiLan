@@ -8,7 +8,7 @@
 
 `semantic_dynamics` 是 kernel dynamics 在 `SemanticCarrier` 上的 overlay 投影。
 
-它可以验证语义层是否服从同一套底层闭环：
+它验证语义层是否服从同一套底层闭环：
 
 ```text
 Carrier
@@ -30,9 +30,9 @@ Carrier
 
 ## 当前状态
 
-当前完成到 `SEMANTIC-DYNAMICS-1.8`。
+`SEMANTIC-DYNAMICS` 第一段已完成到 `SEMANTIC-DYNAMICS-1.close`。
 
-当前链条：
+第一段完成链条：
 
 ```text
 SemanticAttractorItem
@@ -47,7 +47,14 @@ SemanticAttractorItem
 → regroup candidate schema
 → next competition readout
 → effective delta yield gate
+→ perturbation reactivation
+→ single-cycle closure
+→ multi-cycle dry run
+→ cycle control summary
+→ first segment close
 ```
+
+当前阶段只在 overlay 层运行，不写 stable semantic memory，不启动 runtime，不创建 output。
 
 ## 文件职责
 
@@ -68,6 +75,14 @@ SemanticAttractorItem
 `regroup_candidate.py`：从 collapsed overlay 生成 regroup candidates。source carrier 只作为 lineage，不作为 active identity 延续。
 
 `next_competition.py`：从 regroup candidates 读出下一轮 competition field，并计算 effective delta yield gate。
+
+`perturbation.py`：对 yield 后的 regroup candidates 做受控差异重入，用于验证循环可被重新打开。
+
+`cycle_closure.py`：把 perturbed regroup candidates 投影到 transient overlay，并完成一轮 closure readout。
+
+`multi_cycle.py`：连续运行多轮 overlay dry run，验证 q 守恒、distribution 稳定、collapse gate 不误触发。
+
+`cycle_control.py`：整理 yield / cycle_continue / collapse gate / perturbation / multi-cycle 的控制口径。
 
 ## 当前关键边界
 
@@ -101,9 +116,9 @@ real_competition_not_committed = True
 semantic_memory_not_mutated = True
 ```
 
-## yield gate 的解释
+## cycle control 口径
 
-`semantic_dynamics_yield_allowed` 不是最终语言帧输出完成条件。
+`semantic_dynamics_yield_allowed` 不是最终语言帧输出完成条件，也不是系统停止条件。
 
 当前还没有真实 output candidate，也没有真实 next language frame。因此 `effective_delta_below_output_relevance` 只表示：在当前 overlay / regroup candidate 层，剩余有效差异不足以继续推动语义动力学空转，可以让出控制权。
 
@@ -119,8 +134,32 @@ effective_delta_below_output_relevance = False
 cycle_continue_required = True
 ```
 
-## 当前下一步
+第一段固定的控制口径：
 
-下一步暂缓直接推进 `SEMANTIC-DYNAMICS-1.9`。
+```text
+yield is not final termination
+cycle_continue is local signal
+collapse gate controls only collapse
+collapse blocked is valid cycle state
+perturbation is difference reentry only
+transient overlay is not stable memory
+multi-cycle is dry run only
+```
 
-先完成 `ARCH-POLISH` 文档与 kernel schema 回填，使 kernel 和 WIR 明确承载底层发动机原理，再继续做 `SEMANTIC-DYNAMICS-1.9 regroup perturbation`。
+## 第一段 receipt
+
+第一段收口 receipt：
+
+```bash
+python -m weilan.receipts.semantic_dynamics_1_close
+```
+
+可按需复现各子段：
+
+```bash
+python -m weilan.receipts.semantic_dynamics
+python -m weilan.receipts.semantic_dynamics_1_9
+python -m weilan.receipts.semantic_dynamics_1_10
+python -m weilan.receipts.semantic_dynamics_1_11
+python -m weilan.receipts.semantic_dynamics_1_12
+```
