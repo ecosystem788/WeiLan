@@ -88,7 +88,8 @@ weilan/
 │   ├── semantic_dynamics_1_close.py
 │   ├── wir_kernel.py
 │   ├── wir_semantic_spine_2_0.py
-│   └── wir_semantic_spine_2_1.py
+│   ├── wir_semantic_spine_2_1.py
+│   └── wir_semantic_spine_2_2.py
 ├── semantic_dynamics/
 │   ├── README.md
 │   ├── __init__.py
@@ -115,6 +116,7 @@ weilan/
 │   ├── object.py
 │   ├── operator.py
 │   ├── relation.py
+│   ├── semantic_spine_dump.py
 │   ├── semantic_spine_plan.py
 │   ├── semantic_spine_state.py
 │   ├── state.py
