@@ -8,6 +8,8 @@
 
 日志采用一日一志。每天新增当日记录；如果前期规划、判断或路线需要修正，在当天日志中说明，不倒回改写旧日志。
 
+能由 receipt 复现的详细结果不重复写入日志；日志只保留做了什么、关键结论、规划变化。大的规划写入后，完成项只记录事实，不反复提示下一步。
+
 换窗口接续时，建议阅读顺序：
 
 1. `PROJECT_LOG.md`
@@ -25,6 +27,8 @@
 从今天开始，`PROJECT_LOG.md` 按一日一志维护。
 
 旧日志保持原样。前一日规划若在今天被完成、修正或废止，在今天日志中记录，不倒回修改昨天的判断段。
+
+receipt 可复现的结果细节留在 `weilan/receipts/`；日志只记录完成项、关键结论和规划变化。
 
 ### 当日路线修正
 
@@ -109,21 +113,7 @@ weilan/receipts/semantic_dynamics_1_9.py
 
 完成 regroup perturbation / difference injection。
 
-结果：
-
-```text
-source_1_8_yield_allowed: True
-source_1_8_cycle_continue_required: False
-perturbation_applied: True
-perturbation_q_conserved: True
-difference_injected: True
-post_effective_delta_below_output_relevance: False
-post_cycle_continue_required: True
-post_semantic_dynamics_yield_allowed: False
-q_conserved_through_chain: True
-```
-
-结论：1.8 的 yield 不是死停机；新差异可重新激活循环。
+结论：1.8 的 yield 不是死停机；新差异可重新激活循环。详细结果由 `python -m weilan.receipts.semantic_dynamics_1_9` 复现。
 
 ### SEMANTIC-DYNAMICS-1.10 完成
 
@@ -147,34 +137,37 @@ perturbed regroup candidates
 → next competition readout
 ```
 
-结果：
-
-```text
-source_1_9_cycle_continue_required: True
-source_1_9_yield_allowed: False
-transient_overlay_ready: True
-transient_q_conserved: True
-closure_competition_readout_ready: True
-closure_collapse_readiness_ready: True
-closure_collapse_candidate_schema_ready: True
-closure_collapse_candidate_ready: False
-closure_apply_blocked_by_readiness: True
-closure_regroup_candidate_ready: True
-closure_next_competition_readout_ready: True
-closure_next_cycle_continue_required: True
-closure_next_yield_allowed: False
-closure_q_conserved: True
-```
-
-结论：1.10 单轮闭环接线成立；readiness 正常读出，collapse 被 gate 正常阻止。
+结论：1.10 单轮闭环接线成立；readiness 正常读出，collapse 被 gate 正常阻止。详细结果由 `python -m weilan.receipts.semantic_dynamics_1_10` 复现。
 
 边界沿用 semantic_dynamics 当前 overlay-only 约束。
 
-### 当前下一步
+### SEMANTIC-DYNAMICS 剩余规划
 
-1. 讨论 `SEMANTIC-DYNAMICS-1.11 multi-cycle dry run`。
-2. 1.11 只做多轮 dry run，不接 runtime、不写 memory、不输出。
-3. `REPOSITORY_TREE.md` 由 Copilot 运行 `generate_repo_tree.py` 更新。
+剩余路线先按三步收束：
+
+```text
+SEMANTIC-DYNAMICS-1.11
+multi-cycle dry run / 多轮干跑
+
+SEMANTIC-DYNAMICS-1.12
+cycle control summary / 循环控制口径整理
+
+SEMANTIC-DYNAMICS-1.close
+第一段收口
+```
+
+如果 1.11 跑出需要修正的问题，再增加：
+
+```text
+SEMANTIC-DYNAMICS-1.11.1
+multi-cycle repair / 多轮干跑修正
+```
+
+1.11 只验证多轮 overlay dry run：q 是否守恒、dominance 是否异常放大、pressure 是否异常、collapse gate 是否乱触发、yield gate 是否阻止空转、perturbation 是否重新打开循环。
+
+1.12 固定循环控制口径：yield 不是终止，cycle_continue 是局部信号，collapse gate 只负责 collapse 判定，perturbation 只负责重新引入差异，自适应 runtime control 不在 semantic_dynamics 第一段启动。
+
+1.close 收口 semantic dynamics 第一段：确认 projection、q normalization、competition readout、collapse readiness、collapse candidate、gated overlay collapse、regroup candidate、next competition readout、yield gate、perturbation reactivation、single-cycle closure、multi-cycle dry run 已闭合。
 
 ## 当前状态（20260529）
 
