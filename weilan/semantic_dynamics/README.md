@@ -4,6 +4,30 @@
 
 它负责把 stable semantic memory 中的 `SemanticAttractorItem` 投影为可竞争的 `SemanticCarrier`，并在不写回 stable semantic memory 的前提下，运行语义层的 competition / collapse / regroup / next competition readout。
 
+## 架构定位
+
+`semantic_dynamics` 是 kernel dynamics 在 `SemanticCarrier` 上的 overlay 投影。
+
+它可以验证语义层是否服从同一套底层闭环：
+
+```text
+Carrier
+→ ExistenceBudget
+→ CompetitionOperator
+→ Holder / OligarchState
+→ PressureState
+→ CollapseGate
+→ CollapseEvent
+→ TraceState
+→ RegroupOperator
+→ NextCompetition
+→ Readout
+```
+
+它不能定义独立于 kernel 的 competition / collapse / regroup 逻辑。
+
+当前语义层的 collapse / regroup / next competition 都应理解为 kernel 原理在 SemanticCarrier 上的受控投影，而不是第二套底层动力学。
+
 ## 当前状态
 
 当前完成到 `SEMANTIC-DYNAMICS-1.8`。
@@ -97,6 +121,6 @@ cycle_continue_required = True
 
 ## 当前下一步
 
-下一步是 `SEMANTIC-DYNAMICS-1.9 regroup perturbation`。
+下一步暂缓直接推进 `SEMANTIC-DYNAMICS-1.9`。
 
-1.9 应证明：在 1.8 的均衡 yield 状态下，加入受控差异扰动后，regroup candidates 能重新形成可竞争差异，并使 cycle_continue_required 变为 True。
+先完成 `ARCH-POLISH` 文档与 kernel schema 回填，使 kernel 和 WIR 明确承载底层发动机原理，再继续做 `SEMANTIC-DYNAMICS-1.9 regroup perturbation`。
