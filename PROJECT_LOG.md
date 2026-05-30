@@ -115,20 +115,81 @@ next_effective_delta = max(next_dominance - uniform_baseline, 0.0) + next_pressu
 
 原因：kernel 已经转为通用 carrier 竞争契约，next competition 不应默认只有两个 regroup candidate。
 
-当前需要本地确认：
+本地确认已通过：
 
 ```text
 python -m weilan.receipts.semantic_dynamics
 ```
 
-当前预计：在现有两个候选样本下，结果应与之前一致，因为 `1 / 2 = 0.5`。
+结论：1.8 主链保持通过。1.8 固定为局部 yield / 防空转门，不作为最终终止条件。
+
+### SEMANTIC-DYNAMICS-1.9 完成
+
+新增：
+
+```text
+weilan/semantic_dynamics/perturbation.py
+weilan/receipts/semantic_dynamics_1_9.py
+```
+
+1.9 只做 regroup perturbation / difference injection，不做真实竞争、不选择 holder、不输出、不写回 semantic memory、不启动 runtime。
+
+核心证明：1.8 的 yield 不是死停机。regroup candidate 在局部均衡后，如果注入新差异，语义动力学 overlay 可以重新打开循环。
+
+Receipt 结果：
+
+```text
+source_1_8_yield_allowed: True
+source_1_8_cycle_continue_required: False
+source_1_8_next_holder_candidate_ready: False
+source_1_8_effective_delta_score: 5.551115123125783e-17
+
+perturbation_ready: True
+perturbation_applied: True
+perturbation_strength: 0.05
+applied_perturbation_strength: 0.05
+pre_perturbation_total_q: 1.0
+post_perturbation_total_q: 1.0
+perturbation_q_conserved: True
+difference_injected: True
+source_regroup_candidates_not_mutated: True
+
+pre_q_distribution: 0.5 / 0.49999999999999994
+post_q_distribution: 0.55 / 0.44999999999999996
+
+pre_effective_delta_below_output_relevance: True
+post_effective_delta_below_output_relevance: False
+post_effective_delta_score: 0.15000000000000013
+post_cycle_continue_required: True
+post_semantic_dynamics_yield_allowed: False
+post_next_holder_candidate_ready: True
+
+real_holder_not_selected: True
+real_competition_not_committed: True
+real_competition_not_started: True
+new_holder_not_selected: True
+next_holder_not_committed: True
+semantic_memory_not_mutated: True
+runtime_not_started: True
+corpus_not_loaded: True
+output_not_created: True
+stable_semantic_memory_preserved: True
+old_holder_active_identity_continues: False
+q_conserved_through_chain: True
+```
+
+当前结论：
+
+```text
+SEMANTIC-DYNAMICS-1.8 = 局部 yield / 防空转
+SEMANTIC-DYNAMICS-1.9 = 新差异可重新激活循环
+```
 
 ### 当前下一步
 
-1. 跑通 `python -m weilan.receipts.semantic_dynamics`。
-2. 如通过，记录 `SEMANTIC-DYNAMICS-AUDIT-1` 完成。
-3. 再推进 `SEMANTIC-DYNAMICS-1.9 regroup perturbation / difference injection`。
-4. `REPOSITORY_TREE.md` 由 Copilot 运行 `generate_repo_tree.py` 更新。
+1. 讨论并推进 `SEMANTIC-DYNAMICS-1.10 cycle closure`。
+2. 1.10 只把 1.9 后的 perturbed next competition 接回 collapse readiness / collapse candidate / collapse apply / regroup 的下一轮 readout，不启动 runtime，不写 memory，不输出。
+3. `REPOSITORY_TREE.md` 由 Copilot 运行 `generate_repo_tree.py` 更新。
 
 ## 当前状态（20260529）
 
