@@ -106,11 +106,9 @@ SEMANTIC-DYNAMICS-1.close
 
 当前边界：不启动 runtime，不写 memory，不创建 output，不读取 corpus，不连接 vector，不接 frontend。
 
-## 与 PROJECT_LOG 和 README 的分工
+## 与日志和 README 的分工
 
-`PROJECT_LOG.md` 记录阶段时间线、当前状态和下一步。
-
-`logs/` 保存当日阶段记录，避免主日志过长时发生覆盖风险。
+`logs/` 采用一日一志模式，记录阶段时间线、当前状态和下一步。
 
 各目录 README 记录目录职责、核心文件、接口边界和禁止越界的契约。
 
@@ -130,4 +128,4 @@ python -m weilan.receipts.wir_semantic_spine_2_close
 python -m weilan.receipts.semantic_dynamics_1_close
 ```
 
-关键版本可以把完整输出另存为 evidence，但默认只需要把关键字段摘要写入 `PROJECT_LOG.md` 或 `logs/` 当日阶段记录。
+关键版本可以把完整输出另存为 evidence，但默认只需要把关键字段摘要写入 `logs/` 当日阶段记录。

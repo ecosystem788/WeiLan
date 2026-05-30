@@ -92,11 +92,11 @@ kernel schema / guard
 
 换窗口或交给其他 AI 时，先读：
 
-1. 根目录 `PROJECT_LOG.md`
-2. `logs/20260530_wir_semantic_spine_2_close.md`
+1. `logs/README.md`
+2. 最新日期日志（例如 `logs/20260530.md`）
 3. 本文件
 4. 当前工作目录 README，例如 `wir/README.md` 或 `semantic_dynamics/README.md`
 5. `receipts/README.md`
 6. `REPOSITORY_TREE.md`
 
-目录树只确认文件位置；项目阶段和判断以 `PROJECT_LOG.md` 与 `logs/` 当日阶段记录为准；目录契约以各目录 README 为准。
+目录树只确认文件位置；项目阶段和判断以 `logs/` 当日阶段记录为准；目录契约以各目录 README 为准。

@@ -13,8 +13,6 @@ weilan/
 微澜过程代码文件备份/
 .gitattributes
 .gitignore
-PROJECT_LOG.md
-PROJECT_LOG_20260530_NEXT_PLAN.md
 REPOSITORY_TREE.md
 WIR.md
 YUANJI_PLAN.md
@@ -63,7 +61,9 @@ corpus/
 ├── weilan_growth_2_world_structure_1200.jsonl
 └── weilan_literary_prose_shard_1_6.jsonl
 logs/
-└── 20260530_wir_semantic_spine_2_close.md
+├── 20260529.md
+├── 20260530.md
+└── README.md
 weilan/
 ├── kernel/
 │   ├── README.md
@@ -151,8 +151,6 @@ weilan/
 └── 说明.txt
 .gitattributes
 .gitignore
-PROJECT_LOG.md
-PROJECT_LOG_20260530_NEXT_PLAN.md
 REPOSITORY_TREE.md
 WIR.md
 YUANJI_PLAN.md
