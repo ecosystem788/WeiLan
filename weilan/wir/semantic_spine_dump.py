@@ -6,7 +6,7 @@ vector bridge, or frontend bridge.
 """
 
 from dataclasses import asdict, dataclass
-from typing import Dict, Tuple
+from typing import Dict, Optional, Tuple
 
 from weilan.wir.semantic_spine_state import (
     CURRENT_VERSION as SOURCE_STATE_VERSION,
@@ -117,14 +117,20 @@ def dump_count_by_kind(dump: WirSemanticDump) -> Dict[str, int]:
     return counts
 
 
-def dump_counts_match_state_counts(dump: WirSemanticDump, state: WirSemanticState | None = None) -> bool:
+def dump_counts_match_state_counts(
+    dump: WirSemanticDump,
+    state: Optional[WirSemanticState] = None,
+) -> bool:
     """Return whether dump counts match state counts."""
 
     state = state or build_semantic_spine_state()
     return dump_count_by_kind(dump) == state_count_by_kind(state)
 
 
-def dump_items_match_state_items(dump: WirSemanticDump, state: WirSemanticState | None = None) -> bool:
+def dump_items_match_state_items(
+    dump: WirSemanticDump,
+    state: Optional[WirSemanticState] = None,
+) -> bool:
     """Return whether dump records match state records."""
 
     state = state or build_semantic_spine_state()
