@@ -80,6 +80,12 @@ def _dominant_key(q_distribution: Dict[str, float]) -> str:
     return max(q_distribution.keys(), key=lambda key: (q_distribution[key], key))
 
 
+def _uniform_baseline(candidate_count: int) -> float:
+    if candidate_count <= 0:
+        return 0.0
+    return 1.0 / float(candidate_count)
+
+
 def build_semantic_next_competition_readout(
     regroup_candidates: SemanticRegroupCandidateSet,
     effective_delta_threshold: float = DEFAULT_EFFECTIVE_DELTA_THRESHOLD,
@@ -90,16 +96,18 @@ def build_semantic_next_competition_readout(
     next_total_q = sum(q_distribution.values())
     normalized = _normalized_distribution(q_distribution)
     normalized_values = tuple(normalized.values())
+    next_candidate_count = len(q_distribution)
     next_dominance = max(normalized_values) if normalized_values else 0.0
     next_pressure = _pressure_score(normalized)
     next_entropy = _normalized_entropy(normalized_values)
-    next_effective_delta = max(next_dominance - 0.5, 0.0) + next_pressure
+    uniform_baseline = _uniform_baseline(next_candidate_count)
+    next_effective_delta = max(next_dominance - uniform_baseline, 0.0) + next_pressure
     below_output_relevance = next_effective_delta <= effective_delta_threshold
     next_holder_candidate_ready = not below_output_relevance
     return SemanticNextCompetitionReadout(
         source_regroup_candidate_count=regroup_candidates.regroup_candidate_count,
         source_regroup_total_q=regroup_candidates.regroup_candidate_total_q,
-        next_candidate_count=len(q_distribution),
+        next_candidate_count=next_candidate_count,
         next_competition_total_q=next_total_q,
         next_q_conserved=abs(next_total_q - regroup_candidates.regroup_candidate_total_q) <= 1e-9,
         next_candidate_q_distribution=q_distribution,
