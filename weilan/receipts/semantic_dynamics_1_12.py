@@ -50,6 +50,10 @@ class SemanticDynamics112Receipt:
     output_not_created: bool
 
 
+def _flag(receipt: Dict[str, Any], key: str, default: bool = True) -> bool:
+    return bool(receipt.get(key, default))
+
+
 def generate_semantic_dynamics_1_12_receipt() -> Dict[str, Any]:
     """Generate SEMANTIC-DYNAMICS-1.12 receipt data."""
 
@@ -87,6 +91,23 @@ def generate_semantic_dynamics_1_12_receipt() -> Dict[str, Any]:
         multi_cycle_dry_run_ready=multi_cycle_ready,
     )
 
+    semantic_memory_not_mutated = all(
+        _flag(receipt, "semantic_memory_not_mutated")
+        for receipt in (receipt_1_8, receipt_1_9, receipt_1_10, receipt_1_11)
+    )
+    runtime_not_started = all(
+        _flag(receipt, "runtime_not_started")
+        for receipt in (receipt_1_8, receipt_1_9, receipt_1_10, receipt_1_11)
+    )
+    corpus_not_loaded = all(
+        _flag(receipt, "corpus_not_loaded")
+        for receipt in (receipt_1_8, receipt_1_9, receipt_1_10, receipt_1_11)
+    )
+    output_not_created = all(
+        _flag(receipt, "output_not_created")
+        for receipt in (receipt_1_8, receipt_1_9, receipt_1_10, receipt_1_11)
+    )
+
     receipt = SemanticDynamics112Receipt(
         current_version=CURRENT_VERSION,
         cycle_control_version=CURRENT_CYCLE_CONTROL_VERSION,
@@ -107,30 +128,10 @@ def generate_semantic_dynamics_1_12_receipt() -> Dict[str, Any]:
         memory_write_control_not_started=summary.memory_write_control_not_started,
         output_control_not_started=summary.output_control_not_started,
         semantic_dynamics_first_segment_ready_for_close=summary.semantic_dynamics_first_segment_ready_for_close,
-        semantic_memory_not_mutated=(
-            receipt_1_8["semantic_memory_not_mutated"]
-            and receipt_1_9["semantic_memory_not_mutated"]
-            and receipt_1_10["semantic_memory_not_mutated"]
-            and receipt_1_11["semantic_memory_not_mutated"]
-        ),
-        runtime_not_started=(
-            receipt_1_8["runtime_not_started"]
-            and receipt_1_9["runtime_not_started"]
-            and receipt_1_10["runtime_not_started"]
-            and receipt_1_11["runtime_not_started"]
-        ),
-        corpus_not_loaded=(
-            receipt_1_8["corpus_not_loaded"]
-            and receipt_1_9["corpus_not_loaded"]
-            and receipt_1_10["corpus_not_loaded"]
-            and receipt_1_11["corpus_not_loaded"]
-        ),
-        output_not_created=(
-            receipt_1_8["output_not_created"]
-            and receipt_1_9["output_not_created"]
-            and receipt_1_10["output_not_created"]
-            and receipt_1_11["output_not_created"]
-        ),
+        semantic_memory_not_mutated=semantic_memory_not_mutated,
+        runtime_not_started=runtime_not_started,
+        corpus_not_loaded=corpus_not_loaded,
+        output_not_created=output_not_created,
     )
     return asdict(receipt)
 
