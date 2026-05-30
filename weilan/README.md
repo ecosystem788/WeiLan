@@ -6,11 +6,35 @@
 
 旧单文件主链和旧过程文件只作为历史参考、机制词典和后续 port 来源，不作为本目录基底。
 
+## 核心运行架构
+
+微澜当前新架构以 kernel 闭环为中心，而不是以某一条旧 Python pipeline 或某一个高层语义模块为中心。
+
+核心链条固定为：
+
+```text
+Carrier / 可承载差异个体
+→ ExistenceBudget / 总存在量守恒
+→ CompetitionOperator / 守恒竞争
+→ Holder / OligarchState / 主导持有
+→ PressureState / 压力积累
+→ CollapseGate / 崩溃判定
+→ CollapseEvent / 离散跳变
+→ TraceState / 断裂痕迹
+→ RegroupOperator / 分散重组
+→ NextCompetition / 下一轮竞争
+→ Readout / 高层读出
+```
+
+这条链来自旧元量子竞争层的抽象原则，不恢复旧 4000 步模拟代码作为主链。
+
+旧 unit / q / fatigue / collapse / rebirth 的意义，是证明底层逻辑能跑；现在要把它提升为通用 kernel 契约：任何高层对象进入微澜动力学前，都必须先能投影为 carrier，并服从同一套守恒、竞争、持有、压力、collapse、trace、regroup、再竞争规则。
+
 ## 当前主线状态
 
 当前已完成到 `SEMANTIC-DYNAMICS-1.8`。
 
-当前主链已经从 architecture reset 和 WIR-KERNEL 进入 semantic dynamics overlay 阶段。
+当前主线已经从 architecture reset 和 WIR-KERNEL 进入 semantic dynamics overlay 阶段。
 
 当前已经建立：
 
@@ -30,13 +54,13 @@ kernel object
 
 ## 一级目录职责
 
-`kernel/`：底层动力学对象。包括存在量守恒、carrier、competition field、collapse event、regroup event、VoidGuard、ConservationGuard。
+`kernel/`：底层动力学契约层。包括存在量守恒、carrier、competition field、holder / oligarch、pressure、collapse gate、collapse event、trace、regroup、next competition、VoidGuard、ConservationGuard。
 
 `wir/`：WeiLan Intermediate Representation，微澜中间表示。负责把 kernel 对象、关系、事件、operator、guard 表达为微澜结构语言，并支持 dump / verifier。
 
 `memory/`：结构记忆与语义记忆 schema。定义 ShortMemoryItem、FamilyMemoryItem、SlowMemoryItem、AttractorPrestateItem、SemanticBindingItem、SemanticAttractorItem、SemanticExportItem。
 
-`semantic_dynamics/`：语义动力学 overlay 层。负责把 stable semantic memory 投影为可竞争 carrier，并在 overlay 层执行 competition / collapse / regroup / next competition / yield gate。
+`semantic_dynamics/`：语义动力学 overlay 层。负责把 stable semantic memory 投影为 SemanticCarrier，并在 overlay 层执行 kernel dynamics 的语义层投影：competition / collapse / regroup / next competition / yield gate。
 
 `receipts/`：阶段 receipt 生成器。负责运行当前模块链条并打印关键状态，证明当前版本是否跑通、是否越界。
 
