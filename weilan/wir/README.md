@@ -34,13 +34,38 @@ Python 是当前工程载体；WIR 是微澜未来可读、可验证、可运行
 
 `SEMANTIC-DYNAMICS-1.close` 已完成语义动力学 overlay 第一段。
 
-下一步不直接进入 runtime control，而是先做：
+`WIR-SEMANTIC-SPINE-2.close` 已完成：
 
 ```text
-WIR-SEMANTIC-SPINE-2
+SEMANTIC-DYNAMICS-1.close
+→ WIR-SEMANTIC-SPINE-2.0 mapping plan
+→ WIR-SEMANTIC-SPINE-2.1 in-memory WIR state
+→ WIR-SEMANTIC-SPINE-2.2 serializable WIR dump
+→ WIR-SEMANTIC-SPINE-2.3 read-only dump verifier
+→ WIR-SEMANTIC-SPINE-2.close
 ```
 
-这一段的作用是把已闭合的 semantic dynamics 第一段转写为 WIR state / WIR dump / WIR verifier，使 runtime 后续读取 WIR，而不是直接绑定 semantic_dynamics 的 Python 内部对象。
+这一段把已闭合的 semantic dynamics 第一段转写为 WIR state / WIR dump / WIR verifier，使后续 runtime 读取 WIR，而不是直接绑定 semantic_dynamics 的 Python 内部对象。
+
+## WIR-SEMANTIC-SPINE-2 当前文件
+
+```text
+semantic_spine_plan.py      # 2.0 semantic dynamics → WIR mapping plan
+semantic_spine_state.py     # 2.1 mapping plan → in-memory WIR state
+semantic_spine_dump.py      # 2.2 WIR state → serializable WIR dump
+semantic_spine_verifier.py  # 2.3 read-only WIR dump verifier
+```
+
+## 当前 semantic WIR 统计
+
+```text
+total: 65
+object: 15
+relation: 12
+operator: 13
+event: 13
+guard: 12
+```
 
 ## 核心词表
 
@@ -145,11 +170,11 @@ has_transfer_effect
 
 它不阻止微澜表达、试探性语言或自说自话；它只决定某个候选能否稳定化、写入 memory 或成为 committed structure。
 
-## WIR-SEMANTIC-SPINE-2 预期边界
+## WIR-SEMANTIC-SPINE-2 边界
 
-这一段只做结构转写、dump 和 verifier。
+这一段只做结构转写、state、dump 和 verifier。
 
-它应覆盖：
+它覆盖：
 
 ```text
 SemanticCarrier
@@ -167,7 +192,7 @@ MultiCycleDryRun
 CycleControlSummary
 ```
 
-它不启动 runtime，不写 memory，不创建 output，不接 corpus，不接 vector。
+它不启动 runtime，不写 memory，不创建 output，不接 corpus，不接 vector，不接 frontend。
 
 ## 当前边界
 
@@ -176,3 +201,13 @@ CycleControlSummary
 后续 kernel、memory、semantic_dynamics、runtime、output、feedback 的运行对象都应能被转写为 WIR 结构。
 
 WIR 的价值不是多一层 schema，而是把对象、关系、演化、约束、验证和运行契约从 Python 里抽出来，降低漂移风险，并为后续 WIR-runtime 和自修改准备结构语言。
+
+## 下一主干
+
+下一主干是：
+
+```text
+RUNTIME-CONTROL-3
+```
+
+runtime control 应读取 WIR spine，不直接依赖 semantic_dynamics 第一段的 Python 内部对象。
