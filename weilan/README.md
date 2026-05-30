@@ -32,35 +32,40 @@ Carrier / 可承载差异个体
 
 ## 当前主线状态
 
-当前已完成到 `SEMANTIC-DYNAMICS-1.8`。
+当前已完成到 `SEMANTIC-DYNAMICS-1.close`。
 
-当前主线已经从 architecture reset 和 WIR-KERNEL 进入 semantic dynamics overlay 阶段。
-
-当前已经建立：
+当前已闭合的第一段：
 
 ```text
-kernel object
-→ WIR projection / dump
+kernel schema / guard
+→ WIR kernel projection / dump
 → memory schema
 → semantic attractor projection
 → semantic dynamics overlay
+→ q normalization
 → competition readout
-→ collapse readiness / candidate / shadow
-→ gated overlay collapse
+→ collapse readiness / candidate / shadow / gated apply
 → regroup candidate
 → next competition readout
-→ effective delta yield gate
+→ yield gate
+→ perturbation reactivation
+→ single-cycle closure
+→ multi-cycle dry run
+→ cycle control summary
+→ first segment close
 ```
+
+下一主干是 `WIR-SEMANTIC-SPINE`：把已闭合的 semantic dynamics 第一段转写为 WIR state / WIR dump / WIR verifier，再进入 runtime control。
 
 ## 一级目录职责
 
 `kernel/`：底层动力学契约层。包括存在量守恒、carrier、competition field、holder / oligarch、pressure、collapse gate、collapse event、trace、regroup、next competition、VoidGuard、ConservationGuard。
 
-`wir/`：WeiLan Intermediate Representation，微澜中间表示。负责把 kernel 对象、关系、事件、operator、guard 表达为微澜结构语言，并支持 dump / verifier。
+`wir/`：WeiLan Intermediate Representation，微澜中间表示。负责把 kernel、semantic_dynamics、memory、runtime、output、feedback 中的对象、关系、事件、operator、guard 转写为微澜结构语言，并支持 dump / verifier。WIR 是后续 runtime control 之前的结构主干。
 
-`memory/`：结构记忆与语义记忆 schema。定义 ShortMemoryItem、FamilyMemoryItem、SlowMemoryItem、AttractorPrestateItem、SemanticBindingItem、SemanticAttractorItem、SemanticExportItem。
+`memory/`：结构记忆与语义记忆 schema。定义 ShortMemoryItem、FamilyMemoryItem、SlowMemoryItem、AttractorPrestateItem、SemanticBindingItem、SemanticAttractorItem、SemanticExportItem。真实写入需等待后续 memory write gate。
 
-`semantic_dynamics/`：语义动力学 overlay 层。负责把 stable semantic memory 投影为 SemanticCarrier，并在 overlay 层执行 kernel dynamics 的语义层投影：competition / collapse / regroup / next competition / yield gate。
+`semantic_dynamics/`：语义动力学 overlay 层。负责把 stable semantic memory 投影为 SemanticCarrier，并在 overlay 层执行 kernel dynamics 的语义层投影：competition / collapse / regroup / next competition / yield / perturbation / cycle closure / multi-cycle dry run。第一段已 close。
 
 `receipts/`：阶段 receipt 生成器。负责运行当前模块链条并打印关键状态，证明当前版本是否跑通、是否越界。
 
@@ -68,7 +73,9 @@ kernel object
 
 当前不读取真实语料，不接 checkpoint，不接 compact / recall / vector，不启动 runtime，不写回 semantic memory。
 
-`semantic_dynamics` 当前只在 overlay 层工作。它可以改变 overlay carrier q，但不能修改 stable semantic memory。
+`semantic_dynamics` 第一段只在 overlay 层工作。它可以改变 overlay carrier q，但不能修改 stable semantic memory。
+
+`VoidGuard` 不阻止微澜表达、试探性语言或自说自话；它只阻止无承载、无差异、无转移影响的内容稳定化、写入记忆或成为 committed structure。
 
 `semantic_dynamics_yield_allowed` 不是最终语言帧输出完成条件，只表示语义动力学层在无有效差异时可以让出控制权。
 
@@ -78,7 +85,7 @@ kernel object
 
 1. 根目录 `PROJECT_LOG.md`
 2. 本文件
-3. 当前工作目录 README，例如 `semantic_dynamics/README.md`
+3. 当前工作目录 README，例如 `wir/README.md` 或 `semantic_dynamics/README.md`
 4. `receipts/README.md`
 5. `REPOSITORY_TREE.md`
 
