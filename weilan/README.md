@@ -32,9 +32,9 @@ Carrier / 可承载差异个体
 
 ## 当前主线状态
 
-当前已完成到 `SEMANTIC-DYNAMICS-1.close`。
+当前已完成到 `WIR-SEMANTIC-SPINE-2.close`。
 
-当前已闭合的第一段：
+当前已闭合链条：
 
 ```text
 kernel schema / guard
@@ -52,16 +52,23 @@ kernel schema / guard
 → single-cycle closure
 → multi-cycle dry run
 → cycle control summary
-→ first segment close
+→ SEMANTIC-DYNAMICS-1.close
+→ WIR-SEMANTIC-SPINE-2.0 mapping plan
+→ WIR-SEMANTIC-SPINE-2.1 WIR state
+→ WIR-SEMANTIC-SPINE-2.2 WIR dump
+→ WIR-SEMANTIC-SPINE-2.3 dump verifier
+→ WIR-SEMANTIC-SPINE-2.close
 ```
 
-下一主干是 `WIR-SEMANTIC-SPINE`：把已闭合的 semantic dynamics 第一段转写为 WIR state / WIR dump / WIR verifier，再进入 runtime control。
+`WIR-SEMANTIC-SPINE-2.close` 的作用是把已闭合的 semantic dynamics 第一段转写为 WIR 主干。当前 semantic WIR item 统计为 total=65，其中 object=15、relation=12、operator=13、event=13、guard=12。
+
+下一主干是 `RUNTIME-CONTROL-3`。后续 runtime 应读取 WIR spine，不直接绑定 semantic_dynamics 的 Python 内部对象。
 
 ## 一级目录职责
 
 `kernel/`：底层动力学契约层。包括存在量守恒、carrier、competition field、holder / oligarch、pressure、collapse gate、collapse event、trace、regroup、next competition、VoidGuard、ConservationGuard。
 
-`wir/`：WeiLan Intermediate Representation，微澜中间表示。负责把 kernel、semantic_dynamics、memory、runtime、output、feedback 中的对象、关系、事件、operator、guard 转写为微澜结构语言，并支持 dump / verifier。WIR 是后续 runtime control 之前的结构主干。
+`wir/`：WeiLan Intermediate Representation，微澜中间表示。负责把 kernel、semantic_dynamics、memory、runtime、output、feedback 中的对象、关系、事件、operator、guard 转写为微澜结构语言，并支持 state / dump / verifier。WIR 是后续 runtime control 之前的结构主干。
 
 `memory/`：结构记忆与语义记忆 schema。定义 ShortMemoryItem、FamilyMemoryItem、SlowMemoryItem、AttractorPrestateItem、SemanticBindingItem、SemanticAttractorItem、SemanticExportItem。真实写入需等待后续 memory write gate。
 
@@ -75,6 +82,8 @@ kernel schema / guard
 
 `semantic_dynamics` 第一段只在 overlay 层工作。它可以改变 overlay carrier q，但不能修改 stable semantic memory。
 
+`WIR-SEMANTIC-SPINE-2` 只做结构转写、state、dump 和 verifier；不启动 runtime，不写 memory，不创建 output，不接 corpus / vector / frontend。
+
 `VoidGuard` 不阻止微澜表达、试探性语言或自说自话；它只阻止无承载、无差异、无转移影响的内容稳定化、写入记忆或成为 committed structure。
 
 `semantic_dynamics_yield_allowed` 不是最终语言帧输出完成条件，只表示语义动力学层在无有效差异时可以让出控制权。
@@ -84,9 +93,10 @@ kernel schema / guard
 换窗口或交给其他 AI 时，先读：
 
 1. 根目录 `PROJECT_LOG.md`
-2. 本文件
-3. 当前工作目录 README，例如 `wir/README.md` 或 `semantic_dynamics/README.md`
-4. `receipts/README.md`
-5. `REPOSITORY_TREE.md`
+2. `logs/20260530_wir_semantic_spine_2_close.md`
+3. 本文件
+4. 当前工作目录 README，例如 `wir/README.md` 或 `semantic_dynamics/README.md`
+5. `receipts/README.md`
+6. `REPOSITORY_TREE.md`
 
-目录树只确认文件位置；项目阶段和判断以 `PROJECT_LOG.md` 为准；目录契约以各目录 README 为准。
+目录树只确认文件位置；项目阶段和判断以 `PROJECT_LOG.md` 与 `logs/` 当日阶段记录为准；目录契约以各目录 README 为准。
