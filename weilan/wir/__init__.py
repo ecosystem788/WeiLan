@@ -1,5 +1,17 @@
 """WeiLan WIR public exports."""
 
+from weilan.wir.semantic_spine_dump import (
+    CURRENT_VERSION as SEMANTIC_SPINE_DUMP_VERSION,
+    DUMP_SCHEMA_VERSION,
+    SOURCE_VERSION as SEMANTIC_SPINE_DUMP_SOURCE_VERSION,
+    WirSemanticDump,
+    WirSemanticDumpBoundary,
+    build_semantic_spine_dump,
+    dump_count_by_kind,
+    dump_counts_match_state_counts,
+    dump_is_serializable,
+    dump_items_match_state_items,
+)
 from weilan.wir.semantic_spine_plan import (
     BOUNDARY_CLOSE_KEYS,
     CURRENT_VERSION as SEMANTIC_SPINE_PLAN_VERSION,
@@ -31,7 +43,10 @@ from weilan.wir.semantic_spine_state import (
 
 __all__ = [
     "BOUNDARY_CLOSE_KEYS",
+    "DUMP_SCHEMA_VERSION",
     "REQUIRED_SEMANTIC_CLOSE_KEYS",
+    "SEMANTIC_SPINE_DUMP_SOURCE_VERSION",
+    "SEMANTIC_SPINE_DUMP_VERSION",
     "SEMANTIC_SPINE_PLAN_SOURCE_VERSION",
     "SEMANTIC_SPINE_PLAN_VERSION",
     "SEMANTIC_SPINE_STATE_SOURCE_VERSION",
@@ -43,12 +58,19 @@ __all__ = [
     "SEMANTIC_WIR_OPERATOR_MAP",
     "SEMANTIC_WIR_RELATION_MAP",
     "STATE_KIND_ORDER",
+    "WirSemanticDump",
+    "WirSemanticDumpBoundary",
     "WirSemanticMapping",
     "WirSemanticState",
     "WirSemanticStateItem",
     "all_mapping_items_loaded_into_state",
     "all_mapping_kinds_ready",
+    "build_semantic_spine_dump",
     "build_semantic_spine_state",
+    "dump_count_by_kind",
+    "dump_counts_match_state_counts",
+    "dump_is_serializable",
+    "dump_items_match_state_items",
     "mapping_count_by_kind",
     "mapping_records_by_kind",
     "state_count_by_kind",
