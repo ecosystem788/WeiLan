@@ -64,7 +64,6 @@ logs/
 ├── 20260529.md
 ├── 20260530.md
 ├── 20260531.md
-├── 20260531_kernel_authority_1_1_close.md
 └── README.md
 weilan/
 ├── kernel/
