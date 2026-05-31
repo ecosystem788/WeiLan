@@ -41,37 +41,41 @@ q 是否守恒？
 
 `kernel_dynamics_core_3_1.py`：KERNEL-DYNAMICS-CORE-3.1 receipt，确认 CompetitionOperator / OligarchDetector / CollapseGate / RegroupContractReader 四个一级算子契约成立。
 
+`kernel_dynamics_core_3_2.py`：KERNEL-DYNAMICS-CORE-3.2 receipt，确认纯 Carrier 多步 competition / oligarch / pressure dry run 跑通。
+
 ## 当前主线 receipt
 
 当前主线已经推进到：
 
 ```text
-KERNEL-DYNAMICS-CORE-3.1
+KERNEL-DYNAMICS-CORE-3.2
 ```
 
 运行：
 
 ```bash
-python -m weilan.receipts.kernel_dynamics_core_3_1
+python -m weilan.receipts.kernel_dynamics_core_3_2
 ```
 
 关键字段：
 
 ```text
-primary_operator_contract_ready
-competition_operator_ready
-advantage_readout_ready
-oligarch_detector_ready
-collapse_gate_ready
+competition_pressure_dry_run_ready
+dry_run_step_count
+q_conserved_all_steps
+advantage_based_transfer_used
+dominance_changed_across_steps
+holder_persistence_observed
+pressure_accumulation_observed
+pressure_feedback_into_advantage_observed
+oligarch_detector_used_all_steps
+collapse_gate_readable_all_steps
 competition_attractor_readout_ready
 collapse_attractor_readout_ready
-regroup_contract_ready
-old_identity_not_continued
-trace_weakly_preserved
-trace_not_direct_holder
-q_conserved
+collapse_apply_not_executed
+regroup_not_executed
 semantic_specific_logic_not_required
-kernel_dynamics_core_3_1_ready
+kernel_dynamics_core_3_2_ready
 ```
 
 ## semantic_dynamics receipt 当前覆盖范围
@@ -127,6 +131,14 @@ primary operator contract
 → OligarchDetector multi-factor readout
 → CollapseGate attractor switch readout
 → RegroupContractReader identity-break trace contract
+
+KERNEL-DYNAMICS-CORE-3.2
+competition / oligarch / pressure dry run
+→ advantage-based conserved q transfer
+→ holder persistence
+→ pressure accumulation
+→ pressure feedback into advantage
+→ collapse attractor readout
 ```
 
 当前边界：不启动 runtime，不写 memory，不创建 output，不读取 corpus，不连接 vector，不接 frontend；不修改 semantic_dynamics 已 close 文件，不重建 WIR semantic spine。
@@ -141,7 +153,13 @@ primary operator contract
 
 ## 使用方式
 
-运行当前 3.1 receipt：
+运行当前 3.2 receipt：
+
+```bash
+python -m weilan.receipts.kernel_dynamics_core_3_2
+```
+
+运行 3.1 receipt：
 
 ```bash
 python -m weilan.receipts.kernel_dynamics_core_3_1
