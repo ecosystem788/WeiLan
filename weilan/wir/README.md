@@ -47,6 +47,8 @@ SEMANTIC-DYNAMICS-1.close
 
 `KERNEL-DYNAMICS-CORE-3.5` 已把当前 kernel dynamics core 投影为 WIR state / dump / verifier。
 
+`KERNEL-DYNAMICS-CORE-3.6` 已完成 kernel / semantic_dynamics / WIR 三层职责归位。
+
 ## KERNEL-DYNAMICS-CORE-3.5 当前文件
 
 ```text
@@ -75,6 +77,14 @@ semantic lineage weak trace
 legacy semantic collapse / regroup boundary
 runtime / memory / output boundary
 ```
+
+## KERNEL-DYNAMICS-CORE-3.6 当前文件
+
+```text
+kernel_dynamics_projection.py  # 3.5/3.6 kernel dynamics core → WIR state / dump / verifier
+```
+
+3.6 是 structure alignment cleanup，不新增动力学机制。
 
 ## WIR-SEMANTIC-SPINE-2 当前文件
 

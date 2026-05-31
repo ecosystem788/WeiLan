@@ -49,38 +49,43 @@ q 是否守恒？
 
 `kernel_dynamics_core_3_5.py`：KERNEL-DYNAMICS-CORE-3.5 receipt，确认 kernel dynamics core 可以投影为 WIR state / dump / verifier。
 
+`kernel_dynamics_core_3_6.py`：KERNEL-DYNAMICS-CORE-3.6 receipt，确认 kernel / semantic_dynamics / WIR 三层职责归位，legacy semantic overlay 已标注，当前导出与 README 已对齐。
+
 ## 当前主线 receipt
 
 当前主线已经推进到：
 
 ```text
-KERNEL-DYNAMICS-CORE-3.5
+KERNEL-DYNAMICS-CORE-3.6
 ```
 
 运行：
 
 ```bash
-python -m weilan.receipts.kernel_dynamics_core_3_5
+python -m weilan.receipts.kernel_dynamics_core_3_6
 ```
 
 关键字段：
 
 ```text
-kernel_dynamics_wir_projection_ready
-kernel_competition_dry_run_projected
-kernel_collapse_regroup_projected
-semantic_kernel_adapter_projected
-wir_state_created
-wir_dump_created
-wir_dump_verified
-operator_registry_includes_kernel_dynamics
-event_chain_complete
-guard_chain_complete
-semantic_adapter_boundary_expressed
+kernel_layer_declared_as_dynamics_authority
+semantic_dynamics_declared_as_adapter_layer
+wir_declared_as_structure_expression_layer
+legacy_semantic_overlay_marked
+kernel_current_exports_ready
+semantic_current_exports_ready
+wir_current_exports_ready
+kernel_dynamics_projection_available
+semantic_kernel_adapter_available
+kernel_dynamics_core_3_5_receipt_available
+readme_alignment_updated
 runtime_not_started
 memory_not_written
 output_not_created
-kernel_dynamics_core_3_5_ready
+corpus_not_loaded
+vector_not_connected
+frontend_not_started
+kernel_dynamics_core_3_6_ready
 ```
 
 ## semantic_dynamics receipt 当前覆盖范围
@@ -182,7 +187,13 @@ kernel dynamics WIR projection
 
 ## 使用方式
 
-运行当前 3.5 receipt：
+运行当前 3.6 receipt：
+
+```bash
+python -m weilan.receipts.kernel_dynamics_core_3_6
+```
+
+运行 3.5 receipt：
 
 ```bash
 python -m weilan.receipts.kernel_dynamics_core_3_5

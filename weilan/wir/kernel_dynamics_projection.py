@@ -236,7 +236,11 @@ def _add_competition_dry_run_items(state: WirState, adapter_result: SemanticKern
             carrier_key=step.holder_state.holder_key,
             q=step.pressure_state.pressure_score,
             source=source_dry_run.run_id,
-            signature=(step.pressure_state.fatigue_score, step.pressure_state.stagnation_score),
+            signature=(
+                step.pressure_state.fatigue_score,
+                step.pressure_state.accumulated_steps,
+                step.pressure_state.release_required,
+            ),
         )
         relation_id = f"kernel.competition_step:{source_dry_run.run_id}:{step.step_index}:holds:{step.holder_state.holder_key}"
         state.relations[relation_id] = WirRelation(

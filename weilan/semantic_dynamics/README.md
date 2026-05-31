@@ -139,6 +139,12 @@ KERNEL-DYNAMICS-CORE-3.4：
 python -m weilan.receipts.kernel_dynamics_core_3_4
 ```
 
+KERNEL-DYNAMICS-CORE-3.6（structure alignment cleanup）：
+
+```bash
+python -m weilan.receipts.kernel_dynamics_core_3_6
+```
+
 第一段收口 receipt：
 
 ```bash

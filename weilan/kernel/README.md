@@ -271,6 +271,32 @@ output 不创建
 
 3.5 证明的是：kernel dynamics core 已可被 WIR 表达、dump 和 verify。
 
+## KERNEL-DYNAMICS-CORE-3.6
+
+`KERNEL-DYNAMICS-CORE-3.6` 是 structure alignment cleanup。
+
+3.6 的主线不是新增动力学机制，而是整理当前 repo 的三层职责归位：
+
+```text
+kernel: 底层动力学主权层
+semantic_dynamics: projection / adapter / readout 层
+WIR: 结构表达 / dump / verifier 层
+```
+
+3.6 的处理原则：
+
+```text
+kernel 是底层动力学主权层（dynamics authority）
+semantic_dynamics 降级为 projection / adapter / readout
+WIR 表达 kernel dynamics core
+旧 semantic collapse / regroup / cycle 文件保留为 legacy semantic overlay reference
+不新增动力学
+不删除旧 semantic_dynamics 文件
+当前导出与 README 已对齐
+```
+
+3.6 证明的是：kernel / semantic_dynamics / WIR 三层职责已清晰归位，legacy semantic overlay 已标注。
+
 ## 守恒与空无边界
 
 总存在量必须守恒。差异、活性、pressure、支撑关系可以变化，但 q 只能重分配，不能任意漂移。
@@ -298,25 +324,28 @@ has_transfer_effect
 运行：
 
 ```bash
-python -m weilan.receipts.kernel_dynamics_core_3_5
+python -m weilan.receipts.kernel_dynamics_core_3_6
 ```
 
 关键字段：
 
 ```text
-kernel_dynamics_wir_projection_ready
-kernel_competition_dry_run_projected
-kernel_collapse_regroup_projected
-semantic_kernel_adapter_projected
-wir_state_created
-wir_dump_created
-wir_dump_verified
-operator_registry_includes_kernel_dynamics
-event_chain_complete
-guard_chain_complete
-semantic_adapter_boundary_expressed
+kernel_layer_declared_as_dynamics_authority
+semantic_dynamics_declared_as_adapter_layer
+wir_declared_as_structure_expression_layer
+legacy_semantic_overlay_marked
+kernel_current_exports_ready
+semantic_current_exports_ready
+wir_current_exports_ready
+kernel_dynamics_projection_available
+semantic_kernel_adapter_available
+kernel_dynamics_core_3_5_receipt_available
+readme_alignment_updated
 runtime_not_started
 memory_not_written
 output_not_created
-kernel_dynamics_core_3_5_ready
+corpus_not_loaded
+vector_not_connected
+frontend_not_started
+kernel_dynamics_core_3_6_ready
 ```
