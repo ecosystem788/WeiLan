@@ -64,6 +64,14 @@ from weilan.kernel.state import (
     KernelTransitionEvent,
 )
 from weilan.kernel.step import run_kernel_step
+from weilan.kernel.transition_observation import (
+    KernelCarrierDeltaObservation,
+    KernelEventObservation,
+    KernelGuardObservation,
+    KernelStepObservation,
+    KernelTransitionObservation,
+    observe_kernel_step_transition,
+)
 
 __all__ = [
     "AdvantageReadout",
@@ -111,6 +119,11 @@ __all__ = [
     "TraceState",
     "VoidBoundaryCheck",
     "VoidGuard",
+    "KernelCarrierDeltaObservation",
+    "KernelEventObservation",
+    "KernelGuardObservation",
+    "KernelStepObservation",
+    "KernelTransitionObservation",
     "apply_kernel_collapse_regroup_path",
     "build_kernel_competition_field",
     "build_kernel_next_cycle_decision",
@@ -121,4 +134,5 @@ __all__ = [
     "run_kernel_competition_pressure_dry_run",
     "run_kernel_cycle_contract",
     "run_kernel_step",
+    "observe_kernel_step_transition",
 ]

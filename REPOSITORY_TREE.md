@@ -82,7 +82,8 @@ weilan/
 │   ├── regroup.py
 │   ├── regroup_run.py
 │   ├── state.py
-│   └── step.py
+│   ├── step.py
+│   └── transition_observation.py
 ├── memory/
 │   ├── README.md
 │   ├── __init__.py
@@ -106,6 +107,7 @@ weilan/
 │   ├── kernel_dynamics_core_3_close.py
 │   ├── kernel_state_machine_1_2.py
 │   ├── kernel_state_machine_1_2_close.py
+│   ├── kernel_transition_observation_1_4.py
 │   ├── semantic_dynamics.py
 │   ├── semantic_dynamics_1_10.py
 │   ├── semantic_dynamics_1_11.py
