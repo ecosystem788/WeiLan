@@ -45,9 +45,36 @@ SEMANTIC-DYNAMICS-1.close
 → WIR-SEMANTIC-SPINE-2.close
 ```
 
-这一段把已闭合的 semantic dynamics 第一段转写为 WIR state / WIR dump / WIR verifier，避免后续阶段直接绑定 semantic_dynamics 的 Python 内部对象。
+`KERNEL-DYNAMICS-CORE-3.5` 已把当前 kernel dynamics core 投影为 WIR state / dump / verifier。
 
-下一段修正为 `KERNEL-DYNAMICS-CORE-3`：先把已在 semantic_dynamics 中验证过的动力学抽象回 kernel，形成 domain-neutral 的核心动力学契约。`RUNTIME-CONTROL` 后移到第四阶段。
+## KERNEL-DYNAMICS-CORE-3.5 当前文件
+
+```text
+kernel_dynamics_projection.py  # 3.5 kernel dynamics core → WIR state / dump / verifier
+```
+
+3.5 覆盖：
+
+```text
+KernelCompetitionDryRunResult
+→ KernelCollapseRegroupResult
+→ SemanticKernelAdapterResult
+→ WirState
+→ WirDump
+→ WirVerifier
+```
+
+3.5 表达：
+
+```text
+kernel competition dry run
+kernel collapse / trace / regroup
+kernel next competition
+semantic kernel adapter projection
+semantic lineage weak trace
+legacy semantic collapse / regroup boundary
+runtime / memory / output boundary
+```
 
 ## WIR-SEMANTIC-SPINE-2 当前文件
 
@@ -83,7 +110,9 @@ trace
 readout
 semantic_carrier
 semantic_overlay
-competition_readout
+competition_field_snapshot
+semantic_projected_kernel_carrier
+semantic_kernel_adapter_projection
 collapse_candidate
 regroup_candidate
 next_competition_readout
@@ -101,7 +130,10 @@ accumulates_pressure
 collapses_from
 leaves_trace
 regroups_from
+regroups_into
+opens_next_competition
 projects_to
+semantic_lineage_preserved_by
 guarded_by
 yields_to
 reactivated_by
@@ -116,7 +148,10 @@ compete
 detect_oligarch
 collapse_gate
 collapse
+emit_trace
 regroup
+next_competition
+semantic_project_to_kernel
 readout
 yield_gate
 perturb
@@ -127,13 +162,16 @@ run_dry_cycle
 `WirEvent` 优先表达：
 
 ```text
+semantic_projected_to_kernel
 competition_step
 holder_formed
+holder_persisted
 pressure_accumulated
+collapse_ready_observed
 collapse_triggered
 trace_emitted
 regroup_created
-next_cycle_opened
+next_competition_opened
 yield_allowed
 difference_reentered
 cycle_closed
@@ -145,9 +183,15 @@ multi_cycle_completed
 ```text
 total_q_conserved
 void_blocked
+collapse_is_discrete_jump
 old_identity_not_continued
+old_active_holder_identity_not_continued
 trace_not_direct_holder
+semantic_lineage_ref_preserved
+legacy_semantic_collapse_not_used_as_primary
+legacy_semantic_regroup_not_used_as_primary
 semantic_memory_not_mutated
+semantic_memory_not_written
 runtime_not_started
 corpus_not_loaded
 output_not_created
@@ -196,6 +240,20 @@ CycleControlSummary
 
 它不启动 runtime，不写 memory，不创建 output，不接 corpus，不接 vector，不接 frontend。
 
+## KERNEL-DYNAMICS-CORE-3.5 边界
+
+这一段只做 kernel dynamics core 的 WIR 表达、dump 和 verifier。
+
+它覆盖：
+
+```text
+3.2 competition / pressure dry run
+3.3 collapse / trace / regroup / next competition
+3.4 semantic kernel adapter alignment
+```
+
+它不新增动力学，不启动 runtime，不写 memory，不创建 output，不接 corpus，不接 vector，不接 frontend。
+
 ## 当前边界
 
 这里不负责读取语料，也不直接修改 core memory。
@@ -209,7 +267,7 @@ WIR 的价值不是多一层 schema，而是把对象、关系、演化、约束
 下一主干是：
 
 ```text
-KERNEL-DYNAMICS-CORE-3
+KERNEL-DYNAMICS-CORE-3.close
 ```
 
-这一段先提升 kernel 动力学核心契约，不启动 runtime。runtime control 后移为第四阶段，并应读取 kernel cycle contract 与 WIR spine。
+下一步收口 kernel dynamics core 第一段，不启动 runtime。
