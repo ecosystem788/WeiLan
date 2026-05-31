@@ -45,43 +45,38 @@ q 是否守恒？
 
 `kernel_dynamics_core_3_3.py`：KERNEL-DYNAMICS-CORE-3.3 receipt，确认 collapse / trace / regroup / next competition dry run 跑通。
 
+`kernel_dynamics_core_3_4.py`：KERNEL-DYNAMICS-CORE-3.4 receipt，确认 semantic_dynamics 可以通过 kernel adapter 进入 kernel dynamics。
+
 ## 当前主线 receipt
 
 当前主线已经推进到：
 
 ```text
-KERNEL-DYNAMICS-CORE-3.3
+KERNEL-DYNAMICS-CORE-3.4
 ```
 
 运行：
 
 ```bash
-python -m weilan.receipts.kernel_dynamics_core_3_3
+python -m weilan.receipts.kernel_dynamics_core_3_4
 ```
 
 关键字段：
 
 ```text
-collapse_regroup_dry_run_ready
-source_competition_pressure_dry_run_ready
-collapse_ready_observed
-collapse_event_created
-collapse_is_discrete_jump
-old_active_holder_identity_not_continued
+semantic_kernel_adapter_ready
+semantic_carrier_projection_loaded
+semantic_carrier_to_kernel_carrier_ready
+kernel_competition_readout_from_semantic_carrier_ready
+kernel_collapse_regroup_dry_run_from_semantic_carrier_ready
 semantic_lineage_ref_preserved
-trace_emitted
-trace_weakly_preserved
-trace_not_direct_holder
-regroup_event_created
-total_q_preserved_through_collapse
-total_q_preserved_through_regroup
-q_conserved_after_regroup
-dominance_reduced_after_collapse
-entropy_increased_after_regroup
-new_carrier_field_created
-old_holder_not_direct_new_holder
-next_competition_ready
-kernel_dynamics_core_3_3_ready
+active_semantic_holder_identity_not_continued
+trace_not_direct_semantic_holder
+next_semantic_competition_ready
+legacy_semantic_collapse_not_used_as_primary
+legacy_semantic_regroup_not_used_as_primary
+semantic_memory_not_written
+kernel_dynamics_core_3_4_ready
 ```
 
 ## semantic_dynamics receipt 当前覆盖范围
@@ -153,9 +148,16 @@ collapse / trace / regroup / next competition dry run
 → TraceState weak lineage
 → RegroupEvent
 → next CompetitionField
+
+KERNEL-DYNAMICS-CORE-3.4
+semantic_dynamics kernel adapter alignment
+→ SemanticCarrier
+→ kernel Carrier
+→ kernel competition / collapse / regroup dry run
+→ semantic lineage weak trace readout
 ```
 
-当前边界：不启动 runtime，不写 memory，不创建 output，不读取 corpus，不连接 vector，不接 frontend；不修改 semantic_dynamics 已 close 文件，不重建 WIR semantic spine。
+当前边界：不启动 runtime，不写 memory，不创建 output，不读取 corpus，不连接 vector，不接 frontend；不重建 WIR semantic spine。
 
 ## 与日志和 README 的分工
 
@@ -167,7 +169,13 @@ collapse / trace / regroup / next competition dry run
 
 ## 使用方式
 
-运行当前 3.3 receipt：
+运行当前 3.4 receipt：
+
+```bash
+python -m weilan.receipts.kernel_dynamics_core_3_4
+```
+
+运行 3.3 receipt：
 
 ```bash
 python -m weilan.receipts.kernel_dynamics_core_3_3
