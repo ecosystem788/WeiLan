@@ -271,31 +271,44 @@ output 不创建
 
 3.5 证明的是：kernel dynamics core 已可被 WIR 表达、dump 和 verify。
 
-## KERNEL-DYNAMICS-CORE-3.6
+## KERNEL-DYNAMICS-CORE-3.close
 
-`KERNEL-DYNAMICS-CORE-3.6` 是 structure alignment cleanup。
+`KERNEL-DYNAMICS-CORE-3.close` 是 kernel dynamics core 第一段收口。
 
-3.6 的主线不是新增动力学机制，而是整理当前 repo 的三层职责归位：
+3.close 确认 3.0–3.6 的完整链条已闭合：
 
 ```text
-kernel: 底层动力学主权层
+3.0 kernel cycle contract
+3.1 primary operators
+3.2 competition / pressure dry run
+3.3 collapse / trace / regroup / next competition
+3.4 semantic adapter alignment
+3.5 WIR projection / dump / verifier
+3.6 structure alignment cleanup
+3.close first segment close
+```
+
+当前三层职责：
+
+```text
+kernel: 底层动力学主权层（dynamics authority）
 semantic_dynamics: projection / adapter / readout 层
-WIR: 结构表达 / dump / verifier 层
+WIR: structure expression / dump / verifier 层
 ```
 
-3.6 的处理原则：
+3.close 的处理原则：
 
 ```text
-kernel 是底层动力学主权层（dynamics authority）
-semantic_dynamics 降级为 projection / adapter / readout
-WIR 表达 kernel dynamics core
-旧 semantic collapse / regroup / cycle 文件保留为 legacy semantic overlay reference
-不新增动力学
+不新增动力学机制
 不删除旧 semantic_dynamics 文件
-当前导出与 README 已对齐
+kernel 是底层动力学主权层
+semantic_dynamics 是 projection / adapter / readout 层
+WIR 是 structure expression / dump / verifier 层
+legacy semantic overlay 已标注
+第一段完整闭合
 ```
 
-3.6 证明的是：kernel / semantic_dynamics / WIR 三层职责已清晰归位，legacy semantic overlay 已标注。
+3.close 证明的是：KERNEL-DYNAMICS-CORE-3.0–3.6 第一段已完整闭合，kernel / semantic_dynamics / WIR 三层职责一致。
 
 ## 守恒与空无边界
 
@@ -324,28 +337,29 @@ has_transfer_effect
 运行：
 
 ```bash
-python -m weilan.receipts.kernel_dynamics_core_3_6
+python -m weilan.receipts.kernel_dynamics_core_3_close
 ```
 
 关键字段：
 
 ```text
-kernel_layer_declared_as_dynamics_authority
-semantic_dynamics_declared_as_adapter_layer
-wir_declared_as_structure_expression_layer
+kernel_dynamics_core_3_chain_complete
+kernel_cycle_contract_ready
+primary_operator_contract_ready
+competition_pressure_dry_run_ready
+collapse_trace_regroup_next_competition_ready
+semantic_kernel_adapter_ready
+kernel_dynamics_wir_projection_ready
+structure_alignment_cleanup_ready
+kernel_layer_is_dynamics_authority
+semantic_dynamics_is_adapter_layer
+wir_is_structure_expression_layer
 legacy_semantic_overlay_marked
-kernel_current_exports_ready
-semantic_current_exports_ready
-wir_current_exports_ready
-kernel_dynamics_projection_available
-semantic_kernel_adapter_available
-kernel_dynamics_core_3_5_receipt_available
-readme_alignment_updated
 runtime_not_started
 memory_not_written
 output_not_created
 corpus_not_loaded
 vector_not_connected
 frontend_not_started
-kernel_dynamics_core_3_6_ready
+kernel_dynamics_core_3_close_ready
 ```

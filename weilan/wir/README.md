@@ -49,6 +49,8 @@ SEMANTIC-DYNAMICS-1.close
 
 `KERNEL-DYNAMICS-CORE-3.6` 已完成 kernel / semantic_dynamics / WIR 三层职责归位。
 
+`KERNEL-DYNAMICS-CORE-3.close` 已收口 kernel dynamics core 第一段。
+
 ## KERNEL-DYNAMICS-CORE-3.5 当前文件
 
 ```text

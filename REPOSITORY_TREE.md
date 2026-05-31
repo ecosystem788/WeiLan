@@ -94,6 +94,7 @@ weilan/
 │   ├── kernel_dynamics_core_3_4.py
 │   ├── kernel_dynamics_core_3_5.py
 │   ├── kernel_dynamics_core_3_6.py
+│   ├── kernel_dynamics_core_3_close.py
 │   ├── semantic_dynamics.py
 │   ├── semantic_dynamics_1_10.py
 │   ├── semantic_dynamics_1_11.py
