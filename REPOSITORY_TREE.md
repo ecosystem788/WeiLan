@@ -91,6 +91,8 @@ weilan/
 │   ├── kernel_dynamics_core_3_1.py
 │   ├── kernel_dynamics_core_3_2.py
 │   ├── kernel_dynamics_core_3_3.py
+│   ├── kernel_dynamics_core_3_4.py
+│   ├── kernel_dynamics_core_3_5.py
 │   ├── semantic_dynamics.py
 │   ├── semantic_dynamics_1_10.py
 │   ├── semantic_dynamics_1_11.py
@@ -113,6 +115,7 @@ weilan/
 │   ├── collapse_shadow.py
 │   ├── cycle_closure.py
 │   ├── cycle_control.py
+│   ├── kernel_adapter.py
 │   ├── multi_cycle.py
 │   ├── next_competition.py
 │   ├── perturbation.py
@@ -125,6 +128,7 @@ weilan/
 │   ├── dump.py
 │   ├── event.py
 │   ├── guard.py
+│   ├── kernel_dynamics_projection.py
 │   ├── kernel_projection.py
 │   ├── object.py
 │   ├── operator.py
