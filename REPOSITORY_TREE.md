@@ -75,6 +75,7 @@ weilan/
 │   ├── dynamics.py
 │   ├── existence.py
 │   ├── guards.py
+│   ├── operators.py
 │   └── regroup.py
 ├── memory/
 │   ├── README.md
@@ -86,6 +87,7 @@ weilan/
 │   ├── __init__.py
 │   ├── architecture.py
 │   ├── kernel_dynamics_core_3_0.py
+│   ├── kernel_dynamics_core_3_1.py
 │   ├── semantic_dynamics.py
 │   ├── semantic_dynamics_1_10.py
 │   ├── semantic_dynamics_1_11.py
