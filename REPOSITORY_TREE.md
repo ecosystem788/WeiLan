@@ -72,6 +72,7 @@ weilan/
 │   ├── carrier.py
 │   ├── collapse.py
 │   ├── cycle.py
+│   ├── dry_run.py
 │   ├── dynamics.py
 │   ├── existence.py
 │   ├── guards.py
@@ -88,6 +89,7 @@ weilan/
 │   ├── architecture.py
 │   ├── kernel_dynamics_core_3_0.py
 │   ├── kernel_dynamics_core_3_1.py
+│   ├── kernel_dynamics_core_3_2.py
 │   ├── semantic_dynamics.py
 │   ├── semantic_dynamics_1_10.py
 │   ├── semantic_dynamics_1_11.py
