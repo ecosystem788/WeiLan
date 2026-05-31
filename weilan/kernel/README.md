@@ -58,6 +58,9 @@ Carrier / 可承载差异个体
 - `OligarchReadout`
 - `AttractorStrengthReadout`
 - `RegroupContract`
+- `KernelCompetitionDryRunConfig`
+- `KernelCompetitionDryRunStep`
+- `KernelCompetitionDryRunResult`
 
 ## KERNEL-DYNAMICS-CORE-3.0
 
@@ -145,6 +148,36 @@ old_holder_reuse_blocked
 
 3.1 不执行 collapse apply，不执行 regroup，不启动 runtime，不写 memory，不创建 output，不接 corpus / vector / frontend。
 
+## KERNEL-DYNAMICS-CORE-3.2
+
+`KERNEL-DYNAMICS-CORE-3.2` 新增 competition / oligarch / pressure dry run。
+
+新增文件：
+
+```text
+dry_run.py
+```
+
+3.2 的纯 carrier 多步链条是：
+
+```text
+Carrier field
+→ ExistenceBudget normalization
+→ CompetitionField readout
+→ HolderState readout
+→ CompetitionOperator advantage readout
+→ advantage-based conserved q transfer
+→ holder persistence update
+→ pressure accumulation
+→ pressure feedback into advantage
+→ OligarchDetector readout
+→ CollapseGate attractor readout
+```
+
+3.2 只推进竞争、持有、压力、寡头读出和 collapse gate 读出。
+
+3.2 不执行 collapse apply，不发出 trace，不执行 regroup，不接 semantic_dynamics，不启动 runtime。
+
 ## 守恒与空无边界
 
 总存在量必须守恒。差异、活性、pressure、支撑关系可以变化，但 q 只能重分配，不能任意漂移。
@@ -172,24 +205,26 @@ has_transfer_effect
 运行：
 
 ```bash
-python -m weilan.receipts.kernel_dynamics_core_3_1
+python -m weilan.receipts.kernel_dynamics_core_3_2
 ```
 
 关键字段：
 
 ```text
-primary_operator_contract_ready
-competition_operator_ready
-advantage_readout_ready
-oligarch_detector_ready
-collapse_gate_ready
+competition_pressure_dry_run_ready
+dry_run_step_count
+q_conserved_all_steps
+advantage_based_transfer_used
+dominance_changed_across_steps
+holder_persistence_observed
+pressure_accumulation_observed
+pressure_feedback_into_advantage_observed
+oligarch_detector_used_all_steps
+collapse_gate_readable_all_steps
 competition_attractor_readout_ready
 collapse_attractor_readout_ready
-regroup_contract_ready
-old_identity_not_continued
-trace_weakly_preserved
-trace_not_direct_holder
-q_conserved
+collapse_apply_not_executed
+regroup_not_executed
 semantic_specific_logic_not_required
-kernel_dynamics_core_3_1_ready
+kernel_dynamics_core_3_2_ready
 ```
