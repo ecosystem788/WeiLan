@@ -37,21 +37,60 @@ Carrier / 可承载差异个体
 - `ExistenceBudget`
 - `Carrier`
 - `CompetitionField`
+- `HolderState`
+- `PressureState`
+- `OligarchState`
 - `DynamicsState`
+- `CompetitionTransition`
+- `CollapseGateDecision`
 - `CollapseEvent`
+- `TraceState`
+- `RegroupTransition`
 - `RegroupEvent`
 - `VoidGuard`
 - `ConservationGuard`
 
-后续补齐对象：
+## KERNEL-DYNAMICS-CORE-3.0
 
-- `HolderState`
-- `PressureState`
-- `OligarchState`
-- `TraceState`
-- `CompetitionTransition`
-- `CollapseGateDecision`
-- `RegroupTransition`
+`KERNEL-DYNAMICS-CORE-3.0` 已新增最小 kernel cycle contract。
+
+新增文件：
+
+```text
+cycle.py
+```
+
+新增对象：
+
+```text
+KernelCycleInput
+KernelCycleState
+KernelCycleDecision
+KernelCycleResult
+```
+
+新增最小 operator：
+
+```text
+build_kernel_competition_field
+read_kernel_holder_state
+read_kernel_collapse_gate
+build_kernel_next_cycle_decision
+run_kernel_cycle_contract
+```
+
+3.0 的闭环是：
+
+```text
+pure Carrier input
+→ ExistenceBudget normalization
+→ CompetitionField readout
+→ HolderState readout
+→ CollapseGateDecision readout
+→ KernelCycleDecision
+```
+
+这一段只提取 kernel cycle contract，不启动 runtime，不写 memory，不创建 output，不接 corpus / vector / frontend。
 
 ## 守恒与空无边界
 
@@ -74,3 +113,25 @@ has_transfer_effect
 高层对象进入动力学前，必须先能投影为 carrier。
 
 `semantic_dynamics`、memory、language、output、feedback 等后续层，都应是 kernel 闭环在不同 carrier 上的投影，不应定义独立于 kernel 的底层竞争 / collapse / regroup 逻辑。
+
+## 当前 receipt
+
+运行：
+
+```bash
+python -m weilan.receipts.kernel_dynamics_core_3_0
+```
+
+关键字段：
+
+```text
+kernel_cycle_contract_ready
+q_conserved
+void_boundary_valid
+competition_field_built
+holder_state_readable
+collapse_gate_readable
+next_cycle_decision_ready
+semantic_specific_logic_not_required
+kernel_dynamics_core_3_0_ready
+```
