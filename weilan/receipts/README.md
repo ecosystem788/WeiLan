@@ -77,18 +77,22 @@ q 是否守恒？
 
 `kernel_observation_wir_verifier_1_6_close.py`：KERNEL-OBSERVATION-WIR-VERIFIER-1.6.close receipt，用于确认 Kernel 1.6 observation WIR projection verifier 收口，不新增 verifier 逻辑。
 
+`kernel_verified_wir_handoff_1_7.py`：KERNEL-VERIFIED-WIR-HANDOFF-1.7 receipt，确认 kernel verified WIR handoff envelope 已实现。
+
+`kernel_verified_wir_handoff_1_7_close.py`：KERNEL-VERIFIED-WIR-HANDOFF-1.7.close receipt，用于确认 Kernel 1.7 verified WIR handoff envelope 收口，不新增 handoff 逻辑。
+
 ## 当前主线 receipt
 
 当前主线已经推进到：
 
 ```text
-KERNEL-OBSERVATION-WIR-VERIFIER-1.6.close
+KERNEL-VERIFIED-WIR-HANDOFF-1.7.close
 ```
 
 运行：
 
 ```bash
-python -m weilan.receipts.kernel_observation_wir_verifier_1_6_close
+python -m weilan.receipts.kernel_verified_wir_handoff_1_7_close
 ```
 
 关键字段：

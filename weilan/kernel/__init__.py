@@ -84,6 +84,12 @@ from weilan.kernel.observation_wir_verifier import (
     KernelObservationWirVerification,
     verify_kernel_observation_wir_projection,
 )
+from weilan.kernel.verified_wir_handoff import (
+    KernelVerifiedWirHandoffBoundary,
+    KernelVerifiedWirHandoffEnvelope,
+    KernelVerifiedWirHandoffSummary,
+    build_kernel_verified_wir_handoff,
+)
 
 __all__ = [
     "AdvantageReadout",
@@ -126,6 +132,9 @@ __all__ = [
     "KernelStepInput",
     "KernelStepResult",
     "KernelTransitionEvent",
+    "KernelVerifiedWirHandoffBoundary",
+    "KernelVerifiedWirHandoffEnvelope",
+    "KernelVerifiedWirHandoffSummary",
     "OligarchDetector",
     "OligarchReadout",
     "OligarchState",
@@ -155,4 +164,5 @@ __all__ = [
     "run_kernel_cycle_contract",
     "run_kernel_step",
     "verify_kernel_observation_wir_projection",
+    "build_kernel_verified_wir_handoff",
 ]

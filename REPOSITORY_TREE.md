@@ -84,7 +84,8 @@ weilan/
 │   ├── regroup_run.py
 │   ├── state.py
 │   ├── step.py
-│   └── transition_observation.py
+│   ├── transition_observation.py
+│   └── verified_wir_handoff.py
 ├── memory/
 │   ├── README.md
 │   ├── __init__.py
@@ -114,6 +115,8 @@ weilan/
 │   ├── kernel_state_machine_1_2_close.py
 │   ├── kernel_transition_observation_1_4.py
 │   ├── kernel_transition_observation_1_4_close.py
+│   ├── kernel_verified_wir_handoff_1_7.py
+│   ├── kernel_verified_wir_handoff_1_7_close.py
 │   ├── semantic_dynamics.py
 │   ├── semantic_dynamics_1_10.py
 │   ├── semantic_dynamics_1_11.py
