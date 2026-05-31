@@ -1,12 +1,16 @@
-"""WeiLan kernel: minimal domain-neutral cycle contract.
+"""WeiLan kernel: domain-neutral operator-authority cycle contract.
 
 This module lifts the already-validated dynamics vocabulary back into kernel.
 It does not know semantic labels, memory items, runtime ticks, corpus records,
 vector indexes, or output frames. It only reads carriers and produces the
 minimal cycle contract:
 
-Carrier -> CompetitionField -> HolderState -> CollapseGateDecision ->
+Carrier -> CompetitionField -> operator authority -> CollapseGateDecision ->
 KernelCycleDecision.
+
+The authority path is the kernel primary path. Collapse readiness is read
+through the first-class operators in ``weilan.kernel.operators`` rather than a
+separate threshold gate.
 """
 
 import math
@@ -18,6 +22,16 @@ from weilan.kernel.collapse import CollapseGateDecision
 from weilan.kernel.dynamics import CompetitionField, HolderState, PressureState
 from weilan.kernel.existence import ExistenceBudget
 from weilan.kernel.guards import ConservationGuard, VoidGuard
+from weilan.kernel.operators import (
+    AttractorStrengthReadout,
+    CollapseGate,
+    CompetitionOperator,
+    CompetitionOperatorReadout,
+    OligarchDetector,
+    OligarchReadout,
+    RegroupContract,
+    RegroupContractReader,
+)
 
 
 @dataclass
@@ -32,6 +46,25 @@ class KernelCycleInput:
 
 
 @dataclass
+class KernelOperatorAuthorityReadout:
+    """Unified kernel operator authority readout.
+
+    This object records the one authoritative path for competition, oligarch,
+    collapse and regroup-boundary reading. Domain layers may provide support
+    terms, but they do not replace these operators.
+    """
+
+    competition_readout: CompetitionOperatorReadout
+    oligarch_readout: OligarchReadout
+    attractor_readout: AttractorStrengthReadout
+    collapse_gate_decision: CollapseGateDecision
+    regroup_contract: RegroupContract
+    operator_authority_used: bool = True
+    legacy_threshold_gate_used: bool = False
+    authority_mode: str = "kernel_operator_authority"
+
+
+@dataclass
 class KernelCycleState:
     """Read-only kernel cycle state produced from carriers."""
 
@@ -40,6 +73,7 @@ class KernelCycleState:
     holder_state: Optional[HolderState] = None
     pressure_state: Optional[PressureState] = None
     collapse_gate_decision: Optional[CollapseGateDecision] = None
+    operator_authority_readout: Optional[KernelOperatorAuthorityReadout] = None
     q_conserved: bool = True
     void_boundary_valid: bool = True
     semantic_specific_logic_used: bool = False
@@ -81,6 +115,9 @@ class KernelCycleResult:
     holder_state_readable: bool = True
     collapse_gate_readable: bool = True
     next_cycle_decision_ready: bool = True
+    operator_authority_used: bool = True
+    legacy_threshold_gate_not_primary: bool = True
+    regroup_contract_readable: bool = True
     semantic_specific_logic_not_required: bool = True
     runtime_not_started: bool = True
     memory_not_written: bool = True
@@ -170,37 +207,101 @@ def read_kernel_holder_state(competition_field: CompetitionField) -> Optional[Ho
     )
 
 
+def _carriers_from_distribution(q_distribution: Dict[str, float]) -> Dict[str, Carrier]:
+    """Build minimal carriers for backward-compatible authority reads."""
+
+    return {
+        key: Carrier(
+            carrier_key=key,
+            carrier_type="kernel_authority_readout",
+            q=value,
+            signature=("kernel_authority", key),
+            source_ref="kernel.cycle",
+            relations=("operator_authority",),
+            active=True,
+        )
+        for key, value in q_distribution.items()
+    }
+
+
+def read_kernel_operator_authority(
+    carriers: Dict[str, Carrier],
+    competition_field: CompetitionField,
+    holder_state: Optional[HolderState],
+    pressure_state: Optional[PressureState] = None,
+    structural_supports: Optional[Dict[str, float]] = None,
+    recurrence_supports: Optional[Dict[str, float]] = None,
+    field_matches: Optional[Dict[str, float]] = None,
+    void_penalties: Optional[Dict[str, float]] = None,
+    persistence_steps: Optional[int] = None,
+    stagnation_score: float = 0.0,
+) -> KernelOperatorAuthorityReadout:
+    """Read competition, oligarch, collapse and regroup through kernel operators."""
+
+    pressure_states = {pressure_state.carrier_key: pressure_state} if pressure_state else {}
+    competition_operator = CompetitionOperator()
+    oligarch_detector = OligarchDetector()
+    collapse_gate = CollapseGate()
+    regroup_reader = RegroupContractReader()
+
+    competition_readout = competition_operator.read_advantage(
+        carriers=carriers,
+        competition_field=competition_field,
+        pressure_states=pressure_states,
+        structural_supports=structural_supports,
+        recurrence_supports=recurrence_supports,
+        field_matches=field_matches,
+        void_penalties=void_penalties,
+    )
+    persistence = persistence_steps
+    if persistence is None:
+        persistence = holder_state.persistence_steps if holder_state else 0
+    oligarch_readout = oligarch_detector.read(
+        competition_field=competition_field,
+        holder_state=holder_state,
+        pressure_state=pressure_state,
+        persistence_steps=persistence,
+        stagnation_score=stagnation_score,
+    )
+    attractor_readout = collapse_gate.read_attractor_strengths(oligarch_readout)
+    collapse_decision = collapse_gate.read_decision(oligarch_readout, attractor_readout)
+    regroup_contract = regroup_reader.read_contract(collapse_decision)
+
+    return KernelOperatorAuthorityReadout(
+        competition_readout=competition_readout,
+        oligarch_readout=oligarch_readout,
+        attractor_readout=attractor_readout,
+        collapse_gate_decision=collapse_decision,
+        regroup_contract=regroup_contract,
+        operator_authority_used=True,
+        legacy_threshold_gate_used=False,
+        authority_mode="kernel_operator_authority",
+    )
+
+
 def read_kernel_collapse_gate(
     competition_field: CompetitionField,
     holder_state: Optional[HolderState],
     collapse_threshold: float = 0.85,
 ) -> CollapseGateDecision:
-    """Read collapse readiness without applying collapse."""
+    """Backward-compatible collapse gate wrapper.
 
-    holder_key = holder_state.holder_key if holder_state else ""
-    diversity_loss_score = max(0.0, 1.0 - competition_field.entropy_score)
-    stagnation_score = 0.0
-    collapse_score = (
-        competition_field.dominance_score
-        + competition_field.pressure_score
-        + diversity_loss_score
-        + stagnation_score
-    ) / 4.0
-    collapse_ready = bool(holder_key and collapse_score >= collapse_threshold)
+    ``collapse_threshold`` is retained for old callers, but threshold comparison
+    is no longer the kernel authority path. Collapse readiness is read through
+    ``CollapseGate`` as an attractor switch.
+    """
 
-    return CollapseGateDecision(
-        decision_id=f"collapse_gate:{holder_key or 'none'}",
-        holder_key=holder_key,
-        dominance_score=competition_field.dominance_score,
-        persistence_score=0.0,
-        pressure_score=competition_field.pressure_score,
-        stagnation_score=stagnation_score,
-        diversity_loss_score=diversity_loss_score,
-        collapse_score=collapse_score,
-        collapse_ready=collapse_ready,
-        competition_should_yield=collapse_ready,
-        decision_mode="kernel_collapse_gate_readout",
+    _ = collapse_threshold
+    authority = read_kernel_operator_authority(
+        carriers=_carriers_from_distribution(competition_field.q_distribution),
+        competition_field=competition_field,
+        holder_state=holder_state,
+        pressure_state=PressureState(
+            carrier_key=holder_state.holder_key,
+            pressure_score=competition_field.pressure_score,
+        ) if holder_state else None,
     )
+    return authority.collapse_gate_decision
 
 
 def build_kernel_next_cycle_decision(
@@ -275,11 +376,13 @@ def run_kernel_cycle_contract(cycle_input: KernelCycleInput) -> KernelCycleResul
             accumulated_steps=0,
             release_required=False,
         )
-    gate = read_kernel_collapse_gate(
+    authority = read_kernel_operator_authority(
+        carriers=_active_carriers(cycle_input.carriers),
         competition_field=field,
         holder_state=holder,
-        collapse_threshold=cycle_input.collapse_threshold,
+        pressure_state=pressure,
     )
+    gate = authority.collapse_gate_decision
     decision = build_kernel_next_cycle_decision(cycle_input, field, gate)
 
     conservation_guard = ConservationGuard()
@@ -299,6 +402,7 @@ def run_kernel_cycle_contract(cycle_input: KernelCycleInput) -> KernelCycleResul
         holder_state=holder,
         pressure_state=pressure,
         collapse_gate_decision=gate,
+        operator_authority_readout=authority,
         q_conserved=q_conserved,
         void_boundary_valid=void_boundary_valid,
         semantic_specific_logic_used=False,
@@ -316,6 +420,9 @@ def run_kernel_cycle_contract(cycle_input: KernelCycleInput) -> KernelCycleResul
         holder_state_readable=holder is not None,
         collapse_gate_readable=gate is not None,
         next_cycle_decision_ready=True,
+        operator_authority_used=authority.operator_authority_used,
+        legacy_threshold_gate_not_primary=not authority.legacy_threshold_gate_used,
+        regroup_contract_readable=authority.regroup_contract is not None,
         semantic_specific_logic_not_required=not state.semantic_specific_logic_used,
         runtime_not_started=True,
         memory_not_written=True,
@@ -331,9 +438,11 @@ __all__ = [
     "KernelCycleInput",
     "KernelCycleResult",
     "KernelCycleState",
+    "KernelOperatorAuthorityReadout",
     "build_kernel_competition_field",
     "build_kernel_next_cycle_decision",
     "read_kernel_collapse_gate",
     "read_kernel_holder_state",
+    "read_kernel_operator_authority",
     "run_kernel_cycle_contract",
 ]
