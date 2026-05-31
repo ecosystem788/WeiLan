@@ -43,39 +43,45 @@ q 是否守恒？
 
 `kernel_dynamics_core_3_2.py`：KERNEL-DYNAMICS-CORE-3.2 receipt，确认纯 Carrier 多步 competition / oligarch / pressure dry run 跑通。
 
+`kernel_dynamics_core_3_3.py`：KERNEL-DYNAMICS-CORE-3.3 receipt，确认 collapse / trace / regroup / next competition dry run 跑通。
+
 ## 当前主线 receipt
 
 当前主线已经推进到：
 
 ```text
-KERNEL-DYNAMICS-CORE-3.2
+KERNEL-DYNAMICS-CORE-3.3
 ```
 
 运行：
 
 ```bash
-python -m weilan.receipts.kernel_dynamics_core_3_2
+python -m weilan.receipts.kernel_dynamics_core_3_3
 ```
 
 关键字段：
 
 ```text
-competition_pressure_dry_run_ready
-dry_run_step_count
-q_conserved_all_steps
-advantage_based_transfer_used
-dominance_changed_across_steps
-holder_persistence_observed
-pressure_accumulation_observed
-pressure_feedback_into_advantage_observed
-oligarch_detector_used_all_steps
-collapse_gate_readable_all_steps
-competition_attractor_readout_ready
-collapse_attractor_readout_ready
-collapse_apply_not_executed
-regroup_not_executed
-semantic_specific_logic_not_required
-kernel_dynamics_core_3_2_ready
+collapse_regroup_dry_run_ready
+source_competition_pressure_dry_run_ready
+collapse_ready_observed
+collapse_event_created
+collapse_is_discrete_jump
+old_active_holder_identity_not_continued
+semantic_lineage_ref_preserved
+trace_emitted
+trace_weakly_preserved
+trace_not_direct_holder
+regroup_event_created
+total_q_preserved_through_collapse
+total_q_preserved_through_regroup
+q_conserved_after_regroup
+dominance_reduced_after_collapse
+entropy_increased_after_regroup
+new_carrier_field_created
+old_holder_not_direct_new_holder
+next_competition_ready
+kernel_dynamics_core_3_3_ready
 ```
 
 ## semantic_dynamics receipt 当前覆盖范围
@@ -139,6 +145,14 @@ competition / oligarch / pressure dry run
 → pressure accumulation
 → pressure feedback into advantage
 → collapse attractor readout
+
+KERNEL-DYNAMICS-CORE-3.3
+collapse / trace / regroup / next competition dry run
+→ CollapseEvent discrete jump
+→ active holder identity break
+→ TraceState weak lineage
+→ RegroupEvent
+→ next CompetitionField
 ```
 
 当前边界：不启动 runtime，不写 memory，不创建 output，不读取 corpus，不连接 vector，不接 frontend；不修改 semantic_dynamics 已 close 文件，不重建 WIR semantic spine。
@@ -153,7 +167,13 @@ competition / oligarch / pressure dry run
 
 ## 使用方式
 
-运行当前 3.2 receipt：
+运行当前 3.3 receipt：
+
+```bash
+python -m weilan.receipts.kernel_dynamics_core_3_3
+```
+
+运行 3.2 receipt：
 
 ```bash
 python -m weilan.receipts.kernel_dynamics_core_3_2
