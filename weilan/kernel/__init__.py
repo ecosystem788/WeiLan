@@ -23,13 +23,29 @@ from weilan.kernel.dynamics import (
 )
 from weilan.kernel.existence import ExistenceBudget
 from weilan.kernel.guards import ConservationGuard, VoidBoundaryCheck, VoidGuard
+from weilan.kernel.operators import (
+    AdvantageReadout,
+    AttractorStrengthReadout,
+    CollapseGate,
+    CompetitionOperator,
+    CompetitionOperatorReadout,
+    OligarchDetector,
+    OligarchReadout,
+    RegroupContract,
+    RegroupContractReader,
+)
 from weilan.kernel.regroup import RegroupEvent, RegroupTransition, TraceState
 
 __all__ = [
+    "AdvantageReadout",
+    "AttractorStrengthReadout",
     "Carrier",
     "CollapseEvent",
+    "CollapseGate",
     "CollapseGateDecision",
     "CompetitionField",
+    "CompetitionOperator",
+    "CompetitionOperatorReadout",
     "CompetitionTransition",
     "ConservationGuard",
     "DynamicsState",
@@ -39,8 +55,12 @@ __all__ = [
     "KernelCycleInput",
     "KernelCycleResult",
     "KernelCycleState",
+    "OligarchDetector",
+    "OligarchReadout",
     "OligarchState",
     "PressureState",
+    "RegroupContract",
+    "RegroupContractReader",
     "RegroupEvent",
     "RegroupTransition",
     "TraceState",
