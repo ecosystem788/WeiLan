@@ -62,17 +62,17 @@ kernel schema / guard
 
 `WIR-SEMANTIC-SPINE-2.close` 的作用是把已闭合的 semantic dynamics 第一段转写为 WIR 主干。当前 semantic WIR item 统计为 total=65，其中 object=15、relation=12、operator=13、event=13、guard=12。
 
-下一主干是 `RUNTIME-CONTROL-3`。后续 runtime 应读取 WIR spine，不直接绑定 semantic_dynamics 的 Python 内部对象。
+下一主干修正为 `KERNEL-DYNAMICS-CORE-3`。这一段先把已在 semantic_dynamics 中验证过的动力学抽象回 kernel，形成 domain-neutral 的核心动力学契约。`RUNTIME-CONTROL` 后移到第四阶段。
 
 ## 一级目录职责
 
-`kernel/`：底层动力学契约层。包括存在量守恒、carrier、competition field、holder / oligarch、pressure、collapse gate、collapse event、trace、regroup、next competition、VoidGuard、ConservationGuard。
+`kernel/`：底层动力学契约层。包括存在量守恒、carrier、competition field、holder / oligarch、pressure、collapse gate、collapse event、trace、regroup、next competition、VoidGuard、ConservationGuard。下一阶段要把它从 schema 层提升为真正的核心动力学契约层。
 
 `wir/`：WeiLan Intermediate Representation，微澜中间表示。负责把 kernel、semantic_dynamics、memory、runtime、output、feedback 中的对象、关系、事件、operator、guard 转写为微澜结构语言，并支持 state / dump / verifier。WIR 是后续 runtime control 之前的结构主干。
 
 `memory/`：结构记忆与语义记忆 schema。定义 ShortMemoryItem、FamilyMemoryItem、SlowMemoryItem、AttractorPrestateItem、SemanticBindingItem、SemanticAttractorItem、SemanticExportItem。真实写入需等待后续 memory write gate。
 
-`semantic_dynamics/`：语义动力学 overlay 层。负责把 stable semantic memory 投影为 SemanticCarrier，并在 overlay 层执行 kernel dynamics 的语义层投影：competition / collapse / regroup / next competition / yield / perturbation / cycle closure / multi-cycle dry run。第一段已 close。
+`semantic_dynamics/`：语义动力学 overlay 层。负责把 stable semantic memory 投影为 SemanticCarrier，并在 overlay 层执行 kernel dynamics 的语义层投影：competition / collapse / regroup / next competition / yield / perturbation / cycle closure / multi-cycle dry run。第一段已 close。后续它应作为 kernel cycle 的 adapter / projection / readout，不长期持有独立底层动力学。
 
 `receipts/`：阶段 receipt 生成器。负责运行当前模块链条并打印关键状态，证明当前版本是否跑通、是否越界。
 
@@ -84,6 +84,8 @@ kernel schema / guard
 
 `WIR-SEMANTIC-SPINE-2` 只做结构转写、state、dump 和 verifier；不启动 runtime，不写 memory，不创建 output，不接 corpus / vector / frontend。
 
+`KERNEL-DYNAMICS-CORE-3` 先做 kernel cycle contract extraction，不启动 runtime，不做 memory gate，不做 output gate。
+
 `VoidGuard` 不阻止微澜表达、试探性语言或自说自话；它只阻止无承载、无差异、无转移影响的内容稳定化、写入记忆或成为 committed structure。
 
 `semantic_dynamics_yield_allowed` 不是最终语言帧输出完成条件，只表示语义动力学层在无有效差异时可以让出控制权。
@@ -93,9 +95,9 @@ kernel schema / guard
 换窗口或交给其他 AI 时，先读：
 
 1. `logs/README.md`
-2. 最新日期日志（例如 `logs/20260530.md`）
+2. 最新日期日志（例如 `logs/20260531.md`）
 3. 本文件
-4. 当前工作目录 README，例如 `wir/README.md` 或 `semantic_dynamics/README.md`
+4. 当前工作目录 README，例如 `kernel/README.md`、`wir/README.md` 或 `semantic_dynamics/README.md`
 5. `receipts/README.md`
 6. `REPOSITORY_TREE.md`
 
