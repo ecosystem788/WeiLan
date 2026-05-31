@@ -7,10 +7,12 @@ from weilan.kernel.cycle import (
     KernelCycleInput,
     KernelCycleResult,
     KernelCycleState,
+    KernelOperatorAuthorityReadout,
     build_kernel_competition_field,
     build_kernel_next_cycle_decision,
     read_kernel_collapse_gate,
     read_kernel_holder_state,
+    read_kernel_operator_authority,
     run_kernel_cycle_contract,
 )
 from weilan.kernel.dry_run import (
@@ -71,6 +73,7 @@ __all__ = [
     "KernelCycleInput",
     "KernelCycleResult",
     "KernelCycleState",
+    "KernelOperatorAuthorityReadout",
     "OligarchDetector",
     "OligarchReadout",
     "OligarchState",
@@ -86,6 +89,7 @@ __all__ = [
     "build_kernel_next_cycle_decision",
     "read_kernel_collapse_gate",
     "read_kernel_holder_state",
+    "read_kernel_operator_authority",
     "run_kernel_collapse_regroup_dry_run",
     "run_kernel_competition_pressure_dry_run",
     "run_kernel_cycle_contract",
