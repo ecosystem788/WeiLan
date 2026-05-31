@@ -15,7 +15,6 @@ weilan/
 .gitignore
 REPOSITORY_TREE.md
 WIR.md
-YUANJI_PLAN.md
 convert_docx.py
 generate_repo_tree.py
 元寂计划.md
@@ -77,7 +76,8 @@ weilan/
 │   ├── existence.py
 │   ├── guards.py
 │   ├── operators.py
-│   └── regroup.py
+│   ├── regroup.py
+│   └── regroup_run.py
 ├── memory/
 │   ├── README.md
 │   ├── __init__.py
@@ -90,6 +90,7 @@ weilan/
 │   ├── kernel_dynamics_core_3_0.py
 │   ├── kernel_dynamics_core_3_1.py
 │   ├── kernel_dynamics_core_3_2.py
+│   ├── kernel_dynamics_core_3_3.py
 │   ├── semantic_dynamics.py
 │   ├── semantic_dynamics_1_10.py
 │   ├── semantic_dynamics_1_11.py
@@ -160,7 +161,6 @@ weilan/
 .gitignore
 REPOSITORY_TREE.md
 WIR.md
-YUANJI_PLAN.md
 convert_docx.py
 generate_repo_tree.py
 元寂计划.md
