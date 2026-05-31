@@ -78,7 +78,9 @@ weilan/
 │   ├── guards.py
 │   ├── operators.py
 │   ├── regroup.py
-│   └── regroup_run.py
+│   ├── regroup_run.py
+│   ├── state.py
+│   └── step.py
 ├── memory/
 │   ├── README.md
 │   ├── __init__.py
@@ -98,6 +100,8 @@ weilan/
 │   ├── kernel_dynamics_core_3_5.py
 │   ├── kernel_dynamics_core_3_6.py
 │   ├── kernel_dynamics_core_3_close.py
+│   ├── kernel_state_machine_1_2.py
+│   ├── kernel_state_machine_1_2_close.py
 │   ├── semantic_dynamics.py
 │   ├── semantic_dynamics_1_10.py
 │   ├── semantic_dynamics_1_11.py

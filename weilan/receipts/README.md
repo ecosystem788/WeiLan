@@ -59,32 +59,31 @@ q 是否守恒？
 
 `kernel_state_machine_1_2.py`：KERNEL-STATE-MACHINE-1.2 receipt，确认 KernelState / KernelStepInput / KernelStepResult / run_kernel_step 已形成连续状态机，competition step 可提交，gate-ready collapse / regroup 可进入 post state，q 守恒，operator authority 全程使用，runtime / memory / output / corpus / vector / frontend 均未启动。
 
+`kernel_state_machine_1_2_close.py`：KERNEL-STATE-MACHINE-1.2.close receipt，用于确认 Kernel 1.2 状态机第一段收口，不新增动力学逻辑。
+
 ## 当前主线 receipt
 
 当前主线已经推进到：
 
 ```text
-KERNEL-STATE-MACHINE-1.2
+KERNEL-STATE-MACHINE-1.2.close
 ```
 
 运行：
 
 ```bash
-python -m weilan.receipts.kernel_state_machine_1_2
+python -m weilan.receipts.kernel_state_machine_1_2_close
 ```
 
 关键字段：
 
 ```text
+source_kernel_state_machine_1_2_ready
 source_kernel_authority_1_1_close_ready
 kernel_state_schema_ready
-kernel_step_input_ready
-kernel_step_result_ready
 run_kernel_step_ready
 continuous_state_advanced
-state_advanced_all_steps
 q_conserved_all_steps
-void_boundary_valid_all_steps
 operator_authority_used_all_steps
 legacy_threshold_gate_not_primary_all_steps
 forced_probe_collapse_not_used_in_main_step
@@ -100,7 +99,7 @@ output_not_created
 corpus_not_loaded
 vector_not_connected
 frontend_not_started
-kernel_state_machine_1_2_ready
+kernel_state_machine_1_2_close_ready
 ```
 
 ## semantic_dynamics receipt 当前覆盖范围
