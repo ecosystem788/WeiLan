@@ -80,6 +80,10 @@ from weilan.kernel.observation_wir_projection import (
     KernelObservationWirRelation,
     project_kernel_observation_to_wir,
 )
+from weilan.kernel.observation_wir_verifier import (
+    KernelObservationWirVerification,
+    verify_kernel_observation_wir_projection,
+)
 
 __all__ = [
     "AdvantageReadout",
@@ -115,6 +119,7 @@ __all__ = [
     "KernelObservationWirObject",
     "KernelObservationWirProjection",
     "KernelObservationWirRelation",
+    "KernelObservationWirVerification",
     "KernelRegroupApplyResult",
     "KernelState",
     "KernelStepConfig",
@@ -149,4 +154,5 @@ __all__ = [
     "run_kernel_competition_pressure_dry_run",
     "run_kernel_cycle_contract",
     "run_kernel_step",
+    "verify_kernel_observation_wir_projection",
 ]

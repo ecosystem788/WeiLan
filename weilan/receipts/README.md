@@ -73,18 +73,22 @@ q 是否守恒？
 
 `kernel_observation_wir_projection_1_5_close.py`：KERNEL-OBSERVATION-WIR-PROJECTION-1.5.close receipt，用于确认 Kernel 1.5 observation → WIR projection 收口，不新增 projection 逻辑。
 
+`kernel_observation_wir_verifier_1_6.py`：KERNEL-OBSERVATION-WIR-VERIFIER-1.6 receipt，确认 kernel observation WIR projection verifier 已实现。
+
+`kernel_observation_wir_verifier_1_6_close.py`：KERNEL-OBSERVATION-WIR-VERIFIER-1.6.close receipt，用于确认 Kernel 1.6 observation WIR projection verifier 收口，不新增 verifier 逻辑。
+
 ## 当前主线 receipt
 
 当前主线已经推进到：
 
 ```text
-KERNEL-OBSERVATION-WIR-PROJECTION-1.5.close
+KERNEL-OBSERVATION-WIR-VERIFIER-1.6.close
 ```
 
 运行：
 
 ```bash
-python -m weilan.receipts.kernel_observation_wir_projection_1_5_close
+python -m weilan.receipts.kernel_observation_wir_verifier_1_6_close
 ```
 
 关键字段：
