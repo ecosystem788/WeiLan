@@ -32,7 +32,7 @@ Carrier / 可承载差异个体
 
 ## 当前主线状态
 
-当前已完成到 `WIR-SEMANTIC-SPINE-2.close`。
+当前已完成到 `KERNEL-DYNAMICS-CORE-3.close`。
 
 当前已闭合链条：
 
@@ -58,21 +58,31 @@ kernel schema / guard
 → WIR-SEMANTIC-SPINE-2.2 WIR dump
 → WIR-SEMANTIC-SPINE-2.3 dump verifier
 → WIR-SEMANTIC-SPINE-2.close
+→ KERNEL-DYNAMICS-CORE-3.0
+→ KERNEL-DYNAMICS-CORE-3.1
+→ KERNEL-DYNAMICS-CORE-3.2
+→ KERNEL-DYNAMICS-CORE-3.3
+→ KERNEL-DYNAMICS-CORE-3.4
+→ KERNEL-DYNAMICS-CORE-3.5
+→ KERNEL-DYNAMICS-CORE-3.6
+→ KERNEL-DYNAMICS-CORE-3.close
 ```
 
 `WIR-SEMANTIC-SPINE-2.close` 的作用是把已闭合的 semantic dynamics 第一段转写为 WIR 主干。当前 semantic WIR item 统计为 total=65，其中 object=15、relation=12、operator=13、event=13、guard=12。
 
-下一主干修正为 `KERNEL-DYNAMICS-CORE-3`。这一段先把已在 semantic_dynamics 中验证过的动力学抽象回 kernel，形成 domain-neutral 的核心动力学契约。`RUNTIME-CONTROL` 后移到第四阶段。
+`KERNEL-DYNAMICS-CORE-3.close` 收口 kernel dynamics core 第一段，确认 3.0–3.6 的完整链条已闭合，kernel / semantic_dynamics / WIR 三层职责一致。
+
+下一主干为 `RUNTIME-CONTROL-4`。
 
 ## 一级目录职责
 
-`kernel/`：底层动力学契约层。包括存在量守恒、carrier、competition field、holder / oligarch、pressure、collapse gate、collapse event、trace、regroup、next competition、VoidGuard、ConservationGuard。下一阶段要把它从 schema 层提升为真正的核心动力学契约层。
+`kernel/`：底层动力学主权层（dynamics authority）。包括存在量守恒、carrier、competition field、holder / oligarch、pressure、collapse gate、collapse event、trace、regroup、next competition、VoidGuard、ConservationGuard。kernel 是底层动力学契约的唯一主权来源。
 
-`wir/`：WeiLan Intermediate Representation，微澜中间表示。负责把 kernel、semantic_dynamics、memory、runtime、output、feedback 中的对象、关系、事件、operator、guard 转写为微澜结构语言，并支持 state / dump / verifier。WIR 是后续 runtime control 之前的结构主干。
+`wir/`：structure expression / dump / verifier 层。WeiLan Intermediate Representation，微澜中间表示。负责把 kernel、semantic_dynamics、memory、runtime、output、feedback 中的对象、关系、事件、operator、guard 转写为微澜结构语言，并支持 state / dump / verifier。WIR 是结构表达的主干。
 
 `memory/`：结构记忆与语义记忆 schema。定义 ShortMemoryItem、FamilyMemoryItem、SlowMemoryItem、AttractorPrestateItem、SemanticBindingItem、SemanticAttractorItem、SemanticExportItem。真实写入需等待后续 memory write gate。
 
-`semantic_dynamics/`：语义动力学 overlay 层。负责把 stable semantic memory 投影为 SemanticCarrier，并在 overlay 层执行 kernel dynamics 的语义层投影：competition / collapse / regroup / next competition / yield / perturbation / cycle closure / multi-cycle dry run。第一段已 close。后续它应作为 kernel cycle 的 adapter / projection / readout，不长期持有独立底层动力学。
+`semantic_dynamics/`：projection / adapter / readout 层。负责把 stable semantic memory 投影为 SemanticCarrier，再通过 kernel_adapter 转成 kernel Carrier，交给 kernel 执行 competition / collapse / regroup。第一段已 close。它作为 kernel cycle 的 adapter / projection / readout，不长期持有独立底层动力学。
 
 `receipts/`：阶段 receipt 生成器。负责运行当前模块链条并打印关键状态，证明当前版本是否跑通、是否越界。
 
