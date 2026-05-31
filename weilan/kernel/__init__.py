@@ -2,6 +2,17 @@
 
 from weilan.kernel.carrier import Carrier
 from weilan.kernel.collapse import CollapseEvent, CollapseGateDecision
+from weilan.kernel.cycle import (
+    KernelCycleDecision,
+    KernelCycleInput,
+    KernelCycleResult,
+    KernelCycleState,
+    build_kernel_competition_field,
+    build_kernel_next_cycle_decision,
+    read_kernel_collapse_gate,
+    read_kernel_holder_state,
+    run_kernel_cycle_contract,
+)
 from weilan.kernel.dynamics import (
     CompetitionField,
     CompetitionTransition,
@@ -24,6 +35,10 @@ __all__ = [
     "DynamicsState",
     "ExistenceBudget",
     "HolderState",
+    "KernelCycleDecision",
+    "KernelCycleInput",
+    "KernelCycleResult",
+    "KernelCycleState",
     "OligarchState",
     "PressureState",
     "RegroupEvent",
@@ -31,4 +46,9 @@ __all__ = [
     "TraceState",
     "VoidBoundaryCheck",
     "VoidGuard",
+    "build_kernel_competition_field",
+    "build_kernel_next_cycle_decision",
+    "read_kernel_collapse_gate",
+    "read_kernel_holder_state",
+    "run_kernel_cycle_contract",
 ]
