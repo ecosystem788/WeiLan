@@ -1,16 +1,20 @@
 """WeiLan kernel: continuous state-machine step.
 
 KERNEL-STATE-MACHINE-1.2 turns the kernel operator authority readout into a
-committed next kernel state. It remains below runtime and does not write memory,
-create output, read corpus, connect vector search, or touch frontend ports.
+committed next kernel state. KERNEL-COLLAPSE-REGROUP-PATH-1.3 routes gate-ready
+collapse / regroup through the hardened kernel path.
 """
 
 from dataclasses import replace
-from typing import Dict, Iterable, Tuple
+from typing import Dict, Iterable
 
 from weilan.kernel.carrier import Carrier
-from weilan.kernel.collapse import CollapseEvent
+from weilan.kernel.collapse_regroup_path import (
+    KernelCollapseRegroupPathConfig,
+    apply_kernel_collapse_regroup_path,
+)
 from weilan.kernel.cycle import (
+    KernelCycleInput,
     build_kernel_competition_field,
     build_kernel_next_cycle_decision,
     read_kernel_holder_state,
@@ -19,7 +23,6 @@ from weilan.kernel.cycle import (
 from weilan.kernel.dynamics import CompetitionTransition, HolderState, PressureState
 from weilan.kernel.existence import ExistenceBudget
 from weilan.kernel.guards import ConservationGuard, VoidGuard
-from weilan.kernel.regroup import RegroupEvent, TraceState
 from weilan.kernel.state import (
     KernelGuardSummary,
     KernelState,
@@ -28,7 +31,6 @@ from weilan.kernel.state import (
     KernelStepResult,
     KernelTransitionEvent,
 )
-from weilan.kernel.cycle import KernelCycleInput
 
 
 def _active_carriers(carriers: Dict[str, Carrier]) -> Dict[str, Carrier]:
@@ -132,85 +134,6 @@ def _commit_competition_transfer(
     return _normalize_carriers(next_carriers)
 
 
-def _apply_collapse_and_regroup(
-    step_index: int,
-    carriers: Dict[str, Carrier],
-    holder: HolderState,
-    collapse_score: float,
-    config: KernelStepConfig,
-) -> Tuple[Dict[str, Carrier], CollapseEvent, TraceState, RegroupEvent]:
-    holder_key = holder.holder_key
-    holder_carrier = carriers[holder_key]
-    released_q = holder_carrier.q * config.collapse_release_ratio
-    trace_key = f"trace:kernel_step:{step_index}:{holder_key}"
-    collapse_event = CollapseEvent(
-        event_id=f"collapse:kernel_step:{step_index}:{holder_key}",
-        collapsed_carrier_key=holder_key,
-        pre_q=holder_carrier.q,
-        post_q=max(0.0, holder_carrier.q - released_q),
-        released_q=released_q,
-        collapse_score=collapse_score,
-        released_trace_keys=(trace_key,),
-        identity_reset_scope="active_holder_slot",
-        old_identity_continues=False,
-        difference_reduced=True,
-        dominance_reduced=True,
-        pressure_released=True,
-        entropy_increased=True,
-        trace_emitted=True,
-        regroup_required=True,
-        next_competition_required=True,
-    )
-    trace_state = TraceState(
-        trace_key=trace_key,
-        source_event_id=collapse_event.event_id,
-        source_carrier_key=holder_key,
-        trace_q=released_q,
-        lineage_refs=holder_carrier.signature,
-        weak_seed_allowed=True,
-        direct_holder_allowed=False,
-    )
-
-    next_carriers = {
-        key: _copy_carrier(carrier)
-        for key, carrier in carriers.items()
-        if key != holder_key
-    }
-    if collapse_event.post_q > config.min_active_q:
-        next_carriers[holder_key] = _copy_carrier(holder_carrier, q=collapse_event.post_q, active=False)
-
-    candidate_count = max(1, config.regroup_candidate_count)
-    candidate_q = released_q / candidate_count if candidate_count else 0.0
-    candidate_keys = []
-    for index in range(candidate_count):
-        candidate_key = f"regroup:{step_index}:{index}:{holder_key}"
-        candidate_keys.append(candidate_key)
-        next_carriers[candidate_key] = Carrier(
-            carrier_key=candidate_key,
-            carrier_type="kernel_regroup_candidate",
-            q=candidate_q,
-            signature=("regroup", holder_key, trace_key, str(index)),
-            source_ref=trace_key,
-            relations=(f"weak_trace:{trace_key}",),
-            active=True,
-        )
-
-    next_carriers = _normalize_carriers(next_carriers)
-    regroup_event = RegroupEvent(
-        event_id=f"regroup:kernel_step:{step_index}:{holder_key}",
-        source_collapse_event_id=collapse_event.event_id,
-        regroup_candidate_keys=tuple(candidate_keys),
-        regroup_total_q=released_q,
-        next_cycle_ready=True,
-        source_trace_keys=(trace_key,),
-        old_holder_identity_continues=False,
-        source_lineage_only=True,
-        trace_not_direct_holder=True,
-        next_competition_required=True,
-    )
-    return next_carriers, collapse_event, trace_state, regroup_event
-
-
 def run_kernel_step(step_input: KernelStepInput) -> KernelStepResult:
     """Commit one kernel state-machine step."""
 
@@ -251,19 +174,29 @@ def run_kernel_step(step_input: KernelStepInput) -> KernelStepResult:
     regroup_event = None
     trace_state = None
     competition_transition = None
+    collapse_path_result = None
     collapse_applied = False
     regroup_applied = False
     competition_committed = False
     next_pressure_states = dict(pre_state.pressure_states)
 
     if authority.collapse_gate_decision.collapse_ready and holder and config.allow_collapse_apply:
-        carriers, collapse_event, trace_state, regroup_event = _apply_collapse_and_regroup(
+        collapse_path_result = apply_kernel_collapse_regroup_path(
             step_index=step_index,
             carriers=carriers,
-            holder=holder,
-            collapse_score=authority.collapse_gate_decision.collapse_score,
-            config=config,
+            holder_state=holder,
+            collapse_gate_decision=authority.collapse_gate_decision,
+            regroup_contract=authority.regroup_contract,
+            config=KernelCollapseRegroupPathConfig(
+                collapse_release_ratio=config.collapse_release_ratio,
+                regroup_candidate_count=config.regroup_candidate_count,
+                min_active_q=config.min_active_q,
+            ),
         )
+        carriers = collapse_path_result.next_carriers
+        collapse_event = collapse_path_result.collapse_result.collapse_event
+        trace_state = collapse_path_result.collapse_result.trace_state
+        regroup_event = collapse_path_result.regroup_result.regroup_event
         next_pressure_states.pop(holder.holder_key, None)
         collapse_applied = True
         regroup_applied = True
@@ -314,7 +247,7 @@ def run_kernel_step(step_input: KernelStepInput) -> KernelStepResult:
         regroup_applied=regroup_applied,
         competition_committed=competition_committed,
         q_conserved=True,
-        transition_mode="kernel_state_machine_step",
+        transition_mode="hardened_collapse_regroup_path" if collapse_applied else "kernel_state_machine_step",
     )
 
     trace_states = dict(pre_state.trace_states)
