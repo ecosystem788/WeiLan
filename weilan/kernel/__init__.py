@@ -48,6 +48,15 @@ from weilan.kernel.regroup_run import (
     KernelCollapseRegroupResult,
     run_kernel_collapse_regroup_dry_run,
 )
+from weilan.kernel.state import (
+    KernelGuardSummary,
+    KernelState,
+    KernelStepConfig,
+    KernelStepInput,
+    KernelStepResult,
+    KernelTransitionEvent,
+)
+from weilan.kernel.step import run_kernel_step
 
 __all__ = [
     "AdvantageReadout",
@@ -73,7 +82,13 @@ __all__ = [
     "KernelCycleInput",
     "KernelCycleResult",
     "KernelCycleState",
+    "KernelGuardSummary",
     "KernelOperatorAuthorityReadout",
+    "KernelState",
+    "KernelStepConfig",
+    "KernelStepInput",
+    "KernelStepResult",
+    "KernelTransitionEvent",
     "OligarchDetector",
     "OligarchReadout",
     "OligarchState",
@@ -93,4 +108,5 @@ __all__ = [
     "run_kernel_collapse_regroup_dry_run",
     "run_kernel_competition_pressure_dry_run",
     "run_kernel_cycle_contract",
+    "run_kernel_step",
 ]
