@@ -57,45 +57,50 @@ q 是否守恒？
 
 `kernel_authority_1_1_close.py`：KERNEL-AUTHORITY-1.1.close receipt，组合 KERNEL-AUTHORITY-1.1 与 KERNEL-DYNAMICS-CORE-3.close，确认 operator authority 已收口，semantic_dynamics 仍为 adapter 层，runtime / memory / output / corpus / vector / frontend 均未启动。
 
+`kernel_state_machine_1_2.py`：KERNEL-STATE-MACHINE-1.2 receipt，确认 KernelState / KernelStepInput / KernelStepResult / run_kernel_step 已形成连续状态机，competition step 可提交，gate-ready collapse / regroup 可进入 post state，q 守恒，operator authority 全程使用，runtime / memory / output / corpus / vector / frontend 均未启动。
+
 ## 当前主线 receipt
 
 当前主线已经推进到：
 
 ```text
-KERNEL-AUTHORITY-1.1.close
+KERNEL-STATE-MACHINE-1.2
 ```
 
 运行：
 
 ```bash
-python -m weilan.receipts.kernel_authority_1_1_close
+python -m weilan.receipts.kernel_state_machine_1_2
 ```
 
 关键字段：
 
 ```text
-source_kernel_authority_1_1_ready
-source_kernel_dynamics_core_3_close_ready
-operator_authority_closed
-competition_operator_authority_preserved
-oligarch_detector_authority_preserved
-collapse_gate_authority_preserved
-regroup_contract_authority_preserved
-cycle_operator_authority_preserved
-legacy_threshold_gate_not_primary
-semantic_public_exports_trimmed
-legacy_semantic_not_exported_as_primary
-legacy_semantic_reference_only
-kernel_layer_is_dynamics_authority
-semantic_dynamics_is_adapter_layer
-wir_is_structure_expression_layer
+source_kernel_authority_1_1_close_ready
+kernel_state_schema_ready
+kernel_step_input_ready
+kernel_step_result_ready
+run_kernel_step_ready
+continuous_state_advanced
+state_advanced_all_steps
+q_conserved_all_steps
+void_boundary_valid_all_steps
+operator_authority_used_all_steps
+legacy_threshold_gate_not_primary_all_steps
+forced_probe_collapse_not_used_in_main_step
+competition_step_committed
+collapse_applied
+regroup_applied
+old_holder_identity_not_continued_after_collapse
+trace_not_direct_holder
+next_competition_opened
 runtime_not_started
 memory_not_written
 output_not_created
 corpus_not_loaded
 vector_not_connected
 frontend_not_started
-kernel_authority_1_1_close_ready
+kernel_state_machine_1_2_ready
 ```
 
 ## semantic_dynamics receipt 当前覆盖范围
@@ -187,6 +192,19 @@ kernel dynamics WIR projection
 
 当前边界：不启动 runtime，不写 memory，不创建 output，不读取 corpus，不连接 vector，不接 frontend。
 
+## KERNEL-STATE-MACHINE receipt 当前覆盖范围
+
+```text
+KERNEL-AUTHORITY-1.1.close
+→ KernelState
+→ KernelStepInput
+→ run_kernel_step
+→ KernelStepResult
+→ post KernelState
+```
+
+1.2 证明的是：kernel 不再只是一轮 readout / dry-run helper，而是具备可连续调用的状态机入口。dry_run / regroup_run 后续可继续作为 probe / receipt helper，但主状态推进入口应收敛到 `run_kernel_step`。
+
 ## 与日志和 README 的分工
 
 `logs/` 采用一日一志模式，记录阶段时间线、当前状态和下一步。
@@ -197,7 +215,13 @@ kernel dynamics WIR projection
 
 ## 使用方式
 
-运行当前 1.1.close receipt：
+运行当前 1.2 receipt：
+
+```bash
+python -m weilan.receipts.kernel_state_machine_1_2
+```
+
+运行 1.1.close receipt：
 
 ```bash
 python -m weilan.receipts.kernel_authority_1_1_close
