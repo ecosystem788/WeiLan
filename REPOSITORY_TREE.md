@@ -18,6 +18,7 @@ WIR.md
 convert_docx.py
 generate_repo_tree.py
 元寂计划.md
+关于微澜内核的讨论.txt
 ```
 
 ## Tree
@@ -170,4 +171,5 @@ WIR.md
 convert_docx.py
 generate_repo_tree.py
 元寂计划.md
+关于微澜内核的讨论.txt
 ```
