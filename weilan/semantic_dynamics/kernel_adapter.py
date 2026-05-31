@@ -291,8 +291,8 @@ def run_semantic_kernel_adapter_alignment(
 
 __all__ = [
     "SemanticKernelAdapterConfig",
-    "SemanticKernelAdapterProjection",
     "SemanticKernelAdapterResult",
+    "SemanticKernelCarrierProjection",
     "project_semantic_carriers_to_kernel_carriers",
     "run_semantic_kernel_adapter_alignment",
     "semantic_carrier_to_kernel_carrier",
