@@ -36,6 +36,14 @@ from weilan.semantic_dynamics.collapse_shadow import (
     build_semantic_collapse_shadow_transition,
     build_shadow_post_q_distribution,
 )
+from weilan.semantic_dynamics.kernel_adapter import (
+    SemanticKernelAdapterConfig,
+    SemanticKernelAdapterResult,
+    SemanticKernelCarrierProjection,
+    project_semantic_carriers_to_kernel_carriers,
+    run_semantic_kernel_adapter_alignment,
+    semantic_carrier_to_kernel_carrier,
+)
 from weilan.semantic_dynamics.next_competition import (
     CURRENT_NEXT_COMPETITION_VERSION,
     DEFAULT_EFFECTIVE_DELTA_THRESHOLD,
@@ -93,6 +101,9 @@ __all__ = [
     "SemanticCollapseReadiness",
     "SemanticCollapseShadowTransition",
     "SemanticDynamicsOverlay",
+    "SemanticKernelAdapterConfig",
+    "SemanticKernelAdapterResult",
+    "SemanticKernelCarrierProjection",
     "SemanticNextCompetitionReadout",
     "SemanticRegroupCandidate",
     "SemanticRegroupCandidateSet",
@@ -107,8 +118,11 @@ __all__ = [
     "build_shadow_post_q_distribution",
     "normalize_semantic_carrier_q",
     "project_semantic_attractors_to_carriers",
+    "project_semantic_carriers_to_kernel_carriers",
+    "run_semantic_kernel_adapter_alignment",
     "semantic_attractor_support_value",
     "semantic_attractor_to_carrier",
+    "semantic_carrier_to_kernel_carrier",
     "semantic_collapse_readiness_score",
     "semantic_dominance_distribution",
     "semantic_dominant_carrier_key",
