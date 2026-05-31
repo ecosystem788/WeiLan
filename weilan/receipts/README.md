@@ -53,42 +53,49 @@ q 是否守恒？
 
 `kernel_dynamics_core_3_close.py`：KERNEL-DYNAMICS-CORE-3.close receipt，确认 KERNEL-DYNAMICS-CORE-3.0–3.6 第一段完整闭合，kernel / semantic_dynamics / WIR 三层职责一致，legacy semantic overlay 已标注。
 
+`kernel_authority_1_1.py`：KERNEL-AUTHORITY-1.1 receipt，确认 kernel cycle 使用 CompetitionOperator / OligarchDetector / CollapseGate / RegroupContractReader 作为唯一 operator authority，legacy threshold gate 不再作为 primary path，semantic_dynamics 包级导出已收窄。
+
+`kernel_authority_1_1_close.py`：KERNEL-AUTHORITY-1.1.close receipt，组合 KERNEL-AUTHORITY-1.1 与 KERNEL-DYNAMICS-CORE-3.close，确认 operator authority 已收口，semantic_dynamics 仍为 adapter 层，runtime / memory / output / corpus / vector / frontend 均未启动。
+
 ## 当前主线 receipt
 
 当前主线已经推进到：
 
 ```text
-KERNEL-DYNAMICS-CORE-3.close
+KERNEL-AUTHORITY-1.1.close
 ```
 
 运行：
 
 ```bash
-python -m weilan.receipts.kernel_dynamics_core_3_close
+python -m weilan.receipts.kernel_authority_1_1_close
 ```
 
 关键字段：
 
 ```text
-kernel_dynamics_core_3_chain_complete
-kernel_cycle_contract_ready
-primary_operator_contract_ready
-competition_pressure_dry_run_ready
-collapse_trace_regroup_next_competition_ready
-semantic_kernel_adapter_ready
-kernel_dynamics_wir_projection_ready
-structure_alignment_cleanup_ready
+source_kernel_authority_1_1_ready
+source_kernel_dynamics_core_3_close_ready
+operator_authority_closed
+competition_operator_authority_preserved
+oligarch_detector_authority_preserved
+collapse_gate_authority_preserved
+regroup_contract_authority_preserved
+cycle_operator_authority_preserved
+legacy_threshold_gate_not_primary
+semantic_public_exports_trimmed
+legacy_semantic_not_exported_as_primary
+legacy_semantic_reference_only
 kernel_layer_is_dynamics_authority
 semantic_dynamics_is_adapter_layer
 wir_is_structure_expression_layer
-legacy_semantic_overlay_marked
 runtime_not_started
 memory_not_written
 output_not_created
 corpus_not_loaded
 vector_not_connected
 frontend_not_started
-kernel_dynamics_core_3_close_ready
+kernel_authority_1_1_close_ready
 ```
 
 ## semantic_dynamics receipt 当前覆盖范围
@@ -190,7 +197,19 @@ kernel dynamics WIR projection
 
 ## 使用方式
 
-运行当前 3.close receipt：
+运行当前 1.1.close receipt：
+
+```bash
+python -m weilan.receipts.kernel_authority_1_1_close
+```
+
+运行 1.1 receipt：
+
+```bash
+python -m weilan.receipts.kernel_authority_1_1
+```
+
+运行 3.close receipt：
 
 ```bash
 python -m weilan.receipts.kernel_dynamics_core_3_close
@@ -219,35 +238,3 @@ python -m weilan.receipts.kernel_dynamics_core_3_4
 ```bash
 python -m weilan.receipts.kernel_dynamics_core_3_3
 ```
-
-运行 3.2 receipt：
-
-```bash
-python -m weilan.receipts.kernel_dynamics_core_3_2
-```
-
-运行 3.1 receipt：
-
-```bash
-python -m weilan.receipts.kernel_dynamics_core_3_1
-```
-
-运行 3.0 receipt：
-
-```bash
-python -m weilan.receipts.kernel_dynamics_core_3_0
-```
-
-运行 WIR semantic spine close receipt：
-
-```bash
-python -m weilan.receipts.wir_semantic_spine_2_close
-```
-
-运行 semantic dynamics close receipt：
-
-```bash
-python -m weilan.receipts.semantic_dynamics_1_close
-```
-
-关键版本可以把完整输出另存为 evidence，但默认只需要把关键字段摘要写入 `logs/` 当日阶段记录。
