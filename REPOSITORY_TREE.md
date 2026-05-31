@@ -111,6 +111,7 @@ weilan/
 │   ├── kernel_observation_wir_projection_1_5_close.py
 │   ├── kernel_observation_wir_verifier_1_6.py
 │   ├── kernel_observation_wir_verifier_1_6_close.py
+│   ├── kernel_spine_readiness_1_8_close.py
 │   ├── kernel_state_machine_1_2.py
 │   ├── kernel_state_machine_1_2_close.py
 │   ├── kernel_transition_observation_1_4.py

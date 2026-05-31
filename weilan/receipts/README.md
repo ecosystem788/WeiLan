@@ -81,18 +81,20 @@ q 是否守恒？
 
 `kernel_verified_wir_handoff_1_7_close.py`：KERNEL-VERIFIED-WIR-HANDOFF-1.7.close receipt，用于确认 Kernel 1.7 verified WIR handoff envelope 收口，不新增 handoff 逻辑。
 
+`kernel_spine_readiness_1_8_close.py`：KERNEL-SPINE-READINESS-1.8.close receipt，用于确认 Kernel 主链总收口，后续 runtime / memory / WIR 接线从 verified handoff envelope 开始。
+
 ## 当前主线 receipt
 
 当前主线已经推进到：
 
 ```text
-KERNEL-VERIFIED-WIR-HANDOFF-1.7.close
+KERNEL-SPINE-READINESS-1.8.close
 ```
 
 运行：
 
 ```bash
-python -m weilan.receipts.kernel_verified_wir_handoff_1_7_close
+python -m weilan.receipts.kernel_spine_readiness_1_8_close
 ```
 
 关键字段：
