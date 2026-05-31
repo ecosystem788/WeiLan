@@ -45,7 +45,9 @@ SEMANTIC-DYNAMICS-1.close
 → WIR-SEMANTIC-SPINE-2.close
 ```
 
-这一段把已闭合的 semantic dynamics 第一段转写为 WIR state / WIR dump / WIR verifier，使后续 runtime 读取 WIR，而不是直接绑定 semantic_dynamics 的 Python 内部对象。
+这一段把已闭合的 semantic dynamics 第一段转写为 WIR state / WIR dump / WIR verifier，避免后续阶段直接绑定 semantic_dynamics 的 Python 内部对象。
+
+下一段修正为 `KERNEL-DYNAMICS-CORE-3`：先把已在 semantic_dynamics 中验证过的动力学抽象回 kernel，形成 domain-neutral 的核心动力学契约。`RUNTIME-CONTROL` 后移到第四阶段。
 
 ## WIR-SEMANTIC-SPINE-2 当前文件
 
@@ -207,7 +209,7 @@ WIR 的价值不是多一层 schema，而是把对象、关系、演化、约束
 下一主干是：
 
 ```text
-RUNTIME-CONTROL-3
+KERNEL-DYNAMICS-CORE-3
 ```
 
-runtime control 应读取 WIR spine，不直接依赖 semantic_dynamics 第一段的 Python 内部对象。
+这一段先提升 kernel 动力学核心契约，不启动 runtime。runtime control 后移为第四阶段，并应读取 kernel cycle contract 与 WIR spine。
