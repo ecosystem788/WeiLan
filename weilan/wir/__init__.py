@@ -1,5 +1,13 @@
 """WeiLan WIR public exports."""
 
+from weilan.wir.kernel_dynamics_projection import (
+    CURRENT_VERSION as KERNEL_DYNAMICS_WIR_VERSION,
+    DUMP_VERSION as KERNEL_DYNAMICS_WIR_DUMP_VERSION,
+    SOURCE_VERSION as KERNEL_DYNAMICS_WIR_SOURCE_VERSION,
+    KernelDynamicsWirProjectionResult,
+    build_kernel_dynamics_wir_state,
+    project_kernel_dynamics_to_wir,
+)
 from weilan.wir.semantic_spine_dump import (
     CURRENT_VERSION as SEMANTIC_SPINE_DUMP_VERSION,
     DUMP_SCHEMA_VERSION,
@@ -62,6 +70,10 @@ __all__ = [
     "EXPECTED_SEMANTIC_DYNAMICS_VERSION",
     "EXPECTED_STATE_VERSION",
     "EXPECTED_TOTAL_ITEM_COUNT",
+    "KERNEL_DYNAMICS_WIR_DUMP_VERSION",
+    "KERNEL_DYNAMICS_WIR_SOURCE_VERSION",
+    "KERNEL_DYNAMICS_WIR_VERSION",
+    "KernelDynamicsWirProjectionResult",
     "REQUIRED_ITEM_FIELDS",
     "REQUIRED_SEMANTIC_CLOSE_KEYS",
     "SEMANTIC_SPINE_DUMP_SOURCE_VERSION",
@@ -88,6 +100,7 @@ __all__ = [
     "WirSemanticStateItem",
     "all_mapping_items_loaded_into_state",
     "all_mapping_kinds_ready",
+    "build_kernel_dynamics_wir_state",
     "build_semantic_spine_dump",
     "build_semantic_spine_state",
     "dump_count_by_kind",
@@ -96,6 +109,7 @@ __all__ = [
     "dump_items_match_state_items",
     "mapping_count_by_kind",
     "mapping_records_by_kind",
+    "project_kernel_dynamics_to_wir",
     "state_count_by_kind",
     "state_counts_match_mapping_counts",
     "verify_semantic_spine_dump",
