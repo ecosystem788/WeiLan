@@ -2,6 +2,13 @@
 
 from weilan.kernel.carrier import Carrier
 from weilan.kernel.collapse import CollapseEvent, CollapseGateDecision
+from weilan.kernel.collapse_regroup_path import (
+    KernelCollapseApplyResult,
+    KernelCollapseRegroupPathConfig,
+    KernelCollapseRegroupPathResult,
+    KernelRegroupApplyResult,
+    apply_kernel_collapse_regroup_path,
+)
 from weilan.kernel.cycle import (
     KernelCycleDecision,
     KernelCycleInput,
@@ -73,7 +80,10 @@ __all__ = [
     "DynamicsState",
     "ExistenceBudget",
     "HolderState",
+    "KernelCollapseApplyResult",
     "KernelCollapseRegroupConfig",
+    "KernelCollapseRegroupPathConfig",
+    "KernelCollapseRegroupPathResult",
     "KernelCollapseRegroupResult",
     "KernelCompetitionDryRunConfig",
     "KernelCompetitionDryRunResult",
@@ -84,6 +94,7 @@ __all__ = [
     "KernelCycleState",
     "KernelGuardSummary",
     "KernelOperatorAuthorityReadout",
+    "KernelRegroupApplyResult",
     "KernelState",
     "KernelStepConfig",
     "KernelStepInput",
@@ -100,6 +111,7 @@ __all__ = [
     "TraceState",
     "VoidBoundaryCheck",
     "VoidGuard",
+    "apply_kernel_collapse_regroup_path",
     "build_kernel_competition_field",
     "build_kernel_next_cycle_decision",
     "read_kernel_collapse_gate",
