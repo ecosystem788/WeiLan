@@ -63,6 +63,7 @@ corpus/
 logs/
 ├── 20260529.md
 ├── 20260530.md
+├── 20260531.md
 └── README.md
 weilan/
 ├── kernel/
@@ -70,6 +71,7 @@ weilan/
 │   ├── __init__.py
 │   ├── carrier.py
 │   ├── collapse.py
+│   ├── cycle.py
 │   ├── dynamics.py
 │   ├── existence.py
 │   ├── guards.py
@@ -83,6 +85,7 @@ weilan/
 │   ├── README.md
 │   ├── __init__.py
 │   ├── architecture.py
+│   ├── kernel_dynamics_core_3_0.py
 │   ├── semantic_dynamics.py
 │   ├── semantic_dynamics_1_10.py
 │   ├── semantic_dynamics_1_11.py
