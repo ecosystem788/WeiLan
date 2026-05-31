@@ -37,35 +37,41 @@ q 是否守恒？
 
 `wir_semantic_spine_2_close.py`：WIR-SEMANTIC-SPINE-2 收口 receipt，组合 2.0 / 2.1 / 2.2 / 2.3。
 
+`kernel_dynamics_core_3_0.py`：KERNEL-DYNAMICS-CORE-3.0 receipt，确认纯 Carrier 能进入 kernel cycle contract，并生成 competition field / holder readout / collapse gate readout / next cycle decision。
+
 ## 当前主线 receipt
 
 当前主线已经推进到：
 
 ```text
-WIR-SEMANTIC-SPINE-2.close
+KERNEL-DYNAMICS-CORE-3.0
 ```
 
 运行：
 
 ```bash
-python -m weilan.receipts.wir_semantic_spine_2_close
+python -m weilan.receipts.kernel_dynamics_core_3_0
 ```
 
 关键字段：
 
 ```text
-source_2_0_ready
-source_2_1_ready
-source_2_2_ready
-source_2_3_ready
-mapping_plan_ready
-wir_state_ready
-wir_dump_ready
-wir_dump_verified
-semantic_dynamics_to_wir_spine_closed
-boundary_verified
-next_stage_ready
-wir_semantic_spine_2_close_ready
+kernel_cycle_contract_ready
+carrier_input_supported
+existence_budget_normalized
+q_conserved
+void_boundary_valid
+competition_field_built
+holder_state_readable
+collapse_gate_readable
+next_cycle_decision_ready
+semantic_specific_logic_not_required
+runtime_not_started
+memory_not_written
+output_not_created
+corpus_not_loaded
+vector_not_connected
+kernel_dynamics_core_3_0_ready
 ```
 
 ## semantic_dynamics receipt 当前覆盖范围
@@ -104,7 +110,19 @@ SEMANTIC-DYNAMICS-1.close
 → WIR-SEMANTIC-SPINE-2.close
 ```
 
-当前边界：不启动 runtime，不写 memory，不创建 output，不读取 corpus，不连接 vector，不接 frontend。
+## KERNEL-DYNAMICS-CORE receipt 当前覆盖范围
+
+```text
+KERNEL-DYNAMICS-CORE-3.0
+pure Carrier input
+→ ExistenceBudget normalization
+→ CompetitionField readout
+→ HolderState readout
+→ CollapseGateDecision readout
+→ KernelCycleDecision
+```
+
+当前边界：不启动 runtime，不写 memory，不创建 output，不读取 corpus，不连接 vector，不接 frontend；不修改 semantic_dynamics 已 close 文件，不重建 WIR semantic spine。
 
 ## 与日志和 README 的分工
 
@@ -116,7 +134,13 @@ SEMANTIC-DYNAMICS-1.close
 
 ## 使用方式
 
-运行当前 close receipt：
+运行当前 3.0 receipt：
+
+```bash
+python -m weilan.receipts.kernel_dynamics_core_3_0
+```
+
+运行 WIR semantic spine close receipt：
 
 ```bash
 python -m weilan.receipts.wir_semantic_spine_2_close
