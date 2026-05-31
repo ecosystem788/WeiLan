@@ -215,6 +215,32 @@ trace 不能直接复活旧 holder
 
 3.3 可以在 dry run 中执行 collapse / regroup，但不接 semantic_dynamics，不启动 runtime，不写 memory，不创建 output。
 
+## KERNEL-DYNAMICS-CORE-3.4
+
+`KERNEL-DYNAMICS-CORE-3.4` 完成 semantic_dynamics adapter alignment。
+
+3.4 的主线不是新增 kernel 算子，而是确认语义层可以通过 adapter 进入 kernel：
+
+```text
+SemanticCarrier
+→ kernel Carrier
+→ kernel competition / collapse / regroup dry run
+→ semantic lineage weak trace readout
+```
+
+3.4 的边界：
+
+```text
+semantic_dynamics/kernel_adapter.py 是当前语义层进入 kernel 的入口
+旧 semantic collapse / regroup 文件保留为 legacy reference
+legacy semantic collapse / regroup 不作为 primary path
+semantic memory 不写入
+runtime 不启动
+output 不创建
+```
+
+3.4 证明的是：语义层不再独立拥有底层 competition / collapse / regroup 主权，而是作为 kernel dynamics 的 projection / adapter / readout 层。
+
 ## 守恒与空无边界
 
 总存在量必须守恒。差异、活性、pressure、支撑关系可以变化，但 q 只能重分配，不能任意漂移。
@@ -242,30 +268,23 @@ has_transfer_effect
 运行：
 
 ```bash
-python -m weilan.receipts.kernel_dynamics_core_3_3
+python -m weilan.receipts.kernel_dynamics_core_3_4
 ```
 
 关键字段：
 
 ```text
-collapse_regroup_dry_run_ready
-source_competition_pressure_dry_run_ready
-collapse_ready_observed
-collapse_event_created
-collapse_is_discrete_jump
-old_active_holder_identity_not_continued
+semantic_kernel_adapter_ready
+semantic_carrier_projection_loaded
+semantic_carrier_to_kernel_carrier_ready
+kernel_competition_readout_from_semantic_carrier_ready
+kernel_collapse_regroup_dry_run_from_semantic_carrier_ready
 semantic_lineage_ref_preserved
-trace_emitted
-trace_weakly_preserved
-trace_not_direct_holder
-regroup_event_created
-total_q_preserved_through_collapse
-total_q_preserved_through_regroup
-q_conserved_after_regroup
-dominance_reduced_after_collapse
-entropy_increased_after_regroup
-new_carrier_field_created
-old_holder_not_direct_new_holder
-next_competition_ready
-kernel_dynamics_core_3_3_ready
+active_semantic_holder_identity_not_continued
+trace_not_direct_semantic_holder
+next_semantic_competition_ready
+legacy_semantic_collapse_not_used_as_primary
+legacy_semantic_regroup_not_used_as_primary
+semantic_memory_not_written
+kernel_dynamics_core_3_4_ready
 ```
