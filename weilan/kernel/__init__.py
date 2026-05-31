@@ -13,6 +13,12 @@ from weilan.kernel.cycle import (
     read_kernel_holder_state,
     run_kernel_cycle_contract,
 )
+from weilan.kernel.dry_run import (
+    KernelCompetitionDryRunConfig,
+    KernelCompetitionDryRunResult,
+    KernelCompetitionDryRunStep,
+    run_kernel_competition_pressure_dry_run,
+)
 from weilan.kernel.dynamics import (
     CompetitionField,
     CompetitionTransition,
@@ -51,6 +57,9 @@ __all__ = [
     "DynamicsState",
     "ExistenceBudget",
     "HolderState",
+    "KernelCompetitionDryRunConfig",
+    "KernelCompetitionDryRunResult",
+    "KernelCompetitionDryRunStep",
     "KernelCycleDecision",
     "KernelCycleInput",
     "KernelCycleResult",
@@ -70,5 +79,6 @@ __all__ = [
     "build_kernel_next_cycle_decision",
     "read_kernel_collapse_gate",
     "read_kernel_holder_state",
+    "run_kernel_competition_pressure_dry_run",
     "run_kernel_cycle_contract",
 ]
