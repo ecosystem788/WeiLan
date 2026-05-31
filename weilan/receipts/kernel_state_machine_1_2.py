@@ -1,7 +1,7 @@
 """Receipt for KERNEL-STATE-MACHINE-1.2."""
 
 from dataclasses import asdict, dataclass
-from typing import Dict, List
+from typing import Dict
 
 from weilan.kernel.carrier import Carrier
 from weilan.kernel.state import KernelState, KernelStepConfig, KernelStepInput
@@ -104,7 +104,13 @@ def generate_kernel_state_machine_1_2_receipt() -> Dict[str, object]:
 
     results = []
     for _ in range(8):
-        result = run_kernel_step(KernelStepInput(state=state, config=config))
+        result = run_kernel_step(
+            KernelStepInput(
+                state=state,
+                config=config,
+                field_matches={"carrier:a": 0.8},
+            )
+        )
         results.append(result)
         state = result.post_state
         if result.collapse_event is not None:
