@@ -47,36 +47,40 @@ q 是否守恒？
 
 `kernel_dynamics_core_3_4.py`：KERNEL-DYNAMICS-CORE-3.4 receipt，确认 semantic_dynamics 可以通过 kernel adapter 进入 kernel dynamics。
 
+`kernel_dynamics_core_3_5.py`：KERNEL-DYNAMICS-CORE-3.5 receipt，确认 kernel dynamics core 可以投影为 WIR state / dump / verifier。
+
 ## 当前主线 receipt
 
 当前主线已经推进到：
 
 ```text
-KERNEL-DYNAMICS-CORE-3.4
+KERNEL-DYNAMICS-CORE-3.5
 ```
 
 运行：
 
 ```bash
-python -m weilan.receipts.kernel_dynamics_core_3_4
+python -m weilan.receipts.kernel_dynamics_core_3_5
 ```
 
 关键字段：
 
 ```text
-semantic_kernel_adapter_ready
-semantic_carrier_projection_loaded
-semantic_carrier_to_kernel_carrier_ready
-kernel_competition_readout_from_semantic_carrier_ready
-kernel_collapse_regroup_dry_run_from_semantic_carrier_ready
-semantic_lineage_ref_preserved
-active_semantic_holder_identity_not_continued
-trace_not_direct_semantic_holder
-next_semantic_competition_ready
-legacy_semantic_collapse_not_used_as_primary
-legacy_semantic_regroup_not_used_as_primary
-semantic_memory_not_written
-kernel_dynamics_core_3_4_ready
+kernel_dynamics_wir_projection_ready
+kernel_competition_dry_run_projected
+kernel_collapse_regroup_projected
+semantic_kernel_adapter_projected
+wir_state_created
+wir_dump_created
+wir_dump_verified
+operator_registry_includes_kernel_dynamics
+event_chain_complete
+guard_chain_complete
+semantic_adapter_boundary_expressed
+runtime_not_started
+memory_not_written
+output_not_created
+kernel_dynamics_core_3_5_ready
 ```
 
 ## semantic_dynamics receipt 当前覆盖范围
@@ -155,9 +159,18 @@ semantic_dynamics kernel adapter alignment
 → kernel Carrier
 → kernel competition / collapse / regroup dry run
 → semantic lineage weak trace readout
+
+KERNEL-DYNAMICS-CORE-3.5
+kernel dynamics WIR projection
+→ KernelCompetitionDryRunResult
+→ KernelCollapseRegroupResult
+→ SemanticKernelAdapterResult
+→ WirState
+→ WirDump
+→ WirVerifier
 ```
 
-当前边界：不启动 runtime，不写 memory，不创建 output，不读取 corpus，不连接 vector，不接 frontend；不重建 WIR semantic spine。
+当前边界：不启动 runtime，不写 memory，不创建 output，不读取 corpus，不连接 vector，不接 frontend。
 
 ## 与日志和 README 的分工
 
@@ -169,7 +182,13 @@ semantic_dynamics kernel adapter alignment
 
 ## 使用方式
 
-运行当前 3.4 receipt：
+运行当前 3.5 receipt：
+
+```bash
+python -m weilan.receipts.kernel_dynamics_core_3_5
+```
+
+运行 3.4 receipt：
 
 ```bash
 python -m weilan.receipts.kernel_dynamics_core_3_4
