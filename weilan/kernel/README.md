@@ -61,6 +61,8 @@ Carrier / 可承载差异个体
 - `KernelCompetitionDryRunConfig`
 - `KernelCompetitionDryRunStep`
 - `KernelCompetitionDryRunResult`
+- `KernelCollapseRegroupConfig`
+- `KernelCollapseRegroupResult`
 
 ## KERNEL-DYNAMICS-CORE-3.0
 
@@ -178,6 +180,41 @@ Carrier field
 
 3.2 不执行 collapse apply，不发出 trace，不执行 regroup，不接 semantic_dynamics，不启动 runtime。
 
+## KERNEL-DYNAMICS-CORE-3.3
+
+`KERNEL-DYNAMICS-CORE-3.3` 新增 collapse / trace / regroup / next competition dry run。
+
+新增文件：
+
+```text
+regroup_run.py
+```
+
+3.3 的 kernel-only 链条是：
+
+```text
+3.2 competition-pressure dry run
+→ collapse_ready step
+→ CollapseEvent discrete jump
+→ active holder identity break
+→ TraceState weak lineage
+→ RegroupEvent
+→ more dispersed carrier field
+→ next CompetitionField
+→ next HolderState readout
+```
+
+3.3 的身份边界：
+
+```text
+active holder identity 断裂
+semantic / structural lineage 通过 trace_ref 弱保留
+trace 可作为 regroup 材料
+trace 不能直接复活旧 holder
+```
+
+3.3 可以在 dry run 中执行 collapse / regroup，但不接 semantic_dynamics，不启动 runtime，不写 memory，不创建 output。
+
 ## 守恒与空无边界
 
 总存在量必须守恒。差异、活性、pressure、支撑关系可以变化，但 q 只能重分配，不能任意漂移。
@@ -205,26 +242,30 @@ has_transfer_effect
 运行：
 
 ```bash
-python -m weilan.receipts.kernel_dynamics_core_3_2
+python -m weilan.receipts.kernel_dynamics_core_3_3
 ```
 
 关键字段：
 
 ```text
-competition_pressure_dry_run_ready
-dry_run_step_count
-q_conserved_all_steps
-advantage_based_transfer_used
-dominance_changed_across_steps
-holder_persistence_observed
-pressure_accumulation_observed
-pressure_feedback_into_advantage_observed
-oligarch_detector_used_all_steps
-collapse_gate_readable_all_steps
-competition_attractor_readout_ready
-collapse_attractor_readout_ready
-collapse_apply_not_executed
-regroup_not_executed
-semantic_specific_logic_not_required
-kernel_dynamics_core_3_2_ready
+collapse_regroup_dry_run_ready
+source_competition_pressure_dry_run_ready
+collapse_ready_observed
+collapse_event_created
+collapse_is_discrete_jump
+old_active_holder_identity_not_continued
+semantic_lineage_ref_preserved
+trace_emitted
+trace_weakly_preserved
+trace_not_direct_holder
+regroup_event_created
+total_q_preserved_through_collapse
+total_q_preserved_through_regroup
+q_conserved_after_regroup
+dominance_reduced_after_collapse
+entropy_increased_after_regroup
+new_carrier_field_created
+old_holder_not_direct_new_holder
+next_competition_ready
+kernel_dynamics_core_3_3_ready
 ```
