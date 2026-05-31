@@ -49,34 +49,24 @@ Carrier / 可承载差异个体
 - `RegroupEvent`
 - `VoidGuard`
 - `ConservationGuard`
+- `KernelCycleInput`
+- `KernelCycleState`
+- `KernelCycleDecision`
+- `KernelCycleResult`
+- `AdvantageReadout`
+- `CompetitionOperatorReadout`
+- `OligarchReadout`
+- `AttractorStrengthReadout`
+- `RegroupContract`
 
 ## KERNEL-DYNAMICS-CORE-3.0
 
-`KERNEL-DYNAMICS-CORE-3.0` 已新增最小 kernel cycle contract。
+`KERNEL-DYNAMICS-CORE-3.0` 新增最小 kernel cycle contract。
 
 新增文件：
 
 ```text
 cycle.py
-```
-
-新增对象：
-
-```text
-KernelCycleInput
-KernelCycleState
-KernelCycleDecision
-KernelCycleResult
-```
-
-新增最小 operator：
-
-```text
-build_kernel_competition_field
-read_kernel_holder_state
-read_kernel_collapse_gate
-build_kernel_next_cycle_decision
-run_kernel_cycle_contract
 ```
 
 3.0 的闭环是：
@@ -91,6 +81,69 @@ pure Carrier input
 ```
 
 这一段只提取 kernel cycle contract，不启动 runtime，不写 memory，不创建 output，不接 corpus / vector / frontend。
+
+## KERNEL-DYNAMICS-CORE-3.1
+
+`KERNEL-DYNAMICS-CORE-3.1` 新增 primary operator contract。
+
+新增文件：
+
+```text
+operators.py
+```
+
+3.1 把四个一级算子正式放入 kernel：
+
+```text
+CompetitionOperator
+OligarchDetector
+CollapseGate
+RegroupContractReader
+```
+
+3.1 的核心不是多步 dry run，而是把竞争、寡头、崩溃、分散的抽象边界先立稳。
+
+`CompetitionOperator` 不只读取 q，而是读取 advantage：
+
+```text
+q_advantage
+structural_support
+recurrence_support
+field_match
+pressure_penalty
+void_penalty
+```
+
+`OligarchDetector` 不使用单一 q 阈值，而是读取：
+
+```text
+dominance
+persistence
+suppression
+diversity_loss
+pressure
+stagnation
+```
+
+`CollapseGate` 不使用直接阈值，而是读取两个吸引子：
+
+```text
+competition_attractor_strength
+collapse_attractor_strength
+```
+
+`RegroupContractReader` 先定义分散重组契约，不执行 regroup：
+
+```text
+old_identity_not_continued
+trace_weakly_preserved
+trace_not_direct_holder
+regroup_required_after_collapse
+next_competition_required
+old_holder_reuse_blocked
+```
+
+3.1 不执行 collapse apply，不执行 regroup，不启动 runtime，不写 memory，不创建 output，不接 corpus / vector / frontend。
 
 ## 守恒与空无边界
 
@@ -119,19 +172,24 @@ has_transfer_effect
 运行：
 
 ```bash
-python -m weilan.receipts.kernel_dynamics_core_3_0
+python -m weilan.receipts.kernel_dynamics_core_3_1
 ```
 
 关键字段：
 
 ```text
-kernel_cycle_contract_ready
+primary_operator_contract_ready
+competition_operator_ready
+advantage_readout_ready
+oligarch_detector_ready
+collapse_gate_ready
+competition_attractor_readout_ready
+collapse_attractor_readout_ready
+regroup_contract_ready
+old_identity_not_continued
+trace_weakly_preserved
+trace_not_direct_holder
 q_conserved
-void_boundary_valid
-competition_field_built
-holder_state_readable
-collapse_gate_readable
-next_cycle_decision_ready
 semantic_specific_logic_not_required
-kernel_dynamics_core_3_0_ready
+kernel_dynamics_core_3_1_ready
 ```
