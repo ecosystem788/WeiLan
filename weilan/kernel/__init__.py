@@ -41,6 +41,11 @@ from weilan.kernel.operators import (
     RegroupContractReader,
 )
 from weilan.kernel.regroup import RegroupEvent, RegroupTransition, TraceState
+from weilan.kernel.regroup_run import (
+    KernelCollapseRegroupConfig,
+    KernelCollapseRegroupResult,
+    run_kernel_collapse_regroup_dry_run,
+)
 
 __all__ = [
     "AdvantageReadout",
@@ -57,6 +62,8 @@ __all__ = [
     "DynamicsState",
     "ExistenceBudget",
     "HolderState",
+    "KernelCollapseRegroupConfig",
+    "KernelCollapseRegroupResult",
     "KernelCompetitionDryRunConfig",
     "KernelCompetitionDryRunResult",
     "KernelCompetitionDryRunStep",
@@ -79,6 +86,7 @@ __all__ = [
     "build_kernel_next_cycle_decision",
     "read_kernel_collapse_gate",
     "read_kernel_holder_state",
+    "run_kernel_collapse_regroup_dry_run",
     "run_kernel_competition_pressure_dry_run",
     "run_kernel_cycle_contract",
 ]
