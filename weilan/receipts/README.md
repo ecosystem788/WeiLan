@@ -63,24 +63,28 @@ q 是否守恒？
 
 `kernel_collapse_regroup_path_1_3.py`：KERNEL-COLLAPSE-REGROUP-PATH-1.3 receipt，确认 collapse / regroup 已从 step 内部 helper 硬化为 kernel 主路径，并被 run_kernel_step 的 collapse 分支实际调用。
 
+`kernel_collapse_regroup_path_1_3_close.py`：KERNEL-COLLAPSE-REGROUP-PATH-1.3.close receipt，用于确认 Kernel 1.3 collapse / regroup 主路径硬化收口，不新增动力学逻辑。
+
 ## 当前主线 receipt
 
 当前主线已经推进到：
 
 ```text
-KERNEL-COLLAPSE-REGROUP-PATH-1.3
+KERNEL-COLLAPSE-REGROUP-PATH-1.3.close
 ```
 
 运行：
 
 ```bash
-python -m weilan.receipts.kernel_collapse_regroup_path_1_3
+python -m weilan.receipts.kernel_collapse_regroup_path_1_3_close
 ```
 
 关键字段：
 
 ```text
+source_kernel_collapse_regroup_path_1_3_ready
 source_kernel_state_machine_1_2_close_ready
+source_kernel_authority_1_1_close_ready
 collapse_regroup_path_ready
 collapse_gate_ready_required
 forced_probe_collapse_not_used
@@ -100,7 +104,7 @@ output_not_created
 corpus_not_loaded
 vector_not_connected
 frontend_not_started
-kernel_collapse_regroup_path_1_3_ready
+kernel_collapse_regroup_path_1_3_close_ready
 ```
 
 ## semantic_dynamics receipt 当前覆盖范围
