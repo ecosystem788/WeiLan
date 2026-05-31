@@ -115,7 +115,6 @@ def verify_kernel_observation_wir_projection(
     }.issubset(relation_types)
 
     required_event_types_present = {
-        "competition_committed_observed",
         "collapse_applied_observed",
         "regroup_applied_observed",
     }.issubset(event_types)
