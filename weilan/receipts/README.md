@@ -61,45 +61,46 @@ q 是否守恒？
 
 `kernel_state_machine_1_2_close.py`：KERNEL-STATE-MACHINE-1.2.close receipt，用于确认 Kernel 1.2 状态机第一段收口，不新增动力学逻辑。
 
+`kernel_collapse_regroup_path_1_3.py`：KERNEL-COLLAPSE-REGROUP-PATH-1.3 receipt，确认 collapse / regroup 已从 step 内部 helper 硬化为 kernel 主路径，并被 run_kernel_step 的 collapse 分支实际调用。
+
 ## 当前主线 receipt
 
 当前主线已经推进到：
 
 ```text
-KERNEL-STATE-MACHINE-1.2.close
+KERNEL-COLLAPSE-REGROUP-PATH-1.3
 ```
 
 运行：
 
 ```bash
-python -m weilan.receipts.kernel_state_machine_1_2_close
+python -m weilan.receipts.kernel_collapse_regroup_path_1_3
 ```
 
 关键字段：
 
 ```text
-source_kernel_state_machine_1_2_ready
-source_kernel_authority_1_1_close_ready
-kernel_state_schema_ready
-run_kernel_step_ready
-continuous_state_advanced
-q_conserved_all_steps
-operator_authority_used_all_steps
-legacy_threshold_gate_not_primary_all_steps
-forced_probe_collapse_not_used_in_main_step
-competition_step_committed
-collapse_applied
-regroup_applied
-old_holder_identity_not_continued_after_collapse
+source_kernel_state_machine_1_2_close_ready
+collapse_regroup_path_ready
+collapse_gate_ready_required
+forced_probe_collapse_not_used
+collapse_event_created
+trace_state_created
+regroup_event_created
+old_holder_identity_not_continued
 trace_not_direct_holder
+regroup_candidates_created
 next_competition_opened
+q_conserved
+void_boundary_valid
+run_kernel_step_uses_collapse_regroup_path
 runtime_not_started
 memory_not_written
 output_not_created
 corpus_not_loaded
 vector_not_connected
 frontend_not_started
-kernel_state_machine_1_2_close_ready
+kernel_collapse_regroup_path_1_3_ready
 ```
 
 ## semantic_dynamics receipt 当前覆盖范围
@@ -204,6 +205,16 @@ KERNEL-AUTHORITY-1.1.close
 
 1.2 证明的是：kernel 不再只是一轮 readout / dry-run helper，而是具备可连续调用的状态机入口。dry_run / regroup_run 后续可继续作为 probe / receipt helper，但主状态推进入口应收敛到 `run_kernel_step`。
 
+## KERNEL-COLLAPSE-REGROUP-PATH receipt 当前覆盖范围
+
+```text
+KERNEL-STATE-MACHINE-1.2.close
+→ apply_kernel_collapse_regroup_path
+→ run_kernel_step collapse branch
+```
+
+1.3 证明的是：collapse / regroup 已从 `step.py` 内部临时 helper 提升为 kernel 主路径，且 `run_kernel_step` 的 collapse 分支实际使用该路径。
+
 ## 与日志和 README 的分工
 
 `logs/` 采用一日一志模式，记录阶段时间线、当前状态和下一步。
@@ -214,7 +225,19 @@ KERNEL-AUTHORITY-1.1.close
 
 ## 使用方式
 
-运行当前 1.2 receipt：
+运行当前 1.3 receipt：
+
+```bash
+python -m weilan.receipts.kernel_collapse_regroup_path_1_3
+```
+
+运行 1.2 close receipt：
+
+```bash
+python -m weilan.receipts.kernel_state_machine_1_2_close
+```
+
+运行 1.2 receipt：
 
 ```bash
 python -m weilan.receipts.kernel_state_machine_1_2
@@ -226,38 +249,8 @@ python -m weilan.receipts.kernel_state_machine_1_2
 python -m weilan.receipts.kernel_authority_1_1_close
 ```
 
-运行 1.1 receipt：
-
-```bash
-python -m weilan.receipts.kernel_authority_1_1
-```
-
 运行 3.close receipt：
 
 ```bash
 python -m weilan.receipts.kernel_dynamics_core_3_close
-```
-
-运行 3.6 receipt：
-
-```bash
-python -m weilan.receipts.kernel_dynamics_core_3_6
-```
-
-运行 3.5 receipt：
-
-```bash
-python -m weilan.receipts.kernel_dynamics_core_3_5
-```
-
-运行 3.4 receipt：
-
-```bash
-python -m weilan.receipts.kernel_dynamics_core_3_4
-```
-
-运行 3.3 receipt：
-
-```bash
-python -m weilan.receipts.kernel_dynamics_core_3_3
 ```
