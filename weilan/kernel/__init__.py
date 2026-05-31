@@ -72,6 +72,14 @@ from weilan.kernel.transition_observation import (
     KernelTransitionObservation,
     observe_kernel_step_transition,
 )
+from weilan.kernel.observation_wir_projection import (
+    KernelObservationWirEvent,
+    KernelObservationWirGuard,
+    KernelObservationWirObject,
+    KernelObservationWirProjection,
+    KernelObservationWirRelation,
+    project_kernel_observation_to_wir,
+)
 
 __all__ = [
     "AdvantageReadout",
@@ -102,6 +110,11 @@ __all__ = [
     "KernelCycleState",
     "KernelGuardSummary",
     "KernelOperatorAuthorityReadout",
+    "KernelObservationWirEvent",
+    "KernelObservationWirGuard",
+    "KernelObservationWirObject",
+    "KernelObservationWirProjection",
+    "KernelObservationWirRelation",
     "KernelRegroupApplyResult",
     "KernelState",
     "KernelStepConfig",
@@ -127,6 +140,8 @@ __all__ = [
     "apply_kernel_collapse_regroup_path",
     "build_kernel_competition_field",
     "build_kernel_next_cycle_decision",
+    "observe_kernel_step_transition",
+    "project_kernel_observation_to_wir",
     "read_kernel_collapse_gate",
     "read_kernel_holder_state",
     "read_kernel_operator_authority",
@@ -134,5 +149,4 @@ __all__ = [
     "run_kernel_competition_pressure_dry_run",
     "run_kernel_cycle_contract",
     "run_kernel_step",
-    "observe_kernel_step_transition",
 ]

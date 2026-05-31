@@ -69,18 +69,22 @@ q 是否守恒？
 
 `kernel_transition_observation_1_4_close.py`：KERNEL-TRANSITION-OBSERVATION-1.4.close receipt，用于确认 Kernel 1.4 transition observation 收口，不新增 observation 逻辑。
 
+`kernel_observation_wir_projection_1_5.py`：KERNEL-OBSERVATION-WIR-PROJECTION-1.5 receipt，确认 kernel transition observation 可投影为 WIR projection。
+
+`kernel_observation_wir_projection_1_5_close.py`：KERNEL-OBSERVATION-WIR-PROJECTION-1.5.close receipt，用于确认 Kernel 1.5 observation → WIR projection 收口，不新增 projection 逻辑。
+
 ## 当前主线 receipt
 
 当前主线已经推进到：
 
 ```text
-KERNEL-TRANSITION-OBSERVATION-1.4.close
+KERNEL-OBSERVATION-WIR-PROJECTION-1.5.close
 ```
 
 运行：
 
 ```bash
-python -m weilan.receipts.kernel_transition_observation_1_4_close
+python -m weilan.receipts.kernel_observation_wir_projection_1_5_close
 ```
 
 关键字段：
