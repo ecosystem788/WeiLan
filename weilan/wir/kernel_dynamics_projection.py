@@ -15,7 +15,7 @@ WIR structure.
 """
 
 from dataclasses import dataclass
-from typing import Dict, Tuple
+from typing import Dict
 
 from weilan.semantic_dynamics.kernel_adapter import SemanticKernelAdapterResult
 from weilan.wir.dump import WirDump, wir_state_to_dump
@@ -195,6 +195,7 @@ def _add_semantic_projection_items(state: WirState, adapter_result: SemanticKern
 def _add_competition_dry_run_items(state: WirState, adapter_result: SemanticKernelAdapterResult) -> None:
     source_dry_run = adapter_result.kernel_result.source_dry_run
     for step in source_dry_run.steps:
+        holder_q = step.holder_state.q
         event_id = f"kernel.competition_step:{source_dry_run.run_id}:{step.step_index}"
         state.events[event_id] = WirEvent(
             event_id=event_id,
@@ -224,7 +225,7 @@ def _add_competition_dry_run_items(state: WirState, adapter_result: SemanticKern
             object_type="HolderStateSnapshot",
             identity=("kernel", "holder", source_dry_run.run_id, step.step_index),
             carrier_key=step.holder_state.holder_key,
-            q=step.holder_state.holder_q,
+            q=holder_q,
             source=source_dry_run.run_id,
             signature=(step.holder_state.persistence_steps, step.holder_state.holder_key),
         )
@@ -243,7 +244,7 @@ def _add_competition_dry_run_items(state: WirState, adapter_result: SemanticKern
             relation_type="holds",
             source_object_id=event_id,
             target_object_id=f"kernel.carrier:{step.holder_state.holder_key}",
-            strength=step.holder_state.holder_q,
+            strength=holder_q,
             evidence=(step.holder_state.holder_key, step.step_index),
         )
         pressure_relation_id = f"kernel.competition_step:{source_dry_run.run_id}:{step.step_index}:accumulates_pressure"
