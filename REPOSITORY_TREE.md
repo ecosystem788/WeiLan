@@ -64,6 +64,7 @@ logs/
 ├── 20260529.md
 ├── 20260530.md
 ├── 20260531.md
+├── 20260531_kernel_authority_1_1_close.md
 └── README.md
 weilan/
 ├── kernel/
@@ -71,6 +72,7 @@ weilan/
 │   ├── __init__.py
 │   ├── carrier.py
 │   ├── collapse.py
+│   ├── collapse_regroup_path.py
 │   ├── cycle.py
 │   ├── dry_run.py
 │   ├── dynamics.py
@@ -92,6 +94,7 @@ weilan/
 │   ├── architecture.py
 │   ├── kernel_authority_1_1.py
 │   ├── kernel_authority_1_1_close.py
+│   ├── kernel_collapse_regroup_path_1_3.py
 │   ├── kernel_dynamics_core_3_0.py
 │   ├── kernel_dynamics_core_3_1.py
 │   ├── kernel_dynamics_core_3_2.py
