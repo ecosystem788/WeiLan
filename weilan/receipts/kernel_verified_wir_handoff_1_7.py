@@ -63,7 +63,6 @@ def generate_kernel_verified_wir_handoff_1_7_receipt() -> Dict[str, object]:
     source_ready = bool(source.get("kernel_observation_wir_verifier_1_6_close_ready"))
     fields = {
         "source_kernel_observation_wir_verifier_1_6_close_ready": source_ready,
-        "kernel_verified_wir_handoff_ready": False,
         "projection_input_loaded": bool(projection.observation_ref),
         "verification_input_loaded": bool(verification.projection_ref),
         "handoff_envelope_created": bool(envelope.handoff_id),
@@ -86,12 +85,12 @@ def generate_kernel_verified_wir_handoff_1_7_receipt() -> Dict[str, object]:
         "frontend_not_started": bool(boundary.frontend_not_started),
     }
     ready = all(fields.values())
-    fields["kernel_verified_wir_handoff_ready"] = ready
-    fields["kernel_verified_wir_handoff_1_7_ready"] = ready
 
     return asdict(KernelVerifiedWirHandoff17Receipt(
         current_version=CURRENT_VERSION,
         source_version=SOURCE_VERSION,
+        kernel_verified_wir_handoff_ready=ready,
+        kernel_verified_wir_handoff_1_7_ready=ready,
         close_mode="kernel_verified_wir_handoff_only",
         **fields,
     ))
