@@ -39,39 +39,39 @@ q 是否守恒？
 
 `kernel_dynamics_core_3_0.py`：KERNEL-DYNAMICS-CORE-3.0 receipt，确认纯 Carrier 能进入 kernel cycle contract，并生成 competition field / holder readout / collapse gate readout / next cycle decision。
 
+`kernel_dynamics_core_3_1.py`：KERNEL-DYNAMICS-CORE-3.1 receipt，确认 CompetitionOperator / OligarchDetector / CollapseGate / RegroupContractReader 四个一级算子契约成立。
+
 ## 当前主线 receipt
 
 当前主线已经推进到：
 
 ```text
-KERNEL-DYNAMICS-CORE-3.0
+KERNEL-DYNAMICS-CORE-3.1
 ```
 
 运行：
 
 ```bash
-python -m weilan.receipts.kernel_dynamics_core_3_0
+python -m weilan.receipts.kernel_dynamics_core_3_1
 ```
 
 关键字段：
 
 ```text
-kernel_cycle_contract_ready
-carrier_input_supported
-existence_budget_normalized
+primary_operator_contract_ready
+competition_operator_ready
+advantage_readout_ready
+oligarch_detector_ready
+collapse_gate_ready
+competition_attractor_readout_ready
+collapse_attractor_readout_ready
+regroup_contract_ready
+old_identity_not_continued
+trace_weakly_preserved
+trace_not_direct_holder
 q_conserved
-void_boundary_valid
-competition_field_built
-holder_state_readable
-collapse_gate_readable
-next_cycle_decision_ready
 semantic_specific_logic_not_required
-runtime_not_started
-memory_not_written
-output_not_created
-corpus_not_loaded
-vector_not_connected
-kernel_dynamics_core_3_0_ready
+kernel_dynamics_core_3_1_ready
 ```
 
 ## semantic_dynamics receipt 当前覆盖范围
@@ -120,6 +120,13 @@ pure Carrier input
 → HolderState readout
 → CollapseGateDecision readout
 → KernelCycleDecision
+
+KERNEL-DYNAMICS-CORE-3.1
+primary operator contract
+→ CompetitionOperator advantage readout
+→ OligarchDetector multi-factor readout
+→ CollapseGate attractor switch readout
+→ RegroupContractReader identity-break trace contract
 ```
 
 当前边界：不启动 runtime，不写 memory，不创建 output，不读取 corpus，不连接 vector，不接 frontend；不修改 semantic_dynamics 已 close 文件，不重建 WIR semantic spine。
@@ -134,7 +141,13 @@ pure Carrier input
 
 ## 使用方式
 
-运行当前 3.0 receipt：
+运行当前 3.1 receipt：
+
+```bash
+python -m weilan.receipts.kernel_dynamics_core_3_1
+```
+
+运行 3.0 receipt：
 
 ```bash
 python -m weilan.receipts.kernel_dynamics_core_3_0
