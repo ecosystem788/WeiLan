@@ -65,46 +65,50 @@ q 是否守恒？
 
 `kernel_collapse_regroup_path_1_3_close.py`：KERNEL-COLLAPSE-REGROUP-PATH-1.3.close receipt，用于确认 Kernel 1.3 collapse / regroup 主路径硬化收口，不新增动力学逻辑。
 
+`kernel_transition_observation_1_4.py`：KERNEL-TRANSITION-OBSERVATION-1.4 receipt，确认 Kernel transition observation 第一版已实现，可将 KernelStepResult 转换为只读观察摘要。
+
+`kernel_transition_observation_1_4_close.py`：KERNEL-TRANSITION-OBSERVATION-1.4.close receipt，用于确认 Kernel 1.4 transition observation 收口，不新增 observation 逻辑。
+
 ## 当前主线 receipt
 
 当前主线已经推进到：
 
 ```text
-KERNEL-COLLAPSE-REGROUP-PATH-1.3.close
+KERNEL-TRANSITION-OBSERVATION-1.4.close
 ```
 
 运行：
 
 ```bash
-python -m weilan.receipts.kernel_collapse_regroup_path_1_3_close
+python -m weilan.receipts.kernel_transition_observation_1_4_close
 ```
 
 关键字段：
 
 ```text
-source_kernel_collapse_regroup_path_1_3_ready
-source_kernel_state_machine_1_2_close_ready
-source_kernel_authority_1_1_close_ready
-collapse_regroup_path_ready
-collapse_gate_ready_required
-forced_probe_collapse_not_used
-collapse_event_created
-trace_state_created
-regroup_event_created
-old_holder_identity_not_continued
-trace_not_direct_holder
-regroup_candidates_created
-next_competition_opened
-q_conserved
-void_boundary_valid
-run_kernel_step_uses_collapse_regroup_path
+source_kernel_transition_observation_1_4_ready
+source_kernel_collapse_regroup_path_1_3_close_ready
+transition_observation_ready
+step_observation_created
+transition_observation_created
+carrier_delta_observation_created
+event_observation_created
+guard_observation_created
+observation_is_read_only
+observation_payload_ref_only
+q_conserved_observed
+competition_observed
+collapse_regroup_observed
+operator_authority_observed
+holder_transition_observed
+no_full_state_payload_copied
 runtime_not_started
 memory_not_written
 output_not_created
 corpus_not_loaded
 vector_not_connected
 frontend_not_started
-kernel_collapse_regroup_path_1_3_close_ready
+kernel_transition_observation_1_4_close_ready
 ```
 
 ## semantic_dynamics receipt 当前覆盖范围

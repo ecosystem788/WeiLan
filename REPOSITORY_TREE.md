@@ -108,6 +108,7 @@ weilan/
 │   ├── kernel_state_machine_1_2.py
 │   ├── kernel_state_machine_1_2_close.py
 │   ├── kernel_transition_observation_1_4.py
+│   ├── kernel_transition_observation_1_4_close.py
 │   ├── semantic_dynamics.py
 │   ├── semantic_dynamics_1_10.py
 │   ├── semantic_dynamics_1_11.py
