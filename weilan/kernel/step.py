@@ -6,7 +6,7 @@ collapse / regroup through the hardened kernel path.
 """
 
 from dataclasses import replace
-from typing import Dict, Iterable
+from typing import Dict
 
 from weilan.kernel.carrier import Carrier
 from weilan.kernel.collapse_regroup_path import (
@@ -23,6 +23,7 @@ from weilan.kernel.cycle import (
 from weilan.kernel.dynamics import CompetitionTransition, HolderState, PressureState
 from weilan.kernel.existence import ExistenceBudget
 from weilan.kernel.guards import ConservationGuard, VoidGuard
+from weilan.kernel.operators import CompetitionOperatorReadout
 from weilan.kernel.state import (
     KernelGuardSummary,
     KernelState,
@@ -111,26 +112,64 @@ def _update_pressure_states(
     return updated
 
 
+def _difference_score(carriers: Dict[str, Carrier]) -> float:
+    active_values = [carrier.q for carrier in carriers.values() if carrier.active]
+    if len(active_values) < 2:
+        return 0.0
+    return max(active_values) - min(active_values)
+
+
 def _commit_competition_transfer(
     carriers: Dict[str, Carrier],
-    ranked_keys: Iterable[str],
+    competition_readout: CompetitionOperatorReadout,
     config: KernelStepConfig,
 ) -> Dict[str, Carrier]:
-    ranked = tuple(ranked_keys)
-    if len(ranked) < 2:
+    """Commit a conserved advantage-field transfer.
+
+    This keeps the first implementation small, but avoids reducing competition to
+    a single winner/loser swap. Positive-advantage carriers receive q from the
+    negative-advantage side in proportion to their read advantage.
+    """
+
+    if not competition_readout or not competition_readout.conserved_q_transfer_ready:
         return _normalize_carriers(carriers)
-    winner_key = ranked[0]
-    donor_key = ranked[-1]
-    if winner_key not in carriers or donor_key not in carriers or winner_key == donor_key:
+
+    positives = {
+        key: competition_readout.advantage_readouts[key].total_advantage
+        for key in competition_readout.positive_advantage_keys
+        if key in carriers and carriers[key].active
+    }
+    negatives = {
+        key: abs(competition_readout.advantage_readouts[key].total_advantage)
+        for key in competition_readout.negative_advantage_keys
+        if key in carriers and carriers[key].active
+    }
+    positive_total = sum(positives.values())
+    negative_total = sum(negatives.values())
+    if positive_total <= 0.0 or negative_total <= 0.0:
         return _normalize_carriers(carriers)
-    donor = carriers[donor_key]
-    winner = carriers[winner_key]
-    transfer_q = min(donor.q * 0.5, config.max_transfer_rate)
-    if transfer_q <= 0.0:
+
+    active_total_q = sum(carrier.q for carrier in carriers.values() if carrier.active)
+    transfer_budget = min(config.max_transfer_rate, active_total_q * config.max_transfer_rate)
+    donor_capacity = sum(carriers[key].q for key in negatives)
+    transfer_budget = min(transfer_budget, donor_capacity)
+    if transfer_budget <= 0.0:
         return _normalize_carriers(carriers)
-    next_carriers = dict(carriers)
-    next_carriers[winner_key] = _copy_carrier(winner, q=winner.q + transfer_q)
-    next_carriers[donor_key] = _copy_carrier(donor, q=max(0.0, donor.q - transfer_q))
+
+    next_q = {key: carrier.q for key, carrier in carriers.items()}
+    for donor_key, donor_weight in negatives.items():
+        donor_release = min(
+            next_q[donor_key],
+            transfer_budget * (donor_weight / negative_total),
+        )
+        next_q[donor_key] = max(0.0, next_q[donor_key] - donor_release)
+        for receiver_key, receiver_weight in positives.items():
+            next_q[receiver_key] = next_q.get(receiver_key, 0.0) + donor_release * (receiver_weight / positive_total)
+
+    next_carriers = {
+        key: _copy_carrier(carrier, q=next_q.get(key, carrier.q))
+        for key, carrier in carriers.items()
+    }
     return _normalize_carriers(next_carriers)
 
 
@@ -201,18 +240,22 @@ def run_kernel_step(step_input: KernelStepInput) -> KernelStepResult:
         collapse_applied = True
         regroup_applied = True
     else:
-        ranked = authority.competition_readout.ranked_carrier_keys if authority else ()
         pre_total = sum(carrier.q for carrier in carriers.values() if carrier.active)
-        carriers = _commit_competition_transfer(carriers, ranked, config)
+        pre_difference = _difference_score(carriers)
+        carriers = _commit_competition_transfer(carriers, authority.competition_readout, config)
         post_total = sum(carrier.q for carrier in carriers.values() if carrier.active)
+        post_difference = _difference_score(carriers)
         competition_transition = CompetitionTransition(
             transition_id=f"competition:kernel_step:{step_index}",
             pre_total_q=pre_total,
             post_total_q=post_total,
             q_conserved=abs(pre_total - post_total) <= 1e-9,
-            difference_amplified=bool(ranked),
+            difference_amplified=post_difference >= pre_difference,
             holder_key=holder.holder_key if holder else "",
             competition_committed=True,
+            pre_difference_score=pre_difference,
+            post_difference_score=post_difference,
+            transfer_mode="conserved_advantage_field_transfer",
         )
         competition_committed = True
         diversity_loss = max(0.0, 1.0 - competition_field.entropy_score)
