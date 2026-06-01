@@ -30,6 +30,8 @@ Carrier / 可承载差异个体
 
 旧 unit / q / fatigue / collapse / rebirth 的意义，是证明底层逻辑能跑；现在要把它提升为通用 kernel 契约：任何高层对象进入微澜动力学前，都必须先能投影为 carrier，并服从同一套守恒、竞争、持有、压力、collapse、trace、regroup、再竞争规则。
 
+kernel 长期原理契约见：`kernel/KERNEL-PRINCIPLE-CONTRACT.md`。
+
 ## 当前主线状态
 
 当前已完成到：
