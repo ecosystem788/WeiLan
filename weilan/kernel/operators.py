@@ -49,6 +49,9 @@ class CompetitionOperatorReadout:
     operator_id: str = "competition_operator"
     advantage_readouts: Dict[str, AdvantageReadout] = field(default_factory=dict)
     ranked_carrier_keys: Tuple[str, ...] = ()
+    positive_advantage_keys: Tuple[str, ...] = ()
+    negative_advantage_keys: Tuple[str, ...] = ()
+    advantage_spread: float = 0.0
     q_conserved_required: bool = True
     difference_amplification_required: bool = True
     conserved_q_transfer_ready: bool = True
@@ -109,6 +112,8 @@ class RegroupContract:
     next_competition_required: bool = True
     entropy_increase_required: bool = True
     old_holder_reuse_blocked: bool = True
+    max_q_reduction_required: bool = True
+    effective_count_non_decrease_required: bool = True
     contract_mode: str = "identity_break_trace_weak_regroup"
 
 
@@ -172,13 +177,28 @@ class CompetitionOperator:
                 reverse=True,
             )
         )
+        positive_keys = tuple(
+            key for key in ranked if readouts[key].total_advantage > 0.0
+        )
+        negative_keys = tuple(
+            key for key in reversed(ranked) if readouts[key].total_advantage < 0.0
+        )
+        advantage_values = [readout.total_advantage for readout in readouts.values()]
+        advantage_spread = (
+            max(advantage_values) - min(advantage_values)
+            if len(advantage_values) > 1
+            else 0.0
+        )
         return CompetitionOperatorReadout(
             operator_id=self.operator_id,
             advantage_readouts=readouts,
             ranked_carrier_keys=ranked,
+            positive_advantage_keys=positive_keys,
+            negative_advantage_keys=negative_keys,
+            advantage_spread=advantage_spread,
             q_conserved_required=True,
             difference_amplification_required=True,
-            conserved_q_transfer_ready=bool(readouts),
+            conserved_q_transfer_ready=bool(positive_keys and negative_keys),
             semantic_specific_logic_required=False,
         )
 
@@ -215,7 +235,20 @@ class OligarchDetector:
         else:
             suppression_score = 0.0
 
-        oligarch_score = (
+        oligarch_pressure = (
+            max(0.0, dominance_score)
+            * max(0.0, persistence_score)
+            * max(0.0, pressure_score)
+            * max(0.0, stagnation_score)
+            * max(0.0, diversity_loss_score)
+        )
+        narrowing_pressure = (
+            max(0.0, dominance_score)
+            * max(0.0, persistence_score)
+            * max(0.0, suppression_score)
+            * max(0.0, diversity_loss_score)
+        )
+        additive_pressure = (
             dominance_score
             + persistence_score
             + suppression_score
@@ -223,6 +256,7 @@ class OligarchDetector:
             + pressure_score
             + stagnation_score
         ) / 6.0
+        oligarch_score = max(additive_pressure, oligarch_pressure, narrowing_pressure)
 
         return OligarchReadout(
             detector_id=self.detector_id,
@@ -256,7 +290,20 @@ class CollapseGate:
     gate_id = "collapse_gate"
 
     def read_attractor_strengths(self, oligarch_readout: OligarchReadout) -> AttractorStrengthReadout:
-        collapse_strength = (
+        product_pressure = (
+            max(0.0, oligarch_readout.dominance_score)
+            * max(0.0, oligarch_readout.persistence_score)
+            * max(0.0, oligarch_readout.pressure_score)
+            * max(0.0, oligarch_readout.stagnation_score)
+            * max(0.0, oligarch_readout.diversity_loss_score)
+        )
+        narrowing_pressure = (
+            max(0.0, oligarch_readout.dominance_score)
+            * max(0.0, oligarch_readout.persistence_score)
+            * max(0.0, oligarch_readout.suppression_score)
+            * max(0.0, oligarch_readout.diversity_loss_score)
+        )
+        additive_pressure = (
             oligarch_readout.dominance_score
             + oligarch_readout.persistence_score
             + oligarch_readout.pressure_score
@@ -264,6 +311,7 @@ class CollapseGate:
             + oligarch_readout.diversity_loss_score
             + oligarch_readout.suppression_score
         ) / 6.0
+        collapse_strength = max(product_pressure, narrowing_pressure, additive_pressure)
         generation_strength = max(0.0, 1.0 - (
             oligarch_readout.pressure_score
             + oligarch_readout.stagnation_score
@@ -295,6 +343,7 @@ class CollapseGate:
             pressure_score=oligarch_readout.pressure_score,
             stagnation_score=oligarch_readout.stagnation_score,
             diversity_loss_score=oligarch_readout.diversity_loss_score,
+            suppression_score=oligarch_readout.suppression_score,
             collapse_score=attractor_readout.collapse_attractor_strength,
             collapse_ready=attractor_readout.collapse_attractor_wins,
             competition_should_yield=attractor_readout.collapse_attractor_wins,
@@ -318,6 +367,8 @@ class RegroupContractReader:
             next_competition_required=True,
             entropy_increase_required=True,
             old_holder_reuse_blocked=True,
+            max_q_reduction_required=True,
+            effective_count_non_decrease_required=True,
             contract_mode="identity_break_trace_weak_regroup",
         )
 
