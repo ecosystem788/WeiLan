@@ -38,6 +38,7 @@ from weilan.kernel.dynamics import (
 )
 from weilan.kernel.existence import ExistenceBudget
 from weilan.kernel.guards import ConservationGuard, VoidBoundaryCheck, VoidGuard
+from weilan.kernel.kernel_smoke import KernelSmokeReceipt, run_kernel_smoke
 from weilan.kernel.operators import (
     AdvantageReadout,
     AttractorStrengthReadout,
@@ -127,6 +128,7 @@ __all__ = [
     "KernelObservationWirRelation",
     "KernelObservationWirVerification",
     "KernelRegroupApplyResult",
+    "KernelSmokeReceipt",
     "KernelState",
     "KernelStepConfig",
     "KernelStepInput",
@@ -162,6 +164,7 @@ __all__ = [
     "run_kernel_collapse_regroup_dry_run",
     "run_kernel_competition_pressure_dry_run",
     "run_kernel_cycle_contract",
+    "run_kernel_smoke",
     "run_kernel_step",
     "verify_kernel_observation_wir_projection",
     "build_kernel_verified_wir_handoff",
