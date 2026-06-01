@@ -66,6 +66,8 @@ kernel schema / guard
 
 `KERNEL-SPINE-READINESS-1.8.close` 收口 Kernel 主链第一段，确认 authority、state machine、collapse/regroup 主路径、transition observation、observation WIR projection、WIR verifier、verified handoff envelope 全链闭合。
 
+Kernel 原理补强后，已新增 `kernel/kernel_smoke.py` 作为旁路 smoke。它只验证普通 competition 分支与 collapse/regroup 分支，不启动 runtime，不写 memory，不创建 output，不接 corpus / vector / frontend。当前本地结果为 `competition_smoke_ok=True`、`collapse_regroup_smoke_ok=True`、`q_conserved=True`、`regroup_distribution_valid=True`、`nan_or_inf_found=False`。
+
 下一主干进入 Runtime / WIR runtime 接入线，从 `KernelVerifiedWirHandoffEnvelope` 开始做受控读取和 runtime decision。
 
 ## 一级目录职责
@@ -89,6 +91,8 @@ kernel schema / guard
 `WIR-SEMANTIC-SPINE-2` 只做结构转写、state、dump 和 verifier；不启动 runtime，不写 memory，不创建 output，不接 corpus / vector / frontend。
 
 `KERNEL-SPINE-READINESS-1.8.close` 只确认 kernel 主链 readiness，不启动 runtime，不写 memory，不创建 output，不接 corpus / vector / frontend。
+
+`kernel/kernel_smoke.py` 只做 kernel 旁路空跑，不接 runtime / memory / semantic / frame / corpus / vector / frontend。
 
 `VoidGuard` 不阻止微澜表达、试探性语言或自说自话；它只阻止无承载、无差异、无转移影响的内容稳定化、写入记忆或成为 committed structure。
 
