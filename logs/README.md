@@ -5,7 +5,7 @@
 ## 日志规则
 
 - **一日一文件**：每天一个独立的日志文件
-- **文件名格式**：`YYYYMMDD.md`（例如：20260529.md、20260530.md、20260531.md）
+- **文件名格式**：`YYYYMMDD.md`（例如：20260529.md、20260530.md、20260531.md、20260601.md）
 - **内容组织**：当天所有阶段记录都写入同一个日期文件
 - **阶段标识**：阶段名写在日期文件内部的小节标题中
 - **根目录清理**：根目录不再维护 `PROJECT_LOG.md`
@@ -18,7 +18,7 @@
 建议按以下顺序阅读项目文档：
 
 1. `logs/README.md` - 了解日志规则
-2. 最新日期日志（例如 `logs/20260531.md`）- 了解最新进展
+2. 最新日期日志（例如 `logs/20260601.md`）- 了解最新进展
 3. `weilan/README.md` - 了解工程结构和模块职责
 4. 当前工作目录的 README - 了解具体模块细节
 5. `weilan/receipts/README.md` - 了解 receipt 验证体系
@@ -28,7 +28,8 @@
 
 - [20260529.md](20260529.md) - ARCH-RESET、WIR-KERNEL、SEMANTIC-DYNAMICS 第一阶段
 - [20260530.md](20260530.md) - SEMANTIC-DYNAMICS-1.close、WIR-SEMANTIC-SPINE-2.close
-- [20260531.md](20260531.md) - KERNEL-DYNAMICS-CORE-3 路线修正与 3.0 入口
+- [20260531.md](20260531.md) - KERNEL-DYNAMICS-CORE-3.close、Kernel 1.1.close–1.8.close 主链推进
+- [20260601.md](20260601.md) - KERNEL-SPINE-READINESS-1.8.close 字段映射修复与代码—日志—目录树对齐
 
 ## 注意事项
 
