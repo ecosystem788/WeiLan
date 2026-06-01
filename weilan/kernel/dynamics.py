@@ -77,6 +77,9 @@ class CompetitionTransition:
     difference_amplified: bool = False
     holder_key: str = ""
     competition_committed: bool = False
+    pre_difference_score: float = 0.0
+    post_difference_score: float = 0.0
+    transfer_mode: str = "conserved_advantage_transfer"
 
 
 @dataclass
