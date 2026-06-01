@@ -37,6 +37,16 @@ class RegroupTransition:
     trace_not_direct_holder: bool = True
     next_competition_required: bool = True
     regroup_committed: bool = False
+    pre_max_q: float = 0.0
+    post_max_q: float = 0.0
+    pre_effective_count: int = 0
+    post_effective_count: int = 0
+    pre_entropy_score: float = 0.0
+    post_entropy_score: float = 0.0
+    max_q_reduced: bool = True
+    effective_count_not_decreased: bool = True
+    entropy_not_decreased: bool = True
+    regroup_distribution_valid: bool = True
 
 
 @dataclass
@@ -53,6 +63,16 @@ class RegroupEvent:
     source_lineage_only: bool = True
     trace_not_direct_holder: bool = True
     next_competition_required: bool = True
+    pre_max_q: float = 0.0
+    post_max_q: float = 0.0
+    pre_effective_count: int = 0
+    post_effective_count: int = 0
+    pre_entropy_score: float = 0.0
+    post_entropy_score: float = 0.0
+    max_q_reduced: bool = True
+    effective_count_not_decreased: bool = True
+    entropy_not_decreased: bool = True
+    regroup_distribution_valid: bool = True
 
 
 __all__ = [
