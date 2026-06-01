@@ -34,67 +34,46 @@ Python 是当前工程载体；WIR 是微澜未来可读、可验证、可运行
 
 `SEMANTIC-DYNAMICS-1.close` 已完成语义动力学 overlay 第一段。
 
-`WIR-SEMANTIC-SPINE-2.close` 已完成：
-
-```text
-SEMANTIC-DYNAMICS-1.close
-→ WIR-SEMANTIC-SPINE-2.0 mapping plan
-→ WIR-SEMANTIC-SPINE-2.1 in-memory WIR state
-→ WIR-SEMANTIC-SPINE-2.2 serializable WIR dump
-→ WIR-SEMANTIC-SPINE-2.3 read-only dump verifier
-→ WIR-SEMANTIC-SPINE-2.close
-```
+`WIR-SEMANTIC-SPINE-2.close` 已完成 semantic dynamics 第一段到 WIR 的 mapping plan、state、dump 和 verifier。
 
 `KERNEL-DYNAMICS-CORE-3.5` 已把当前 kernel dynamics core 投影为 WIR state / dump / verifier。
 
-`KERNEL-DYNAMICS-CORE-3.6` 已完成 kernel / semantic_dynamics / WIR 三层职责归位。
+`KERNEL-OBSERVATION-WIR-PROJECTION-1.5.close` 已把 kernel transition observation 投影为 WIR object / relation / event / guard。
 
-`KERNEL-DYNAMICS-CORE-3.close` 已收口 kernel dynamics core 第一段。
+`KERNEL-OBSERVATION-WIR-VERIFIER-1.6.close` 已完成 observation WIR projection 的 verifier 收口。
 
-## KERNEL-DYNAMICS-CORE-3.5 当前文件
+`KERNEL-VERIFIED-WIR-HANDOFF-1.7.close` 已形成 verified WIR handoff envelope。
+
+`KERNEL-SPINE-READINESS-1.8.close` 已确认 kernel 主链 readiness。后续 Runtime / WIR runtime 接入线应从 verified handoff envelope 开始。
+
+## 当前 WIR 文件
 
 ```text
-kernel_dynamics_projection.py  # 3.5 kernel dynamics core → WIR state / dump / verifier
+kernel_dynamics_projection.py    # 3.5 kernel dynamics core → WIR state / dump / verifier
+kernel_projection.py             # 早期 kernel schema → WIR 投影
+dump.py                          # 通用 WIR dump
+verifier.py                      # 通用 WIR verifier
+semantic_spine_plan.py           # 2.0 semantic dynamics → WIR mapping plan
+semantic_spine_state.py          # 2.1 mapping plan → in-memory WIR state
+semantic_spine_dump.py           # 2.2 WIR state → serializable WIR dump
+semantic_spine_verifier.py       # 2.3 read-only WIR dump verifier
 ```
 
-3.5 覆盖：
+## 当前 WIR 相关 kernel 文件
 
 ```text
-KernelCompetitionDryRunResult
-→ KernelCollapseRegroupResult
-→ SemanticKernelAdapterResult
-→ WirState
-→ WirDump
-→ WirVerifier
+weilan/kernel/observation_wir_projection.py
+weilan/kernel/observation_wir_verifier.py
+weilan/kernel/verified_wir_handoff.py
 ```
 
-3.5 表达：
+这三者构成当前 runtime 接入前的 WIR handoff 口径：
 
 ```text
-kernel competition dry run
-kernel collapse / trace / regroup
-kernel next competition
-semantic kernel adapter projection
-semantic lineage weak trace
-legacy semantic collapse / regroup boundary
-runtime / memory / output boundary
-```
-
-## KERNEL-DYNAMICS-CORE-3.6 当前文件
-
-```text
-kernel_dynamics_projection.py  # 3.5/3.6 kernel dynamics core → WIR state / dump / verifier
-```
-
-3.6 是 structure alignment cleanup，不新增动力学机制。
-
-## WIR-SEMANTIC-SPINE-2 当前文件
-
-```text
-semantic_spine_plan.py      # 2.0 semantic dynamics → WIR mapping plan
-semantic_spine_state.py     # 2.1 mapping plan → in-memory WIR state
-semantic_spine_dump.py      # 2.2 WIR state → serializable WIR dump
-semantic_spine_verifier.py  # 2.3 read-only WIR dump verifier
+KernelStepObservation
+→ KernelObservationWirProjection
+→ KernelObservationWirVerification
+→ KernelVerifiedWirHandoffEnvelope
 ```
 
 ## 当前 semantic WIR 统计
@@ -228,44 +207,6 @@ has_transfer_effect
 
 它不阻止微澜表达、试探性语言或自说自话；它只决定某个候选能否稳定化、写入 memory 或成为 committed structure。
 
-## WIR-SEMANTIC-SPINE-2 边界
-
-这一段只做结构转写、state、dump 和 verifier。
-
-它覆盖：
-
-```text
-SemanticCarrier
-SemanticDynamicsOverlay
-CompetitionReadout
-CollapseReadiness
-CollapseCandidate
-GatedCollapseApply
-RegroupCandidate
-NextCompetitionReadout
-YieldGate
-Perturbation
-CycleClosure
-MultiCycleDryRun
-CycleControlSummary
-```
-
-它不启动 runtime，不写 memory，不创建 output，不接 corpus，不接 vector，不接 frontend。
-
-## KERNEL-DYNAMICS-CORE-3.5 边界
-
-这一段只做 kernel dynamics core 的 WIR 表达、dump 和 verifier。
-
-它覆盖：
-
-```text
-3.2 competition / pressure dry run
-3.3 collapse / trace / regroup / next competition
-3.4 semantic kernel adapter alignment
-```
-
-它不新增动力学，不启动 runtime，不写 memory，不创建 output，不接 corpus，不接 vector，不接 frontend。
-
 ## 当前边界
 
 这里不负责读取语料，也不直接修改 core memory。
@@ -279,7 +220,7 @@ WIR 的价值不是多一层 schema，而是把对象、关系、演化、约束
 下一主干是：
 
 ```text
-KERNEL-DYNAMICS-CORE-3.close
+Runtime / WIR runtime 接入线
 ```
 
-下一步收口 kernel dynamics core 第一段，不启动 runtime。
+下一步从 `KernelVerifiedWirHandoffEnvelope` 开始做 runtime 受控读取和 runtime decision，不写 memory，不创建 output。
