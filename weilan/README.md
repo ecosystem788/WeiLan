@@ -32,7 +32,11 @@ Carrier / 可承载差异个体
 
 ## 当前主线状态
 
-当前已完成到 `KERNEL-DYNAMICS-CORE-3.close`。
+当前已完成到：
+
+```text
+KERNEL-SPINE-READINESS-1.8.close
+```
 
 当前已闭合链条：
 
@@ -41,38 +45,26 @@ kernel schema / guard
 → WIR kernel projection / dump
 → memory schema
 → semantic attractor projection
-→ semantic dynamics overlay
-→ q normalization
-→ competition readout
-→ collapse readiness / candidate / shadow / gated apply
-→ regroup candidate
-→ next competition readout
-→ yield gate
-→ perturbation reactivation
-→ single-cycle closure
-→ multi-cycle dry run
-→ cycle control summary
 → SEMANTIC-DYNAMICS-1.close
-→ WIR-SEMANTIC-SPINE-2.0 mapping plan
-→ WIR-SEMANTIC-SPINE-2.1 WIR state
-→ WIR-SEMANTIC-SPINE-2.2 WIR dump
-→ WIR-SEMANTIC-SPINE-2.3 dump verifier
 → WIR-SEMANTIC-SPINE-2.close
-→ KERNEL-DYNAMICS-CORE-3.0
-→ KERNEL-DYNAMICS-CORE-3.1
-→ KERNEL-DYNAMICS-CORE-3.2
-→ KERNEL-DYNAMICS-CORE-3.3
-→ KERNEL-DYNAMICS-CORE-3.4
-→ KERNEL-DYNAMICS-CORE-3.5
-→ KERNEL-DYNAMICS-CORE-3.6
 → KERNEL-DYNAMICS-CORE-3.close
+→ KERNEL-AUTHORITY-1.1.close
+→ KERNEL-STATE-MACHINE-1.2.close
+→ KERNEL-COLLAPSE-REGROUP-PATH-1.3.close
+→ KERNEL-TRANSITION-OBSERVATION-1.4.close
+→ KERNEL-OBSERVATION-WIR-PROJECTION-1.5.close
+→ KERNEL-OBSERVATION-WIR-VERIFIER-1.6.close
+→ KERNEL-VERIFIED-WIR-HANDOFF-1.7.close
+→ KERNEL-SPINE-READINESS-1.8.close
 ```
 
 `WIR-SEMANTIC-SPINE-2.close` 的作用是把已闭合的 semantic dynamics 第一段转写为 WIR 主干。当前 semantic WIR item 统计为 total=65，其中 object=15、relation=12、operator=13、event=13、guard=12。
 
 `KERNEL-DYNAMICS-CORE-3.close` 收口 kernel dynamics core 第一段，确认 3.0–3.6 的完整链条已闭合，kernel / semantic_dynamics / WIR 三层职责一致。
 
-下一主干为 `RUNTIME-CONTROL-4`。
+`KERNEL-SPINE-READINESS-1.8.close` 收口 Kernel 主链第一段，确认 authority、state machine、collapse/regroup 主路径、transition observation、observation WIR projection、WIR verifier、verified handoff envelope 全链闭合。
+
+下一主干进入 Runtime / WIR runtime 接入线，从 `KernelVerifiedWirHandoffEnvelope` 开始做受控读取和 runtime decision。
 
 ## 一级目录职责
 
@@ -94,7 +86,7 @@ kernel schema / guard
 
 `WIR-SEMANTIC-SPINE-2` 只做结构转写、state、dump 和 verifier；不启动 runtime，不写 memory，不创建 output，不接 corpus / vector / frontend。
 
-`KERNEL-DYNAMICS-CORE-3` 先做 kernel cycle contract extraction，不启动 runtime，不做 memory gate，不做 output gate。
+`KERNEL-SPINE-READINESS-1.8.close` 只确认 kernel 主链 readiness，不启动 runtime，不写 memory，不创建 output，不接 corpus / vector / frontend。
 
 `VoidGuard` 不阻止微澜表达、试探性语言或自说自话；它只阻止无承载、无差异、无转移影响的内容稳定化、写入记忆或成为 committed structure。
 
@@ -105,7 +97,7 @@ kernel schema / guard
 换窗口或交给其他 AI 时，先读：
 
 1. `logs/README.md`
-2. 最新日期日志（例如 `logs/20260531.md`）
+2. 最新日期日志（例如 `logs/20260601.md`）
 3. 本文件
 4. 当前工作目录 README，例如 `kernel/README.md`、`wir/README.md` 或 `semantic_dynamics/README.md`
 5. `receipts/README.md`
