@@ -20,6 +20,7 @@ class CollapseGateDecision:
     pressure_score: float = 0.0
     stagnation_score: float = 0.0
     diversity_loss_score: float = 0.0
+    suppression_score: float = 0.0
     collapse_score: float = 0.0
     collapse_ready: bool = False
     competition_should_yield: bool = False
