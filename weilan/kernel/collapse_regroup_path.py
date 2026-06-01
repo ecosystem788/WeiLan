@@ -48,6 +48,15 @@ class KernelRegroupApplyResult:
     regroup_candidates_created: bool = True
     next_competition_required: bool = True
     trace_not_direct_holder: bool = True
+    pre_max_q: float = 0.0
+    post_max_q: float = 0.0
+    pre_effective_count: int = 0
+    post_effective_count: int = 0
+    pre_entropy_score: float = 0.0
+    post_entropy_score: float = 0.0
+    max_q_reduced: bool = True
+    effective_count_not_decreased: bool = True
+    entropy_not_decreased: bool = True
 
 
 @dataclass(frozen=True)
@@ -61,6 +70,7 @@ class KernelCollapseRegroupPathResult:
     post_total_q: float
     q_conserved: bool
     void_boundary_valid: bool
+    regroup_distribution_valid: bool
     collapse_regroup_path_used: bool = True
     path_mode: str = "hardened_kernel_collapse_regroup_path"
 
@@ -88,6 +98,33 @@ def _normalize_active_carriers(carriers: Dict[str, Carrier], total_q: float) -> 
         for key in q_map
         if q_map[key] > 0.0
     }
+
+
+def _max_q(carriers: Dict[str, Carrier]) -> float:
+    active_values = [carrier.q for carrier in carriers.values() if carrier.active]
+    return max(active_values) if active_values else 0.0
+
+
+def _effective_count(carriers: Dict[str, Carrier], min_q: float) -> int:
+    return sum(1 for carrier in carriers.values() if carrier.active and carrier.q > min_q)
+
+
+def _entropy_score(carriers: Dict[str, Carrier]) -> float:
+    active_values = [carrier.q for carrier in carriers.values() if carrier.active and carrier.q > 0.0]
+    count = len(active_values)
+    if count <= 1:
+        return 0.0
+    total_q = sum(active_values)
+    if total_q <= 0.0:
+        return 0.0
+    # Local import keeps this path dependency-light.
+    import math
+
+    entropy = 0.0
+    for value in active_values:
+        normalized = value / total_q
+        entropy -= normalized * math.log(normalized)
+    return entropy / math.log(count)
 
 
 def _require_ready_collapse(
@@ -125,6 +162,9 @@ def apply_kernel_collapse_regroup_path(
 
     active_carriers = {key: carrier for key, carrier in carriers.items() if carrier.active}
     pre_total_q = sum(carrier.q for carrier in active_carriers.values())
+    pre_max_q = _max_q(active_carriers)
+    pre_effective_count = _effective_count(active_carriers, config.min_active_q)
+    pre_entropy = _entropy_score(active_carriers)
     holder_carrier = active_carriers[holder_key]
     release_ratio = max(0.0, min(1.0, config.collapse_release_ratio))
     released_q = holder_carrier.q * release_ratio
@@ -195,6 +235,18 @@ def apply_kernel_collapse_regroup_path(
 
     next_carriers = _normalize_active_carriers(next_carriers, pre_total_q)
     post_total_q = sum(carrier.q for carrier in next_carriers.values() if carrier.active)
+    post_max_q = _max_q(next_carriers)
+    post_effective_count = _effective_count(next_carriers, config.min_active_q)
+    post_entropy = _entropy_score(next_carriers)
+    max_q_reduced = post_max_q < pre_max_q
+    effective_count_not_decreased = post_effective_count >= pre_effective_count
+    entropy_not_decreased = post_entropy >= pre_entropy
+    regroup_distribution_valid = (
+        max_q_reduced
+        and effective_count_not_decreased
+        and entropy_not_decreased
+    )
+
     q_conserved = ConservationGuard().check(_active_q_map(next_carriers), total_q=pre_total_q)
     void_boundary_valid = all(VoidGuard().check(carrier) for carrier in next_carriers.values() if carrier.active)
 
@@ -209,6 +261,16 @@ def apply_kernel_collapse_regroup_path(
         source_lineage_only=True,
         trace_not_direct_holder=True,
         next_competition_required=True,
+        pre_max_q=pre_max_q,
+        post_max_q=post_max_q,
+        pre_effective_count=pre_effective_count,
+        post_effective_count=post_effective_count,
+        pre_entropy_score=pre_entropy,
+        post_entropy_score=post_entropy,
+        max_q_reduced=max_q_reduced,
+        effective_count_not_decreased=effective_count_not_decreased,
+        entropy_not_decreased=entropy_not_decreased,
+        regroup_distribution_valid=regroup_distribution_valid,
     )
 
     collapse_result = KernelCollapseApplyResult(
@@ -225,6 +287,15 @@ def apply_kernel_collapse_regroup_path(
         regroup_candidates_created=bool(candidate_keys),
         next_competition_required=regroup_event.next_competition_required,
         trace_not_direct_holder=regroup_event.trace_not_direct_holder,
+        pre_max_q=pre_max_q,
+        post_max_q=post_max_q,
+        pre_effective_count=pre_effective_count,
+        post_effective_count=post_effective_count,
+        pre_entropy_score=pre_entropy,
+        post_entropy_score=post_entropy,
+        max_q_reduced=max_q_reduced,
+        effective_count_not_decreased=effective_count_not_decreased,
+        entropy_not_decreased=entropy_not_decreased,
     )
 
     return KernelCollapseRegroupPathResult(
@@ -235,6 +306,7 @@ def apply_kernel_collapse_regroup_path(
         post_total_q=post_total_q,
         q_conserved=q_conserved,
         void_boundary_valid=void_boundary_valid,
+        regroup_distribution_valid=regroup_distribution_valid,
         collapse_regroup_path_used=True,
         path_mode="hardened_kernel_collapse_regroup_path",
     )
