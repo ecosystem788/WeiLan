@@ -65,6 +65,7 @@ logs/
 ├── 20260530.md
 ├── 20260531.md
 ├── 20260601.md
+├── 20260602.md
 └── README.md
 weilan/
 ├── kernel/
@@ -121,6 +122,7 @@ weilan/
 │   ├── kernel_transition_observation_1_4_close.py
 │   ├── kernel_verified_wir_handoff_1_7.py
 │   ├── kernel_verified_wir_handoff_1_7_close.py
+│   ├── runtime_control_4_0.py
 │   ├── semantic_dynamics.py
 │   ├── semantic_dynamics_1_10.py
 │   ├── semantic_dynamics_1_11.py
@@ -133,6 +135,10 @@ weilan/
 │   ├── wir_semantic_spine_2_2.py
 │   ├── wir_semantic_spine_2_3.py
 │   └── wir_semantic_spine_2_close.py
+├── runtime/
+│   ├── README.md
+│   ├── __init__.py
+│   └── control.py
 ├── semantic_dynamics/
 │   ├── README.md
 │   ├── __init__.py
