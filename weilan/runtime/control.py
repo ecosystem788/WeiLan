@@ -1,9 +1,13 @@
 """WeiLan runtime control schema.
 
-RUNTIME-CONTROL-4.0 defines the minimal runtime control objects. RUNTIME-CONTROL-4.1
-adds the first verified handoff read path:
+RUNTIME-CONTROL-4.0 defines the minimal runtime control objects.
+RUNTIME-CONTROL-4.1 adds the first verified handoff read path:
 
 KernelVerifiedWirHandoffEnvelope -> RuntimeReadView
+
+RUNTIME-CONTROL-4.2 adds side-effect-free decision selection:
+
+RuntimeReadView -> RuntimeControlContext -> RuntimeDecision
 
 Runtime remains side-effect-free: it does not start runtime execution, write
 memory, create output, load corpus, connect vector, start frontend, or mutate
@@ -19,6 +23,8 @@ CURRENT_VERSION = "RUNTIME-CONTROL-4.0"
 SOURCE_VERSION = "KERNEL-SPINE-READINESS-1.8.close"
 RUNTIME_CONTROL_4_1_VERSION = "RUNTIME-CONTROL-4.1"
 RUNTIME_CONTROL_4_1_SOURCE_VERSION = "RUNTIME-CONTROL-4.0"
+RUNTIME_CONTROL_4_2_VERSION = "RUNTIME-CONTROL-4.2"
+RUNTIME_CONTROL_4_2_SOURCE_VERSION = "RUNTIME-CONTROL-4.1"
 
 RUNTIME_DECISION_TYPES: Tuple[str, ...] = (
     "hold",
@@ -36,7 +42,7 @@ class RuntimeBoundary:
 
     Runtime control may read verified structure and create control decisions. It
     does not own kernel authority and does not mutate kernel, semantic, memory,
-    output, corpus, vector, or frontend layers in 4.0/4.1.
+    output, corpus, vector, or frontend layers in 4.0/4.1/4.2.
     """
 
     boundary_id: str
@@ -58,6 +64,7 @@ class RuntimeReadView:
 
     4.0 builds a schema-only view. 4.1 populates this view from
     KernelVerifiedWirHandoffEnvelope while preserving reference-only boundaries.
+    4.2 consumes the view for side-effect-free decision selection.
     """
 
     read_view_id: str
@@ -112,7 +119,7 @@ class RuntimeControlContext:
 class RuntimeDecision:
     """Runtime decision shell.
 
-    A 4.0/4.1 decision is a side-effect-free control object. It records the
+    A 4.0/4.1/4.2 decision is a side-effect-free control object. It records the
     decision vocabulary and reason shape without executing the decision.
     """
 
@@ -359,6 +366,67 @@ def build_read_only_handoff_runtime_decision(
 
 
 
+def build_runtime_decision_from_read_view(
+    context: RuntimeControlContext,
+    decision_id: str = "runtime_control_4_2:decision",
+) -> RuntimeDecision:
+    """Select a side-effect-free runtime decision from RuntimeReadView."""
+
+    read_view = context.read_view
+    payload_boundary_ready = bool(
+        read_view.payload_ref_only
+        and read_view.kernel_state_not_copied
+        and read_view.observation_not_mutated
+    )
+
+    if not context.context_ready:
+        decision_type = "blocked_by_guard"
+        reason_code = "blocked_by_runtime_context_not_ready"
+    elif not read_view.verified_wir_ready:
+        decision_type = "blocked_by_guard"
+        reason_code = "blocked_by_unverified_wir"
+    elif not read_view.kernel_authority_ready:
+        decision_type = "blocked_by_guard"
+        reason_code = "blocked_by_missing_kernel_authority"
+    elif not read_view.q_conserved:
+        decision_type = "blocked_by_guard"
+        reason_code = "blocked_by_q_not_conserved"
+    elif not payload_boundary_ready:
+        decision_type = "blocked_by_guard"
+        reason_code = "blocked_by_payload_boundary"
+    elif read_view.next_competition_ready:
+        decision_type = "continue_competition"
+        reason_code = "next_competition_ready_after_verified_collapse_regroup"
+    elif read_view.collapse_ready and not read_view.regroup_ready:
+        decision_type = "prepare_collapse_regroup"
+        reason_code = "collapse_regroup_preparation_required"
+    elif read_view.verified_wir_ready and read_view.kernel_authority_ready and read_view.q_conserved:
+        decision_type = "continue_competition"
+        reason_code = "verified_competition_continuation"
+    else:
+        decision_type = "yield_control"
+        reason_code = "yield_control_no_runtime_path"
+
+    decision_ready = bool(
+        decision_type in context.available_decision_types
+        and not context.boundary.runtime_execution_allowed
+        and not context.boundary.memory_write_allowed
+        and not context.boundary.output_create_allowed
+    )
+    return RuntimeDecision(
+        decision_id=decision_id,
+        decision_type=decision_type,
+        source_context_id=context.context_id,
+        source_guard_refs=tuple(read_view.guard_summary),
+        source_event_refs=tuple(read_view.event_summary),
+        source_operator_refs=tuple(read_view.operator_summary),
+        reason_code=reason_code,
+        decision_ready=decision_ready,
+        side_effect_allowed=False,
+    )
+
+
+
 def build_runtime_control_4_0_schema_receipt(
     source_kernel_spine_readiness_1_8_close_ready: bool,
 ) -> RuntimeControlReceipt:
@@ -469,6 +537,8 @@ __all__ = [
     "CURRENT_VERSION",
     "RUNTIME_CONTROL_4_1_SOURCE_VERSION",
     "RUNTIME_CONTROL_4_1_VERSION",
+    "RUNTIME_CONTROL_4_2_SOURCE_VERSION",
+    "RUNTIME_CONTROL_4_2_VERSION",
     "RUNTIME_DECISION_TYPES",
     "SOURCE_VERSION",
     "RuntimeBoundary",
@@ -480,6 +550,7 @@ __all__ = [
     "build_runtime_boundary",
     "build_runtime_control_4_0_schema_receipt",
     "build_runtime_control_context",
+    "build_runtime_decision_from_read_view",
     "build_runtime_read_view_from_handoff",
     "build_schema_only_read_view",
     "build_schema_only_runtime_decision",
