@@ -125,6 +125,7 @@ weilan/
 │   ├── kernel_transition_observation_1_4_close.py
 │   ├── kernel_verified_wir_handoff_1_7.py
 │   ├── kernel_verified_wir_handoff_1_7_close.py
+│   ├── memory_5_close.py
 │   ├── memory_commit_gate_5_0.py
 │   ├── memory_index_5_2.py
 │   ├── memory_recall_consumption_5_4.py
