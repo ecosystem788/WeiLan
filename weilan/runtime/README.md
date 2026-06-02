@@ -2,7 +2,7 @@
 
 `runtime` 保存微澜运行控制层。
 
-当前版本：`RUNTIME-CONTROL-4.1`。
+当前版本：`RUNTIME-CONTROL-4.2`。
 
 ## 4.0
 
@@ -48,12 +48,30 @@ KernelVerifiedWirHandoffEnvelope
 
 4.1 仍然不执行 runtime decision，不写 memory，不创建 output，不加载 corpus，不连接 vector，不启动 frontend。
 
-后续 4.2 的入口是：
+## 4.2
+
+4.2 建立第一条 runtime 决策选择路径：
 
 ```text
 RuntimeReadView
 → RuntimeControlContext
 → RuntimeDecision
 ```
+
+4.2 根据 read view 的 verified WIR、kernel authority、q conservation、payload boundary、collapse/regroup/next-competition 状态选择 decision type。
+
+当前 decision 仍然是 side-effect-free：
+
+- 不启动 runtime execution
+- 不调用 kernel step
+- 不写 memory
+- 不创建 output
+- 不加载 corpus
+- 不连接 vector
+- 不启动 frontend
+
+正常 verified handoff read path 下，4.2 会选择 `continue_competition`，reason 为 `next_competition_ready_after_verified_collapse_regroup`。
+
+后续可做 `RUNTIME-CONTROL-4.close`，收口 runtime 第一段，再进入 memory / output / feedback 等后续接线。
 
 runtime 的职责是受控读取 verified WIR / kernel handoff，并生成 side-effect-free control decision。runtime 不拥有 kernel 主权，不绕过 WIR verifier。
