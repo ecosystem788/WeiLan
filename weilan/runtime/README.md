@@ -2,7 +2,7 @@
 
 `runtime` 保存微澜运行控制层。
 
-当前版本：`RUNTIME-CONTROL-4.close`。
+当前版本：`RUNTIME-BIAS-READ-6.0`。
 
 ## 4.0
 
@@ -96,6 +96,27 @@ RUNTIME-CONTROL-4.0
 - payload-ref-only / kernel-state-not-copied / observation-not-mutated preserved
 - runtime execution / memory / output / corpus / vector / frontend still not started
 
-下一段建议进入 memory gate。
+## 6.0
+
+6.0 建立 memory bias 到 runtime 的只读旁路：
+
+```text
+MemoryRuntimeBiasHandoffEnvelope
+→ RuntimeBiasReadGuard
+→ RuntimeMemoryBiasView
+→ RuntimeBiasReadView
+```
+
+新增文件：
+
+- `bias_read.py`
+
+对象：
+
+- `RuntimeBiasReadGuard`
+- `RuntimeMemoryBiasView`
+- `RuntimeBiasReadView`
+
+6.0 只证明 runtime 能读取 Memory 5 形成的 bias handoff。bias 作为 side channel 进入 runtime 可见范围，不改 `RuntimeDecision`，不执行输出，不加载 corpus，不连接 vector，不启动 frontend。
 
 runtime 的职责是受控读取 verified WIR / kernel handoff，并生成 side-effect-free control decision。runtime 不拥有 kernel 主权，不绕过 WIR verifier。
