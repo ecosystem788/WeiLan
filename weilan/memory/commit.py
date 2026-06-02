@@ -1,12 +1,17 @@
-"""WeiLan memory commit gate.
+"""WeiLan memory commit and store gate.
 
 MEMORY-COMMIT-GATE-5.0 opens the first controlled memory-side effect:
 
 RuntimeDecision -> MemoryCommitProposal -> MemoryCommitGuard -> MemoryCommitRecord
 
-5.0 creates an append-only commit record. It does not write a persistent memory
-store, start recall, consolidate memory, create output, load corpus, connect
-vector, or start frontend.
+MEMORY-STORE-5.1 appends that commit record into an internal append-only memory
+store:
+
+MemoryCommitRecord -> MemoryStoreGuard -> MemoryStoreEntry -> MemoryStore
+
+5.1 writes only an internal in-memory store object. It does not write an
+external persistent store, start recall, consolidate memory, create output, load
+corpus, connect vector, or start frontend.
 """
 
 from dataclasses import dataclass, field
@@ -16,6 +21,8 @@ from weilan.runtime.control import RuntimeControlContext, RuntimeDecision, Runti
 
 MEMORY_COMMIT_GATE_5_0_VERSION = "MEMORY-COMMIT-GATE-5.0"
 MEMORY_COMMIT_GATE_5_0_SOURCE_VERSION = "RUNTIME-CONTROL-4.close"
+MEMORY_STORE_5_1_VERSION = "MEMORY-STORE-5.1"
+MEMORY_STORE_5_1_SOURCE_VERSION = "MEMORY-COMMIT-GATE-5.0"
 
 MEMORY_COMMIT_SOURCE_DECISION_TYPES: Tuple[str, ...] = (
     "continue_competition",
@@ -103,6 +110,73 @@ class MemoryCommitRecord:
     vector_connected: bool = False
     frontend_started: bool = False
     record_ready: bool = True
+
+
+@dataclass(frozen=True)
+class MemoryStoreGuard:
+    """Guard result for appending a commit record into MemoryStore."""
+
+    guard_id: str
+    source_record_id: str
+    record_ready: bool
+    record_append_only: bool
+    record_payload_ref_only: bool
+    source_refs_present: bool
+    overwrite_blocked: bool = True
+    internal_store_write_allowed: bool = True
+    persistent_external_store_write_allowed: bool = False
+    memory_recall_allowed: bool = False
+    memory_consolidation_allowed: bool = False
+    output_create_allowed: bool = False
+    corpus_load_allowed: bool = False
+    vector_connect_allowed: bool = False
+    frontend_start_allowed: bool = False
+    guard_passed: bool = True
+
+
+@dataclass(frozen=True)
+class MemoryStoreEntry:
+    """Store entry derived from a MemoryCommitRecord."""
+
+    entry_id: str
+    source_record_id: str
+    source_proposal_id: str
+    source_decision_id: str
+    source_context_id: str
+    source_decision_type: str
+    source_reason_code: str
+    commit_kind: str
+    source_guard_refs: Tuple[str, ...] = field(default_factory=tuple)
+    source_event_refs: Tuple[str, ...] = field(default_factory=tuple)
+    source_operator_refs: Tuple[str, ...] = field(default_factory=tuple)
+    append_only: bool = True
+    payload_ref_only: bool = True
+    entry_ready: bool = True
+
+
+@dataclass(frozen=True)
+class MemoryStore:
+    """Internal append-only memory store.
+
+    5.1 creates this store object and appends one entry. It is not an external
+    persistent database and it does not start recall or consolidation.
+    """
+
+    store_id: str
+    entries: Tuple[MemoryStoreEntry, ...] = field(default_factory=tuple)
+    store_entry_count: int = 0
+    append_only: bool = True
+    payload_ref_only: bool = True
+    internal_store_written: bool = True
+    persistent_external_store_written: bool = False
+    memory_overwrite_blocked: bool = True
+    memory_recall_started: bool = False
+    memory_consolidation_started: bool = False
+    output_created: bool = False
+    corpus_loaded: bool = False
+    vector_connected: bool = False
+    frontend_started: bool = False
+    store_ready: bool = True
 
 
 def build_memory_commit_proposal(
@@ -249,14 +323,144 @@ def build_memory_commit_record(
     )
 
 
+def build_memory_store_guard(
+    record: MemoryCommitRecord,
+    guard_id: str = "memory_store_5_1:guard",
+) -> MemoryStoreGuard:
+    """Guard a MemoryCommitRecord before appending it into MemoryStore."""
+
+    source_refs_present = bool(
+        record.source_guard_refs
+        and record.source_event_refs
+        and record.source_operator_refs
+    )
+    internal_store_write_allowed = True
+    persistent_external_store_write_allowed = False
+    memory_recall_allowed = False
+    memory_consolidation_allowed = False
+    output_create_allowed = False
+    corpus_load_allowed = False
+    vector_connect_allowed = False
+    frontend_start_allowed = False
+
+    guard_passed = all((
+        record.record_ready,
+        record.append_only,
+        record.payload_ref_only,
+        source_refs_present,
+        not record.memory_overwritten,
+        not record.memory_recall_started,
+        not record.memory_consolidation_started,
+        not record.output_created,
+        not record.corpus_loaded,
+        not record.vector_connected,
+        not record.frontend_started,
+        internal_store_write_allowed,
+        not persistent_external_store_write_allowed,
+        not memory_recall_allowed,
+        not memory_consolidation_allowed,
+        not output_create_allowed,
+        not corpus_load_allowed,
+        not vector_connect_allowed,
+        not frontend_start_allowed,
+    ))
+
+    return MemoryStoreGuard(
+        guard_id=guard_id,
+        source_record_id=record.record_id,
+        record_ready=record.record_ready,
+        record_append_only=record.append_only,
+        record_payload_ref_only=record.payload_ref_only,
+        source_refs_present=source_refs_present,
+        overwrite_blocked=True,
+        internal_store_write_allowed=internal_store_write_allowed,
+        persistent_external_store_write_allowed=persistent_external_store_write_allowed,
+        memory_recall_allowed=memory_recall_allowed,
+        memory_consolidation_allowed=memory_consolidation_allowed,
+        output_create_allowed=output_create_allowed,
+        corpus_load_allowed=corpus_load_allowed,
+        vector_connect_allowed=vector_connect_allowed,
+        frontend_start_allowed=frontend_start_allowed,
+        guard_passed=guard_passed,
+    )
+
+
+def build_memory_store_entry(
+    record: MemoryCommitRecord,
+    guard: MemoryStoreGuard,
+    entry_id: str = "memory_store_5_1:entry",
+) -> MemoryStoreEntry:
+    """Create a MemoryStoreEntry from a guarded MemoryCommitRecord."""
+
+    entry_ready = bool(guard.guard_passed)
+    return MemoryStoreEntry(
+        entry_id=entry_id,
+        source_record_id=record.record_id,
+        source_proposal_id=record.source_proposal_id,
+        source_decision_id=record.source_decision_id,
+        source_context_id=record.source_context_id,
+        source_decision_type=record.source_decision_type,
+        source_reason_code=record.source_reason_code,
+        commit_kind=record.commit_kind,
+        source_guard_refs=tuple(record.source_guard_refs),
+        source_event_refs=tuple(record.source_event_refs),
+        source_operator_refs=tuple(record.source_operator_refs),
+        append_only=record.append_only,
+        payload_ref_only=record.payload_ref_only,
+        entry_ready=entry_ready,
+    )
+
+
+def build_memory_store(
+    entry: MemoryStoreEntry,
+    store_id: str = "memory_store_5_1:store",
+) -> MemoryStore:
+    """Build an internal append-only MemoryStore with one entry."""
+
+    entries = (entry,) if entry.entry_ready else tuple()
+    store_entry_count = len(entries)
+    append_only = bool(entry.append_only and store_entry_count == 1)
+    payload_ref_only = bool(entry.payload_ref_only and store_entry_count == 1)
+    store_ready = bool(
+        store_entry_count == 1
+        and append_only
+        and payload_ref_only
+    )
+    return MemoryStore(
+        store_id=store_id,
+        entries=entries,
+        store_entry_count=store_entry_count,
+        append_only=append_only,
+        payload_ref_only=payload_ref_only,
+        internal_store_written=store_ready,
+        persistent_external_store_written=False,
+        memory_overwrite_blocked=True,
+        memory_recall_started=False,
+        memory_consolidation_started=False,
+        output_created=False,
+        corpus_loaded=False,
+        vector_connected=False,
+        frontend_started=False,
+        store_ready=store_ready,
+    )
+
+
 __all__ = [
     "MEMORY_COMMIT_GATE_5_0_SOURCE_VERSION",
     "MEMORY_COMMIT_GATE_5_0_VERSION",
     "MEMORY_COMMIT_SOURCE_DECISION_TYPES",
+    "MEMORY_STORE_5_1_SOURCE_VERSION",
+    "MEMORY_STORE_5_1_VERSION",
     "MemoryCommitGuard",
     "MemoryCommitProposal",
     "MemoryCommitRecord",
+    "MemoryStore",
+    "MemoryStoreEntry",
+    "MemoryStoreGuard",
     "build_memory_commit_guard",
     "build_memory_commit_proposal",
     "build_memory_commit_record",
+    "build_memory_store",
+    "build_memory_store_entry",
+    "build_memory_store_guard",
 ]
