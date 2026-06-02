@@ -1,4 +1,4 @@
-"""WeiLan memory commit and store gate.
+"""WeiLan memory commit, store, and index gates.
 
 MEMORY-COMMIT-GATE-5.0 opens the first controlled memory-side effect:
 
@@ -9,13 +9,16 @@ store:
 
 MemoryCommitRecord -> MemoryStoreGuard -> MemoryStoreEntry -> MemoryStore
 
-5.1 writes only an internal in-memory store object. It does not write an
-external persistent store, start recall, consolidate memory, create output, load
-corpus, connect vector, or start frontend.
+MEMORY-INDEX-5.2 builds the first structural index over the memory store:
+
+MemoryStore -> MemoryIndexGuard -> MemoryIndexEntry -> MemoryIndex
+
+5.2 makes memory locatable. It does not start runtime recall, consolidate memory,
+create output, load corpus, connect vector, or start frontend.
 """
 
 from dataclasses import dataclass, field
-from typing import Tuple
+from typing import Dict, Tuple
 
 from weilan.runtime.control import RuntimeControlContext, RuntimeDecision, RuntimeReadView
 
@@ -23,6 +26,8 @@ MEMORY_COMMIT_GATE_5_0_VERSION = "MEMORY-COMMIT-GATE-5.0"
 MEMORY_COMMIT_GATE_5_0_SOURCE_VERSION = "RUNTIME-CONTROL-4.close"
 MEMORY_STORE_5_1_VERSION = "MEMORY-STORE-5.1"
 MEMORY_STORE_5_1_SOURCE_VERSION = "MEMORY-COMMIT-GATE-5.0"
+MEMORY_INDEX_5_2_VERSION = "MEMORY-INDEX-5.2"
+MEMORY_INDEX_5_2_SOURCE_VERSION = "MEMORY-STORE-5.1"
 
 MEMORY_COMMIT_SOURCE_DECISION_TYPES: Tuple[str, ...] = (
     "continue_competition",
@@ -177,6 +182,68 @@ class MemoryStore:
     vector_connected: bool = False
     frontend_started: bool = False
     store_ready: bool = True
+
+
+@dataclass(frozen=True)
+class MemoryIndexGuard:
+    """Guard result for building a structural index over MemoryStore."""
+
+    guard_id: str
+    source_store_id: str
+    store_ready: bool
+    store_entry_count: int
+    store_append_only: bool
+    store_payload_ref_only: bool
+    entry_source_refs_present: bool
+    recall_blocked: bool = True
+    consolidation_blocked: bool = True
+    output_blocked: bool = True
+    corpus_blocked: bool = True
+    vector_blocked: bool = True
+    frontend_blocked: bool = True
+    guard_passed: bool = True
+
+
+@dataclass(frozen=True)
+class MemoryIndexEntry:
+    """Structural index entry derived from a MemoryStoreEntry."""
+
+    index_entry_id: str
+    source_store_entry_id: str
+    source_record_id: str
+    source_decision_id: str
+    source_context_id: str
+    source_decision_type: str
+    source_reason_code: str
+    commit_kind: str
+    guard_ref_keys: Tuple[str, ...] = field(default_factory=tuple)
+    event_ref_keys: Tuple[str, ...] = field(default_factory=tuple)
+    operator_ref_keys: Tuple[str, ...] = field(default_factory=tuple)
+    entry_ready: bool = True
+
+
+@dataclass(frozen=True)
+class MemoryIndex:
+    """Structural index for locating memory entries.
+
+    5.2 creates lookup maps only. Runtime recall is not started here.
+    """
+
+    index_id: str
+    entries: Tuple[MemoryIndexEntry, ...] = field(default_factory=tuple)
+    index_entry_count: int = 0
+    by_entry_id: Dict[str, Tuple[str, ...]] = field(default_factory=dict)
+    by_record_id: Dict[str, Tuple[str, ...]] = field(default_factory=dict)
+    by_decision_type: Dict[str, Tuple[str, ...]] = field(default_factory=dict)
+    by_reason_code: Dict[str, Tuple[str, ...]] = field(default_factory=dict)
+    by_commit_kind: Dict[str, Tuple[str, ...]] = field(default_factory=dict)
+    recall_started: bool = False
+    consolidation_started: bool = False
+    output_created: bool = False
+    corpus_loaded: bool = False
+    vector_connected: bool = False
+    frontend_started: bool = False
+    index_ready: bool = True
 
 
 def build_memory_commit_proposal(
@@ -445,21 +512,140 @@ def build_memory_store(
     )
 
 
+def build_memory_index_guard(
+    store: MemoryStore,
+    guard_id: str = "memory_index_5_2:guard",
+) -> MemoryIndexGuard:
+    """Guard a MemoryStore before building a structural index."""
+
+    entry_source_refs_present = all(
+        bool(entry.source_guard_refs and entry.source_event_refs and entry.source_operator_refs)
+        for entry in store.entries
+    )
+    recall_blocked = not store.memory_recall_started
+    consolidation_blocked = not store.memory_consolidation_started
+    output_blocked = not store.output_created
+    corpus_blocked = not store.corpus_loaded
+    vector_blocked = not store.vector_connected
+    frontend_blocked = not store.frontend_started
+    guard_passed = all((
+        store.store_ready,
+        store.store_entry_count >= 1,
+        store.append_only,
+        store.payload_ref_only,
+        entry_source_refs_present,
+        recall_blocked,
+        consolidation_blocked,
+        output_blocked,
+        corpus_blocked,
+        vector_blocked,
+        frontend_blocked,
+    ))
+    return MemoryIndexGuard(
+        guard_id=guard_id,
+        source_store_id=store.store_id,
+        store_ready=store.store_ready,
+        store_entry_count=store.store_entry_count,
+        store_append_only=store.append_only,
+        store_payload_ref_only=store.payload_ref_only,
+        entry_source_refs_present=entry_source_refs_present,
+        recall_blocked=recall_blocked,
+        consolidation_blocked=consolidation_blocked,
+        output_blocked=output_blocked,
+        corpus_blocked=corpus_blocked,
+        vector_blocked=vector_blocked,
+        frontend_blocked=frontend_blocked,
+        guard_passed=guard_passed,
+    )
+
+
+def build_memory_index_entry(
+    store_entry: MemoryStoreEntry,
+    guard: MemoryIndexGuard,
+    index_entry_id: str = "memory_index_5_2:entry",
+) -> MemoryIndexEntry:
+    """Build a structural index entry from a MemoryStoreEntry."""
+
+    entry_ready = bool(guard.guard_passed and store_entry.entry_ready)
+    return MemoryIndexEntry(
+        index_entry_id=index_entry_id,
+        source_store_entry_id=store_entry.entry_id,
+        source_record_id=store_entry.source_record_id,
+        source_decision_id=store_entry.source_decision_id,
+        source_context_id=store_entry.source_context_id,
+        source_decision_type=store_entry.source_decision_type,
+        source_reason_code=store_entry.source_reason_code,
+        commit_kind=store_entry.commit_kind,
+        guard_ref_keys=tuple(store_entry.source_guard_refs),
+        event_ref_keys=tuple(store_entry.source_event_refs),
+        operator_ref_keys=tuple(store_entry.source_operator_refs),
+        entry_ready=entry_ready,
+    )
+
+
+def build_memory_index(
+    index_entry: MemoryIndexEntry,
+    index_id: str = "memory_index_5_2:index",
+) -> MemoryIndex:
+    """Build a structural index with one index entry."""
+
+    entries = (index_entry,) if index_entry.entry_ready else tuple()
+    index_entry_count = len(entries)
+    by_entry_id = {index_entry.source_store_entry_id: (index_entry.index_entry_id,)} if entries else {}
+    by_record_id = {index_entry.source_record_id: (index_entry.index_entry_id,)} if entries else {}
+    by_decision_type = {index_entry.source_decision_type: (index_entry.index_entry_id,)} if entries else {}
+    by_reason_code = {index_entry.source_reason_code: (index_entry.index_entry_id,)} if entries else {}
+    by_commit_kind = {index_entry.commit_kind: (index_entry.index_entry_id,)} if entries else {}
+    index_ready = all((
+        index_entry_count == 1,
+        bool(by_entry_id),
+        bool(by_record_id),
+        bool(by_decision_type),
+        bool(by_reason_code),
+        bool(by_commit_kind),
+    ))
+    return MemoryIndex(
+        index_id=index_id,
+        entries=entries,
+        index_entry_count=index_entry_count,
+        by_entry_id=by_entry_id,
+        by_record_id=by_record_id,
+        by_decision_type=by_decision_type,
+        by_reason_code=by_reason_code,
+        by_commit_kind=by_commit_kind,
+        recall_started=False,
+        consolidation_started=False,
+        output_created=False,
+        corpus_loaded=False,
+        vector_connected=False,
+        frontend_started=False,
+        index_ready=index_ready,
+    )
+
+
 __all__ = [
     "MEMORY_COMMIT_GATE_5_0_SOURCE_VERSION",
     "MEMORY_COMMIT_GATE_5_0_VERSION",
     "MEMORY_COMMIT_SOURCE_DECISION_TYPES",
+    "MEMORY_INDEX_5_2_SOURCE_VERSION",
+    "MEMORY_INDEX_5_2_VERSION",
     "MEMORY_STORE_5_1_SOURCE_VERSION",
     "MEMORY_STORE_5_1_VERSION",
     "MemoryCommitGuard",
     "MemoryCommitProposal",
     "MemoryCommitRecord",
+    "MemoryIndex",
+    "MemoryIndexEntry",
+    "MemoryIndexGuard",
     "MemoryStore",
     "MemoryStoreEntry",
     "MemoryStoreGuard",
     "build_memory_commit_guard",
     "build_memory_commit_proposal",
     "build_memory_commit_record",
+    "build_memory_index",
+    "build_memory_index_entry",
+    "build_memory_index_guard",
     "build_memory_store",
     "build_memory_store_entry",
     "build_memory_store_guard",
