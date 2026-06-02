@@ -2,7 +2,7 @@
 
 `memory` 保存微澜记忆层。
 
-当前版本：`MEMORY-RECALL-CONSUMPTION-5.4`。
+当前版本：`MEMORY-RUNTIME-BIAS-HANDOFF-5.5`。
 
 ## 既有记忆 schema
 
@@ -23,8 +23,6 @@ RuntimeDecision
 → MemoryCommitGuard
 → MemoryCommitRecord
 ```
-
-5.0 只允许创建 append-only commit record，不写长期 memory store。
 
 对象：
 
@@ -114,10 +112,27 @@ MemoryRecallLink + MemoryRecallCandidate
 
 5.4 默认 bias_strength = 0.1，bias_cap = 0.3。
 
+## 5.5
+
+5.5 把 recall bias 打包成下一轮 runtime 可读 envelope：
+
+```text
+MemoryRecallContext + MemoryRecallBias + MemoryRecallConsumptionRecord
+→ MemoryRuntimeBiasHandoffGuard
+→ MemoryRuntimeBiasHandoffItem
+→ MemoryRuntimeBiasHandoffEnvelope
+```
+
+对象：
+
+- `MemoryRuntimeBiasHandoffGuard`
+- `MemoryRuntimeBiasHandoffItem`
+- `MemoryRuntimeBiasHandoffEnvelope`
+
 验证入口：
 
 ```bash
-python -m weilan.receipts.memory_recall_consumption_5_4
+python -m weilan.receipts.memory_runtime_bias_handoff_5_5
 ```
 
-下一步进入 `MEMORY-RUNTIME-BIAS-HANDOFF-5.5`。
+下一步进入 `MEMORY-5.close` 或 `RUNTIME-BIAS-READ-6.0`。
