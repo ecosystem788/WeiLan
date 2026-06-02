@@ -134,7 +134,9 @@ weilan/
 │   ├── memory_store_5_1.py
 │   ├── runtime_bias_consume_6_1.py
 │   ├── runtime_bias_priority_6_3.py
+│   ├── runtime_bias_ranking_6_4.py
 │   ├── runtime_bias_read_6_0.py
+│   ├── runtime_bias_selector_preview_6_5.py
 │   ├── runtime_bias_trace_6_2.py
 │   ├── runtime_control_4_0.py
 │   ├── runtime_control_4_1.py
@@ -157,7 +159,9 @@ weilan/
 │   ├── __init__.py
 │   ├── bias_consume.py
 │   ├── bias_priority.py
+│   ├── bias_ranking.py
 │   ├── bias_read.py
+│   ├── bias_selector_preview.py
 │   ├── bias_trace.py
 │   └── control.py
 ├── semantic_dynamics/
