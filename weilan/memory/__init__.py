@@ -5,6 +5,7 @@ MEMORY-STORE-5.1 appends commit records into an internal append-only store.
 MEMORY-INDEX-5.2 builds the first structural memory index.
 MEMORY-RECALL-LINK-5.3 establishes the first index-only memory recall link.
 MEMORY-RECALL-CONSUMPTION-5.4 creates recall side context and light bias.
+MEMORY-RUNTIME-BIAS-HANDOFF-5.5 packages recall bias for next runtime read.
 """
 
 from weilan.memory.commit import (
@@ -33,6 +34,16 @@ from weilan.memory.commit import (
     build_memory_store,
     build_memory_store_entry,
     build_memory_store_guard,
+)
+from weilan.memory.handoff import (
+    MEMORY_RUNTIME_BIAS_HANDOFF_5_5_SOURCE_VERSION,
+    MEMORY_RUNTIME_BIAS_HANDOFF_5_5_VERSION,
+    MemoryRuntimeBiasHandoffEnvelope,
+    MemoryRuntimeBiasHandoffGuard,
+    MemoryRuntimeBiasHandoffItem,
+    build_memory_runtime_bias_handoff_envelope,
+    build_memory_runtime_bias_handoff_guard,
+    build_memory_runtime_bias_handoff_item,
 )
 from weilan.memory.recall import (
     MEMORY_RECALL_CONSUMPTION_5_4_SOURCE_VERSION,
@@ -67,6 +78,8 @@ __all__ = [
     "MEMORY_RECALL_CONSUMPTION_5_4_VERSION",
     "MEMORY_RECALL_LINK_5_3_SOURCE_VERSION",
     "MEMORY_RECALL_LINK_5_3_VERSION",
+    "MEMORY_RUNTIME_BIAS_HANDOFF_5_5_SOURCE_VERSION",
+    "MEMORY_RUNTIME_BIAS_HANDOFF_5_5_VERSION",
     "MEMORY_STORE_5_1_SOURCE_VERSION",
     "MEMORY_STORE_5_1_VERSION",
     "MemoryCommitGuard",
@@ -83,6 +96,9 @@ __all__ = [
     "MemoryRecallGuard",
     "MemoryRecallLink",
     "MemoryRecallQuery",
+    "MemoryRuntimeBiasHandoffEnvelope",
+    "MemoryRuntimeBiasHandoffGuard",
+    "MemoryRuntimeBiasHandoffItem",
     "MemoryStore",
     "MemoryStoreEntry",
     "MemoryStoreGuard",
@@ -100,6 +116,9 @@ __all__ = [
     "build_memory_recall_guard",
     "build_memory_recall_link",
     "build_memory_recall_query",
+    "build_memory_runtime_bias_handoff_envelope",
+    "build_memory_runtime_bias_handoff_guard",
+    "build_memory_runtime_bias_handoff_item",
     "build_memory_store",
     "build_memory_store_entry",
     "build_memory_store_guard",
