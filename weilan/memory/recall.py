@@ -1,4 +1,4 @@
-"""WeiLan memory recall link gate.
+"""WeiLan memory recall link and consumption gates.
 
 MEMORY-RECALL-LINK-5.3 builds the first controlled link from runtime decision
 keys to memory candidates through MemoryIndex:
@@ -9,12 +9,21 @@ RuntimeDecision + MemoryIndex
 -> MemoryRecallCandidate
 -> MemoryRecallLink
 
-5.3 returns only a candidate link. It does not return the candidate to runtime,
-modify runtime decisions, write memory, consolidate memory, create output, load
-corpus, connect vector, start semantic search, or start frontend.
+MEMORY-RECALL-CONSUMPTION-5.4 turns that link into runtime-side context and a
+light bias:
+
+MemoryRecallLink + MemoryRecallCandidate
+-> MemoryRecallConsumptionGuard
+-> MemoryRecallContext
+-> MemoryRecallBias
+-> MemoryRecallConsumptionRecord
+
+5.4 creates a side context and light bias only. It does not modify the runtime
+decision, write memory, consolidate memory, create output, load corpus, connect
+vector, or start frontend.
 """
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Tuple
 
 from weilan.memory.commit import MemoryIndex
@@ -22,6 +31,8 @@ from weilan.runtime.control import RuntimeDecision
 
 MEMORY_RECALL_LINK_5_3_VERSION = "MEMORY-RECALL-LINK-5.3"
 MEMORY_RECALL_LINK_5_3_SOURCE_VERSION = "MEMORY-INDEX-5.2"
+MEMORY_RECALL_CONSUMPTION_5_4_VERSION = "MEMORY-RECALL-CONSUMPTION-5.4"
+MEMORY_RECALL_CONSUMPTION_5_4_SOURCE_VERSION = "MEMORY-RECALL-LINK-5.3"
 
 
 @dataclass(frozen=True)
@@ -86,6 +97,71 @@ class MemoryRecallLink:
     source_candidate_id: str
     link_ready: bool = True
     candidate_returned_to_runtime: bool = False
+    runtime_decision_modified: bool = False
+    memory_write_performed: bool = False
+    memory_consolidation_started: bool = False
+    output_created: bool = False
+    corpus_loaded: bool = False
+    vector_connected: bool = False
+    frontend_started: bool = False
+
+
+@dataclass(frozen=True)
+class MemoryRecallConsumptionGuard:
+    """Guard result for consuming a recall link into a side context."""
+
+    guard_id: str
+    source_link_id: str
+    source_candidate_id: str
+    source_runtime_decision_id: str
+    link_ready: bool
+    candidate_ready: bool
+    payload_ref_only: bool
+    side_context_allowed: bool = True
+    light_bias_allowed: bool = True
+    decision_override_blocked: bool = True
+    runtime_decision_not_modified: bool = True
+    memory_write_not_performed: bool = True
+    guard_passed: bool = True
+
+
+@dataclass(frozen=True)
+class MemoryRecallContext:
+    """Runtime-side context derived from a recall candidate."""
+
+    context_id: str
+    source_runtime_decision_id: str
+    source_recall_link_id: str
+    source_candidate_id: str
+    source_record_id: str
+    source_index_entry_id: str
+    context_kind: str = "recall_candidate_context"
+    payload_ref_only: bool = True
+    context_ready: bool = True
+
+
+@dataclass(frozen=True)
+class MemoryRecallBias:
+    """Light runtime-side bias derived from recall context."""
+
+    bias_id: str
+    source_context_id: str
+    bias_kind: str = "memory_trace_bias"
+    bias_target: str = "runtime_attention"
+    bias_strength: float = 0.1
+    bias_cap: float = 0.3
+    decision_override_allowed: bool = False
+    bias_ready: bool = True
+
+
+@dataclass(frozen=True)
+class MemoryRecallConsumptionRecord:
+    """Record of recall-side consumption without memory write-back."""
+
+    consumption_id: str
+    source_context_id: str
+    source_bias_id: str
+    consumption_ready: bool = True
     runtime_decision_modified: bool = False
     memory_write_performed: bool = False
     memory_consolidation_started: bool = False
@@ -232,14 +308,139 @@ def build_memory_recall_link(
     )
 
 
+def build_memory_recall_consumption_guard(
+    link: MemoryRecallLink,
+    candidate: MemoryRecallCandidate,
+    decision: RuntimeDecision,
+    guard_id: str = "memory_recall_consumption_5_4:guard",
+) -> MemoryRecallConsumptionGuard:
+    """Guard recall consumption before building runtime-side context."""
+
+    side_context_allowed = True
+    light_bias_allowed = True
+    decision_override_blocked = True
+    runtime_decision_not_modified = bool(
+        decision.decision_ready
+        and not link.runtime_decision_modified
+        and link.source_runtime_decision_id == decision.decision_id
+    )
+    memory_write_not_performed = not link.memory_write_performed
+    guard_passed = all((
+        link.link_ready,
+        candidate.candidate_ready,
+        candidate.payload_ref_only,
+        link.source_candidate_id == candidate.candidate_id,
+        side_context_allowed,
+        light_bias_allowed,
+        decision_override_blocked,
+        runtime_decision_not_modified,
+        memory_write_not_performed,
+    ))
+    return MemoryRecallConsumptionGuard(
+        guard_id=guard_id,
+        source_link_id=link.link_id,
+        source_candidate_id=candidate.candidate_id,
+        source_runtime_decision_id=decision.decision_id,
+        link_ready=link.link_ready,
+        candidate_ready=candidate.candidate_ready,
+        payload_ref_only=candidate.payload_ref_only,
+        side_context_allowed=side_context_allowed,
+        light_bias_allowed=light_bias_allowed,
+        decision_override_blocked=decision_override_blocked,
+        runtime_decision_not_modified=runtime_decision_not_modified,
+        memory_write_not_performed=memory_write_not_performed,
+        guard_passed=guard_passed,
+    )
+
+
+def build_memory_recall_context(
+    link: MemoryRecallLink,
+    candidate: MemoryRecallCandidate,
+    guard: MemoryRecallConsumptionGuard,
+    context_id: str = "memory_recall_consumption_5_4:context",
+) -> MemoryRecallContext:
+    """Build runtime-side recall context from a guarded candidate."""
+
+    context_ready = bool(guard.guard_passed)
+    return MemoryRecallContext(
+        context_id=context_id,
+        source_runtime_decision_id=link.source_runtime_decision_id,
+        source_recall_link_id=link.link_id,
+        source_candidate_id=candidate.candidate_id,
+        source_record_id=candidate.source_record_id,
+        source_index_entry_id=candidate.source_index_entry_id,
+        context_kind="recall_candidate_context",
+        payload_ref_only=candidate.payload_ref_only,
+        context_ready=context_ready,
+    )
+
+
+def build_memory_recall_bias(
+    context: MemoryRecallContext,
+    bias_id: str = "memory_recall_consumption_5_4:bias",
+    bias_strength: float = 0.1,
+    bias_cap: float = 0.3,
+) -> MemoryRecallBias:
+    """Build a light runtime-side bias from recall context."""
+
+    bias_ready = bool(
+        context.context_ready
+        and context.payload_ref_only
+        and 0.0 < bias_strength <= bias_cap
+    )
+    return MemoryRecallBias(
+        bias_id=bias_id,
+        source_context_id=context.context_id,
+        bias_kind="memory_trace_bias",
+        bias_target="runtime_attention",
+        bias_strength=bias_strength,
+        bias_cap=bias_cap,
+        decision_override_allowed=False,
+        bias_ready=bias_ready,
+    )
+
+
+def build_memory_recall_consumption_record(
+    context: MemoryRecallContext,
+    bias: MemoryRecallBias,
+    consumption_id: str = "memory_recall_consumption_5_4:record",
+) -> MemoryRecallConsumptionRecord:
+    """Record recall consumption without modifying runtime or writing memory."""
+
+    consumption_ready = bool(context.context_ready and bias.bias_ready)
+    return MemoryRecallConsumptionRecord(
+        consumption_id=consumption_id,
+        source_context_id=context.context_id,
+        source_bias_id=bias.bias_id,
+        consumption_ready=consumption_ready,
+        runtime_decision_modified=False,
+        memory_write_performed=False,
+        memory_consolidation_started=False,
+        output_created=False,
+        corpus_loaded=False,
+        vector_connected=False,
+        frontend_started=False,
+    )
+
+
 __all__ = [
+    "MEMORY_RECALL_CONSUMPTION_5_4_SOURCE_VERSION",
+    "MEMORY_RECALL_CONSUMPTION_5_4_VERSION",
     "MEMORY_RECALL_LINK_5_3_SOURCE_VERSION",
     "MEMORY_RECALL_LINK_5_3_VERSION",
+    "MemoryRecallBias",
     "MemoryRecallCandidate",
+    "MemoryRecallConsumptionGuard",
+    "MemoryRecallConsumptionRecord",
+    "MemoryRecallContext",
     "MemoryRecallGuard",
     "MemoryRecallLink",
     "MemoryRecallQuery",
+    "build_memory_recall_bias",
     "build_memory_recall_candidate",
+    "build_memory_recall_consumption_guard",
+    "build_memory_recall_consumption_record",
+    "build_memory_recall_context",
     "build_memory_recall_guard",
     "build_memory_recall_link",
     "build_memory_recall_query",
