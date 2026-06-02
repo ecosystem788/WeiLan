@@ -2,7 +2,7 @@
 
 `memory` 保存微澜记忆层。
 
-当前版本：`MEMORY-RUNTIME-BIAS-HANDOFF-5.5`。
+当前版本：`MEMORY-5.close`。
 
 ## 既有记忆 schema
 
@@ -129,10 +129,24 @@ MemoryRecallContext + MemoryRecallBias + MemoryRecallConsumptionRecord
 - `MemoryRuntimeBiasHandoffItem`
 - `MemoryRuntimeBiasHandoffEnvelope`
 
+## 5.close
+
+Memory 第一段已收口：
+
+```text
+runtime decision trace
+→ internal memory record
+→ append-only store
+→ structural index
+→ recall candidate
+→ light bias
+→ next runtime readable handoff
+```
+
 验证入口：
 
 ```bash
-python -m weilan.receipts.memory_runtime_bias_handoff_5_5
+python -m weilan.receipts.memory_5_close
 ```
 
-下一步进入 `MEMORY-5.close` 或 `RUNTIME-BIAS-READ-6.0`。
+下一步进入 `RUNTIME-BIAS-READ-6.0`。
