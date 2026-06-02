@@ -2,7 +2,7 @@
 
 `memory` 保存微澜记忆层。
 
-当前版本：`MEMORY-RECALL-LINK-5.3`。
+当前版本：`MEMORY-RECALL-CONSUMPTION-5.4`。
 
 ## 既有记忆 schema
 
@@ -32,19 +32,6 @@ RuntimeDecision
 - `MemoryCommitGuard`
 - `MemoryCommitRecord`
 
-5.0 确认：
-
-- source runtime control 4.close ready
-- source runtime decision loaded
-- proposal created
-- guard created and passed
-- record created
-- source decision preserved
-- source proposal preserved
-- source refs preserved
-- record append-only
-- record payload-ref-only
-
 ## 5.1
 
 5.1 把 5.0 的 commit record 放入内部 append-only store：
@@ -61,35 +48,6 @@ MemoryCommitRecord
 - `MemoryStoreGuard`
 - `MemoryStoreEntry`
 - `MemoryStore`
-
-5.1 确认：
-
-- source memory commit gate 5.0 ready
-- source memory commit record loaded
-- store guard created and passed
-- store entry created
-- store created
-- store entry appended
-- entry source record preserved
-- entry source decision preserved
-- entry source refs preserved
-- store entry count = 1
-- store append-only
-- store payload-ref-only
-
-5.1 边界：
-
-- internal memory store written
-- persistent external store not written
-- memory overwrite blocked
-- memory recall not started
-- memory consolidation not started
-- output not created
-- corpus not loaded
-- vector not connected
-- frontend not started
-
-后续 5.2 再进入 `MemoryIndex`。
 
 ## 5.2
 
@@ -108,7 +66,7 @@ MemoryStore
 - `MemoryIndexEntry`
 - `MemoryIndex`
 
-5.2 生成索引表：
+索引表：
 
 - `by_entry_id`
 - `by_record_id`
@@ -116,45 +74,9 @@ MemoryStore
 - `by_reason_code`
 - `by_commit_kind`
 
-5.2 确认：
-
-- source memory store 5.1 ready
-- source memory store loaded
-- index guard created and passed
-- index entry created
-- index created
-- index entry appended
-- entry source store preserved
-- entry source record preserved
-- entry source decision preserved
-- entry source refs preserved
-- index entry count = 1
-- index append-only
-- index payload-ref-only
-- by_entry_id index built
-- by_record_id index built
-- by_decision_type index built
-- by_reason_code index built
-- by_commit_kind index built
-
-5.2 边界：
-
-- internal memory store written
-- internal memory index written
-- persistent external store not written
-- memory overwrite blocked
-- memory recall not started
-- memory consolidation not started
-- output not created
-- corpus not loaded
-- vector not connected
-- frontend not started
-
-后续 5.3 再进入 MEMORY-RECALL-LINK。
-
 ## 5.3
 
-MEMORY-RECALL-LINK-5.3 建立：
+5.3 建立 index-only memory candidate link：
 
 ```text
 RuntimeDecision + MemoryIndex
@@ -164,33 +86,38 @@ RuntimeDecision + MemoryIndex
 → MemoryRecallLink
 ```
 
-5.3 只生成 index-only memory candidate link。
-不把 candidate 返回 runtime。
-不修改 runtime decision。
-不写 memory。
-不做 consolidation。
-不创建 output。
-不加载 corpus。
-不接 vector。
-不启动 frontend。
+对象：
 
-5.3 确认：
+- `MemoryRecallQuery`
+- `MemoryRecallGuard`
+- `MemoryRecallCandidate`
+- `MemoryRecallLink`
 
-- source memory index 5.2 ready
-- source memory index loaded
-- recall query created
-- recall guard created and passed
-- recall candidate created
-- recall link created
-- link source index preserved
-- link source query preserved
-- link append-only
-- link payload-ref-only
-- candidate not returned to runtime
-- runtime decision not modified
-- memory not written
-- consolidation not started
-- output not created
-- corpus not loaded
-- vector not connected
-- frontend not started
+## 5.4
+
+5.4 把 recall candidate 转成 runtime-side context / light bias：
+
+```text
+MemoryRecallLink + MemoryRecallCandidate
+→ MemoryRecallConsumptionGuard
+→ MemoryRecallContext
+→ MemoryRecallBias
+→ MemoryRecallConsumptionRecord
+```
+
+对象：
+
+- `MemoryRecallConsumptionGuard`
+- `MemoryRecallContext`
+- `MemoryRecallBias`
+- `MemoryRecallConsumptionRecord`
+
+5.4 默认 bias_strength = 0.1，bias_cap = 0.3。
+
+验证入口：
+
+```bash
+python -m weilan.receipts.memory_recall_consumption_5_4
+```
+
+下一步进入 `MEMORY-RUNTIME-BIAS-HANDOFF-5.5`。
