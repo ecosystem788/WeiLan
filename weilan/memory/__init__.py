@@ -4,6 +4,7 @@ MEMORY-COMMIT-GATE-5.0 opens the first controlled memory commit chain.
 MEMORY-STORE-5.1 appends commit records into an internal append-only store.
 MEMORY-INDEX-5.2 builds the first structural memory index.
 MEMORY-RECALL-LINK-5.3 establishes the first index-only memory recall link.
+MEMORY-RECALL-CONSUMPTION-5.4 creates recall side context and light bias.
 """
 
 from weilan.memory.commit import (
@@ -34,13 +35,23 @@ from weilan.memory.commit import (
     build_memory_store_guard,
 )
 from weilan.memory.recall import (
+    MEMORY_RECALL_CONSUMPTION_5_4_SOURCE_VERSION,
+    MEMORY_RECALL_CONSUMPTION_5_4_VERSION,
     MEMORY_RECALL_LINK_5_3_SOURCE_VERSION,
     MEMORY_RECALL_LINK_5_3_VERSION,
+    MemoryRecallBias,
     MemoryRecallCandidate,
+    MemoryRecallConsumptionGuard,
+    MemoryRecallConsumptionRecord,
+    MemoryRecallContext,
     MemoryRecallGuard,
     MemoryRecallLink,
     MemoryRecallQuery,
+    build_memory_recall_bias,
     build_memory_recall_candidate,
+    build_memory_recall_consumption_guard,
+    build_memory_recall_consumption_record,
+    build_memory_recall_context,
     build_memory_recall_guard,
     build_memory_recall_link,
     build_memory_recall_query,
@@ -52,6 +63,8 @@ __all__ = [
     "MEMORY_COMMIT_SOURCE_DECISION_TYPES",
     "MEMORY_INDEX_5_2_SOURCE_VERSION",
     "MEMORY_INDEX_5_2_VERSION",
+    "MEMORY_RECALL_CONSUMPTION_5_4_SOURCE_VERSION",
+    "MEMORY_RECALL_CONSUMPTION_5_4_VERSION",
     "MEMORY_RECALL_LINK_5_3_SOURCE_VERSION",
     "MEMORY_RECALL_LINK_5_3_VERSION",
     "MEMORY_STORE_5_1_SOURCE_VERSION",
@@ -62,7 +75,11 @@ __all__ = [
     "MemoryIndex",
     "MemoryIndexEntry",
     "MemoryIndexGuard",
+    "MemoryRecallBias",
     "MemoryRecallCandidate",
+    "MemoryRecallConsumptionGuard",
+    "MemoryRecallConsumptionRecord",
+    "MemoryRecallContext",
     "MemoryRecallGuard",
     "MemoryRecallLink",
     "MemoryRecallQuery",
@@ -75,7 +92,11 @@ __all__ = [
     "build_memory_index",
     "build_memory_index_entry",
     "build_memory_index_guard",
+    "build_memory_recall_bias",
     "build_memory_recall_candidate",
+    "build_memory_recall_consumption_guard",
+    "build_memory_recall_consumption_record",
+    "build_memory_recall_context",
     "build_memory_recall_guard",
     "build_memory_recall_link",
     "build_memory_recall_query",
