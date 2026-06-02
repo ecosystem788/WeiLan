@@ -30,6 +30,7 @@
 - [20260530.md](20260530.md) - SEMANTIC-DYNAMICS-1.close、WIR-SEMANTIC-SPINE-2.close
 - [20260531.md](20260531.md) - KERNEL-DYNAMICS-CORE-3.close、Kernel 1.1.close–1.8.close 主链推进
 - [20260601.md](20260601.md) - KERNEL-SPINE-READINESS-1.8.close 字段映射修复与代码—日志—目录树对齐
+- [20260602.md](20260602.md) - Runtime 4 close、Memory 5 close、Runtime Bias 6 close
 
 ## 注意事项
 

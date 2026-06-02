@@ -37,7 +37,7 @@ kernel 长期原理契约见：`kernel/KERNEL-PRINCIPLE-CONTRACT.md`。
 当前已完成到：
 
 ```text
-KERNEL-SPINE-READINESS-1.8.close
+RUNTIME-BIAS-6.close
 ```
 
 当前已闭合链条：
@@ -58,6 +58,9 @@ kernel schema / guard
 → KERNEL-OBSERVATION-WIR-VERIFIER-1.6.close
 → KERNEL-VERIFIED-WIR-HANDOFF-1.7.close
 → KERNEL-SPINE-READINESS-1.8.close
+→ RUNTIME-CONTROL-4.close
+→ MEMORY-5.close
+→ RUNTIME-BIAS-6.close
 ```
 
 `WIR-SEMANTIC-SPINE-2.close` 的作用是把已闭合的 semantic dynamics 第一段转写为 WIR 主干。当前 semantic WIR item 统计为 total=65，其中 object=15、relation=12、operator=13、event=13、guard=12。
@@ -65,6 +68,11 @@ kernel schema / guard
 `KERNEL-DYNAMICS-CORE-3.close` 收口 kernel dynamics core 第一段，确认 3.0–3.6 的完整链条已闭合，kernel / semantic_dynamics / WIR 三层职责一致。
 
 `KERNEL-SPINE-READINESS-1.8.close` 收口 Kernel 主链第一段，确认 authority、state machine、collapse/regroup 主路径、transition observation、observation WIR projection、WIR verifier、verified handoff envelope 全链闭合。
+
+Runtime 4 建立 verified handoff → read view → control-only decision。
+Memory 5 建立 append-only memory / recall / runtime bias handoff。
+Runtime Bias 6 建立 memory bias side channel → weak prior → decision trace → priority hint → ranking view → selector preview。
+当前仍不启动 runtime execution，不让 bias 改变 RuntimeDecision。
 
 Kernel 原理补强后，已新增 `kernel/kernel_smoke.py` 作为旁路 smoke。它只验证普通 competition 分支与 collapse/regroup 分支，不启动 runtime，不写 memory，不创建 output，不接 corpus / vector / frontend。当前本地结果为 `competition_smoke_ok=True`、`collapse_regroup_smoke_ok=True`、`q_conserved=True`、`regroup_distribution_valid=True`、`nan_or_inf_found=False`。
 
@@ -84,13 +92,15 @@ Kernel 原理补强后，已新增 `kernel/kernel_smoke.py` 作为旁路 smoke�
 
 ## 当前边界
 
-当前不读取真实语料，不接 checkpoint，不接 compact / recall / vector，不启动 runtime，不写回 semantic memory。
+当前 runtime 仍为 control / preview 层，不执行副作用。
+不启动真实 execution，不写真实 memory，不创建 output，不接 frontend。
+Runtime Bias 6 只让 selector 预览 ranking，不采用 ranking。
 
 `semantic_dynamics` 第一段只在 overlay 层工作。它可以改变 overlay carrier q，但不能修改 stable semantic memory。
 
 `WIR-SEMANTIC-SPINE-2` 只做结构转写、state、dump 和 verifier；不启动 runtime，不写 memory，不创建 output，不接 corpus / vector / frontend。
 
-`KERNEL-SPINE-READINESS-1.8.close` 只确认 kernel 主链 readiness，不启动 runtime，不写 memory，不创建 output，不接 corpus / vector / frontend。
+`RUNTIME-BIAS-6.close` 只确认 Memory → Runtime bias 回流已接到 selector preview 层，不启动 runtime execution，不让 bias 改变 RuntimeDecision，不写 memory，不创建 output，不接 corpus / vector / frontend。
 
 `kernel/kernel_smoke.py` 只做 kernel 旁路空跑，不接 runtime / memory / semantic / frame / corpus / vector / frontend。
 

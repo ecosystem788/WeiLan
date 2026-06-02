@@ -2,7 +2,7 @@
 
 `runtime` 保存微澜运行控制层。
 
-当前版本：`RUNTIME-BIAS-READ-6.0`。
+当前版本：`RUNTIME-BIAS-6.close`。
 
 ## 4.0
 
@@ -118,5 +118,30 @@ MemoryRuntimeBiasHandoffEnvelope
 - `RuntimeBiasReadView`
 
 6.0 只证明 runtime 能读取 Memory 5 形成的 bias handoff。bias 作为 side channel 进入 runtime 可见范围，不改 `RuntimeDecision`，不执行输出，不加载 corpus，不连接 vector，不启动 frontend。
+
+## 6.1
+
+6.1 consume：memory bias 被消费成 RuntimeBiasPrior，但不改变 RuntimeDecision。
+
+## 6.2
+
+6.2 trace：RuntimeDecision 旁边形成 RuntimeBiasDecisionTrace，decision_type / reason_code 保持不变。
+
+## 6.3
+
+6.3 priority：bias trace 生成 weak priority hint，不 override guard。
+
+## 6.4
+
+6.4 ranking：priority hint 进入 RuntimeBiasRankingView，形成 top candidate，但不进入最终 selector。
+
+## 6.5
+
+6.5 selector-preview：selector 可以预览 ranking view，但 selector_adopted_ranking = False。
+
+## 6.close
+
+6.close：收口 Runtime Bias 6，确认 Memory → Runtime bias 回流已接到 selector preview 层。
+Runtime 6 不启动 execution，不改 decision，不写 memory，不创建 output。
 
 runtime 的职责是受控读取 verified WIR / kernel handoff，并生成 side-effect-free control decision。runtime 不拥有 kernel 主权，不绕过 WIR verifier。

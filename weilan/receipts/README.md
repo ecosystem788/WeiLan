@@ -83,18 +83,36 @@ q 是否守恒？
 
 `kernel_spine_readiness_1_8_close.py`：KERNEL-SPINE-READINESS-1.8.close receipt，用于确认 Kernel 主链总收口，后续 runtime / memory / WIR 接线从 verified handoff envelope 开始。
 
+`runtime_control_4_close.py`：收口 RuntimeControl 4.0–4.2，确认 verified handoff read view → context → side-effect-free decision 链闭合。
+
+`memory_5_close.py`：收口 Memory 5.0–5.5，确认 commit / store / index / recall / runtime bias handoff 链闭合。
+
+`runtime_bias_read_6_0.py`：确认 runtime 能读取 MemoryRuntimeBiasHandoffEnvelope 作为只读 bias side channel。
+
+`runtime_bias_consume_6_1.py`：确认 memory bias 被消费成 weak RuntimeBiasPrior。
+
+`runtime_bias_trace_6_2.py`：确认 bias prior 进入 RuntimeDecision 旁路 trace，decision 不变。
+
+`runtime_bias_priority_6_3.py`：确认 bias trace 生成 weak priority hint，guard 不被 override。
+
+`runtime_bias_ranking_6_4.py`：确认 priority hint 形成 candidate ranking view，decision 不变。
+
+`runtime_bias_selector_preview_6_5.py`：确认 selector 可预览 ranking view，但 selector_adopted_ranking = False。
+
+`runtime_bias_6_close.py`：收口 Runtime Bias 6.0–6.5，确认 Memory → Runtime bias 回流链已经接到 selector preview 层。
+
 ## 当前主线 receipt
 
 当前主线已经推进到：
 
 ```text
-KERNEL-SPINE-READINESS-1.8.close
+RUNTIME-BIAS-6.close
 ```
 
 运行：
 
 ```bash
-python -m weilan.receipts.kernel_spine_readiness_1_8_close
+python -m weilan.receipts.runtime_bias_6_close
 ```
 
 关键字段：
