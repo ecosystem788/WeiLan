@@ -2,7 +2,7 @@
 
 `memory` 保存微澜记忆层。
 
-当前版本：`MEMORY-STORE-5.1`。
+当前版本：`MEMORY-INDEX-5.2`。
 
 ## 既有记忆 schema
 
@@ -90,3 +90,64 @@ MemoryCommitRecord
 - frontend not started
 
 后续 5.2 再进入 `MemoryIndex`。
+
+## 5.2
+
+5.2 给内部 memory store 建立最小结构索引：
+
+```text
+MemoryStore
+→ MemoryIndexGuard
+→ MemoryIndexEntry
+→ MemoryIndex
+```
+
+对象：
+
+- `MemoryIndexGuard`
+- `MemoryIndexEntry`
+- `MemoryIndex`
+
+5.2 生成索引表：
+
+- `by_entry_id`
+- `by_record_id`
+- `by_decision_type`
+- `by_reason_code`
+- `by_commit_kind`
+
+5.2 确认：
+
+- source memory store 5.1 ready
+- source memory store loaded
+- index guard created and passed
+- index entry created
+- index created
+- index entry appended
+- entry source store preserved
+- entry source record preserved
+- entry source decision preserved
+- entry source refs preserved
+- index entry count = 1
+- index append-only
+- index payload-ref-only
+- by_entry_id index built
+- by_record_id index built
+- by_decision_type index built
+- by_reason_code index built
+- by_commit_kind index built
+
+5.2 边界：
+
+- internal memory store written
+- internal memory index written
+- persistent external store not written
+- memory overwrite blocked
+- memory recall not started
+- memory consolidation not started
+- output not created
+- corpus not loaded
+- vector not connected
+- frontend not started
+
+后续 5.3 再进入 MEMORY-RECALL-LINK。
