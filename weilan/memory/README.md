@@ -2,7 +2,7 @@
 
 `memory` 保存微澜记忆层。
 
-当前版本：`MEMORY-INDEX-5.2`。
+当前版本：`MEMORY-RECALL-LINK-5.3`。
 
 ## 既有记忆 schema
 
@@ -151,3 +151,46 @@ MemoryStore
 - frontend not started
 
 后续 5.3 再进入 MEMORY-RECALL-LINK。
+
+## 5.3
+
+MEMORY-RECALL-LINK-5.3 建立：
+
+```text
+RuntimeDecision + MemoryIndex
+→ MemoryRecallQuery
+→ MemoryRecallGuard
+→ MemoryRecallCandidate
+→ MemoryRecallLink
+```
+
+5.3 只生成 index-only memory candidate link。
+不把 candidate 返回 runtime。
+不修改 runtime decision。
+不写 memory。
+不做 consolidation。
+不创建 output。
+不加载 corpus。
+不接 vector。
+不启动 frontend。
+
+5.3 确认：
+
+- source memory index 5.2 ready
+- source memory index loaded
+- recall query created
+- recall guard created and passed
+- recall candidate created
+- recall link created
+- link source index preserved
+- link source query preserved
+- link append-only
+- link payload-ref-only
+- candidate not returned to runtime
+- runtime decision not modified
+- memory not written
+- consolidation not started
+- output not created
+- corpus not loaded
+- vector not connected
+- frontend not started

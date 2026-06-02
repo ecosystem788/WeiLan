@@ -3,6 +3,7 @@
 MEMORY-COMMIT-GATE-5.0 opens the first controlled memory commit chain.
 MEMORY-STORE-5.1 appends commit records into an internal append-only store.
 MEMORY-INDEX-5.2 builds the first structural memory index.
+MEMORY-RECALL-LINK-5.3 establishes the first index-only memory recall link.
 """
 
 from weilan.memory.commit import (
@@ -32,6 +33,18 @@ from weilan.memory.commit import (
     build_memory_store_entry,
     build_memory_store_guard,
 )
+from weilan.memory.recall import (
+    MEMORY_RECALL_LINK_5_3_SOURCE_VERSION,
+    MEMORY_RECALL_LINK_5_3_VERSION,
+    MemoryRecallCandidate,
+    MemoryRecallGuard,
+    MemoryRecallLink,
+    MemoryRecallQuery,
+    build_memory_recall_candidate,
+    build_memory_recall_guard,
+    build_memory_recall_link,
+    build_memory_recall_query,
+)
 
 __all__ = [
     "MEMORY_COMMIT_GATE_5_0_SOURCE_VERSION",
@@ -39,6 +52,8 @@ __all__ = [
     "MEMORY_COMMIT_SOURCE_DECISION_TYPES",
     "MEMORY_INDEX_5_2_SOURCE_VERSION",
     "MEMORY_INDEX_5_2_VERSION",
+    "MEMORY_RECALL_LINK_5_3_SOURCE_VERSION",
+    "MEMORY_RECALL_LINK_5_3_VERSION",
     "MEMORY_STORE_5_1_SOURCE_VERSION",
     "MEMORY_STORE_5_1_VERSION",
     "MemoryCommitGuard",
@@ -47,6 +62,10 @@ __all__ = [
     "MemoryIndex",
     "MemoryIndexEntry",
     "MemoryIndexGuard",
+    "MemoryRecallCandidate",
+    "MemoryRecallGuard",
+    "MemoryRecallLink",
+    "MemoryRecallQuery",
     "MemoryStore",
     "MemoryStoreEntry",
     "MemoryStoreGuard",
@@ -56,6 +75,10 @@ __all__ = [
     "build_memory_index",
     "build_memory_index_entry",
     "build_memory_index_guard",
+    "build_memory_recall_candidate",
+    "build_memory_recall_guard",
+    "build_memory_recall_link",
+    "build_memory_recall_query",
     "build_memory_store",
     "build_memory_store_entry",
     "build_memory_store_guard",

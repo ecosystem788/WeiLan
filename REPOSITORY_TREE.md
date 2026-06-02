@@ -94,6 +94,7 @@ weilan/
 │   ├── README.md
 │   ├── __init__.py
 │   ├── commit.py
+│   ├── recall.py
 │   ├── semantic.py
 │   └── structure.py
 ├── receipts/
@@ -125,6 +126,7 @@ weilan/
 │   ├── kernel_verified_wir_handoff_1_7_close.py
 │   ├── memory_commit_gate_5_0.py
 │   ├── memory_index_5_2.py
+│   ├── memory_recall_link_5_3.py
 │   ├── memory_store_5_1.py
 │   ├── runtime_control_4_0.py
 │   ├── runtime_control_4_1.py
