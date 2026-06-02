@@ -1,15 +1,24 @@
 """WeiLan runtime control schema.
 
-RUNTIME-CONTROL-4.0 defines the minimal runtime control objects. This version
-is schema-only: it does not read the verified WIR handoff, start runtime work,
-write memory, create output, load corpus, connect vector, or start frontend.
+RUNTIME-CONTROL-4.0 defines the minimal runtime control objects. RUNTIME-CONTROL-4.1
+adds the first verified handoff read path:
+
+KernelVerifiedWirHandoffEnvelope -> RuntimeReadView
+
+Runtime remains side-effect-free: it does not start runtime execution, write
+memory, create output, load corpus, connect vector, start frontend, or mutate
+kernel/semantic state.
 """
 
 from dataclasses import dataclass, field
-from typing import Dict, Tuple
+from typing import Optional, Tuple
+
+from weilan.kernel.verified_wir_handoff import KernelVerifiedWirHandoffEnvelope
 
 CURRENT_VERSION = "RUNTIME-CONTROL-4.0"
 SOURCE_VERSION = "KERNEL-SPINE-READINESS-1.8.close"
+RUNTIME_CONTROL_4_1_VERSION = "RUNTIME-CONTROL-4.1"
+RUNTIME_CONTROL_4_1_SOURCE_VERSION = "RUNTIME-CONTROL-4.0"
 
 RUNTIME_DECISION_TYPES: Tuple[str, ...] = (
     "hold",
@@ -27,7 +36,7 @@ class RuntimeBoundary:
 
     Runtime control may read verified structure and create control decisions. It
     does not own kernel authority and does not mutate kernel, semantic, memory,
-    output, corpus, vector, or frontend layers in 4.0.
+    output, corpus, vector, or frontend layers in 4.0/4.1.
     """
 
     boundary_id: str
@@ -45,19 +54,29 @@ class RuntimeBoundary:
 
 @dataclass(frozen=True)
 class RuntimeReadView:
-    """Read-only runtime view schema.
+    """Read-only runtime view.
 
-    4.0 builds the shape of the view without reading a handoff envelope. 4.1 is
-    the first version that should populate this view from KernelVerifiedWirHandoffEnvelope.
+    4.0 builds a schema-only view. 4.1 populates this view from
+    KernelVerifiedWirHandoffEnvelope while preserving reference-only boundaries.
     """
 
     read_view_id: str
     source_handoff_ref: str = ""
     source_wir_dump_ref: str = ""
     source_kernel_state_ref: str = ""
+    source_projection_ref: str = ""
+    source_verification_ref: str = ""
+    object_ref_count: int = 0
+    relation_ref_count: int = 0
+    event_ref_count: int = 0
+    guard_ref_count: int = 0
     verified_wir_ready: bool = False
     kernel_authority_ready: bool = False
     q_conserved: bool = False
+    collapse_trace_regroup_chain_ready: bool = False
+    payload_ref_only: bool = False
+    kernel_state_not_copied: bool = False
+    observation_not_mutated: bool = False
     guard_summary: Tuple[str, ...] = field(default_factory=tuple)
     event_summary: Tuple[str, ...] = field(default_factory=tuple)
     operator_summary: Tuple[str, ...] = field(default_factory=tuple)
@@ -81,9 +100,9 @@ class RuntimeControlContext:
     available_decision_types: Tuple[str, ...] = RUNTIME_DECISION_TYPES
     blocked_reasons: Tuple[str, ...] = field(default_factory=lambda: (
         "handoff_not_read_in_4_0",
-        "runtime_execution_not_allowed_in_4_0",
-        "memory_write_not_allowed_in_4_0",
-        "output_create_not_allowed_in_4_0",
+        "runtime_execution_not_allowed",
+        "memory_write_not_allowed",
+        "output_create_not_allowed",
     ))
     context_mode: str = "schema_only"
     context_ready: bool = True
@@ -93,8 +112,8 @@ class RuntimeControlContext:
 class RuntimeDecision:
     """Runtime decision shell.
 
-    A 4.0 decision is a side-effect-free control object. It records the decision
-    vocabulary and reason shape without executing the decision.
+    A 4.0/4.1 decision is a side-effect-free control object. It records the
+    decision vocabulary and reason shape without executing the decision.
     """
 
     decision_id: str
@@ -145,8 +164,8 @@ class RuntimeControlReceipt:
 
 
 
-def build_runtime_boundary(boundary_id: str = "runtime_control_4_0:boundary") -> RuntimeBoundary:
-    """Build the 4.0 runtime boundary."""
+def build_runtime_boundary(boundary_id: str = "runtime_control:boundary") -> RuntimeBoundary:
+    """Build the runtime boundary."""
 
     return RuntimeBoundary(boundary_id=boundary_id)
 
@@ -159,10 +178,81 @@ def build_schema_only_read_view(read_view_id: str = "runtime_control_4_0:read_vi
 
 
 
+def build_runtime_read_view_from_handoff(
+    envelope: KernelVerifiedWirHandoffEnvelope,
+    read_view_id: str = "runtime_control_4_1:read_view",
+) -> RuntimeReadView:
+    """Build a read-only runtime view from a verified kernel WIR handoff envelope."""
+
+    summary = envelope.summary
+    boundary = envelope.boundary
+    object_ref_count = len(envelope.object_refs)
+    relation_ref_count = len(envelope.relation_refs)
+    event_ref_count = len(envelope.event_refs)
+    guard_ref_count = len(envelope.guard_refs)
+    verified_wir_ready = bool(
+        envelope.verification_ready_preserved
+        and envelope.verified_projection_ref_preserved
+        and envelope.object_relation_event_guard_counts_preserved
+        and summary.projection_ref == envelope.projection_ref
+        and summary.verification_ref == envelope.verification_ref
+    )
+    payload_boundary_ready = bool(
+        boundary.payload_ref_only
+        and boundary.kernel_state_not_copied
+        and boundary.observation_not_mutated
+    )
+    read_view_ready = all((
+        envelope.handoff_id,
+        envelope.projection_ref,
+        envelope.verification_ref,
+        object_ref_count > 0,
+        relation_ref_count > 0,
+        event_ref_count > 0,
+        guard_ref_count > 0,
+        verified_wir_ready,
+        summary.q_conservation_verified,
+        summary.operator_authority_verified,
+        summary.collapse_trace_regroup_chain_verified,
+        payload_boundary_ready,
+    ))
+    return RuntimeReadView(
+        read_view_id=read_view_id,
+        source_handoff_ref=envelope.handoff_id,
+        source_projection_ref=envelope.projection_ref,
+        source_verification_ref=envelope.verification_ref,
+        object_ref_count=object_ref_count,
+        relation_ref_count=relation_ref_count,
+        event_ref_count=event_ref_count,
+        guard_ref_count=guard_ref_count,
+        verified_wir_ready=verified_wir_ready,
+        kernel_authority_ready=summary.operator_authority_verified,
+        q_conserved=summary.q_conservation_verified,
+        collapse_trace_regroup_chain_ready=summary.collapse_trace_regroup_chain_verified,
+        payload_ref_only=boundary.payload_ref_only,
+        kernel_state_not_copied=boundary.kernel_state_not_copied,
+        observation_not_mutated=boundary.observation_not_mutated,
+        guard_summary=tuple(envelope.guard_refs),
+        event_summary=tuple(envelope.event_refs),
+        operator_summary=("kernel.operator_authority_verified",) if summary.operator_authority_verified else tuple(),
+        collapse_ready=summary.collapse_trace_regroup_chain_verified,
+        regroup_ready=summary.collapse_trace_regroup_chain_verified,
+        next_competition_ready=summary.collapse_trace_regroup_chain_verified,
+        trace_present=summary.collapse_trace_regroup_chain_verified,
+        lineage_ref_present=summary.collapse_trace_regroup_chain_verified,
+        handoff_read=True,
+        read_view_mode="verified_handoff_read",
+        read_view_ready=read_view_ready,
+    )
+
+
+
 def build_runtime_control_context(
     boundary: RuntimeBoundary,
     read_view: RuntimeReadView,
-    context_id: str = "runtime_control_4_0:context",
+    context_id: str = "runtime_control:context",
+    context_mode: str = "schema_only",
+    blocked_reasons: Optional[Tuple[str, ...]] = None,
 ) -> RuntimeControlContext:
     """Build a side-effect-free runtime control context."""
 
@@ -176,17 +266,42 @@ def build_runtime_control_context(
         not boundary.direct_semantic_mutation_allowed,
         not boundary.runtime_execution_allowed,
     ))
+    schema_only_read_allowed = bool(
+        context_mode == "schema_only"
+        and read_view.read_view_mode == "schema_only"
+        and read_view.read_view_ready
+        and not read_view.handoff_read
+    )
+    verified_handoff_read_allowed = bool(
+        context_mode == "verified_handoff_read"
+        and read_view.read_view_mode == "verified_handoff_read"
+        and read_view.handoff_read
+        and read_view.read_view_ready
+        and read_view.verified_wir_ready
+        and read_view.kernel_authority_ready
+        and read_view.q_conserved
+        and read_view.payload_ref_only
+        and read_view.kernel_state_not_copied
+        and read_view.observation_not_mutated
+    )
     context_ready = bool(
         boundary.kernel_authority_required
         and boundary.verified_wir_required
-        and read_view.read_view_ready
-        and not read_view.handoff_read
         and boundary_blocks_side_effects
+        and (schema_only_read_allowed or verified_handoff_read_allowed)
     )
+    if blocked_reasons is None:
+        blocked_reasons = (
+            "runtime_execution_not_allowed",
+            "memory_write_not_allowed",
+            "output_create_not_allowed",
+        )
     return RuntimeControlContext(
         context_id=context_id,
         boundary=boundary,
         read_view=read_view,
+        blocked_reasons=blocked_reasons,
+        context_mode=context_mode,
         context_ready=context_ready,
     )
 
@@ -216,14 +331,53 @@ def build_schema_only_runtime_decision(
 
 
 
+def build_read_only_handoff_runtime_decision(
+    context: RuntimeControlContext,
+    decision_id: str = "runtime_control_4_1:decision",
+) -> RuntimeDecision:
+    """Build the 4.1 side-effect-free decision shell after handoff read."""
+
+    decision_type = "hold"
+    decision_ready = bool(
+        context.context_ready
+        and context.read_view.handoff_read
+        and context.read_view.verified_wir_ready
+        and decision_type in context.available_decision_types
+        and not context.boundary.runtime_execution_allowed
+    )
+    return RuntimeDecision(
+        decision_id=decision_id,
+        decision_type=decision_type,
+        source_context_id=context.context_id,
+        source_guard_refs=tuple(context.read_view.guard_summary),
+        source_event_refs=tuple(context.read_view.event_summary),
+        source_operator_refs=tuple(context.read_view.operator_summary),
+        reason_code="verified_handoff_read_only_no_execution",
+        decision_ready=decision_ready,
+        side_effect_allowed=False,
+    )
+
+
+
 def build_runtime_control_4_0_schema_receipt(
     source_kernel_spine_readiness_1_8_close_ready: bool,
 ) -> RuntimeControlReceipt:
     """Build the RUNTIME-CONTROL-4.0 schema receipt."""
 
-    boundary = build_runtime_boundary()
+    boundary = build_runtime_boundary(boundary_id="runtime_control_4_0:boundary")
     read_view = build_schema_only_read_view()
-    context = build_runtime_control_context(boundary=boundary, read_view=read_view)
+    context = build_runtime_control_context(
+        boundary=boundary,
+        read_view=read_view,
+        context_id="runtime_control_4_0:context",
+        context_mode="schema_only",
+        blocked_reasons=(
+            "handoff_not_read_in_4_0",
+            "runtime_execution_not_allowed_in_4_0",
+            "memory_write_not_allowed_in_4_0",
+            "output_create_not_allowed_in_4_0",
+        ),
+    )
     decision = build_schema_only_runtime_decision(context=context)
 
     runtime_boundary_schema_ready = bool(boundary.boundary_id)
@@ -313,6 +467,8 @@ def build_runtime_control_4_0_schema_receipt(
 
 __all__ = [
     "CURRENT_VERSION",
+    "RUNTIME_CONTROL_4_1_SOURCE_VERSION",
+    "RUNTIME_CONTROL_4_1_VERSION",
     "RUNTIME_DECISION_TYPES",
     "SOURCE_VERSION",
     "RuntimeBoundary",
@@ -320,9 +476,11 @@ __all__ = [
     "RuntimeControlReceipt",
     "RuntimeDecision",
     "RuntimeReadView",
+    "build_read_only_handoff_runtime_decision",
     "build_runtime_boundary",
     "build_runtime_control_4_0_schema_receipt",
     "build_runtime_control_context",
+    "build_runtime_read_view_from_handoff",
     "build_schema_only_read_view",
     "build_schema_only_runtime_decision",
 ]
