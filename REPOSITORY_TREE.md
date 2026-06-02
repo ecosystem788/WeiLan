@@ -132,6 +132,7 @@ weilan/
 │   ├── memory_recall_link_5_3.py
 │   ├── memory_runtime_bias_handoff_5_5.py
 │   ├── memory_store_5_1.py
+│   ├── runtime_bias_read_6_0.py
 │   ├── runtime_control_4_0.py
 │   ├── runtime_control_4_1.py
 │   ├── runtime_control_4_2.py
@@ -151,6 +152,7 @@ weilan/
 ├── runtime/
 │   ├── README.md
 │   ├── __init__.py
+│   ├── bias_read.py
 │   └── control.py
 ├── semantic_dynamics/
 │   ├── README.md

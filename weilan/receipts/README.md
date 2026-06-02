@@ -81,7 +81,7 @@ q 是否守恒？
 
 `kernel_verified_wir_handoff_1_7_close.py`：KERNEL-VERIFIED-WIR-HANDOFF-1.7.close receipt，用于确认 Kernel 1.7 verified WIR handoff envelope 收口，不新增 handoff 逻辑。
 
-`kernel_spine_readiness_1_8_close.py`：KERNEL-SPINE-READINESS-1.8.close receipt，用于确认 Kernel 主链总收口，后续 runtime / WIR runtime 接线从 verified handoff envelope 开始。
+`kernel_spine_readiness_1_8_close.py`：KERNEL-SPINE-READINESS-1.8.close receipt，用于确认 Kernel 主链总收口，后续 runtime / memory / WIR 接线从 verified handoff envelope 开始。
 
 ## 当前主线 receipt
 
@@ -100,36 +100,29 @@ python -m weilan.receipts.kernel_spine_readiness_1_8_close
 关键字段：
 
 ```text
-source_kernel_authority_1_1_close_ready
-source_kernel_state_machine_1_2_close_ready
+source_kernel_transition_observation_1_4_ready
 source_kernel_collapse_regroup_path_1_3_close_ready
-source_kernel_transition_observation_1_4_close_ready
-source_kernel_observation_wir_projection_1_5_close_ready
-source_kernel_observation_wir_verifier_1_6_close_ready
-source_kernel_verified_wir_handoff_1_7_close_ready
-kernel_authority_ready
-kernel_state_machine_ready
-kernel_collapse_regroup_ready
-kernel_transition_observation_ready
-kernel_wir_projection_ready
-kernel_wir_verifier_ready
-kernel_verified_handoff_ready
-collapse_regroup_path_closed
-observation_path_closed
-wir_projection_path_closed
-verified_handoff_path_closed
-q_conservation_preserved
-operator_authority_preserved
-payload_ref_only_preserved
-kernel_state_not_copied_preserved
-observation_not_mutated_preserved
+transition_observation_ready
+step_observation_created
+transition_observation_created
+carrier_delta_observation_created
+event_observation_created
+guard_observation_created
+observation_is_read_only
+observation_payload_ref_only
+q_conserved_observed
+competition_observed
+collapse_regroup_observed
+operator_authority_observed
+holder_transition_observed
+no_full_state_payload_copied
 runtime_not_started
 memory_not_written
 output_not_created
 corpus_not_loaded
 vector_not_connected
 frontend_not_started
-kernel_spine_readiness_1_8_close_ready
+kernel_transition_observation_1_4_close_ready
 ```
 
 ## semantic_dynamics receipt 当前覆盖范围
@@ -168,21 +161,81 @@ SEMANTIC-DYNAMICS-1.close
 → WIR-SEMANTIC-SPINE-2.close
 ```
 
-## KERNEL 主链 receipt 当前覆盖范围
+## KERNEL-DYNAMICS-CORE receipt 当前覆盖范围
 
 ```text
-KERNEL-DYNAMICS-CORE-3.close
-→ KERNEL-AUTHORITY-1.1.close
-→ KERNEL-STATE-MACHINE-1.2.close
-→ KERNEL-COLLAPSE-REGROUP-PATH-1.3.close
-→ KERNEL-TRANSITION-OBSERVATION-1.4.close
-→ KERNEL-OBSERVATION-WIR-PROJECTION-1.5.close
-→ KERNEL-OBSERVATION-WIR-VERIFIER-1.6.close
-→ KERNEL-VERIFIED-WIR-HANDOFF-1.7.close
-→ KERNEL-SPINE-READINESS-1.8.close
+KERNEL-DYNAMICS-CORE-3.0
+pure Carrier input
+→ ExistenceBudget normalization
+→ CompetitionField readout
+→ HolderState readout
+→ CollapseGateDecision readout
+→ KernelCycleDecision
+
+KERNEL-DYNAMICS-CORE-3.1
+primary operator contract
+→ CompetitionOperator advantage readout
+→ OligarchDetector multi-factor readout
+→ CollapseGate attractor switch readout
+→ RegroupContractReader identity-break trace contract
+
+KERNEL-DYNAMICS-CORE-3.2
+competition / oligarch / pressure dry run
+→ advantage-based conserved q transfer
+→ holder persistence
+→ pressure accumulation
+→ pressure feedback into advantage
+→ collapse attractor readout
+
+KERNEL-DYNAMICS-CORE-3.3
+collapse / trace / regroup / next competition dry run
+→ CollapseEvent discrete jump
+→ active holder identity break
+→ TraceState weak lineage
+→ RegroupEvent
+→ next CompetitionField
+
+KERNEL-DYNAMICS-CORE-3.4
+semantic_dynamics kernel adapter alignment
+→ SemanticCarrier
+→ kernel Carrier
+→ kernel competition / collapse / regroup dry run
+→ semantic lineage weak trace readout
+
+KERNEL-DYNAMICS-CORE-3.5
+kernel dynamics WIR projection
+→ KernelCompetitionDryRunResult
+→ KernelCollapseRegroupResult
+→ SemanticKernelAdapterResult
+→ WirState
+→ WirDump
+→ WirVerifier
 ```
 
 当前边界：不启动 runtime，不写 memory，不创建 output，不读取 corpus，不连接 vector，不接 frontend。
+
+## KERNEL-STATE-MACHINE receipt 当前覆盖范围
+
+```text
+KERNEL-AUTHORITY-1.1.close
+→ KernelState
+→ KernelStepInput
+→ run_kernel_step
+→ KernelStepResult
+→ post KernelState
+```
+
+1.2 证明的是：kernel 不再只是一轮 readout / dry-run helper，而是具备可连续调用的状态机入口。dry_run / regroup_run 后续可继续作为 probe / receipt helper，但主状态推进入口应收敛到 `run_kernel_step`。
+
+## KERNEL-COLLAPSE-REGROUP-PATH receipt 当前覆盖范围
+
+```text
+KERNEL-STATE-MACHINE-1.2.close
+→ apply_kernel_collapse_regroup_path
+→ run_kernel_step collapse branch
+```
+
+1.3 证明的是：collapse / regroup 已从 `step.py` 内部临时 helper 提升为 kernel 主路径，且 `run_kernel_step` 的 collapse 分支实际使用该路径。
 
 ## 与日志和 README 的分工
 
@@ -194,21 +247,32 @@ KERNEL-DYNAMICS-CORE-3.close
 
 ## 使用方式
 
-运行当前主线 receipt：
+运行当前 1.3 receipt：
 
 ```bash
-python -m weilan.receipts.kernel_spine_readiness_1_8_close
+python -m weilan.receipts.kernel_collapse_regroup_path_1_3
 ```
 
-按需回放前置 close：
+运行 1.2 close receipt：
 
 ```bash
-python -m weilan.receipts.kernel_verified_wir_handoff_1_7_close
-python -m weilan.receipts.kernel_observation_wir_verifier_1_6_close
-python -m weilan.receipts.kernel_observation_wir_projection_1_5_close
-python -m weilan.receipts.kernel_transition_observation_1_4_close
-python -m weilan.receipts.kernel_collapse_regroup_path_1_3_close
 python -m weilan.receipts.kernel_state_machine_1_2_close
+```
+
+运行 1.2 receipt：
+
+```bash
+python -m weilan.receipts.kernel_state_machine_1_2
+```
+
+运行 1.1.close receipt：
+
+```bash
 python -m weilan.receipts.kernel_authority_1_1_close
+```
+
+运行 3.close receipt：
+
+```bash
 python -m weilan.receipts.kernel_dynamics_core_3_close
 ```
