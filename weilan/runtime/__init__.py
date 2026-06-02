@@ -5,6 +5,7 @@ RUNTIME-CONTROL-4.1 adds the verified handoff read path into RuntimeReadView.
 RUNTIME-CONTROL-4.2 adds side-effect-free decision selection from RuntimeReadView.
 RUNTIME-BIAS-READ-6.0 adds a read-only memory bias side channel.
 RUNTIME-BIAS-CONSUME-6.1 consumes that side channel as a weak prior.
+RUNTIME-BIAS-TRACE-6.2 records that prior beside RuntimeDecision.
 Runtime execution is not started in these versions.
 """
 
@@ -50,6 +51,16 @@ from weilan.runtime.bias_consume import (
     build_runtime_bias_consumption_guard,
     build_runtime_bias_prior,
 )
+from weilan.runtime.bias_trace import (
+    RUNTIME_BIAS_TRACE_6_2_SOURCE_VERSION,
+    RUNTIME_BIAS_TRACE_6_2_VERSION,
+    RuntimeBiasDecisionTrace,
+    RuntimeBiasTraceGuard,
+    RuntimeBiasTracedDecision,
+    build_runtime_bias_decision_trace,
+    build_runtime_bias_trace_guard,
+    build_runtime_bias_traced_decision,
+)
 
 __all__ = [
     "CURRENT_VERSION",
@@ -57,6 +68,8 @@ __all__ = [
     "RUNTIME_BIAS_CONSUME_6_1_VERSION",
     "RUNTIME_BIAS_READ_6_0_SOURCE_VERSION",
     "RUNTIME_BIAS_READ_6_0_VERSION",
+    "RUNTIME_BIAS_TRACE_6_2_SOURCE_VERSION",
+    "RUNTIME_BIAS_TRACE_6_2_VERSION",
     "RUNTIME_CONTROL_4_1_SOURCE_VERSION",
     "RUNTIME_CONTROL_4_1_VERSION",
     "RUNTIME_CONTROL_4_2_SOURCE_VERSION",
@@ -65,9 +78,12 @@ __all__ = [
     "SOURCE_VERSION",
     "RuntimeBiasConsumptionContext",
     "RuntimeBiasConsumptionGuard",
+    "RuntimeBiasDecisionTrace",
     "RuntimeBiasPrior",
     "RuntimeBiasReadGuard",
     "RuntimeBiasReadView",
+    "RuntimeBiasTraceGuard",
+    "RuntimeBiasTracedDecision",
     "RuntimeBoundary",
     "RuntimeControlContext",
     "RuntimeControlReceipt",
@@ -77,9 +93,12 @@ __all__ = [
     "build_read_only_handoff_runtime_decision",
     "build_runtime_bias_consumption_context",
     "build_runtime_bias_consumption_guard",
+    "build_runtime_bias_decision_trace",
     "build_runtime_bias_prior",
     "build_runtime_bias_read_guard",
     "build_runtime_bias_read_view",
+    "build_runtime_bias_trace_guard",
+    "build_runtime_bias_traced_decision",
     "build_runtime_boundary",
     "build_runtime_control_4_0_schema_receipt",
     "build_runtime_control_context",
