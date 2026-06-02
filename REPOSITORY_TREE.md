@@ -93,6 +93,7 @@ weilan/
 ├── memory/
 │   ├── README.md
 │   ├── __init__.py
+│   ├── commit.py
 │   ├── semantic.py
 │   └── structure.py
 ├── receipts/
@@ -122,6 +123,7 @@ weilan/
 │   ├── kernel_transition_observation_1_4_close.py
 │   ├── kernel_verified_wir_handoff_1_7.py
 │   ├── kernel_verified_wir_handoff_1_7_close.py
+│   ├── memory_commit_gate_5_0.py
 │   ├── runtime_control_4_0.py
 │   ├── runtime_control_4_1.py
 │   ├── runtime_control_4_2.py
