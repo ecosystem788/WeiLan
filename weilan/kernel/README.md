@@ -87,6 +87,7 @@ observe_kernel_step_transition
 project_kernel_observation_to_wir
 verify_kernel_observation_wir_projection
 build_kernel_verified_wir_handoff
+run_kernel_smoke
 ```
 
 ## 阶段职责
@@ -108,6 +109,57 @@ build_kernel_verified_wir_handoff
 `KERNEL-VERIFIED-WIR-HANDOFF-1.7.close` 确认已形成 verified WIR handoff envelope，可作为后续 Runtime / WIR runtime 接入入口。
 
 `KERNEL-SPINE-READINESS-1.8.close` 汇总 1.1.close 到 1.7.close，确认 kernel 主链第一段收口。
+
+## Kernel smoke
+
+`kernel_smoke.py` 是 kernel 旁路空跑验证入口，不属于 runtime 主链。
+
+运行：
+
+```bash
+python -m weilan.kernel.kernel_smoke
+```
+
+验证范围：
+
+```text
+1. 普通 competition 分支：
+   - run_kernel_step 可执行 competition_step。
+   - CompetitionTransition 存在。
+   - q_conserved = True。
+   - transfer_mode = conserved_advantage_field_transfer。
+   - pre_difference_score / post_difference_score 可读。
+   - positive_advantage_keys / negative_advantage_keys / advantage_spread 可读。
+
+2. collapse/regroup 分支：
+   - collapse_ready 可触发。
+   - CollapseEvent / TraceState / RegroupEvent 可生成。
+   - 旧 holder identity 不继续。
+   - trace 不直接成为 holder。
+   - regroup_distribution_valid = True。
+   - max_q_reduced / effective_count_not_decreased / entropy_not_decreased 可读。
+```
+
+当前本地空跑结果：
+
+```text
+kernel_import_ok = True
+competition_smoke_ok = True
+collapse_regroup_smoke_ok = True
+q_conserved = True
+transition_fields_present = True
+regroup_distribution_fields_present = True
+regroup_distribution_valid = True
+runtime_not_started = True
+memory_not_written = True
+output_not_created = True
+corpus_not_loaded = True
+vector_not_connected = True
+frontend_not_started = True
+nan_or_inf_found = False
+```
+
+该 smoke 不启动 runtime，不读 corpus，不写 memory，不创建 output，不接 vector，不碰 semantic/frame/frontend。
 
 ## 守恒与空无边界
 
