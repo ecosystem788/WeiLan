@@ -8,6 +8,7 @@ RUNTIME-BIAS-CONSUME-6.1 consumes that side channel as a weak prior.
 RUNTIME-BIAS-TRACE-6.2 records that prior beside RuntimeDecision.
 RUNTIME-BIAS-PRIORITY-6.3 turns that trace into a weak priority hint.
 RUNTIME-BIAS-RANKING-6.4 turns that hint into a ranking view.
+RUNTIME-BIAS-SELECTOR-PREVIEW-6.5 lets selector logic preview ranking.
 Runtime execution is not started in these versions.
 """
 
@@ -85,6 +86,16 @@ from weilan.runtime.bias_ranking import (
     build_runtime_bias_ranking_guard,
     build_runtime_bias_ranking_view,
 )
+from weilan.runtime.bias_selector_preview import (
+    RUNTIME_BIAS_SELECTOR_PREVIEW_6_5_SOURCE_VERSION,
+    RUNTIME_BIAS_SELECTOR_PREVIEW_6_5_VERSION,
+    RuntimeBiasSelectorPreview,
+    RuntimeBiasSelectorPreviewGuard,
+    RuntimeBiasSelectorPreviewedDecision,
+    build_runtime_bias_selector_preview,
+    build_runtime_bias_selector_preview_guard,
+    build_runtime_bias_selector_previewed_decision,
+)
 
 __all__ = [
     "CURRENT_VERSION",
@@ -96,6 +107,8 @@ __all__ = [
     "RUNTIME_BIAS_RANKING_6_4_VERSION",
     "RUNTIME_BIAS_READ_6_0_SOURCE_VERSION",
     "RUNTIME_BIAS_READ_6_0_VERSION",
+    "RUNTIME_BIAS_SELECTOR_PREVIEW_6_5_SOURCE_VERSION",
+    "RUNTIME_BIAS_SELECTOR_PREVIEW_6_5_VERSION",
     "RUNTIME_BIAS_TRACE_6_2_SOURCE_VERSION",
     "RUNTIME_BIAS_TRACE_6_2_VERSION",
     "RUNTIME_CONTROL_4_1_SOURCE_VERSION",
@@ -117,6 +130,9 @@ __all__ = [
     "RuntimeBiasRankingView",
     "RuntimeBiasReadGuard",
     "RuntimeBiasReadView",
+    "RuntimeBiasSelectorPreview",
+    "RuntimeBiasSelectorPreviewGuard",
+    "RuntimeBiasSelectorPreviewedDecision",
     "RuntimeBiasTraceGuard",
     "RuntimeBiasTracedDecision",
     "RuntimeBoundary",
@@ -139,6 +155,9 @@ __all__ = [
     "build_runtime_bias_ranking_view",
     "build_runtime_bias_read_guard",
     "build_runtime_bias_read_view",
+    "build_runtime_bias_selector_preview",
+    "build_runtime_bias_selector_preview_guard",
+    "build_runtime_bias_selector_previewed_decision",
     "build_runtime_bias_trace_guard",
     "build_runtime_bias_traced_decision",
     "build_runtime_boundary",
