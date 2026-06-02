@@ -2,7 +2,7 @@
 
 `memory` 保存微澜记忆层。
 
-当前版本：`MEMORY-COMMIT-GATE-5.0`。
+当前版本：`MEMORY-STORE-5.1`。
 
 ## 既有记忆 schema
 
@@ -45,9 +45,42 @@ RuntimeDecision
 - record append-only
 - record payload-ref-only
 
-5.0 边界：
+## 5.1
 
-- persistent memory store not written
+5.1 把 5.0 的 commit record 放入内部 append-only store：
+
+```text
+MemoryCommitRecord
+→ MemoryStoreGuard
+→ MemoryStoreEntry
+→ MemoryStore
+```
+
+对象：
+
+- `MemoryStoreGuard`
+- `MemoryStoreEntry`
+- `MemoryStore`
+
+5.1 确认：
+
+- source memory commit gate 5.0 ready
+- source memory commit record loaded
+- store guard created and passed
+- store entry created
+- store created
+- store entry appended
+- entry source record preserved
+- entry source decision preserved
+- entry source refs preserved
+- store entry count = 1
+- store append-only
+- store payload-ref-only
+
+5.1 边界：
+
+- internal memory store written
+- persistent external store not written
 - memory overwrite blocked
 - memory recall not started
 - memory consolidation not started
@@ -56,4 +89,4 @@ RuntimeDecision
 - vector not connected
 - frontend not started
 
-后续 5.1 再进入 append-only `MemoryStore`。
+后续 5.2 再进入 `MemoryIndex`。
