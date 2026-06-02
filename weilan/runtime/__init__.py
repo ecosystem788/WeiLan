@@ -7,6 +7,7 @@ RUNTIME-BIAS-READ-6.0 adds a read-only memory bias side channel.
 RUNTIME-BIAS-CONSUME-6.1 consumes that side channel as a weak prior.
 RUNTIME-BIAS-TRACE-6.2 records that prior beside RuntimeDecision.
 RUNTIME-BIAS-PRIORITY-6.3 turns that trace into a weak priority hint.
+RUNTIME-BIAS-RANKING-6.4 turns that hint into a ranking view.
 Runtime execution is not started in these versions.
 """
 
@@ -72,6 +73,18 @@ from weilan.runtime.bias_priority import (
     build_runtime_bias_priority_guard,
     build_runtime_bias_priority_hint,
 )
+from weilan.runtime.bias_ranking import (
+    RUNTIME_BIAS_RANKING_6_4_SOURCE_VERSION,
+    RUNTIME_BIAS_RANKING_6_4_VERSION,
+    RuntimeBiasRankedDecision,
+    RuntimeBiasRankingCandidate,
+    RuntimeBiasRankingGuard,
+    RuntimeBiasRankingView,
+    build_runtime_bias_ranked_decision,
+    build_runtime_bias_ranking_candidate,
+    build_runtime_bias_ranking_guard,
+    build_runtime_bias_ranking_view,
+)
 
 __all__ = [
     "CURRENT_VERSION",
@@ -79,6 +92,8 @@ __all__ = [
     "RUNTIME_BIAS_CONSUME_6_1_VERSION",
     "RUNTIME_BIAS_PRIORITY_6_3_SOURCE_VERSION",
     "RUNTIME_BIAS_PRIORITY_6_3_VERSION",
+    "RUNTIME_BIAS_RANKING_6_4_SOURCE_VERSION",
+    "RUNTIME_BIAS_RANKING_6_4_VERSION",
     "RUNTIME_BIAS_READ_6_0_SOURCE_VERSION",
     "RUNTIME_BIAS_READ_6_0_VERSION",
     "RUNTIME_BIAS_TRACE_6_2_SOURCE_VERSION",
@@ -96,6 +111,10 @@ __all__ = [
     "RuntimeBiasPrioritizedDecision",
     "RuntimeBiasPriorityGuard",
     "RuntimeBiasPriorityHint",
+    "RuntimeBiasRankedDecision",
+    "RuntimeBiasRankingCandidate",
+    "RuntimeBiasRankingGuard",
+    "RuntimeBiasRankingView",
     "RuntimeBiasReadGuard",
     "RuntimeBiasReadView",
     "RuntimeBiasTraceGuard",
@@ -114,6 +133,10 @@ __all__ = [
     "build_runtime_bias_prioritized_decision",
     "build_runtime_bias_priority_guard",
     "build_runtime_bias_priority_hint",
+    "build_runtime_bias_ranked_decision",
+    "build_runtime_bias_ranking_candidate",
+    "build_runtime_bias_ranking_guard",
+    "build_runtime_bias_ranking_view",
     "build_runtime_bias_read_guard",
     "build_runtime_bias_read_view",
     "build_runtime_bias_trace_guard",
