@@ -5,11 +5,15 @@ read-only side channel for runtime. It does not change RuntimeDecision and it
 executes no side effects.
 """
 
-from dataclasses import dataclass, field
-from typing import Tuple
+from __future__ import annotations
 
-from weilan.memory.handoff import MemoryRuntimeBiasHandoffEnvelope
+from dataclasses import dataclass, field
+from typing import TYPE_CHECKING, Tuple
+
 from weilan.runtime.control import RuntimeReadView
+
+if TYPE_CHECKING:
+    from weilan.memory.handoff import MemoryRuntimeBiasHandoffEnvelope
 
 RUNTIME_BIAS_READ_6_0_VERSION = "RUNTIME-BIAS-READ-6.0"
 RUNTIME_BIAS_READ_6_0_SOURCE_VERSION = "MEMORY-5.close"
