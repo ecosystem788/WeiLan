@@ -68,6 +68,7 @@ logs/
 └── README.md
 weilan/
 ├── kernel/
+│   ├── KERNEL-PRINCIPLE-CONTRACT.md
 │   ├── README.md
 │   ├── __init__.py
 │   ├── carrier.py
@@ -78,6 +79,7 @@ weilan/
 │   ├── dynamics.py
 │   ├── existence.py
 │   ├── guards.py
+│   ├── kernel_smoke.py
 │   ├── observation_wir_projection.py
 │   ├── observation_wir_verifier.py
 │   ├── operators.py
