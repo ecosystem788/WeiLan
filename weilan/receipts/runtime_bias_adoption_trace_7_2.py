@@ -51,23 +51,12 @@ class RuntimeBiasAdoptionTrace72Receipt:
     close_mode: str
 
 
-def generate_runtime_bias_adoption_trace_7_2_receipt() -> Dict[str, object]:
-    """Generate the RUNTIME-BIAS-ADOPTION-TRACE-7.2 receipt."""
+def build_runtime_bias_adoption_trace_7_2_sample() -> Dict[str, object]:
+    """Build the real 7.2 adoption trace object bundle."""
 
     sample = build_runtime_bias_selector_weak_adoption_7_1_sample()
     lineage = sample["lineage"]
     adoption_view = sample["runtime_bias_selector_adoption_view"]
-    weak_adoption = sample["runtime_bias_selector_weak_adoption"]
-
-    source_ready = bool(
-        adoption_view.adoption_view_ready
-        and weak_adoption.selector_adopted_ranking
-        and weak_adoption.adoption_scope == ADOPTION_SCOPE_SELECTOR_CANDIDATE_ORDER_ONLY
-        and not adoption_view.runtime_decision_changed
-        and not adoption_view.decision_override_allowed
-        and not adoption_view.guard_override_allowed
-        and not adoption_view.runtime_execution_started
-    )
 
     trace_guard = build_runtime_bias_adoption_trace_guard(adoption_view=adoption_view)
     influence_delta = build_runtime_bias_influence_delta(adoption_view=adoption_view)
@@ -85,6 +74,36 @@ def generate_runtime_bias_adoption_trace_7_2_receipt() -> Dict[str, object]:
         adoption_trace=adoption_trace,
         influence_delta=influence_delta,
         guard=trace_guard,
+    )
+
+    sample.update({
+        "runtime_bias_adoption_trace_guard": trace_guard,
+        "runtime_bias_influence_delta": influence_delta,
+        "runtime_bias_adoption_trace": adoption_trace,
+        "runtime_bias_adoption_trace_view": trace_view,
+    })
+    return sample
+
+
+def generate_runtime_bias_adoption_trace_7_2_receipt() -> Dict[str, object]:
+    """Generate the RUNTIME-BIAS-ADOPTION-TRACE-7.2 receipt."""
+
+    sample = build_runtime_bias_adoption_trace_7_2_sample()
+    adoption_view = sample["runtime_bias_selector_adoption_view"]
+    weak_adoption = sample["runtime_bias_selector_weak_adoption"]
+    trace_guard = sample["runtime_bias_adoption_trace_guard"]
+    influence_delta = sample["runtime_bias_influence_delta"]
+    adoption_trace = sample["runtime_bias_adoption_trace"]
+    trace_view = sample["runtime_bias_adoption_trace_view"]
+
+    source_ready = bool(
+        adoption_view.adoption_view_ready
+        and weak_adoption.selector_adopted_ranking
+        and weak_adoption.adoption_scope == ADOPTION_SCOPE_SELECTOR_CANDIDATE_ORDER_ONLY
+        and not adoption_view.runtime_decision_changed
+        and not adoption_view.decision_override_allowed
+        and not adoption_view.guard_override_allowed
+        and not adoption_view.runtime_execution_started
     )
 
     ready = all((
