@@ -49,22 +49,12 @@ class RuntimeBiasPressureCandidate74Receipt:
     close_mode: str
 
 
-def generate_runtime_bias_pressure_candidate_7_4_receipt() -> Dict[str, object]:
-    """Generate the RUNTIME-BIAS-PRESSURE-CANDIDATE-7.4 receipt."""
+def build_runtime_bias_pressure_candidate_7_4_sample() -> Dict[str, object]:
+    """Build the real 7.4 pressure candidate object bundle."""
 
     sample = build_runtime_bias_anti_monopoly_guard_7_3_sample()
     anti_monopoly_signal = sample["runtime_bias_anti_monopoly_signal"]
-    anti_monopoly_guard = sample["runtime_bias_anti_monopoly_guard"]
     anti_monopoly_view = sample["runtime_bias_anti_monopoly_view"]
-
-    source_ready = bool(
-        anti_monopoly_guard.guard_passed
-        and anti_monopoly_view.anti_monopoly_guard_ready
-        and anti_monopoly_guard.memory_bias_allowed_to_remain
-        and not anti_monopoly_guard.monopoly_risk_detected
-        and not anti_monopoly_guard.runtime_decision_changed
-        and not anti_monopoly_guard.runtime_execution_started
-    )
 
     pressure_signal = build_runtime_bias_pressure_signal(
         anti_monopoly_signal=anti_monopoly_signal,
@@ -81,6 +71,36 @@ def generate_runtime_bias_pressure_candidate_7_4_receipt() -> Dict[str, object]:
         anti_monopoly_view=anti_monopoly_view,
         candidate=pressure_candidate,
         guard=pressure_guard,
+    )
+
+    sample.update({
+        "runtime_bias_pressure_signal": pressure_signal,
+        "runtime_bias_pressure_candidate": pressure_candidate,
+        "runtime_bias_pressure_guard": pressure_guard,
+        "runtime_bias_pressure_candidate_view": pressure_view,
+    })
+    return sample
+
+
+def generate_runtime_bias_pressure_candidate_7_4_receipt() -> Dict[str, object]:
+    """Generate the RUNTIME-BIAS-PRESSURE-CANDIDATE-7.4 receipt."""
+
+    sample = build_runtime_bias_pressure_candidate_7_4_sample()
+    anti_monopoly_signal = sample["runtime_bias_anti_monopoly_signal"]
+    anti_monopoly_guard = sample["runtime_bias_anti_monopoly_guard"]
+    anti_monopoly_view = sample["runtime_bias_anti_monopoly_view"]
+    pressure_signal = sample["runtime_bias_pressure_signal"]
+    pressure_candidate = sample["runtime_bias_pressure_candidate"]
+    pressure_guard = sample["runtime_bias_pressure_guard"]
+    pressure_view = sample["runtime_bias_pressure_candidate_view"]
+
+    source_ready = bool(
+        anti_monopoly_guard.guard_passed
+        and anti_monopoly_view.anti_monopoly_guard_ready
+        and anti_monopoly_guard.memory_bias_allowed_to_remain
+        and not anti_monopoly_guard.monopoly_risk_detected
+        and not anti_monopoly_guard.runtime_decision_changed
+        and not anti_monopoly_guard.runtime_execution_started
     )
 
     ready = all((
