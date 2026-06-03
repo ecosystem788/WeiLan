@@ -94,14 +94,11 @@ def _build_runtime_decision_chain_from_handoff(envelope: KernelVerifiedWirHandof
     return read_view, context, decision
 
 
-def generate_memory_runtime_bias_handoff_5_5_receipt() -> Dict[str, object]:
-    """Generate the MEMORY-RUNTIME-BIAS-HANDOFF-5.5 receipt."""
+def build_memory_runtime_bias_handoff_5_5_sample() -> Dict[str, object]:
+    """Build the real MEMORY-RUNTIME-BIAS-HANDOFF-5.5 object bundle."""
 
-    from weilan.receipts.memory_recall_consumption_5_4 import generate_memory_recall_consumption_5_4_receipt
-
-    source_5_4 = generate_memory_recall_consumption_5_4_receipt()
-    _, _, envelope = build_kernel_verified_wir_handoff_sample()
-    read_view, runtime_context, decision = _build_runtime_decision_chain_from_handoff(envelope)
+    _, _, kernel_handoff_envelope = build_kernel_verified_wir_handoff_sample()
+    read_view, runtime_context, decision = _build_runtime_decision_chain_from_handoff(kernel_handoff_envelope)
 
     proposal = build_memory_commit_proposal(
         decision=decision,
@@ -198,6 +195,48 @@ def generate_memory_runtime_bias_handoff_5_5_receipt() -> Dict[str, object]:
         guard=handoff_guard,
     )
     handoff_envelope = build_memory_runtime_bias_handoff_envelope(item=handoff_item)
+
+    return {
+        "kernel_handoff_envelope": kernel_handoff_envelope,
+        "runtime_read_view": read_view,
+        "runtime_context": runtime_context,
+        "runtime_decision": decision,
+        "memory_commit_proposal": proposal,
+        "memory_commit_guard": commit_guard,
+        "memory_commit_record": record,
+        "memory_store_guard": store_guard,
+        "memory_store_entry": store_entry,
+        "memory_store": store,
+        "memory_index_guard": index_guard,
+        "memory_index_entry": index_entry,
+        "memory_index": index,
+        "memory_recall_query": query,
+        "memory_recall_guard": recall_guard,
+        "memory_recall_candidate": candidate,
+        "memory_recall_link": link,
+        "memory_recall_consumption_guard": consumption_guard,
+        "memory_recall_context": recall_context,
+        "memory_recall_bias": recall_bias,
+        "memory_recall_consumption_record": consumption_record,
+        "handoff_guard": handoff_guard,
+        "handoff_item": handoff_item,
+        "handoff_envelope": handoff_envelope,
+    }
+
+
+def generate_memory_runtime_bias_handoff_5_5_receipt() -> Dict[str, object]:
+    """Generate the MEMORY-RUNTIME-BIAS-HANDOFF-5.5 receipt."""
+
+    from weilan.receipts.memory_recall_consumption_5_4 import generate_memory_recall_consumption_5_4_receipt
+
+    source_5_4 = generate_memory_recall_consumption_5_4_receipt()
+    sample = build_memory_runtime_bias_handoff_5_5_sample()
+    recall_context = sample["memory_recall_context"]
+    recall_bias = sample["memory_recall_bias"]
+    consumption_record = sample["memory_recall_consumption_record"]
+    handoff_guard = sample["handoff_guard"]
+    handoff_item = sample["handoff_item"]
+    handoff_envelope = sample["handoff_envelope"]
 
     source_memory_recall_consumption_5_4_ready = bool(source_5_4.get("memory_recall_consumption_5_4_ready"))
     source_recall_context_loaded = bool(recall_context.context_ready)
