@@ -101,12 +101,20 @@ q 是否守恒？
 
 `runtime_bias_6_close.py`：收口 Runtime Bias 6.0–6.5，确认 Memory → Runtime bias 回流链已经接到 selector preview 层。
 
+`runtime_bias_handoff_continuity_7_0.py`：真实 Memory 5.5 handoff continuity，证明 Runtime 读取的是真实生成的 handoff envelope。
+
+`runtime_bias_selector_weak_adoption_7_1.py`：selector weak adoption，让 selector 第一次采用 memory bias ranking，但仅限于 candidate ordering。
+
+`runtime_bias_adoption_trace_7_2.py`：adoption influence trace，记录 7.1 weak adoption 的影响痕迹，为 anti-monopoly guard 提供输入。
+
+`runtime_bias_anti_monopoly_guard_7_3.py`：anti-monopoly guard，判断 memory activation 是否仍在轻偏置范围内，防止旧吸引子垄断。
+
 ## 当前主线 receipt
 
 当前主线已经推进到：
 
 ```text
-RUNTIME-BIAS-6.close
+RUNTIME-BIAS-ANTI-MONOPOLY-GUARD-7.3
 ```
 
 运行：

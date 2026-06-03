@@ -2,7 +2,7 @@
 
 `runtime` 保存微澜运行控制层。
 
-当前版本：`RUNTIME-BIAS-ADOPTION-TRACE-7.2`。
+当前版本：`RUNTIME-BIAS-ANTI-MONOPOLY-GUARD-7.3`。
 
 ## 4.0
 
@@ -226,6 +226,24 @@ RUNTIME-BIAS-ADOPTION-TRACE-7.2
 - memory_bias_promoted = True
 - anti_monopoly_trace_input_ready = True
 - anti_monopoly_judgment_allowed = False
+- runtime_decision_changed = False
+- runtime_execution_started = False
+
+## 7.3 RUNTIME-BIAS-ANTI-MONOPOLY-GUARD
+
+7.3 从 7.2 adoption trace 读取输入，判断 memory activation 是否仍在轻偏置范围内。
+
+关键边界：
+
+- memory_activation_within_budget = True
+- current_frame_participation_preserved = True
+- competition_loop_preserved = True
+- memory_bias_blocks_current_frame = False
+- memory_bias_forces_next_frame = False
+- monopoly_risk_detected = False
+- suppression_applied = False
+- collapse_candidate_created = False
+- regroup_candidate_created = False
 - runtime_decision_changed = False
 - runtime_execution_started = False
 
