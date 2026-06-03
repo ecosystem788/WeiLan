@@ -109,12 +109,14 @@ q 是否守恒？
 
 `runtime_bias_anti_monopoly_guard_7_3.py`：anti-monopoly guard，判断 memory activation 是否仍在轻偏置范围内，防止旧吸引子垄断。
 
+`runtime_bias_pressure_candidate_7_4.py`：验证 7.4 pressure candidate close，生成 memory_activation_light_pressure 候选。
+
 ## 当前主线 receipt
 
 当前主线已经推进到：
 
 ```text
-RUNTIME-BIAS-ANTI-MONOPOLY-GUARD-7.3
+RUNTIME-BIAS-PRESSURE-CANDIDATE-7.4
 ```
 
 运行：

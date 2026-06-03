@@ -138,6 +138,7 @@ weilan/
 │   ├── runtime_bias_anti_monopoly_guard_7_3.py
 │   ├── runtime_bias_consume_6_1.py
 │   ├── runtime_bias_handoff_continuity_7_0.py
+│   ├── runtime_bias_pressure_candidate_7_4.py
 │   ├── runtime_bias_priority_6_3.py
 │   ├── runtime_bias_ranking_6_4.py
 │   ├── runtime_bias_read_6_0.py
@@ -167,6 +168,7 @@ weilan/
 │   ├── bias_anti_monopoly.py
 │   ├── bias_consume.py
 │   ├── bias_handoff_continuity.py
+│   ├── bias_pressure_candidate.py
 │   ├── bias_priority.py
 │   ├── bias_ranking.py
 │   ├── bias_read.py

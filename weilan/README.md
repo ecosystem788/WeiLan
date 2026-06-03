@@ -37,7 +37,7 @@ kernel 长期原理契约见：`kernel/KERNEL-PRINCIPLE-CONTRACT.md`。
 当前已完成到：
 
 ```text
-RUNTIME-BIAS-ANTI-MONOPOLY-GUARD-7.3
+RUNTIME-BIAS-PRESSURE-CANDIDATE-7.4
 ```
 
 当前已闭合链条：
@@ -65,6 +65,7 @@ kernel schema / guard
 → RUNTIME-BIAS-SELECTOR-WEAK-ADOPTION-7.1
 → RUNTIME-BIAS-ADOPTION-TRACE-7.2
 → RUNTIME-BIAS-ANTI-MONOPOLY-GUARD-7.3
+→ RUNTIME-BIAS-PRESSURE-CANDIDATE-7.4
 ```
 
 `WIR-SEMANTIC-SPINE-2.close` 的作用是把已闭合的 semantic dynamics 第一段转写为 WIR 主干。当前 semantic WIR item 统计为 total=65，其中 object=15、relation=12、operator=13、event=13、guard=12。
@@ -76,8 +77,8 @@ kernel schema / guard
 Runtime 4 建立 verified handoff → read view → control-only decision。
 Memory 5 建立 append-only memory / recall / runtime bias handoff。
 Runtime Bias 6 建立 memory bias side channel → weak prior → decision trace → priority hint → ranking view → selector preview。
-Runtime Bias 7.x 主链：Memory 5.close → Runtime Bias 6.close → 7.0 real continuity → 7.1 weak adoption → 7.2 influence trace → 7.3 anti-monopoly guard。
-7.3 确认 memory activation 仍是轻偏置，没有阻断当前帧，没有强行决定下一帧，没有形成旧吸引子垄断。该阶段只做 guard 判断，不做 suppression / collapse / regroup，不改变 RuntimeDecision。
+Runtime Bias 7.x 主链：Memory 5.close → Runtime Bias 6.close → 7.0 real continuity → 7.1 weak adoption → 7.2 influence trace → 7.3 anti-monopoly guard → 7.4 pressure candidate。
+7.4 生成 memory_activation_light_pressure 候选，作为后续 8.x 受控影响 next decision 的输入准备。
 当前仍不启动 runtime execution，不让 bias 改变 RuntimeDecision。
 
 Kernel 原理补强后，已新增 `kernel/kernel_smoke.py` 作为旁路 smoke。它只验证普通 competition 分支与 collapse/regroup 分支，不启动 runtime，不写 memory，不创建 output，不接 corpus / vector / frontend。当前本地结果为 `competition_smoke_ok=True`、`collapse_regroup_smoke_ok=True`、`q_conserved=True`、`regroup_distribution_valid=True`、`nan_or_inf_found=False`。

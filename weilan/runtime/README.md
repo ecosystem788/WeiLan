@@ -2,7 +2,7 @@
 
 `runtime` 保存微澜运行控制层。
 
-当前版本：`RUNTIME-BIAS-ANTI-MONOPOLY-GUARD-7.3`。
+当前版本：`RUNTIME-BIAS-PRESSURE-CANDIDATE-7.4`。
 
 ## 4.0
 
@@ -242,6 +242,24 @@ RUNTIME-BIAS-ADOPTION-TRACE-7.2
 - memory_bias_forces_next_frame = False
 - monopoly_risk_detected = False
 - suppression_applied = False
+- collapse_candidate_created = False
+- regroup_candidate_created = False
+- runtime_decision_changed = False
+- runtime_execution_started = False
+
+## 7.4 RUNTIME-BIAS-PRESSURE-CANDIDATE
+
+7.4 读取 7.3 anti-monopoly guard，生成 light pressure candidate。
+
+关键边界：
+
+- pressure_kind = memory_activation_light_pressure
+- pressure_strength = 0.1
+- pressure_cap = 0.3
+- pressure_within_cap = True
+- memory_bias_allowed_to_remain = True
+- monopoly_risk_detected = False
+- next_decision_influence_allowed = False
 - collapse_candidate_created = False
 - regroup_candidate_created = False
 - runtime_decision_changed = False

@@ -36,7 +36,7 @@
 - [20260531.md](20260531.md) - KERNEL-DYNAMICS-CORE-3.close、Kernel 1.1.close–1.8.close 主链推进
 - [20260601.md](20260601.md) - KERNEL-SPINE-READINESS-1.8.close 字段映射修复与代码—日志—目录树对齐
 - [20260602.md](20260602.md) - Runtime 4 close、Memory 5 close、Runtime Bias 6 close
-- [20260603.md](20260603.md) - Runtime Bias 7.0–7.3，加入 Language Percept Frame 未来规划
+- [20260603.md](20260603.md) - Runtime Bias 7.0–7.4，加入 Language Percept Frame 未来规划
 
 ## 注意事项
 
