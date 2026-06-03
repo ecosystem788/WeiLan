@@ -53,22 +53,13 @@ class RuntimeBiasSelectorWeakAdoption71Receipt:
     close_mode: str
 
 
-def generate_runtime_bias_selector_weak_adoption_7_1_receipt() -> Dict[str, object]:
-    """Generate the RUNTIME-BIAS-SELECTOR-WEAK-ADOPTION-7.1 receipt."""
+def build_runtime_bias_selector_weak_adoption_7_1_sample() -> Dict[str, object]:
+    """Build the real 7.1 selector weak adoption object bundle."""
 
     sample = build_runtime_bias_handoff_continuity_7_0_sample()
     decision = sample["runtime_decision"]
-    lineage = sample["lineage"]
     previewed_decision = sample["runtime_bias_previewed_decision"]
-    continuity_guard = sample["runtime_bias_handoff_continuity_guard"]
     continuity_view = sample["runtime_bias_handoff_continuity_view"]
-
-    source_runtime_bias_handoff_continuity_7_0_ready = bool(
-        continuity_guard.guard_passed
-        and continuity_view.continuity_ready
-        and continuity_guard.real_handoff_envelope_loaded
-        and not continuity_guard.minimal_sample_used
-    )
 
     candidate_set = build_runtime_bias_selector_candidate_set(
         decision=decision,
@@ -91,6 +82,34 @@ def generate_runtime_bias_selector_weak_adoption_7_1_receipt() -> Dict[str, obje
         candidate_set=candidate_set,
         adoption=weak_adoption,
         view_id="runtime_bias_selector_weak_adoption_7_1:view",
+    )
+
+    sample.update({
+        "runtime_bias_selector_candidate_set": candidate_set,
+        "runtime_bias_selector_adoption_guard": adoption_guard,
+        "runtime_bias_selector_weak_adoption": weak_adoption,
+        "runtime_bias_selector_adoption_view": adoption_view,
+    })
+    return sample
+
+
+def generate_runtime_bias_selector_weak_adoption_7_1_receipt() -> Dict[str, object]:
+    """Generate the RUNTIME-BIAS-SELECTOR-WEAK-ADOPTION-7.1 receipt."""
+
+    sample = build_runtime_bias_selector_weak_adoption_7_1_sample()
+    lineage = sample["lineage"]
+    previewed_decision = sample["runtime_bias_previewed_decision"]
+    continuity_guard = sample["runtime_bias_handoff_continuity_guard"]
+    continuity_view = sample["runtime_bias_handoff_continuity_view"]
+    candidate_set = sample["runtime_bias_selector_candidate_set"]
+    weak_adoption = sample["runtime_bias_selector_weak_adoption"]
+    adoption_view = sample["runtime_bias_selector_adoption_view"]
+
+    source_runtime_bias_handoff_continuity_7_0_ready = bool(
+        continuity_guard.guard_passed
+        and continuity_view.continuity_ready
+        and continuity_guard.real_handoff_envelope_loaded
+        and not continuity_guard.minimal_sample_used
     )
 
     real_handoff_continuity_preserved = bool(
