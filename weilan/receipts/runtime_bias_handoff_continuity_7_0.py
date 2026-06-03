@@ -79,19 +79,14 @@ class RuntimeBiasHandoffContinuity70Receipt:
     close_mode: str
 
 
-def generate_runtime_bias_handoff_continuity_7_0_receipt() -> Dict[str, object]:
-    """Generate the RUNTIME-BIAS-HANDOFF-CONTINUITY-7.0 receipt."""
+def build_runtime_bias_handoff_continuity_7_0_sample() -> Dict[str, object]:
+    """Build the real 7.0 continuity object bundle for later runtime stages."""
 
-    memory_5_close = generate_memory_5_close_receipt()
-    runtime_bias_6_close = generate_runtime_bias_6_close_receipt()
-    source_memory_5_close_ready = bool(memory_5_close.get("memory_5_close_ready"))
-    source_runtime_bias_6_close_ready = bool(runtime_bias_6_close.get("runtime_bias_6_close_ready"))
-
-    sample = build_memory_runtime_bias_handoff_5_5_sample()
-    envelope = sample["handoff_envelope"]
-    runtime_read_view = sample["runtime_read_view"]
-    runtime_context = sample["runtime_context"]
-    decision = sample["runtime_decision"]
+    memory_sample = build_memory_runtime_bias_handoff_5_5_sample()
+    envelope = memory_sample["handoff_envelope"]
+    runtime_read_view = memory_sample["runtime_read_view"]
+    runtime_context = memory_sample["runtime_context"]
+    decision = memory_sample["runtime_decision"]
 
     lineage = build_runtime_bias_handoff_lineage(
         envelope=envelope,
@@ -212,6 +207,48 @@ def generate_runtime_bias_handoff_continuity_7_0_receipt() -> Dict[str, object]:
         guard=continuity_guard,
         view_id="runtime_bias_handoff_continuity_7_0:continuity_view",
     )
+
+    sample = dict(memory_sample)
+    sample.update({
+        "lineage": lineage,
+        "runtime_bias_read_guard": read_guard,
+        "runtime_memory_bias_view": memory_bias_view,
+        "runtime_bias_read_view": bias_read_view,
+        "runtime_bias_consume_guard": consume_guard,
+        "runtime_bias_prior": prior,
+        "runtime_bias_consume_context": consume_context,
+        "runtime_bias_trace_guard": trace_guard,
+        "runtime_bias_decision_trace": trace,
+        "runtime_bias_traced_decision": traced_decision,
+        "runtime_bias_priority_guard": priority_guard,
+        "runtime_bias_priority_hint": priority_hint,
+        "runtime_bias_prioritized_decision": prioritized_decision,
+        "runtime_bias_ranking_guard": ranking_guard,
+        "runtime_bias_ranking_candidate": candidate,
+        "runtime_bias_ranking_view": ranking_view,
+        "runtime_bias_ranked_decision": ranked_decision,
+        "runtime_bias_selector_preview_guard": preview_guard,
+        "runtime_bias_selector_preview": selector_preview,
+        "runtime_bias_previewed_decision": previewed_decision,
+        "runtime_bias_handoff_continuity_guard": continuity_guard,
+        "runtime_bias_handoff_continuity_view": continuity_view,
+    })
+    return sample
+
+
+def generate_runtime_bias_handoff_continuity_7_0_receipt() -> Dict[str, object]:
+    """Generate the RUNTIME-BIAS-HANDOFF-CONTINUITY-7.0 receipt."""
+
+    memory_5_close = generate_memory_5_close_receipt()
+    runtime_bias_6_close = generate_runtime_bias_6_close_receipt()
+    source_memory_5_close_ready = bool(memory_5_close.get("memory_5_close_ready"))
+    source_runtime_bias_6_close_ready = bool(runtime_bias_6_close.get("runtime_bias_6_close_ready"))
+
+    sample = build_runtime_bias_handoff_continuity_7_0_sample()
+    envelope = sample["handoff_envelope"]
+    selector_preview = sample["runtime_bias_selector_preview"]
+    continuity_guard = sample["runtime_bias_handoff_continuity_guard"]
+    continuity_view = sample["runtime_bias_handoff_continuity_view"]
 
     output_created = bool(envelope.output_created)
     corpus_loaded = bool(envelope.corpus_loaded)
