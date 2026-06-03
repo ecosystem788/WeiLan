@@ -134,6 +134,7 @@ weilan/
 │   ├── memory_runtime_bias_handoff_5_5.py
 │   ├── memory_store_5_1.py
 │   ├── runtime_bias_6_close.py
+│   ├── runtime_bias_adoption_trace_7_2.py
 │   ├── runtime_bias_consume_6_1.py
 │   ├── runtime_bias_handoff_continuity_7_0.py
 │   ├── runtime_bias_priority_6_3.py
@@ -161,6 +162,7 @@ weilan/
 ├── runtime/
 │   ├── README.md
 │   ├── __init__.py
+│   ├── bias_adoption_trace.py
 │   ├── bias_consume.py
 │   ├── bias_handoff_continuity.py
 │   ├── bias_priority.py

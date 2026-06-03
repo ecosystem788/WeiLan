@@ -37,7 +37,7 @@ kernel 长期原理契约见：`kernel/KERNEL-PRINCIPLE-CONTRACT.md`。
 当前已完成到：
 
 ```text
-RUNTIME-BIAS-SELECTOR-WEAK-ADOPTION-7.1
+RUNTIME-BIAS-ADOPTION-TRACE-7.2
 ```
 
 当前已闭合链条：
@@ -63,6 +63,7 @@ kernel schema / guard
 → RUNTIME-BIAS-6.close
 → RUNTIME-BIAS-HANDOFF-CONTINUITY-7.0
 → RUNTIME-BIAS-SELECTOR-WEAK-ADOPTION-7.1
+→ RUNTIME-BIAS-ADOPTION-TRACE-7.2
 ```
 
 `WIR-SEMANTIC-SPINE-2.close` 的作用是把已闭合的 semantic dynamics 第一段转写为 WIR 主干。当前 semantic WIR item 统计为 total=65，其中 object=15、relation=12、operator=13、event=13、guard=12。
@@ -76,6 +77,7 @@ Memory 5 建立 append-only memory / recall / runtime bias handoff。
 Runtime Bias 6 建立 memory bias side channel → weak prior → decision trace → priority hint → ranking view → selector preview。
 Runtime Bias Handoff Continuity 7.0 证明 Runtime 读取的是 Memory 5.5 真实生成的 handoff envelope，而不是 Runtime 6 receipt 使用的 minimal sample。
 Runtime Bias Selector Weak Adoption 7.1 让 selector 第一次采用 memory bias ranking，但采用范围只限于 candidate ordering。该阶段不改变 RuntimeDecision，不允许 decision override，不允许 guard override，不启动 runtime execution，不写 memory，不创建 output，不接 corpus / vector / frontend。
+Runtime Bias Adoption Trace 7.2 记录 selector weak adoption 的 influence trace，为后续 anti-monopoly guard 提供输入；本阶段不做 anti-monopoly 判断，不扩大 runtime 权限。
 当前仍不启动 runtime execution，不让 bias 改变 RuntimeDecision。
 
 Kernel 原理补强后，已新增 `kernel/kernel_smoke.py` 作为旁路 smoke。它只验证普通 competition 分支与 collapse/regroup 分支，不启动 runtime，不写 memory，不创建 output，不接 corpus / vector / frontend。当前本地结果为 `competition_smoke_ok=True`、`collapse_regroup_smoke_ok=True`、`q_conserved=True`、`regroup_distribution_valid=True`、`nan_or_inf_found=False`。

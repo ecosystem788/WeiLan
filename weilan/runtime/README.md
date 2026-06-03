@@ -2,7 +2,7 @@
 
 `runtime` 保存微澜运行控制层。
 
-当前版本：`RUNTIME-BIAS-SELECTOR-WEAK-ADOPTION-7.1`。
+当前版本：`RUNTIME-BIAS-ADOPTION-TRACE-7.2`。
 
 ## 4.0
 
@@ -211,5 +211,22 @@ Memory 5.5 real handoff
 - corpus_loaded = False
 - vector_connected = False
 - frontend_started = False
+
+## 7.2
+
+RUNTIME-BIAS-ADOPTION-TRACE-7.2
+
+作用：
+
+记录 7.1 weak adoption 的影响痕迹。
+
+关键状态：
+
+- influence_delta = 0.10000000000000009
+- memory_bias_promoted = True
+- anti_monopoly_trace_input_ready = True
+- anti_monopoly_judgment_allowed = False
+- runtime_decision_changed = False
+- runtime_execution_started = False
 
 runtime 的职责是受控读取 verified WIR / kernel handoff，并生成 side-effect-free control decision。runtime 不拥有 kernel 主权，不绕过 WIR verifier。
