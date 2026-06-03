@@ -2,7 +2,7 @@
 
 `runtime` 保存微澜运行控制层。
 
-当前版本：`RUNTIME-BIAS-6.close`。
+当前版本：`RUNTIME-BIAS-HANDOFF-CONTINUITY-7.0`。
 
 ## 4.0
 
@@ -143,5 +143,34 @@ MemoryRuntimeBiasHandoffEnvelope
 
 6.close：收口 Runtime Bias 6，确认 Memory → Runtime bias 回流已接到 selector preview 层。
 Runtime 6 不启动 execution，不改 decision，不写 memory，不创建 output。
+
+## 7.0
+
+7.0 建立真实 handoff continuity：
+
+```
+text
+Memory 5.5 real handoff envelope
+→ Runtime bias read
+→ consume
+→ trace
+→ priority
+→ ranking
+→ selector preview
+```
+
+7.0 确认：
+
+- source_context_id 保留
+- source_bias_id 保留
+- source_consumption_id 保留
+- source_runtime_decision_id 保留
+- envelope_id / handoff_item_id 保留
+- bias_strength / bias_cap / payload_ref_only 保留
+- minimal_sample_used = False
+- selector_adopted_ranking = False
+- decision_override_allowed = False
+- guard_override_allowed = False
+- runtime_execution_started = False
 
 runtime 的职责是受控读取 verified WIR / kernel handoff，并生成 side-effect-free control decision。runtime 不拥有 kernel 主权，不绕过 WIR verifier。

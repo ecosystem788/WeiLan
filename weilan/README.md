@@ -37,12 +37,12 @@ kernel 长期原理契约见：`kernel/KERNEL-PRINCIPLE-CONTRACT.md`。
 当前已完成到：
 
 ```text
-RUNTIME-BIAS-6.close
+RUNTIME-BIAS-HANDOFF-CONTINUITY-7.0
 ```
 
 当前已闭合链条：
-
-```text
+```
+text
 kernel schema / guard
 → WIR kernel projection / dump
 → memory schema
@@ -61,6 +61,7 @@ kernel schema / guard
 → RUNTIME-CONTROL-4.close
 → MEMORY-5.close
 → RUNTIME-BIAS-6.close
+→ RUNTIME-BIAS-HANDOFF-CONTINUITY-7.0
 ```
 
 `WIR-SEMANTIC-SPINE-2.close` 的作用是把已闭合的 semantic dynamics 第一段转写为 WIR 主干。当前 semantic WIR item 统计为 total=65，其中 object=15、relation=12、operator=13、event=13、guard=12。
@@ -72,6 +73,7 @@ kernel schema / guard
 Runtime 4 建立 verified handoff → read view → control-only decision。
 Memory 5 建立 append-only memory / recall / runtime bias handoff。
 Runtime Bias 6 建立 memory bias side channel → weak prior → decision trace → priority hint → ranking view → selector preview。
+Runtime Bias Handoff Continuity 7.0 证明 Runtime 读取的是 Memory 5.5 真实生成的 handoff envelope，而不是 Runtime 6 receipt 使用的 minimal sample。该阶段只补真实对象连续性，不进入 selector adoption，不启动 runtime execution，不改 RuntimeDecision，不写 memory，不创建 output，不接 corpus / vector / frontend。
 当前仍不启动 runtime execution，不让 bias 改变 RuntimeDecision。
 
 Kernel 原理补强后，已新增 `kernel/kernel_smoke.py` 作为旁路 smoke。它只验证普通 competition 分支与 collapse/regroup 分支，不启动 runtime，不写 memory，不创建 output，不接 corpus / vector / frontend。当前本地结果为 `competition_smoke_ok=True`、`collapse_regroup_smoke_ok=True`、`q_conserved=True`、`regroup_distribution_valid=True`、`nan_or_inf_found=False`。
@@ -101,6 +103,8 @@ Runtime Bias 6 只让 selector 预览 ranking，不采用 ranking。
 `WIR-SEMANTIC-SPINE-2` 只做结构转写、state、dump 和 verifier；不启动 runtime，不写 memory，不创建 output，不接 corpus / vector / frontend。
 
 `RUNTIME-BIAS-6.close` 只确认 Memory → Runtime bias 回流已接到 selector preview 层，不启动 runtime execution，不让 bias 改变 RuntimeDecision，不写 memory，不创建 output，不接 corpus / vector / frontend。
+
+`RUNTIME-BIAS-HANDOFF-CONTINUITY-7.0` 证明 Runtime 读取的是 Memory 5.5 真实生成的 handoff envelope，minimal_sample_used = False，selector_adopted_ranking = False，decision_override_allowed = False，guard_override_allowed = False，runtime_execution_started = False，output_created = False，corpus_loaded = False，vector_connected = False，frontend_started = False。
 
 `kernel/kernel_smoke.py` 只做 kernel 旁路空跑，不接 runtime / memory / semantic / frame / corpus / vector / frontend。
 

@@ -66,6 +66,7 @@ logs/
 ├── 20260531.md
 ├── 20260601.md
 ├── 20260602.md
+├── 20260603.md
 └── README.md
 weilan/
 ├── kernel/
@@ -134,6 +135,7 @@ weilan/
 │   ├── memory_store_5_1.py
 │   ├── runtime_bias_6_close.py
 │   ├── runtime_bias_consume_6_1.py
+│   ├── runtime_bias_handoff_continuity_7_0.py
 │   ├── runtime_bias_priority_6_3.py
 │   ├── runtime_bias_ranking_6_4.py
 │   ├── runtime_bias_read_6_0.py
@@ -159,6 +161,7 @@ weilan/
 │   ├── README.md
 │   ├── __init__.py
 │   ├── bias_consume.py
+│   ├── bias_handoff_continuity.py
 │   ├── bias_priority.py
 │   ├── bias_ranking.py
 │   ├── bias_read.py

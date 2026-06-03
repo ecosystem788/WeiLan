@@ -5,7 +5,7 @@
 ## 日志规则
 
 - **一日一文件**：每天一个独立的日志文件
-- **文件名格式**：`YYYYMMDD.md`（例如：20260529.md、20260530.md、20260531.md、20260601.md）
+- **文件名格式**：`YYYYMMDD.md`（例如：20260529.md、20260530.md、20260531.md、20260601.md、20260602.md、20260603.md）
 - **内容组织**：当天所有阶段记录都写入同一个日期文件
 - **阶段标识**：阶段名写在日期文件内部的小节标题中
 - **根目录清理**：根目录不再维护 `PROJECT_LOG.md`
@@ -31,6 +31,7 @@
 - [20260531.md](20260531.md) - KERNEL-DYNAMICS-CORE-3.close、Kernel 1.1.close–1.8.close 主链推进
 - [20260601.md](20260601.md) - KERNEL-SPINE-READINESS-1.8.close 字段映射修复与代码—日志—目录树对齐
 - [20260602.md](20260602.md) - Runtime 4 close、Memory 5 close、Runtime Bias 6 close
+- [20260603.md](20260603.md) - RUNTIME-BIAS-HANDOFF-CONTINUITY-7.0
 
 ## 注意事项
 
