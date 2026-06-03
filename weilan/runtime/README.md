@@ -2,7 +2,7 @@
 
 `runtime` 保存微澜运行控制层。
 
-当前版本：`RUNTIME-BIAS-HANDOFF-CONTINUITY-7.0`。
+当前版本：`RUNTIME-BIAS-SELECTOR-WEAK-ADOPTION-7.1`。
 
 ## 4.0
 
@@ -172,5 +172,44 @@ Memory 5.5 real handoff envelope
 - decision_override_allowed = False
 - guard_override_allowed = False
 - runtime_execution_started = False
+
+## 7.1
+
+7.1 建立 selector weak adoption：
+
+```
+text
+Memory 5.5 real handoff
+→ Runtime 7.0 real continuity
+→ selector candidate set
+→ selector weak adoption
+→ adopted ranking view
+```
+
+7.1 确认：
+
+- selector_adopted_ranking = True
+- adoption_scope = selector_candidate_order_only
+- adoption_strength = 0.1
+- adoption_cap = 0.3
+- adoption_strength_within_cap = True
+- baseline_candidate_ready = True
+- memory_bias_candidate_ready = True
+- candidate_set_ready = True
+- candidate_count = 2
+- adopted_candidate_id = runtime_bias_selector_weak_adoption_7_1:candidate:memory_bias
+- adopted_ranking_view_ready = True
+- memory_bias_participated_in_ordering = True
+- decision_type_preserved = True
+- reason_code_preserved = True
+- runtime_decision_changed = False
+- decision_override_allowed = False
+- guard_override_allowed = False
+- runtime_execution_started = False
+- memory_write_performed = False
+- output_created = False
+- corpus_loaded = False
+- vector_connected = False
+- frontend_started = False
 
 runtime 的职责是受控读取 verified WIR / kernel handoff，并生成 side-effect-free control decision。runtime 不拥有 kernel 主权，不绕过 WIR verifier。
