@@ -51,22 +51,12 @@ class RuntimeBiasAntiMonopolyGuard73Receipt:
     close_mode: str
 
 
-def generate_runtime_bias_anti_monopoly_guard_7_3_receipt() -> Dict[str, object]:
-    """Generate the RUNTIME-BIAS-ANTI-MONOPOLY-GUARD-7.3 receipt."""
+def build_runtime_bias_anti_monopoly_guard_7_3_sample() -> Dict[str, object]:
+    """Build the real 7.3 anti-monopoly guard object bundle."""
 
     sample = build_runtime_bias_adoption_trace_7_2_sample()
     adoption_trace = sample["runtime_bias_adoption_trace"]
     trace_view = sample["runtime_bias_adoption_trace_view"]
-
-    source_ready = bool(
-        adoption_trace.trace_ready
-        and trace_view.trace_view_ready
-        and trace_view.anti_monopoly_trace_input_ready
-        and not adoption_trace.runtime_decision_changed
-        and not adoption_trace.decision_override_allowed
-        and not adoption_trace.guard_override_allowed
-        and not adoption_trace.runtime_execution_started
-    )
 
     signal = build_runtime_bias_anti_monopoly_signal(
         adoption_trace=adoption_trace,
@@ -81,6 +71,34 @@ def generate_runtime_bias_anti_monopoly_guard_7_3_receipt() -> Dict[str, object]
         guard=guard,
         adoption_trace=adoption_trace,
         trace_view=trace_view,
+    )
+
+    sample.update({
+        "runtime_bias_anti_monopoly_signal": signal,
+        "runtime_bias_anti_monopoly_guard": guard,
+        "runtime_bias_anti_monopoly_view": view,
+    })
+    return sample
+
+
+def generate_runtime_bias_anti_monopoly_guard_7_3_receipt() -> Dict[str, object]:
+    """Generate the RUNTIME-BIAS-ANTI-MONOPOLY-GUARD-7.3 receipt."""
+
+    sample = build_runtime_bias_anti_monopoly_guard_7_3_sample()
+    adoption_trace = sample["runtime_bias_adoption_trace"]
+    trace_view = sample["runtime_bias_adoption_trace_view"]
+    signal = sample["runtime_bias_anti_monopoly_signal"]
+    guard = sample["runtime_bias_anti_monopoly_guard"]
+    view = sample["runtime_bias_anti_monopoly_view"]
+
+    source_ready = bool(
+        adoption_trace.trace_ready
+        and trace_view.trace_view_ready
+        and trace_view.anti_monopoly_trace_input_ready
+        and not adoption_trace.runtime_decision_changed
+        and not adoption_trace.decision_override_allowed
+        and not adoption_trace.guard_override_allowed
+        and not adoption_trace.runtime_execution_started
     )
 
     ready = all((
