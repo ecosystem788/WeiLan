@@ -49,21 +49,11 @@ class RuntimeBiasMultiCycleDryRun75Receipt:
     close_mode: str
 
 
-def generate_runtime_bias_multi_cycle_dry_run_7_5_receipt() -> Dict[str, object]:
-    """Generate the RUNTIME-BIAS-MULTI-CYCLE-DRY-RUN-7.5 receipt."""
+def build_runtime_bias_multi_cycle_dry_run_7_5_sample() -> Dict[str, object]:
+    """Build the real 7.5 multi-cycle dry-run object bundle."""
 
     sample = build_runtime_bias_pressure_candidate_7_4_sample()
     pressure_view = sample["runtime_bias_pressure_candidate_view"]
-
-    source_ready = bool(
-        pressure_view.pressure_candidate_view_ready
-        and pressure_view.pressure_candidate_ready
-        and pressure_view.pressure_kind == PRESSURE_KIND_MEMORY_ACTIVATION_LIGHT_PRESSURE
-        and pressure_view.pressure_within_cap
-        and not pressure_view.next_decision_influence_allowed
-        and not pressure_view.runtime_decision_changed
-        and not pressure_view.runtime_execution_started
-    )
 
     handoff = build_runtime_bias_dry_cycle_handoff(pressure_view=pressure_view)
     read_view = build_runtime_bias_dry_cycle_read_view(handoff=handoff)
@@ -77,6 +67,35 @@ def generate_runtime_bias_multi_cycle_dry_run_7_5_receipt() -> Dict[str, object]
         handoff=handoff,
         read_view=read_view,
         guard=guard,
+    )
+
+    sample.update({
+        "runtime_bias_dry_cycle_handoff": handoff,
+        "runtime_bias_dry_cycle_read_view": read_view,
+        "runtime_bias_multi_cycle_guard": guard,
+        "runtime_bias_multi_cycle_dry_run_view": dry_run_view,
+    })
+    return sample
+
+
+def generate_runtime_bias_multi_cycle_dry_run_7_5_receipt() -> Dict[str, object]:
+    """Generate the RUNTIME-BIAS-MULTI-CYCLE-DRY-RUN-7.5 receipt."""
+
+    sample = build_runtime_bias_multi_cycle_dry_run_7_5_sample()
+    pressure_view = sample["runtime_bias_pressure_candidate_view"]
+    handoff = sample["runtime_bias_dry_cycle_handoff"]
+    read_view = sample["runtime_bias_dry_cycle_read_view"]
+    guard = sample["runtime_bias_multi_cycle_guard"]
+    dry_run_view = sample["runtime_bias_multi_cycle_dry_run_view"]
+
+    source_ready = bool(
+        pressure_view.pressure_candidate_view_ready
+        and pressure_view.pressure_candidate_ready
+        and pressure_view.pressure_kind == PRESSURE_KIND_MEMORY_ACTIVATION_LIGHT_PRESSURE
+        and pressure_view.pressure_within_cap
+        and not pressure_view.next_decision_influence_allowed
+        and not pressure_view.runtime_decision_changed
+        and not pressure_view.runtime_execution_started
     )
 
     ready = all((
