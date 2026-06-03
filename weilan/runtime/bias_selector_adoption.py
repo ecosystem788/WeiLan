@@ -55,6 +55,7 @@ class RuntimeBiasSelectorAdoptionGuard:
     selector_preview_ready: bool
     selector_can_read_ranking: bool
     adoption_strength_within_cap: bool
+    adoption_cap: float
     adoption_scope: str = ADOPTION_SCOPE_SELECTOR_CANDIDATE_ORDER_ONLY
     selector_adoption_allowed: bool = True
     runtime_decision_change_allowed: bool = False
@@ -199,6 +200,7 @@ def build_runtime_bias_selector_adoption_guard(
         selector_preview_ready=selector_preview_ready,
         selector_can_read_ranking=selector_can_read_ranking,
         adoption_strength_within_cap=adoption_strength_within_cap,
+        adoption_cap=lineage.bias_cap,
         selector_adoption_allowed=True,
         runtime_decision_change_allowed=False,
         decision_override_allowed=False,
@@ -224,6 +226,7 @@ def build_runtime_bias_selector_weak_adoption(
         and guard.adoption_scope == ADOPTION_SCOPE_SELECTOR_CANDIDATE_ORDER_ONLY
         and candidate_set.candidate_set_ready
         and memory_candidate.final_rank >= candidate_set.baseline_candidate.final_rank
+        and 0.0 < memory_candidate.bias_shift <= guard.adoption_cap
     )
     return RuntimeBiasSelectorWeakAdoption(
         adoption_id=adoption_id,
@@ -232,7 +235,7 @@ def build_runtime_bias_selector_weak_adoption(
         source_candidate_set_id=candidate_set.candidate_set_id,
         adopted_candidate_id=memory_candidate.candidate_id if adoption_ready else "",
         adoption_strength=memory_candidate.bias_shift if adoption_ready else 0.0,
-        adoption_cap=memory_candidate.bias_shift if adoption_ready else 0.0,
+        adoption_cap=guard.adoption_cap if adoption_ready else 0.0,
         selector_adopted_ranking=adoption_ready,
         runtime_decision_changed=False,
         decision_override_allowed=False,
