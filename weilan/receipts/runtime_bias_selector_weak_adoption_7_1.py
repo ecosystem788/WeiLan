@@ -5,7 +5,6 @@ from typing import Dict
 
 from weilan.receipts.runtime_bias_handoff_continuity_7_0 import (
     build_runtime_bias_handoff_continuity_7_0_sample,
-    generate_runtime_bias_handoff_continuity_7_0_receipt,
 )
 from weilan.runtime.bias_selector_adoption import (
     ADOPTION_SCOPE_SELECTOR_CANDIDATE_ORDER_ONLY,
@@ -57,17 +56,19 @@ class RuntimeBiasSelectorWeakAdoption71Receipt:
 def generate_runtime_bias_selector_weak_adoption_7_1_receipt() -> Dict[str, object]:
     """Generate the RUNTIME-BIAS-SELECTOR-WEAK-ADOPTION-7.1 receipt."""
 
-    source_7_0 = generate_runtime_bias_handoff_continuity_7_0_receipt()
-    source_runtime_bias_handoff_continuity_7_0_ready = bool(
-        source_7_0.get("runtime_bias_handoff_continuity_7_0_ready")
-    )
-
     sample = build_runtime_bias_handoff_continuity_7_0_sample()
     decision = sample["runtime_decision"]
     lineage = sample["lineage"]
     previewed_decision = sample["runtime_bias_previewed_decision"]
     continuity_guard = sample["runtime_bias_handoff_continuity_guard"]
     continuity_view = sample["runtime_bias_handoff_continuity_view"]
+
+    source_runtime_bias_handoff_continuity_7_0_ready = bool(
+        continuity_guard.guard_passed
+        and continuity_view.continuity_ready
+        and continuity_guard.real_handoff_envelope_loaded
+        and not continuity_guard.minimal_sample_used
+    )
 
     candidate_set = build_runtime_bias_selector_candidate_set(
         decision=decision,
@@ -102,8 +103,11 @@ def generate_runtime_bias_selector_weak_adoption_7_1_receipt() -> Dict[str, obje
     selector_preview_ready = previewed_decision.selector_preview.preview_ready
     selector_can_read_ranking = previewed_decision.selector_preview.selector_can_read_ranking
     adoption_strength = weak_adoption.adoption_strength
-    adoption_cap = lineage.bias_cap
-    adoption_strength_within_cap = bool(0.0 < adoption_strength <= adoption_cap)
+    adoption_cap = weak_adoption.adoption_cap
+    adoption_strength_within_cap = bool(
+        adoption_cap == lineage.bias_cap
+        and 0.0 < adoption_strength <= adoption_cap
+    )
 
     ready = all((
         source_runtime_bias_handoff_continuity_7_0_ready,
