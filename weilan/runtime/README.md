@@ -2,7 +2,7 @@
 
 `runtime` 保存微澜运行控制层。
 
-当前版本：`RUNTIME-BIAS-PRESSURE-CANDIDATE-7.4`。
+当前版本：`RUNTIME-BIAS-7.close`。
 
 ## 4.0
 
@@ -264,5 +264,31 @@ RUNTIME-BIAS-ADOPTION-TRACE-7.2
 - regroup_candidate_created = False
 - runtime_decision_changed = False
 - runtime_execution_started = False
+
+## 7.5 RUNTIME-BIAS-MULTI-CYCLE-DRY-RUN
+
+7.5 读取 7.4 pressure candidate，建立 cycle_0 → cycle_1 dry handoff / read view。pressure candidate 在 cycle_1 可读，但不影响 next decision。
+
+关键边界：
+
+- pressure_candidate_carried = True
+- cycle_1_pressure_readable = True
+- next_decision_influence_allowed = False
+- next_decision_changed = False
+- real_cycle_started = False
+- runtime_execution_started = False
+- memory_write_performed = False
+- output_created = False
+
+## 7.close RUNTIME-BIAS-7.close
+
+7.close 只收口 7.0–7.5，不新增 runtime 机制。它确认 Runtime Bias 7.x 链条完整，并输出 8.x 入口。
+
+关键结论：
+
+- runtime_bias_7_chain_complete = True
+- pressure_candidate_readable_for_next_decision_context = True
+- runtime_bias_8_entry_ready = True
+- controlled_next_decision_influence_still_closed = True
 
 runtime 的职责是受控读取 verified WIR / kernel handoff，并生成 side-effect-free control decision。runtime 不拥有 kernel 主权，不绕过 WIR verifier。

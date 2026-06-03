@@ -111,18 +111,22 @@ q 是否守恒？
 
 `runtime_bias_pressure_candidate_7_4.py`：验证 7.4 pressure candidate close，生成 memory_activation_light_pressure 候选。
 
+`runtime_bias_multi_cycle_dry_run_7_5.py`：验证 7.4 pressure candidate 可从 cycle_0 携带到 cycle_1 dry read context，但不影响 next decision。
+
+`runtime_bias_7_close.py`：收口 Runtime Bias 7.0–7.5，确认 7.x 链条完整，8.x 入口 ready，next decision influence 仍关闭。
+
 ## 当前主线 receipt
 
 当前主线已经推进到：
 
 ```text
-RUNTIME-BIAS-PRESSURE-CANDIDATE-7.4
+RUNTIME-BIAS-7.close
 ```
 
 运行：
 
 ```bash
-python -m weilan.receipts.runtime_bias_6_close
+python -m weilan.receipts.runtime_bias_7_close
 ```
 
 关键字段：
