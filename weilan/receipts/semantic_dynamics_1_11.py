@@ -55,6 +55,7 @@ class SemanticDynamics111Receipt:
     max_pressure_score: float
     min_entropy_score: float
     distribution_drift_score: float
+    blocked_yield_stop_ready: bool
     initial_q_values: Tuple[float, ...]
     final_q_values: Tuple[float, ...]
     multi_cycle_mode: str
@@ -135,6 +136,14 @@ def generate_semantic_dynamics_1_11_receipt(
         cycle_count=cycle_count,
         allow_collapse=False,
     )
+    blocked_yield_stop_ready = bool(
+        dry_run.cycle_count >= 1
+        and dry_run.collapse_blocked_count >= 1
+        and dry_run.yield_count >= 1
+        and dry_run.continue_count == 0
+        and dry_run.unexpected_collapse_count == 0
+        and all(not step.real_overlay_collapsed for step in dry_run.steps)
+    )
     receipt = SemanticDynamics111Receipt(
         current_version=CURRENT_VERSION,
         source_version="SEMANTIC-DYNAMICS-1.10",
@@ -153,6 +162,7 @@ def generate_semantic_dynamics_1_11_receipt(
         max_pressure_score=dry_run.max_pressure_score,
         min_entropy_score=dry_run.min_entropy_score,
         distribution_drift_score=dry_run.distribution_drift_score,
+        blocked_yield_stop_ready=blocked_yield_stop_ready,
         initial_q_values=dry_run.initial_q_values,
         final_q_values=dry_run.final_q_values,
         multi_cycle_mode=dry_run.multi_cycle_mode,

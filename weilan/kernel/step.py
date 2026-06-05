@@ -38,6 +38,15 @@ def _active_carriers(carriers: Dict[str, Carrier]) -> Dict[str, Carrier]:
     return {key: carrier for key, carrier in carriers.items() if carrier.active}
 
 
+def _stabilizable_carriers(carriers: Dict[str, Carrier]) -> Dict[str, Carrier]:
+    void_guard = VoidGuard()
+    return {
+        key: carrier
+        for key, carrier in carriers.items()
+        if carrier.active and void_guard.check(carrier)
+    }
+
+
 def _copy_carrier(carrier: Carrier, q: float = None, active: bool = None) -> Carrier:
     return Carrier(
         carrier_key=carrier.carrier_key,
@@ -52,7 +61,8 @@ def _copy_carrier(carrier: Carrier, q: float = None, active: bool = None) -> Car
 
 def _normalize_carriers(carriers: Dict[str, Carrier], total_q: float = 1.0) -> Dict[str, Carrier]:
     budget = ExistenceBudget(total_q=total_q)
-    q_map = budget.normalize({key: carrier.q for key, carrier in carriers.items() if carrier.active})
+    stabilizable = _stabilizable_carriers(carriers)
+    q_map = budget.normalize({key: carrier.q for key, carrier in stabilizable.items()})
     return {
         key: _copy_carrier(carriers[key], q=q_map.get(key, 0.0), active=q_map.get(key, 0.0) > 0.0)
         for key in carriers
@@ -197,7 +207,7 @@ def run_kernel_step(step_input: KernelStepInput) -> KernelStepResult:
 
     pressure_for_holder = pre_state.pressure_states.get(holder.holder_key) if holder else None
     authority = read_kernel_operator_authority(
-        carriers=_active_carriers(carriers),
+        carriers=_stabilizable_carriers(carriers),
         competition_field=competition_field,
         holder_state=holder,
         pressure_state=pressure_for_holder,

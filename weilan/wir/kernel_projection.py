@@ -271,7 +271,7 @@ def collapse_event_to_wir_event(
         event_type="CollapseEvent",
         source_operator="kernel.collapse",
         input_refs=(f"kernel.carrier:{event.collapsed_carrier_key}",),
-        output_refs=tuple(event.released_trace_keys),
+        output_refs=tuple(f"kernel.trace:{trace_key}" for trace_key in event.released_trace_keys),
         step_index=step_index,
     )
 
@@ -287,7 +287,10 @@ def regroup_event_to_wir_event(
         event_type="RegroupEvent",
         source_operator="kernel.regroup",
         input_refs=(f"kernel.collapse_event:{event.source_collapse_event_id}",),
-        output_refs=tuple(event.regroup_candidate_keys),
+        output_refs=tuple(
+            f"kernel.regroup_candidate:{candidate_key}"
+            for candidate_key in event.regroup_candidate_keys
+        ),
         step_index=step_index,
     )
 
@@ -325,9 +328,45 @@ def _carrier_relation_to_wir_relation(
         relation_id=f"kernel.carrier:{carrier.carrier_key}:relation:{relation_index}",
         relation_type="carried_by",
         source_object_id=f"kernel.carrier:{carrier.carrier_key}",
-        target_object_id=relation_ref,
+        target_object_id=f"kernel.relation_ref:{relation_ref}",
         strength=1.0,
         evidence=(carrier.carrier_key, relation_ref),
+    )
+
+
+def _relation_ref_to_wir_object(relation_ref: str) -> WirObject:
+    return WirObject(
+        object_id=f"kernel.relation_ref:{relation_ref}",
+        object_type="RelationRef",
+        identity=("kernel", "relation_ref", relation_ref),
+        carrier_key="",
+        q=0.0,
+        source="kernel.carrier.relations",
+        signature=(relation_ref,),
+    )
+
+
+def _trace_key_to_wir_object(trace_key: str) -> WirObject:
+    return WirObject(
+        object_id=f"kernel.trace:{trace_key}",
+        object_type="TraceState",
+        identity=("kernel", "trace", trace_key),
+        carrier_key="",
+        q=0.0,
+        source="kernel.collapse_event.released_trace_keys",
+        signature=(trace_key,),
+    )
+
+
+def _regroup_candidate_to_wir_object(candidate_key: str) -> WirObject:
+    return WirObject(
+        object_id=f"kernel.regroup_candidate:{candidate_key}",
+        object_type="RegroupCandidate",
+        identity=("kernel", "regroup_candidate", candidate_key),
+        carrier_key=candidate_key,
+        q=0.0,
+        source="kernel.regroup_event.regroup_candidate_keys",
+        signature=(candidate_key,),
     )
 
 
@@ -347,7 +386,7 @@ def _collapse_trace_relation_to_wir_relation(event: CollapseEvent, trace_key: st
         relation_id=f"kernel.collapse_event:{event.event_id}:leaves_trace:{trace_key}",
         relation_type="leaves_trace",
         source_object_id=f"kernel.collapse_event:{event.event_id}",
-        target_object_id=trace_key,
+        target_object_id=f"kernel.trace:{trace_key}",
         strength=event.released_q,
         evidence=(event.event_id, trace_key),
     )
@@ -383,11 +422,23 @@ def build_minimal_kernel_wir_state(
     state.guards.update(build_kernel_guard_registry_spec())
     state.guards["kernel.void_blocked"].passed = void_guard_passed
     state.guards["kernel.total_q_conserved"].passed = conservation_guard_passed
+    state.guards["kernel.old_identity_not_continued"].passed = (
+        all(not event.old_identity_continues for event in collapse_events)
+        if collapse_events
+        else True
+    )
+    state.guards["kernel.trace_not_direct_holder"].passed = (
+        all(event.trace_not_direct_holder for event in regroup_events)
+        if regroup_events
+        else True
+    )
 
     for carrier in carriers:
         wir_object = carrier_to_wir_object(carrier)
         state.objects[wir_object.object_id] = wir_object
         for relation_index, relation_ref in enumerate(carrier.relations):
+            relation_ref_object = _relation_ref_to_wir_object(relation_ref)
+            state.objects[relation_ref_object.object_id] = relation_ref_object
             wir_relation = _carrier_relation_to_wir_relation(
                 carrier,
                 relation_ref,
@@ -401,11 +452,16 @@ def build_minimal_kernel_wir_state(
         wir_relation = _collapse_relation_to_wir_relation(event)
         state.relations[wir_relation.relation_id] = wir_relation
         for trace_key in event.released_trace_keys:
+            trace_object = _trace_key_to_wir_object(trace_key)
+            state.objects[trace_object.object_id] = trace_object
             trace_relation = _collapse_trace_relation_to_wir_relation(event, trace_key)
             state.relations[trace_relation.relation_id] = trace_relation
 
     offset = len(collapse_events)
     for index, event in enumerate(regroup_events):
+        for candidate_key in event.regroup_candidate_keys:
+            candidate_object = _regroup_candidate_to_wir_object(candidate_key)
+            state.objects[candidate_object.object_id] = candidate_object
         wir_event = regroup_event_to_wir_event(event, step_index=offset + index)
         state.events[wir_event.event_id] = wir_event
         wir_relation = _regroup_relation_to_wir_relation(event)

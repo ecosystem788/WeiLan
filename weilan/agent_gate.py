@@ -1,0 +1,824 @@
+"""Agent-first verification gate for WeiLan development.
+
+This module checks live invariants directly instead of trusting historical
+receipt ready flags. It is intentionally small and fast so an agent can run it
+after local edits.
+"""
+
+import time
+from dataclasses import asdict, dataclass
+from typing import Dict
+
+from weilan.kernel.carrier import Carrier
+from weilan.kernel.collapse import CollapseGateDecision
+from weilan.kernel.collapse_regroup_path import (
+    KernelCollapseRegroupPathConfig,
+    apply_kernel_collapse_regroup_path,
+)
+from weilan.kernel.cycle import KernelCycleInput, build_kernel_competition_field
+from weilan.kernel.dynamics import HolderState
+from weilan.kernel.existence import ExistenceBudget
+from weilan.kernel.operators import RegroupContract
+from weilan.receipts.runtime_bias_anti_monopoly_guard_7_3 import (
+    build_runtime_bias_anti_monopoly_guard_7_3_sample,
+)
+from weilan.receipts.runtime_bias_next_decision_influence_8_0 import (
+    generate_runtime_bias_next_decision_influence_8_0_receipt,
+)
+from weilan.receipts.runtime_memory_trace_write_9_0 import (
+    generate_runtime_memory_trace_write_9_0_receipt,
+)
+from weilan.receipts.runtime_memory_same_trace_recall_9_1 import (
+    generate_runtime_memory_same_trace_recall_9_1_receipt,
+)
+from weilan.receipts.runtime_memory_derived_bias_handoff_9_2 import (
+    generate_runtime_memory_derived_bias_handoff_9_2_receipt,
+)
+from weilan.receipts.runtime_memory_loop_influence_9_3 import (
+    generate_runtime_memory_loop_influence_9_3_receipt,
+)
+from weilan.receipts.runtime_memory_9_close import (
+    generate_runtime_memory_9_close_receipt,
+)
+from weilan.receipts.percept_frame_10_0 import (
+    generate_percept_frame_10_0_receipt,
+)
+from weilan.receipts.percept_frame_language_input_10_1 import (
+    generate_percept_frame_language_input_10_1_receipt,
+)
+from weilan.receipts.percept_frame_memory_activation_10_2 import (
+    generate_percept_frame_memory_activation_10_2_receipt,
+)
+from weilan.receipts.percept_frame_semantic_state_10_3 import (
+    generate_percept_frame_semantic_state_10_3_receipt,
+)
+from weilan.receipts.percept_frame_runtime_state_10_4 import (
+    generate_percept_frame_runtime_state_10_4_receipt,
+)
+from weilan.receipts.percept_frame_output_residue_10_5 import (
+    generate_percept_frame_output_residue_10_5_receipt,
+)
+from weilan.receipts.percept_frame_10_close import (
+    generate_percept_frame_10_close_receipt,
+)
+from weilan.receipts.output_readout_shadow_11_close import (
+    generate_output_readout_shadow_11_close_receipt,
+)
+from weilan.receipts.feedback_shadow_12_close import (
+    generate_feedback_shadow_12_close_receipt,
+)
+from weilan.receipts.runtime_decision_output_intent_gate_13_close import (
+    generate_runtime_decision_output_intent_gate_13_close_receipt,
+)
+from weilan.receipts.memory_5_close import generate_memory_5_close_receipt
+from weilan.runtime.bias_anti_monopoly import build_runtime_bias_anti_monopoly_signal
+from weilan.wir.event import WirEvent
+from weilan.wir.guard import WirGuard
+from weilan.wir.object import WirObject
+from weilan.wir.operator import WirOperator
+from weilan.wir.relation import WirRelation
+from weilan.wir.state import WirState
+from weilan.wir.verifier import WirVerifier
+
+
+@dataclass(frozen=True)
+class AgentGateResult:
+    gate_id: str
+    wir_valid_state_passed: bool
+    wir_dangling_relation_blocked: bool
+    void_guard_prevents_invalid_holder: bool
+    regroup_invalid_distribution_blocked: bool
+    anti_monopoly_repeated_promotion_detected: bool
+    runtime_bias_8_0_next_decision_influence_ready: bool
+    runtime_memory_trace_write_9_0_ready: bool
+    runtime_memory_same_trace_recall_9_1_ready: bool
+    runtime_memory_derived_bias_handoff_9_2_ready: bool
+    runtime_memory_loop_influence_9_3_ready: bool
+    runtime_memory_9_close_ready: bool
+    percept_frame_10_0_ready: bool
+    percept_frame_language_input_slice_10_1_ready: bool
+    percept_frame_memory_activation_slice_10_2_ready: bool
+    percept_frame_semantic_state_slice_10_3_ready: bool
+    percept_frame_runtime_state_slice_10_4_ready: bool
+    percept_frame_output_residue_slice_10_5_ready: bool
+    percept_frame_10_close_ready: bool
+    output_readout_shadow_11_close_ready: bool
+    feedback_shadow_12_close_ready: bool
+    runtime_decision_output_intent_gate_ready: bool
+    memory_5_close_machine_chain_ready: bool
+    memory_5_close_elapsed_seconds: float
+    gate_passed: bool
+
+
+def _valid_wir_state() -> WirState:
+    return WirState(
+        objects={
+            "carrier:a": WirObject(
+                object_id="carrier:a",
+                object_type="carrier",
+                carrier_key="a",
+                q=1.0,
+                source="agent_gate",
+                signature=("a",),
+            ),
+            "carrier:b": WirObject(
+                object_id="carrier:b",
+                object_type="carrier",
+                carrier_key="b",
+                q=0.0,
+                source="agent_gate",
+                signature=("b",),
+            ),
+        },
+        relations={
+            "relation:a:b": WirRelation(
+                relation_id="relation:a:b",
+                relation_type="competition_neighbor",
+                source_object_id="carrier:a",
+                target_object_id="carrier:b",
+                strength=1.0,
+            )
+        },
+        events={
+            "event:competition": WirEvent(
+                event_id="event:competition",
+                event_type="competition_readout",
+                source_operator="operator:competition",
+                input_refs=("carrier:a", "carrier:b"),
+                output_refs=("relation:a:b",),
+                step_index=1,
+            )
+        },
+        operators={
+            "operator:competition": WirOperator(
+                operator_id="operator:competition",
+                operator_type="competition_operator",
+                input_object_types=("carrier",),
+                output_object_types=("relation",),
+                guard_refs=("guard:void",),
+                effect_type="readout",
+            )
+        },
+        guards={
+            "guard:void": WirGuard(
+                guard_id="guard:void",
+                guard_type="VoidGuard",
+                expected="carrier+difference+transfer",
+                passed=True,
+            )
+        },
+    )
+
+
+def _dangling_wir_state() -> WirState:
+    state = _valid_wir_state()
+    state.relations["relation:a:missing"] = WirRelation(
+        relation_id="relation:a:missing",
+        relation_type="dangling_probe",
+        source_object_id="carrier:a",
+        target_object_id="carrier:missing",
+        strength=1.0,
+    )
+    return state
+
+
+def _void_guard_prevents_invalid_holder() -> bool:
+    field = build_kernel_competition_field(
+        KernelCycleInput(
+            cycle_id="agent_gate:void_guard",
+            carriers={
+                "invalid": Carrier(
+                    carrier_key="invalid",
+                    carrier_type="probe",
+                    q=0.9,
+                    signature=(),
+                    source_ref="",
+                    relations=(),
+                    active=True,
+                ),
+                "valid": Carrier(
+                    carrier_key="valid",
+                    carrier_type="probe",
+                    q=0.1,
+                    signature=("valid",),
+                    source_ref="agent_gate",
+                    relations=("transfer",),
+                    active=True,
+                ),
+            },
+            existence_budget=ExistenceBudget(total_q=1.0),
+        )
+    )
+    return field.dominant_carrier_key == "valid" and "invalid" not in field.q_distribution
+
+
+def _regroup_invalid_distribution_blocked() -> bool:
+    carriers = {
+        "holder": Carrier(
+            carrier_key="holder",
+            carrier_type="probe",
+            q=0.8,
+            signature=("holder",),
+            source_ref="agent_gate",
+            relations=("dominates",),
+            active=True,
+        ),
+        "other": Carrier(
+            carrier_key="other",
+            carrier_type="probe",
+            q=0.2,
+            signature=("other",),
+            source_ref="agent_gate",
+            relations=("neighbor",),
+            active=True,
+        ),
+    }
+    try:
+        apply_kernel_collapse_regroup_path(
+            step_index=1,
+            carriers=carriers,
+            holder_state=HolderState(
+                holder_key="holder",
+                q=0.8,
+                dominance_score=0.8,
+                persistence_steps=5,
+            ),
+            collapse_gate_decision=CollapseGateDecision(
+                decision_id="agent_gate:collapse",
+                holder_key="holder",
+                collapse_score=1.0,
+                collapse_ready=True,
+                competition_should_yield=True,
+            ),
+            regroup_contract=RegroupContract(
+                contract_id="agent_gate:regroup_contract",
+                source_holder_key="holder",
+            ),
+            config=KernelCollapseRegroupPathConfig(
+                collapse_release_ratio=0.0,
+                regroup_candidate_count=3,
+            ),
+        )
+    except ValueError as exc:
+        return "regroup distribution contract" in str(exc)
+    return False
+
+
+def _anti_monopoly_repeated_promotion_detected() -> bool:
+    sample = build_runtime_bias_anti_monopoly_guard_7_3_sample()
+    adoption_trace = sample["runtime_bias_adoption_trace"]
+    trace_view = sample["runtime_bias_adoption_trace_view"]
+    signal = build_runtime_bias_anti_monopoly_signal(
+        adoption_trace=adoption_trace,
+        trace_view=trace_view,
+        previous_adoption_traces=(adoption_trace,),
+    )
+    return signal.repeated_promotion_detected and signal.old_attractor_monopoly_detected
+
+
+def _runtime_bias_8_0_next_decision_influence_ready() -> bool:
+    receipt = generate_runtime_bias_next_decision_influence_8_0_receipt()
+    return bool(
+        receipt["runtime_bias_next_decision_influence_8_0_ready"]
+        and receipt["source_runtime_bias_7_close_ready"]
+        and receipt["pressure_readable"]
+        and receipt["anti_monopoly_guard_checked"]
+        and receipt["influence_within_cap"]
+        and receipt["next_decision_candidate_changed"]
+        and not receipt["runtime_decision_finalized"]
+        and not receipt["runtime_execution_started"]
+        and not receipt["memory_write_performed"]
+        and not receipt["output_created"]
+    )
+
+
+def _runtime_memory_trace_write_9_0_ready() -> bool:
+    receipt = generate_runtime_memory_trace_write_9_0_receipt()
+    return bool(
+        receipt["runtime_memory_trace_write_9_0_ready"]
+        and receipt["source_runtime_bias_8_0_ready"]
+        and receipt["runtime_trace_readable"]
+        and receipt["memory_write_candidate_created"]
+        and receipt["memory_commit_guard_checked"]
+        and receipt["memory_write_performed"]
+        and receipt["written_memory_item_source_is_runtime_trace"]
+        and not receipt["persistent_external_store_written"]
+        and not receipt["recall_performed"]
+        and not receipt["derived_bias_returned_to_runtime"]
+        and not receipt["runtime_execution_started"]
+        and not receipt["output_created"]
+    )
+
+
+def _runtime_memory_same_trace_recall_9_1_ready() -> bool:
+    receipt = generate_runtime_memory_same_trace_recall_9_1_receipt()
+    return bool(
+        receipt["runtime_memory_same_trace_recall_9_1_ready"]
+        and receipt["source_runtime_memory_trace_write_9_0_ready"]
+        and receipt["written_memory_store_readable"]
+        and receipt["recall_query_created"]
+        and receipt["recall_guard_checked"]
+        and receipt["same_trace_lookup_used"]
+        and receipt["recalled_trace_candidate_created"]
+        and receipt["recalled_trace_source_matches_written_trace"]
+        and receipt["recall_performed"]
+        and not receipt["candidate_returned_to_runtime"]
+        and not receipt["derived_bias_created"]
+        and not receipt["derived_bias_returned_to_runtime"]
+        and not receipt["next_decision_candidate_influenced_by_recall"]
+        and not receipt["runtime_execution_started"]
+        and not receipt["output_created"]
+        and not receipt["persistent_external_store_read"]
+    )
+
+
+def _runtime_memory_derived_bias_handoff_9_2_ready() -> bool:
+    receipt = generate_runtime_memory_derived_bias_handoff_9_2_receipt()
+    return bool(
+        receipt["runtime_memory_derived_bias_handoff_9_2_ready"]
+        and receipt["source_runtime_memory_same_trace_recall_9_1_ready"]
+        and receipt["same_trace_recall_candidate_readable"]
+        and receipt["recalled_trace_source_matches_written_trace"]
+        and receipt["derived_bias_created"]
+        and receipt["derived_bias_source_is_recalled_trace"]
+        and receipt["derived_bias_strength_within_cap"]
+        and receipt["runtime_bias_handoff_created"]
+        and receipt["derived_bias_returned_to_runtime"]
+        and receipt["next_runtime_read_allowed"]
+        and not receipt["next_decision_candidate_influenced_by_recall"]
+        and not receipt["runtime_decision_finalized"]
+        and not receipt["runtime_execution_started"]
+        and not receipt["memory_write_performed_again"]
+        and not receipt["output_created"]
+        and not receipt["persistent_external_store_read"]
+    )
+
+
+def _runtime_memory_loop_influence_9_3_ready() -> bool:
+    receipt = generate_runtime_memory_loop_influence_9_3_receipt()
+    return bool(
+        receipt["runtime_memory_loop_influence_9_3_ready"]
+        and receipt["source_runtime_memory_derived_bias_handoff_9_2_ready"]
+        and receipt["derived_bias_handoff_readable"]
+        and receipt["derived_bias_read_by_runtime"]
+        and receipt["derived_bias_source_is_recalled_trace"]
+        and receipt["derived_bias_strength_within_cap"]
+        and receipt["anti_monopoly_guard_checked"]
+        and receipt["influence_within_cap"]
+        and receipt["baseline_next_decision_candidate_ready"]
+        and receipt["loop_influenced_next_decision_candidate_ready"]
+        and receipt["next_decision_candidate_influenced_by_recall"]
+        and not receipt["runtime_decision_finalized"]
+        and not receipt["runtime_execution_started"]
+        and not receipt["memory_write_performed_again"]
+        and not receipt["output_created"]
+    )
+
+
+def _runtime_memory_9_close_ready() -> bool:
+    receipt = generate_runtime_memory_9_close_receipt()
+    return bool(
+        receipt["runtime_memory_9_close_ready"]
+        and receipt["runtime_memory_minimal_loop_ready"]
+        and receipt["source_runtime_memory_loop_influence_9_3_ready"]
+        and receipt["runtime_memory_trace_write_9_0_ready"]
+        and receipt["runtime_memory_same_trace_recall_9_1_ready"]
+        and receipt["runtime_memory_derived_bias_handoff_9_2_ready"]
+        and receipt["runtime_memory_loop_influence_9_3_ready"]
+        and receipt["runtime_trace_written_to_memory"]
+        and receipt["written_memory_item_source_is_runtime_trace"]
+        and receipt["recall_reads_same_trace"]
+        and receipt["derived_bias_returns_to_runtime"]
+        and receipt["derived_bias_read_by_runtime"]
+        and receipt["loop_candidate_influenced_by_recall"]
+        and receipt["candidate_score_changed"]
+        and receipt["same_source_trace_preserved_across_loop"]
+        and not receipt["receipt_sample_chain_used_as_loop"]
+        and not receipt["runtime_decision_finalized"]
+        and not receipt["runtime_execution_started"]
+        and not receipt["memory_write_performed_again"]
+        and not receipt["persistent_external_store_written"]
+        and not receipt["persistent_external_store_read"]
+        and not receipt["output_created"]
+        and not receipt["corpus_loaded"]
+        and not receipt["vector_connected"]
+        and not receipt["frontend_started"]
+    )
+
+
+def _percept_frame_10_0_ready() -> bool:
+    receipt = generate_percept_frame_10_0_receipt()
+    return bool(
+        receipt["percept_frame_10_0_ready"]
+        and receipt["source_runtime_memory_9_close_ready"]
+        and receipt["source_runtime_memory_minimal_loop_ready"]
+        and receipt["percept_frame_created"]
+        and receipt["required_slices_present"]
+        and receipt["language_first"]
+        and receipt["language_input_slice_ready"]
+        and receipt["memory_activation_slice_ready"]
+        and receipt["semantic_state_slice_ready"]
+        and receipt["runtime_state_slice_ready"]
+        and receipt["output_residue_slice_ready"]
+        and receipt["all_slices_payload_ref_only"]
+        and receipt["frame_guard_checked"]
+        and receipt["current_frame_participation_preserved"]
+        and receipt["memory_activation_within_budget"]
+        and receipt["competition_loop_preserved"]
+        and not receipt["memory_bias_blocks_current_frame"]
+        and not receipt["memory_bias_forces_next_frame"]
+        and not receipt["next_frame_candidate_created"]
+        and not receipt["output_readout_started"]
+        and not receipt["feedback_controller_started"]
+        and not receipt["runtime_decision_finalized"]
+        and not receipt["runtime_execution_started"]
+        and not receipt["memory_write_performed"]
+        and not receipt["output_intent_created"]
+        and not receipt["output_created"]
+        and not receipt["corpus_loaded"]
+        and not receipt["vector_connected"]
+        and not receipt["frontend_started"]
+    )
+
+
+def _percept_frame_language_input_slice_10_1_ready() -> bool:
+    receipt = generate_percept_frame_language_input_10_1_receipt()
+    return bool(
+        receipt["percept_frame_language_input_slice_10_1_ready"]
+        and receipt["source_percept_frame_10_0_ready"]
+        and receipt["source_percept_frame_created"]
+        and receipt["language_input_slice_readable"]
+        and receipt["language_input_grounding_created"]
+        and receipt["language_input_grounded_slice_ready"]
+        and receipt["language_input_grounded_as_current_frame_difference"]
+        and receipt["language_input_payload_ref_only"]
+        and receipt["current_frame_participation_preserved"]
+        and not receipt["language_input_treated_as_external_command"]
+        and not receipt["language_input_treated_as_output_request"]
+        and not receipt["language_input_treated_as_runtime_instruction"]
+        and not receipt["language_input_forces_next_frame"]
+        and not receipt["next_frame_candidate_created"]
+        and not receipt["output_readout_started"]
+        and not receipt["feedback_controller_started"]
+        and not receipt["runtime_decision_finalized"]
+        and not receipt["runtime_execution_started"]
+        and not receipt["memory_write_performed"]
+        and not receipt["output_intent_created"]
+        and not receipt["output_created"]
+        and not receipt["corpus_loaded"]
+        and not receipt["vector_connected"]
+        and not receipt["frontend_started"]
+    )
+
+
+def _percept_frame_memory_activation_slice_10_2_ready() -> bool:
+    receipt = generate_percept_frame_memory_activation_10_2_receipt()
+    return bool(
+        receipt["percept_frame_memory_activation_slice_10_2_ready"]
+        and receipt["source_percept_frame_language_input_slice_10_1_ready"]
+        and receipt["memory_activation_slice_readable"]
+        and receipt["memory_activation_grounding_created"]
+        and receipt["memory_activation_grounded_slice_ready"]
+        and receipt["memory_activation_grounded_as_frame_history_trace"]
+        and receipt["memory_activation_payload_ref_only"]
+        and receipt["memory_activation_source_runtime_trace_preserved"]
+        and receipt["memory_activation_within_budget"]
+        and receipt["current_frame_participation_preserved"]
+        and receipt["competition_loop_preserved"]
+        and not receipt["memory_activation_treated_as_external_database_value"]
+        and not receipt["memory_activation_treated_as_external_controller"]
+        and not receipt["memory_activation_overrides_language_input"]
+        and not receipt["memory_activation_blocks_current_frame"]
+        and not receipt["memory_activation_forces_next_frame"]
+        and not receipt["next_frame_candidate_created"]
+        and not receipt["output_readout_started"]
+        and not receipt["feedback_controller_started"]
+        and not receipt["runtime_decision_finalized"]
+        and not receipt["runtime_execution_started"]
+        and not receipt["memory_write_performed"]
+        and not receipt["output_intent_created"]
+        and not receipt["output_created"]
+        and not receipt["corpus_loaded"]
+        and not receipt["vector_connected"]
+        and not receipt["frontend_started"]
+    )
+
+
+def _percept_frame_semantic_state_slice_10_3_ready() -> bool:
+    receipt = generate_percept_frame_semantic_state_10_3_receipt()
+    return bool(
+        receipt["percept_frame_semantic_state_slice_10_3_ready"]
+        and receipt["source_percept_frame_memory_activation_slice_10_2_ready"]
+        and receipt["semantic_state_slice_readable"]
+        and receipt["semantic_state_grounding_created"]
+        and receipt["semantic_state_grounded_slice_ready"]
+        and receipt["semantic_state_grounded_as_frame_semantic_context"]
+        and receipt["semantic_state_payload_ref_only"]
+        and receipt["semantic_state_source_ref_preserved"]
+        and receipt["current_frame_participation_preserved"]
+        and receipt["competition_loop_preserved"]
+        and not receipt["semantic_state_treated_as_external_truth"]
+        and not receipt["semantic_state_treated_as_corpus_read"]
+        and not receipt["semantic_state_treated_as_vector_result"]
+        and not receipt["semantic_state_treated_as_runtime_decision"]
+        and not receipt["semantic_state_overrides_language_input"]
+        and not receipt["semantic_state_overrides_memory_activation"]
+        and not receipt["semantic_state_forces_next_frame"]
+        and not receipt["next_frame_candidate_created"]
+        and not receipt["output_readout_started"]
+        and not receipt["feedback_controller_started"]
+        and not receipt["runtime_decision_finalized"]
+        and not receipt["runtime_execution_started"]
+        and not receipt["memory_write_performed"]
+        and not receipt["output_intent_created"]
+        and not receipt["output_created"]
+        and not receipt["corpus_loaded"]
+        and not receipt["vector_connected"]
+        and not receipt["frontend_started"]
+    )
+
+
+def _percept_frame_runtime_state_slice_10_4_ready() -> bool:
+    receipt = generate_percept_frame_runtime_state_10_4_receipt()
+    return bool(
+        receipt["percept_frame_runtime_state_slice_10_4_ready"]
+        and receipt["source_percept_frame_semantic_state_slice_10_3_ready"]
+        and receipt["runtime_state_slice_readable"]
+        and receipt["runtime_state_grounding_created"]
+        and receipt["runtime_state_grounded_slice_ready"]
+        and receipt["runtime_state_grounded_as_frame_runtime_candidate_trace"]
+        and receipt["runtime_state_payload_ref_only"]
+        and receipt["runtime_state_source_runtime_trace_preserved"]
+        and receipt["current_frame_participation_preserved"]
+        and receipt["competition_loop_preserved"]
+        and not receipt["runtime_state_treated_as_runtime_decision"]
+        and not receipt["runtime_state_treated_as_execution_instruction"]
+        and not receipt["runtime_state_treated_as_output_intent"]
+        and not receipt["runtime_state_changes_next_decision_candidate"]
+        and not receipt["runtime_state_creates_next_frame_candidate"]
+        and not receipt["runtime_state_overrides_language_input"]
+        and not receipt["runtime_state_overrides_memory_activation"]
+        and not receipt["runtime_state_overrides_semantic_state"]
+        and not receipt["next_frame_candidate_created"]
+        and not receipt["output_readout_started"]
+        and not receipt["feedback_controller_started"]
+        and not receipt["runtime_decision_finalized"]
+        and not receipt["runtime_execution_started"]
+        and not receipt["memory_write_performed"]
+        and not receipt["output_intent_created"]
+        and not receipt["output_created"]
+        and not receipt["corpus_loaded"]
+        and not receipt["vector_connected"]
+        and not receipt["frontend_started"]
+    )
+
+
+def _percept_frame_output_residue_slice_10_5_ready() -> bool:
+    receipt = generate_percept_frame_output_residue_10_5_receipt()
+    return bool(
+        receipt["percept_frame_output_residue_slice_10_5_ready"]
+        and receipt["source_percept_frame_runtime_state_slice_10_4_ready"]
+        and receipt["output_residue_slice_readable"]
+        and receipt["output_residue_grounding_created"]
+        and receipt["output_residue_grounded_slice_ready"]
+        and receipt["output_residue_grounded_as_empty_frame_residue"]
+        and receipt["output_residue_payload_ref_only"]
+        and receipt["output_residue_source_ref_preserved"]
+        and receipt["output_residue_marks_no_prior_output"]
+        and receipt["current_frame_participation_preserved"]
+        and receipt["competition_loop_preserved"]
+        and not receipt["output_residue_treated_as_output_readout"]
+        and not receipt["output_residue_treated_as_shadow_readout"]
+        and not receipt["output_residue_treated_as_output_intent"]
+        and not receipt["output_residue_treated_as_real_output"]
+        and not receipt["output_residue_requests_output"]
+        and not receipt["output_residue_consumes_runtime_candidate"]
+        and not receipt["output_residue_opens_feedback"]
+        and not receipt["next_frame_candidate_created"]
+        and not receipt["output_readout_started"]
+        and not receipt["shadow_readout_started"]
+        and not receipt["feedback_controller_started"]
+        and not receipt["runtime_decision_finalized"]
+        and not receipt["runtime_execution_started"]
+        and not receipt["memory_write_performed"]
+        and not receipt["output_intent_created"]
+        and not receipt["output_created"]
+        and not receipt["corpus_loaded"]
+        and not receipt["vector_connected"]
+        and not receipt["frontend_started"]
+    )
+
+
+def _percept_frame_10_close_ready() -> bool:
+    receipt = generate_percept_frame_10_close_receipt()
+    return bool(
+        receipt["percept_frame_10_close_ready"]
+        and receipt["source_percept_frame_output_residue_slice_10_5_ready"]
+        and receipt["percept_frame_10_0_ready"]
+        and receipt["percept_frame_language_input_slice_10_1_ready"]
+        and receipt["percept_frame_memory_activation_slice_10_2_ready"]
+        and receipt["percept_frame_semantic_state_slice_10_3_ready"]
+        and receipt["percept_frame_runtime_state_slice_10_4_ready"]
+        and receipt["percept_frame_output_residue_slice_10_5_ready"]
+        and receipt["percept_frame_created"]
+        and receipt["language_input_slice_ready"]
+        and receipt["memory_activation_slice_ready"]
+        and receipt["semantic_state_slice_ready"]
+        and receipt["runtime_state_slice_ready"]
+        and receipt["output_residue_slice_ready"]
+        and receipt["all_slices_payload_ref_only"]
+        and receipt["all_required_slices_grounded"]
+        and receipt["language_input_grounded_as_current_frame_difference"]
+        and receipt["memory_activation_grounded_as_frame_history_trace"]
+        and receipt["semantic_state_grounded_as_frame_semantic_context"]
+        and receipt["runtime_state_grounded_as_frame_runtime_candidate_trace"]
+        and receipt["output_residue_grounded_as_empty_frame_residue"]
+        and receipt["output_residue_marks_no_prior_output"]
+        and receipt["frame_read_boundary_complete"]
+        and receipt["future_output_must_read_from_frame"]
+        and receipt["scattered_runtime_memory_semantic_output_reads_blocked"]
+        and receipt["current_frame_participation_preserved"]
+        and receipt["competition_loop_preserved"]
+        and not receipt["next_frame_candidate_created"]
+        and not receipt["output_readout_started"]
+        and not receipt["shadow_readout_started"]
+        and not receipt["feedback_controller_started"]
+        and not receipt["runtime_decision_finalized"]
+        and not receipt["runtime_execution_started"]
+        and not receipt["memory_write_performed"]
+        and not receipt["output_intent_created"]
+        and not receipt["output_created"]
+        and not receipt["corpus_loaded"]
+        and not receipt["vector_connected"]
+        and not receipt["frontend_started"]
+    )
+
+
+def _output_readout_shadow_11_close_ready() -> bool:
+    receipt = generate_output_readout_shadow_11_close_receipt()
+    return bool(
+        receipt["output_readout_shadow_11_close_ready"]
+        and receipt["output_readout_shadow_ready"]
+        and receipt["source_percept_frame_10_close_ready"]
+        and receipt["frame_read_boundary_complete"]
+        and receipt["all_required_slices_grounded"]
+        and receipt["future_output_must_read_from_frame"]
+        and receipt["scattered_runtime_memory_semantic_output_reads_blocked"]
+        and receipt["readout_source_is_frame"]
+        and receipt["output_shadow_readout_created"]
+        and receipt["shadow_trace_evidence_recorded"]
+        and receipt["all_shadow_reads_payload_ref_only"]
+        and receipt["language_input_shadow_read"]
+        and receipt["memory_activation_shadow_read"]
+        and receipt["semantic_state_shadow_read"]
+        and receipt["runtime_state_shadow_read"]
+        and receipt["output_residue_shadow_read"]
+        and not receipt["scattered_runtime_read_used"]
+        and not receipt["scattered_memory_read_used"]
+        and not receipt["scattered_semantic_read_used"]
+        and not receipt["scattered_output_read_used"]
+        and not receipt["output_readout_started"]
+        and receipt["shadow_readout_started"]
+        and not receipt["feedback_controller_started"]
+        and not receipt["runtime_execution_started"]
+        and not receipt["memory_write_performed"]
+        and not receipt["output_intent_created"]
+        and not receipt["real_output_created"]
+        and not receipt["output_created"]
+        and not receipt["corpus_loaded"]
+        and not receipt["vector_connected"]
+        and not receipt["frontend_started"]
+    )
+
+
+def _feedback_shadow_12_close_ready() -> bool:
+    receipt = generate_feedback_shadow_12_close_receipt()
+    return bool(
+        receipt["feedback_shadow_12_close_ready"]
+        and receipt["feedback_shadow_ready"]
+        and receipt["source_output_readout_shadow_11_close_ready"]
+        and receipt["source_output_readout_shadow_ready"]
+        and receipt["feedback_source_is_shadow_readout"]
+        and receipt["feedback_source_is_frame"]
+        and receipt["feedback_as_frame_slice"]
+        and receipt["feedback_payload_ref_only"]
+        and receipt["shadow_trace_evidence_recorded"]
+        and receipt["feedback_readiness_perturbation_candidate_created"]
+        and receipt["feedback_targets_next_frame_candidate_layer"]
+        and receipt["perturbation_within_cap"]
+        and not receipt["feedback_changes_current_runtime_candidate"]
+        and not receipt["feedback_overrides_competition"]
+        and not receipt["next_frame_candidate_created"]
+        and not receipt["output_readout_started"]
+        and receipt["shadow_readout_started"]
+        and not receipt["feedback_controller_started"]
+        and not receipt["runtime_decision_finalized"]
+        and not receipt["runtime_execution_started"]
+        and not receipt["memory_write_performed"]
+        and not receipt["output_intent_created"]
+        and not receipt["real_output_created"]
+        and not receipt["output_created"]
+        and not receipt["corpus_loaded"]
+        and not receipt["vector_connected"]
+        and not receipt["frontend_started"]
+    )
+
+
+def _runtime_decision_output_intent_gate_ready() -> bool:
+    receipt = generate_runtime_decision_output_intent_gate_13_close_receipt()
+    return bool(
+        receipt["runtime_decision_output_intent_gate_ready"]
+        and receipt["source_percept_frame_10_close_ready"]
+        and receipt["source_output_readout_shadow_11_close_ready"]
+        and receipt["source_output_readout_shadow_ready"]
+        and receipt["source_feedback_shadow_12_close_ready"]
+        and receipt["source_feedback_shadow_ready"]
+        and receipt["source_bundle_ready"]
+        and receipt["output_intent_created_under_gate"]
+        and receipt["output_intent_created"]
+        and receipt["intent_source_is_frame"]
+        and receipt["intent_source_is_shadow_readout"]
+        and receipt["intent_source_is_feedback_shadow"]
+        and receipt["intent_source_is_wir_operator"]
+        and receipt["intent_source_wir_guard_refs_present"]
+        and receipt["intent_source_wir_event_refs_present"]
+        and receipt["operator_authority_verified"]
+        and receipt["wir_state_structurally_valid"]
+        and receipt["wir_reference_closure_valid"]
+        and receipt["wir_guard_contracts_passed"]
+        and receipt["intent_guard_trace_ready"]
+        and not receipt["runtime_direct_intent_without_wir"]
+        and not receipt["scattered_runtime_read_used"]
+        and not receipt["scattered_memory_read_used"]
+        and not receipt["scattered_semantic_read_used"]
+        and not receipt["scattered_output_read_used"]
+        and not receipt["feedback_changes_current_runtime_candidate"]
+        and not receipt["feedback_overrides_competition"]
+        and not receipt["runtime_decision_finalized"]
+        and not receipt["runtime_execution_started"]
+        and not receipt["memory_write_performed"]
+        and not receipt["feedback_controller_started"]
+        and not receipt["real_output_created"]
+        and not receipt["output_created"]
+        and not receipt["corpus_loaded"]
+        and not receipt["vector_connected"]
+        and not receipt["frontend_started"]
+    )
+
+
+def run_agent_gate() -> Dict[str, object]:
+    verifier = WirVerifier()
+    valid_wir = verifier.verify_minimal_state(_valid_wir_state())
+    dangling_wir = verifier.verify_minimal_state(_dangling_wir_state())
+    memory_start = time.perf_counter()
+    memory_close = generate_memory_5_close_receipt()
+    memory_elapsed = time.perf_counter() - memory_start
+    checks = {
+        "wir_valid_state_passed": bool(valid_wir["wir_state_structurally_valid"]),
+        "wir_dangling_relation_blocked": bool(
+            not dangling_wir["wir_state_structurally_valid"]
+            and dangling_wir["dangling_relation_ref_count"] > 0
+        ),
+        "void_guard_prevents_invalid_holder": _void_guard_prevents_invalid_holder(),
+        "regroup_invalid_distribution_blocked": _regroup_invalid_distribution_blocked(),
+        "anti_monopoly_repeated_promotion_detected": _anti_monopoly_repeated_promotion_detected(),
+        "runtime_bias_8_0_next_decision_influence_ready": _runtime_bias_8_0_next_decision_influence_ready(),
+        "runtime_memory_trace_write_9_0_ready": _runtime_memory_trace_write_9_0_ready(),
+        "runtime_memory_same_trace_recall_9_1_ready": _runtime_memory_same_trace_recall_9_1_ready(),
+        "runtime_memory_derived_bias_handoff_9_2_ready": _runtime_memory_derived_bias_handoff_9_2_ready(),
+        "runtime_memory_loop_influence_9_3_ready": _runtime_memory_loop_influence_9_3_ready(),
+        "runtime_memory_9_close_ready": _runtime_memory_9_close_ready(),
+        "percept_frame_10_0_ready": _percept_frame_10_0_ready(),
+        "percept_frame_language_input_slice_10_1_ready": _percept_frame_language_input_slice_10_1_ready(),
+        "percept_frame_memory_activation_slice_10_2_ready": _percept_frame_memory_activation_slice_10_2_ready(),
+        "percept_frame_semantic_state_slice_10_3_ready": _percept_frame_semantic_state_slice_10_3_ready(),
+        "percept_frame_runtime_state_slice_10_4_ready": _percept_frame_runtime_state_slice_10_4_ready(),
+        "percept_frame_output_residue_slice_10_5_ready": _percept_frame_output_residue_slice_10_5_ready(),
+        "percept_frame_10_close_ready": _percept_frame_10_close_ready(),
+        "output_readout_shadow_11_close_ready": _output_readout_shadow_11_close_ready(),
+        "feedback_shadow_12_close_ready": _feedback_shadow_12_close_ready(),
+        "runtime_decision_output_intent_gate_ready": _runtime_decision_output_intent_gate_ready(),
+        "memory_5_close_machine_chain_ready": bool(
+            memory_close["memory_5_close_ready"]
+            and memory_elapsed <= 5.0
+        ),
+    }
+    result = AgentGateResult(
+        gate_id="weilan_agent_gate:2026-06-04",
+        gate_passed=all(checks.values()),
+        memory_5_close_elapsed_seconds=memory_elapsed,
+        **checks,
+    )
+    return asdict(result)
+
+
+def main() -> None:
+    result = run_agent_gate()
+    for key, value in result.items():
+        print(f"{key}: {value}")
+    if not result["gate_passed"]:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

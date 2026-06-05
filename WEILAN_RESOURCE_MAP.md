@@ -1,0 +1,254 @@
+# WEILAN_RESOURCE_MAP
+
+Current as of 2026-06-04.
+
+This file maps repository resources and configuration-like artifacts for agent
+work. It is not a readiness proof. Current truth still comes from
+`WEILAN_STATE.md`, `WEILAN_ROADMAP.md`, and gates/verifiers.
+
+## Resource Trust Rule
+
+- Code and gates define current executable truth.
+- Roadmap defines planned work.
+- Corpus, checkpoints, and historical artifacts are inputs or evidence only when
+  a current verifier explicitly uses them.
+- Do not infer current readiness from old checkpoint or corpus manifests.
+
+## Root Control Documents
+
+```text
+WEILAN_AGENT_CONTEXT.md   startup protocol, document routing, mutation rules
+WEILAN_STATE.md           current verified state and next mainline pointer
+WEILAN_ROADMAP.md         mutable future stage plan
+WEILAN_AUDIT_LEDGER.md    audit findings and fix evidence
+REPOSITORY_TREE.md        generated repository tree snapshot
+logs/                     chronological notes
+```
+
+## Theory Sources
+
+```text
+元寂计划.md
+WIR.md
+关于微澜内核的讨论.txt
+```
+
+Use these as theory source material. Do not treat them as implementation status.
+
+## Executable Package
+
+```text
+weilan/
+weilan/agent_gate.py
+weilan/kernel/
+weilan/wir/
+weilan/semantic_dynamics/
+weilan/runtime/
+weilan/memory/
+weilan/percept_frame/
+weilan/receipts/
+```
+
+Primary gate:
+
+```bash
+python -m weilan.agent_gate
+```
+
+Important module checks:
+
+```bash
+python -m weilan.kernel.kernel_smoke
+python -m weilan.receipts.wir_kernel
+python -m weilan.receipts.semantic_dynamics_1_close
+python -m weilan.receipts.memory_5_close
+python -m weilan.receipts.runtime_memory_trace_write_9_0
+python -m weilan.receipts.runtime_memory_same_trace_recall_9_1
+python -m weilan.receipts.runtime_memory_derived_bias_handoff_9_2
+python -m weilan.receipts.runtime_memory_loop_influence_9_3
+python -m weilan.receipts.runtime_memory_9_close
+python -m weilan.receipts.percept_frame_10_0
+```
+
+## Receipt Resources
+
+```text
+weilan/receipts/
+```
+
+Receipts are machine evidence and compatibility shims. Prefer receipts that
+export direct sample builders and are covered by `weilan.agent_gate` or a named
+verifier.
+
+Known converted close chain:
+
+```text
+weilan/receipts/memory_5_close.py
+```
+
+Known current runtime bias chain:
+
+```text
+runtime_bias_6_close.py
+runtime_bias_7_close.py
+runtime_bias_next_decision_influence_8_0.py
+```
+
+8.x close evidence is the 8.0 receipt plus `weilan.agent_gate`; no separate
+8.close receipt is currently planned.
+
+Known current runtime-memory chain:
+
+```text
+runtime_memory_trace_write_9_0.py
+runtime_memory_same_trace_recall_9_1.py
+runtime_memory_derived_bias_handoff_9_2.py
+runtime_memory_loop_influence_9_3.py
+runtime_memory_9_close.py
+```
+
+9.0 writes one verified runtime influence trace into an internal append-only
+memory store. It does not use external persistence and does not start recall or
+derived bias return.
+
+9.1 recalls that same trace by exact `source_runtime_trace_id`. It does not
+return a derived bias to runtime and does not influence a next-decision
+candidate.
+
+9.2 packages the same-trace recall candidate as a capped derived bias handoff
+for the next runtime read. It still does not influence a next-decision
+candidate, finalize a runtime decision, start runtime execution, write memory
+again, or create output.
+
+9.3 lets runtime read that derived bias handoff and influence only a
+next-decision candidate under guard and cap checks.
+
+9.close aggregates 9.0 through 9.3 as the current Runtime-Memory minimal-loop
+close evidence. It keeps external persistence, runtime decision finalization,
+runtime execution, repeat memory write, output, corpus, vector, and frontend
+closed.
+
+Known current percept-frame chain:
+
+```text
+percept_frame_10_0.py
+```
+
+10.0 creates the minimum language-first percept frame carrying layer. It carries
+language input, memory activation, semantic state, runtime state, and output
+residue as payload-ref-only slices, and keeps next-frame candidate creation,
+output readout, feedback control, runtime execution, memory writes, output,
+corpus, vector, and frontend closed.
+
+## Forward Stage Resource Notes
+
+Current forward route:
+
+```text
+10.x Language-First Percept Frame
+11.x Output Readout Shadow
+12.x Feedback Shadow
+13.x Runtime Decision / Output Intent Gate
+14.x Real Output Gate
+15.x Corpus / Vector / Scale Re-entry
+```
+
+The key planning adjustment is that runtime decision or output-intent
+commitment is now separate from real output side effects. Corpus, vector, and
+scale resources remain re-entry material only after the real output gate is
+verified.
+
+## Corpus Resources
+
+```text
+corpus/
+corpus/README.md
+```
+
+Corpus is perturbation and scale material. It is not loaded by the current core
+gate unless a corpus-specific task asks for it.
+
+Current visible corpus configuration and manifests:
+
+```text
+corpus/controlled_corpus_12_0/generation_config.json
+corpus/controlled_corpus_12_0/controlled_corpus_manifest.json
+corpus/controlled_corpus_audit_12_1/controlled_corpus_audit_manifest.json
+corpus/controlled_scale_ingestion_12_2/controlled_scale_ingestion_manifest.json
+corpus/controlled_scale_compact_recall_12_3/controlled_scale_compact_recall_manifest.json
+corpus/controlled_scale_dynamics_semantic_12_4/controlled_scale_dynamics_semantic_manifest.json
+corpus/controlled_scale_stress_12_5/controlled_scale_stress_manifest.json
+```
+
+Current visible corpus generators:
+
+```text
+corpus/CONTROLLED-CORPUS-GENERATOR-12.0.2.py
+corpus/CONTROLLED-CORPUS-AUDIT-12.1.1.py
+corpus/CONTROLLED-SCALE-INGESTION-12.2.py
+corpus/CONTROLLED-SCALE-COMPACT-RECALL-12.3.2.py
+corpus/CONTROLLED-SCALE-DYNAMICS-SEMANTIC-12.4.py
+corpus/CONTROLLED-SCALE-STRESS-12.5.py
+```
+
+## Checkpoint Resources
+
+```text
+checkpoints/
+checkpoints/multi_shard_growth_1/
+```
+
+Checkpoints are historical runtime, scale, storage, vector, and long-run
+artifacts. They are not current execution authority.
+
+Top-level checkpoint manifest pattern:
+
+```text
+checkpoints/multi_shard_growth_1/*/weilan_runtime_checkpoint_manifest.json
+```
+
+Common checkpoint subresources:
+
+```text
+catalog/*_catalog.json
+catalog/*_manifest.json
+compact/*/*_manifest.json
+incremental/*/weilan_runtime_checkpoint_manifest.json
+runtime_direct_deepening/*/*_summary.json
+runtime_direct_deepening/*/*_receipt.json
+runtime_direct_deepening/*/*_handoff.json
+vector/*/*_manifest.json
+```
+
+Use checkpoint files only when the task is explicitly about historical runtime,
+scale, vector, corpus, storage, or replay behavior.
+
+## Archives And Backups
+
+```text
+_archive_unused/
+微澜过程代码文件备份/
+```
+
+These are not active source paths unless a task explicitly asks for archaeology
+or recovery.
+
+## Local Tooling
+
+```text
+generate_repo_tree.py
+convert_docx.py
+```
+
+No `pyproject.toml`, `requirements.txt`, or `package.json` dependency manifest
+was found in the current repository root scan. Current verification commands run
+directly with Python module execution from the repository root.
+
+## Ignored Generated Files
+
+```text
+__pycache__/
+```
+
+Generated Python caches may appear under `weilan/` and subpackages. Do not treat
+them as source changes.

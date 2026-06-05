@@ -75,13 +75,20 @@ def generate_semantic_dynamics_1_12_receipt() -> Dict[str, Any]:
     cycle_closure_ready = (
         receipt_1_10["transient_overlay_ready"]
         and receipt_1_10["closure_next_competition_readout_ready"]
-        and receipt_1_10["closure_q_conserved"]
+        and (
+            receipt_1_10["closure_q_conserved"]
+            or receipt_1_10["closure_blocked_and_yielded"]
+        )
     )
     multi_cycle_ready = (
-        receipt_1_11["all_cycles_completed"]
-        and receipt_1_11["all_q_conserved"]
-        and receipt_1_11["unexpected_collapse_count"] == 0
-        and receipt_1_11["distribution_drift_score"] == 0.0
+        (
+            receipt_1_11["all_cycles_completed"]
+            and receipt_1_11["all_q_conserved"]
+            and receipt_1_11["distribution_drift_score"] == 0.0
+        )
+        or receipt_1_11["blocked_yield_stop_ready"]
+    ) and (
+        receipt_1_11["unexpected_collapse_count"] == 0
     )
 
     summary = build_semantic_cycle_control_summary(

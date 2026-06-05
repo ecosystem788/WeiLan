@@ -131,6 +131,15 @@ def _active_carriers(carriers: Dict[str, Carrier]) -> Dict[str, Carrier]:
     return {key: carrier for key, carrier in carriers.items() if carrier.active}
 
 
+def _stabilizable_carriers(carriers: Dict[str, Carrier]) -> Dict[str, Carrier]:
+    void_guard = VoidGuard()
+    return {
+        key: carrier
+        for key, carrier in carriers.items()
+        if carrier.active and void_guard.check(carrier)
+    }
+
+
 def _normalized_entropy(values: Dict[str, float]) -> float:
     if not values:
         return 0.0
@@ -152,7 +161,7 @@ def build_kernel_competition_field(cycle_input: KernelCycleInput) -> Competition
     does not commit a holder.
     """
 
-    active = _active_carriers(cycle_input.carriers)
+    active = _stabilizable_carriers(cycle_input.carriers)
     raw_q = {key: carrier.q for key, carrier in active.items()}
     q_distribution = cycle_input.existence_budget.normalize(raw_q)
     carrier_count = len(q_distribution)
@@ -377,7 +386,7 @@ def run_kernel_cycle_contract(cycle_input: KernelCycleInput) -> KernelCycleResul
             release_required=False,
         )
     authority = read_kernel_operator_authority(
-        carriers=_active_carriers(cycle_input.carriers),
+        carriers=_stabilizable_carriers(cycle_input.carriers),
         competition_field=field,
         holder_state=holder,
         pressure_state=pressure,

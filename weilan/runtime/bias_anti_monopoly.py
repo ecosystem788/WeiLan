@@ -6,6 +6,7 @@ candidates, change RuntimeDecision, start execution, or write memory.
 """
 
 from dataclasses import dataclass
+from typing import Tuple
 
 from weilan.runtime.bias_adoption_trace import RuntimeBiasAdoptionTraceView, RuntimeBiasAdoptionTrace
 
@@ -31,6 +32,7 @@ class RuntimeBiasAntiMonopolySignal:
     memory_bias_forces_next_frame: bool
     old_attractor_monopoly_detected: bool
     repeated_promotion_detected: bool
+    repeated_promotion_count: int
     signal_ready: bool
 
 
@@ -90,8 +92,10 @@ class RuntimeBiasAntiMonopolyView:
 def build_runtime_bias_anti_monopoly_signal(
     adoption_trace: RuntimeBiasAdoptionTrace,
     trace_view: RuntimeBiasAdoptionTraceView,
+    previous_adoption_traces: Tuple[RuntimeBiasAdoptionTrace, ...] = (),
     signal_id: str = "runtime_bias_anti_monopoly_guard_7_3:signal",
     monopoly_threshold: float = 0.8,
+    repeated_promotion_threshold: int = 2,
 ) -> RuntimeBiasAntiMonopolySignal:
     """Build a frame-aware anti-monopoly signal from 7.2 trace."""
 
@@ -123,7 +127,17 @@ def build_runtime_bias_anti_monopoly_signal(
         adoption_trace.runtime_decision_changed
         or adoption_trace.runtime_execution_started
     )
-    repeated_promotion_detected = False
+    repeated_promotion_count = int(bool(adoption_trace.memory_bias_promoted))
+    repeated_promotion_count += sum(
+        1
+        for previous_trace in previous_adoption_traces
+        if previous_trace.memory_bias_promoted
+        and previous_trace.memory_bias_candidate_id == adoption_trace.memory_bias_candidate_id
+    )
+    repeated_promotion_detected = bool(
+        adoption_trace.memory_bias_promoted
+        and repeated_promotion_count >= max(int(repeated_promotion_threshold), 2)
+    )
     old_attractor_monopoly_detected = bool(
         monopoly_pressure >= monopoly_threshold
         or memory_bias_blocks_current_frame
@@ -151,6 +165,7 @@ def build_runtime_bias_anti_monopoly_signal(
         memory_bias_forces_next_frame=memory_bias_forces_next_frame,
         old_attractor_monopoly_detected=old_attractor_monopoly_detected,
         repeated_promotion_detected=repeated_promotion_detected,
+        repeated_promotion_count=repeated_promotion_count,
         signal_ready=signal_ready,
     )
 

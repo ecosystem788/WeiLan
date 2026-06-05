@@ -94,8 +94,14 @@ def generate_semantic_dynamics_1_close_receipt() -> Dict[str, Any]:
         )
     )
     source_1_9_ready = perturbation_reactivation_ready and receipt_1_9["q_conserved_through_chain"]
-    source_1_10_ready = single_cycle_closure_ready and receipt_1_10["closure_q_conserved"]
-    source_1_11_ready = multi_cycle_dry_run_ready and receipt_1_11["all_q_conserved"]
+    source_1_10_ready = single_cycle_closure_ready and (
+        receipt_1_10["closure_q_conserved"]
+        or receipt_1_10["closure_blocked_and_yielded"]
+    )
+    source_1_11_ready = multi_cycle_dry_run_ready and (
+        receipt_1_11["all_q_conserved"]
+        or receipt_1_11["blocked_yield_stop_ready"]
+    )
     source_1_12_ready = receipt_1_12["semantic_dynamics_first_segment_ready_for_close"]
 
     semantic_memory_not_mutated = all(

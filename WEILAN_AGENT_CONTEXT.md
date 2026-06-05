@@ -1,0 +1,91 @@
+# WEILAN_AGENT_CONTEXT
+
+This is the default entry document for agent work in this repository.
+
+## Startup Protocol
+
+1. Read this file first.
+2. Read `WEILAN_STATE.md` for current truth.
+3. Read `WEILAN_ROADMAP.md` if starting or reshaping a future stage.
+4. Read `WEILAN_AUDIT_LEDGER.md` if the task touches known risks.
+5. Read only the README for the target module.
+6. Run `python -m weilan.agent_gate` before relying on current readiness.
+
+Do not start from historical logs unless the task asks for history.
+
+## Role Split
+
+Engineering and code work is agent-owned. Development facilities should optimize for agent reading, editing, verification, and continuation. Human discussion controls project direction and bottom-level logic.
+
+## Document Roles
+
+- `WEILAN_AGENT_CONTEXT.md`: startup protocol and navigation.
+- `WEILAN_STATE.md`: current verified state and open control gaps.
+- `WEILAN_ROADMAP.md`: mutable future stage plan and promotion rules.
+- `WEILAN_AUDIT_LEDGER.md`: audit issues, fixes, and verification evidence.
+- `WEILAN_RESOURCE_MAP.md`: resource, corpus, checkpoint, and configuration map.
+- Root theory files: theoretical source material only.
+- Directory README files: module cards only.
+- `logs/`: chronological stage notes only.
+- `receipts/`: machine evidence and compatibility receipts.
+- Code gates/verifiers: source of truth for readiness.
+
+## Document Mutation Rules
+
+- Planning changes go in `WEILAN_ROADMAP.md`.
+- Verified current truth goes in `WEILAN_STATE.md`.
+- Known issue status goes in `WEILAN_AUDIT_LEDGER.md`.
+- Resource or configuration location changes go in `WEILAN_RESOURCE_MAP.md`.
+- Historical process notes go in `logs/YYYYMMDD.md`.
+- Module-local responsibility or verification notes go in the module README.
+- Do not duplicate the same conclusion across README, logs, receipts, and state.
+- When a roadmap stage becomes implementation, bind it to code, receipts, and
+  gates, then summarize only the durable verified result in `WEILAN_STATE.md`.
+
+## Primary Verification
+
+```bash
+python -m weilan.agent_gate
+python -m weilan.kernel.kernel_smoke
+python -m weilan.receipts.wir_kernel
+python -m weilan.receipts.semantic_dynamics_1_close
+python -m weilan.receipts.memory_5_close
+python -m weilan.receipts.runtime_memory_9_close
+python -m weilan.receipts.percept_frame_10_close
+python -m weilan.receipts.output_readout_shadow_11_close
+python -m weilan.receipts.feedback_shadow_12_close
+python -m weilan.receipts.runtime_decision_output_intent_gate_13_close
+```
+
+The main gate is `weilan.agent_gate`. Historical receipt readiness is not enough unless the receipt is also backed by a current gate or verifier.
+
+## Current Engineering Rule
+
+Prefer a small vertical hardening slice:
+
+```text
+read contract
+build or find counterexample
+make hard gate fail on invalid state
+run agent_gate
+update state/audit docs only if the verified state changed
+```
+
+## Current Priority
+
+Start from `WEILAN_ROADMAP.md` when choosing the next implementation stage.
+Convert old receipts only when they block the next planned stage or the main
+gate. Do not expand theory documents unless the bottom-level logic changes.
+The current mainline starts from the verified 10.x percept-frame read boundary:
+`percept_frame_10_close_ready = True` and the verified 11.x output shadow:
+`output_readout_shadow_11_close_ready = True`, and the verified 12.x feedback
+shadow: `feedback_shadow_12_close_ready = True`, plus the verified 13.x
+WIR-authorized output intent gate:
+`runtime_decision_output_intent_gate_ready = True`. The next planned
+implementation area is 14.x Real Output Gate. Real output must be sourced from
+the verified frame, output shadow, feedback shadow, and output intent evidence;
+it must not reconnect corpus, vector, frontend, or scale machinery. The forward
+route keeps 15.x Closed Loop Effect Proof before 16.x WIR Incremental Operator
+Runtime Base, then defines WIR ingress boundaries in 17.x before corpus/vector
+and scale re-enter in 18.x. Self-modification remains proposal-only and is
+deferred to 19.x.

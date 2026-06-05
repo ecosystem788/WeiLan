@@ -57,6 +57,8 @@ class SemanticRegroupCandidateSet:
     real_competition_not_started: bool
     new_holder_not_selected: bool
     semantic_memory_not_mutated: bool
+    regroup_blocked_by_collapse_apply: bool
+    regroup_contract_valid: bool
     candidates: Tuple[SemanticRegroupCandidate, ...]
 
 
@@ -69,6 +71,36 @@ def build_semantic_regroup_candidates(
     collapse_apply_result: SemanticCollapseApplyResult,
 ) -> SemanticRegroupCandidateSet:
     """Build read-only regroup candidates from a collapsed overlay."""
+
+    regroup_contract_valid = bool(
+        collapse_apply_result.real_overlay_collapsed
+        and collapse_apply_result.q_conserved_after_apply
+        and collapse_apply_result.dominance_reduced
+        and collapse_apply_result.entropy_increased
+        and not collapse_apply_result.old_holder_active_identity_continues
+        and collapse_apply_result.stable_semantic_memory_preserved
+    )
+    if not regroup_contract_valid:
+        return SemanticRegroupCandidateSet(
+            source_apply_result_key=collapse_apply_result.apply_result_key,
+            regroup_candidate_count=0,
+            regroup_candidate_total_q=0.0,
+            regroup_q_conserved=False,
+            regroup_candidate_keys=(),
+            regroup_candidate_q_distribution={},
+            candidate_identity_mode=REGROUP_CANDIDATE_IDENTITY_MODE,
+            identity_reset_scope=collapse_apply_result.identity_reset_scope,
+            old_holder_active_identity_continues=collapse_apply_result.old_holder_active_identity_continues,
+            stable_semantic_memory_preserved=collapse_apply_result.stable_semantic_memory_preserved,
+            source_carrier_lineage_only=True,
+            next_competition_required=False,
+            real_competition_not_started=True,
+            new_holder_not_selected=True,
+            semantic_memory_not_mutated=True,
+            regroup_blocked_by_collapse_apply=True,
+            regroup_contract_valid=False,
+            candidates=(),
+        )
 
     candidates = []
     for index, carrier_key in enumerate(sorted(collapsed_overlay.carriers.keys())):
@@ -118,6 +150,8 @@ def build_semantic_regroup_candidates(
         real_competition_not_started=True,
         new_holder_not_selected=True,
         semantic_memory_not_mutated=True,
+        regroup_blocked_by_collapse_apply=False,
+        regroup_contract_valid=True,
         candidates=candidate_tuple,
     )
 

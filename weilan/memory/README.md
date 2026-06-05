@@ -1,152 +1,60 @@
-# weilan.memory
+# memory
 
-`memory` 保存微澜记忆层。
+Controlled memory trace, index, recall, and bias handoff layer.
 
-当前版本：`MEMORY-5.close`。
+## Responsibility
 
-## 既有记忆 schema
+Memory stores append-only runtime traces, builds structural indexes, creates recall candidates, and packages light bias handoffs. It does not own kernel dynamics or persistent autonomous learning yet.
 
-本目录已有结构记忆与语义记忆 schema：
+## Key Files
 
-- `structure.py` 承载 short / family / slow / attractor_prestate。
-- `semantic.py` 承载 semantic_binding / semantic_attractor / semantic_export。
+- `commit.py`: commit proposal, guard, record, store, index.
+- `trace_write.py`: 9.0 internal append-only store for runtime influence traces.
+- `trace_recall.py`: 9.1 exact same-trace recall by `source_runtime_trace_id`.
+- `trace_bias_handoff.py`: 9.2 same-trace recall derived-bias handoff.
+- `recall.py`: query, guard, candidate, link, context, bias, consumption record.
+- `handoff.py`: runtime-bias handoff guard, item, envelope.
+- `structure.py`: structural memory schemas.
+- `semantic.py`: semantic memory schemas.
 
-这里不保存 raw_text identity，不使用外部 meaning 字段，不接小模型标签。
+## Current Hard Gates
 
-## 5.0
+- Commit records are append-only and payload-ref-only.
+- Store is internal and append-only.
+- Recall is index-only.
+- Bias is light and capped.
+- Handoff permits next runtime read but not next runtime execution.
+- 9.0 runtime trace writes are internal and append-only.
+- 9.1 same-trace recall is exact-id and does not create derived bias or runtime
+  handoff.
+- 9.2 creates a capped, payload-ref-only derived bias handoff from the same
+  recalled trace and allows only the next runtime read.
+- 9.close verifies that 9.x reaches runtime candidate influence through the
+  derived-bias handoff while keeping execution, output, external persistence,
+  corpus, vector, and frontend closed.
 
-5.0 建立第一条受控记忆提交链：
-
-```text
-RuntimeDecision
-→ MemoryCommitProposal
-→ MemoryCommitGuard
-→ MemoryCommitRecord
-```
-
-对象：
-
-- `MemoryCommitProposal`
-- `MemoryCommitGuard`
-- `MemoryCommitRecord`
-
-## 5.1
-
-5.1 把 5.0 的 commit record 放入内部 append-only store：
-
-```text
-MemoryCommitRecord
-→ MemoryStoreGuard
-→ MemoryStoreEntry
-→ MemoryStore
-```
-
-对象：
-
-- `MemoryStoreGuard`
-- `MemoryStoreEntry`
-- `MemoryStore`
-
-## 5.2
-
-5.2 给内部 memory store 建立最小结构索引：
-
-```text
-MemoryStore
-→ MemoryIndexGuard
-→ MemoryIndexEntry
-→ MemoryIndex
-```
-
-对象：
-
-- `MemoryIndexGuard`
-- `MemoryIndexEntry`
-- `MemoryIndex`
-
-索引表：
-
-- `by_entry_id`
-- `by_record_id`
-- `by_decision_type`
-- `by_reason_code`
-- `by_commit_kind`
-
-## 5.3
-
-5.3 建立 index-only memory candidate link：
-
-```text
-RuntimeDecision + MemoryIndex
-→ MemoryRecallQuery
-→ MemoryRecallGuard
-→ MemoryRecallCandidate
-→ MemoryRecallLink
-```
-
-对象：
-
-- `MemoryRecallQuery`
-- `MemoryRecallGuard`
-- `MemoryRecallCandidate`
-- `MemoryRecallLink`
-
-## 5.4
-
-5.4 把 recall candidate 转成 runtime-side context / light bias：
-
-```text
-MemoryRecallLink + MemoryRecallCandidate
-→ MemoryRecallConsumptionGuard
-→ MemoryRecallContext
-→ MemoryRecallBias
-→ MemoryRecallConsumptionRecord
-```
-
-对象：
-
-- `MemoryRecallConsumptionGuard`
-- `MemoryRecallContext`
-- `MemoryRecallBias`
-- `MemoryRecallConsumptionRecord`
-
-5.4 默认 bias_strength = 0.1，bias_cap = 0.3。
-
-## 5.5
-
-5.5 把 recall bias 打包成下一轮 runtime 可读 envelope：
-
-```text
-MemoryRecallContext + MemoryRecallBias + MemoryRecallConsumptionRecord
-→ MemoryRuntimeBiasHandoffGuard
-→ MemoryRuntimeBiasHandoffItem
-→ MemoryRuntimeBiasHandoffEnvelope
-```
-
-对象：
-
-- `MemoryRuntimeBiasHandoffGuard`
-- `MemoryRuntimeBiasHandoffItem`
-- `MemoryRuntimeBiasHandoffEnvelope`
-
-## 5.close
-
-Memory 第一段已收口：
-
-```text
-runtime decision trace
-→ internal memory record
-→ append-only store
-→ structural index
-→ recall candidate
-→ light bias
-→ next runtime readable handoff
-```
-
-验证入口：
+## Verify
 
 ```bash
+python -m weilan.agent_gate
 python -m weilan.receipts.memory_5_close
+python -m weilan.receipts.runtime_memory_trace_write_9_0
+python -m weilan.receipts.runtime_memory_same_trace_recall_9_1
+python -m weilan.receipts.runtime_memory_derived_bias_handoff_9_2
+python -m weilan.receipts.runtime_memory_9_close
 ```
 
-下一步进入 `RUNTIME-BIAS-READ-6.0`。
+## Upstream
+
+Runtime side-effect-free decision and guarded 8.0/9.3 next-decision influence traces.
+
+## Downstream
+
+Language percept frame and future memory activation slices.
+
+## Known Risks
+
+Some old memory receipts still rebuild deep source chains. `memory_5_close` and
+`runtime_memory_9_close` are the preferred close checks for their segments. 9.x
+does not use external persistence and should not be treated as autonomous
+learning or runtime execution.

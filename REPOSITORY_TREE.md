@@ -14,6 +14,11 @@ weilan/
 .gitattributes
 .gitignore
 REPOSITORY_TREE.md
+WEILAN_AGENT_CONTEXT.md
+WEILAN_AUDIT_LEDGER.md
+WEILAN_RESOURCE_MAP.md
+WEILAN_ROADMAP.md
+WEILAN_STATE.md
 WIR.md
 convert_docx.py
 generate_repo_tree.py
@@ -69,6 +74,10 @@ logs/
 ├── 20260603.md
 └── README.md
 weilan/
+├── feedback/
+│   ├── README.md
+│   ├── __init__.py
+│   └── shadow.py
 ├── kernel/
 │   ├── KERNEL-PRINCIPLE-CONTRACT.md
 │   ├── README.md
@@ -98,11 +107,24 @@ weilan/
 │   ├── handoff.py
 │   ├── recall.py
 │   ├── semantic.py
-│   └── structure.py
+│   ├── structure.py
+│   ├── trace_bias_handoff.py
+│   ├── trace_recall.py
+│   └── trace_write.py
+├── output/
+│   ├── README.md
+│   ├── __init__.py
+│   ├── intent_gate.py
+│   └── readout_shadow.py
+├── percept_frame/
+│   ├── README.md
+│   ├── __init__.py
+│   └── frame.py
 ├── receipts/
 │   ├── README.md
 │   ├── __init__.py
 │   ├── architecture.py
+│   ├── feedback_shadow_12_close.py
 │   ├── kernel_authority_1_1.py
 │   ├── kernel_authority_1_1_close.py
 │   ├── kernel_collapse_regroup_path_1_3.py
@@ -133,6 +155,14 @@ weilan/
 │   ├── memory_recall_link_5_3.py
 │   ├── memory_runtime_bias_handoff_5_5.py
 │   ├── memory_store_5_1.py
+│   ├── output_readout_shadow_11_close.py
+│   ├── percept_frame_10_0.py
+│   ├── percept_frame_10_close.py
+│   ├── percept_frame_language_input_10_1.py
+│   ├── percept_frame_memory_activation_10_2.py
+│   ├── percept_frame_output_residue_10_5.py
+│   ├── percept_frame_runtime_state_10_4.py
+│   ├── percept_frame_semantic_state_10_3.py
 │   ├── runtime_bias_6_close.py
 │   ├── runtime_bias_7_close.py
 │   ├── runtime_bias_adoption_trace_7_2.py
@@ -140,6 +170,7 @@ weilan/
 │   ├── runtime_bias_consume_6_1.py
 │   ├── runtime_bias_handoff_continuity_7_0.py
 │   ├── runtime_bias_multi_cycle_dry_run_7_5.py
+│   ├── runtime_bias_next_decision_influence_8_0.py
 │   ├── runtime_bias_pressure_candidate_7_4.py
 │   ├── runtime_bias_priority_6_3.py
 │   ├── runtime_bias_ranking_6_4.py
@@ -151,6 +182,12 @@ weilan/
 │   ├── runtime_control_4_1.py
 │   ├── runtime_control_4_2.py
 │   ├── runtime_control_4_close.py
+│   ├── runtime_decision_output_intent_gate_13_close.py
+│   ├── runtime_memory_9_close.py
+│   ├── runtime_memory_derived_bias_handoff_9_2.py
+│   ├── runtime_memory_loop_influence_9_3.py
+│   ├── runtime_memory_same_trace_recall_9_1.py
+│   ├── runtime_memory_trace_write_9_0.py
 │   ├── semantic_dynamics.py
 │   ├── semantic_dynamics_1_10.py
 │   ├── semantic_dynamics_1_11.py
@@ -171,6 +208,7 @@ weilan/
 │   ├── bias_consume.py
 │   ├── bias_handoff_continuity.py
 │   ├── bias_multi_cycle_dry_run.py
+│   ├── bias_next_decision_influence.py
 │   ├── bias_pressure_candidate.py
 │   ├── bias_priority.py
 │   ├── bias_ranking.py
@@ -178,7 +216,9 @@ weilan/
 │   ├── bias_selector_adoption.py
 │   ├── bias_selector_preview.py
 │   ├── bias_trace.py
-│   └── control.py
+│   ├── control.py
+│   ├── memory_loop_influence.py
+│   └── memory_trace_write.py
 ├── semantic_dynamics/
 │   ├── README.md
 │   ├── __init__.py
@@ -214,7 +254,8 @@ weilan/
 │   ├── state.py
 │   └── verifier.py
 ├── README.md
-└── __init__.py
+├── __init__.py
+└── agent_gate.py
 微澜过程代码文件备份/
 ├── AI.N13b.8b-a.py
 ├── CARE6.48.py
@@ -234,10 +275,16 @@ weilan/
 ├── VECTOR-DEFAULT-RECALL-1.py
 ├── WIR-PERF-R2b-3.py
 ├── WIR-RUNTIME-SPINE-close.py
+├── 开发历史.md
 └── 说明.txt
 .gitattributes
 .gitignore
 REPOSITORY_TREE.md
+WEILAN_AGENT_CONTEXT.md
+WEILAN_AUDIT_LEDGER.md
+WEILAN_RESOURCE_MAP.md
+WEILAN_ROADMAP.md
+WEILAN_STATE.md
 WIR.md
 convert_docx.py
 generate_repo_tree.py

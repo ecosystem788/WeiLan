@@ -1,5 +1,24 @@
 # corpus
 
-本目录保存语料、语料 manifest、语料生成/审计工具、受控规模语料接入工具、compact / recall / dynamics semantic / stress 工具，以及对应运行产物。
+Input material and corpus experiment artifacts.
 
-语料保留，后续 CORE-RUNTIME-REENTRY / CORE-SCALE-REENTRY 会按需要选用。
+## Responsibility
+
+Corpus provides perturbation material, generated records, manifests, and scale/audit artifacts. It is not a source of kernel authority.
+
+## Use When
+
+- Testing ingestion or scale behavior.
+- Building future percept-frame input slices.
+- Auditing synthetic data structure.
+
+## Do Not Use As
+
+- Proof of theory.
+- Kernel control logic.
+- WIR verifier source of truth.
+- Memory authority.
+
+## Boundary
+
+Core gate commands do not load corpus unless a corpus-specific task asks for it.

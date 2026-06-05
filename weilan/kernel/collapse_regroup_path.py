@@ -249,6 +249,12 @@ def apply_kernel_collapse_regroup_path(
 
     q_conserved = ConservationGuard().check(_active_q_map(next_carriers), total_q=pre_total_q)
     void_boundary_valid = all(VoidGuard().check(carrier) for carrier in next_carriers.values() if carrier.active)
+    if not q_conserved:
+        raise ValueError("collapse/regroup path failed q conservation")
+    if not void_boundary_valid:
+        raise ValueError("collapse/regroup path produced a void-boundary-invalid carrier")
+    if not regroup_distribution_valid:
+        raise ValueError("collapse/regroup path failed regroup distribution contract")
 
     regroup_event = RegroupEvent(
         event_id=f"regroup:kernel_step:{step_index}:{holder_key}",

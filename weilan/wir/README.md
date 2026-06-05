@@ -1,226 +1,56 @@
 # wir
 
-本目录保存 WIR：WeiLan Intermediate Representation，微澜中间表示。
+Structure expression and verification layer.
 
-WIR 不是旧 WIR-SPINE-MAP 的 Python readout，也不是自然语言总结。
+## Responsibility
 
-WIR 是微澜自己的结构中间语言，用来表达 object / relation / operator / event / guard / state / dump / verifier。
+WIR describes WeiLan structures as objects, relations, events, operators, guards, states, and dumps. It is not a natural-language summary and not just Python metadata.
 
-## 核心定位
+In the current verified stages, WIR is the structure expression and verification
+layer. 13.x output intent authority is sourced from verified WIR operator,
+event, and guard evidence rather than from a bare runtime decision. Future
+runtime execution authority is still closed.
 
-WIR 首先表达 kernel 闭环，不首先表达语言管线。
+## Key Files
 
-语言、语义、记忆、输出、反馈都可以转写为 WIR，但它们必须先能落到 kernel 的通用运行语法：
+- `object.py`, `relation.py`, `event.py`, `operator.py`, `guard.py`: WIR item schemas.
+- `state.py`: in-memory WIR state.
+- `dump.py`: serializable WIR dump.
+- `verifier.py`: structural verifier.
+- `kernel_projection.py`: kernel-to-WIR sample projection.
+- `kernel_dynamics_projection.py`: kernel dynamics projection.
+- `semantic_spine_*`: semantic dynamics to WIR spine.
 
-```text
-Carrier
-→ ExistenceBudget
-→ CompetitionOperator
-→ Holder / OligarchState
-→ PressureState
-→ CollapseGate
-→ CollapseEvent
-→ TraceState
-→ RegroupOperator
-→ NextCompetition
-→ Readout
+## Current Hard Gates
+
+`WirVerifier` checks:
+
+- registry shape;
+- registry key/id alignment for state;
+- relation refs closed;
+- event refs closed;
+- event operator refs closed;
+- operator guard refs closed;
+- guards passed.
+
+## Verify
+
+```bash
+python -m weilan.agent_gate
+python -m weilan.receipts.wir_kernel
 ```
 
-Python 是当前工程载体；WIR 是微澜未来可读、可验证、可运行、可自修改的结构载体。
+## Upstream
 
-## 当前判断
+Kernel observations, semantic projections, memory/runtime structures.
 
-`WIR-KERNEL` 已完成最小 kernel → WIR 投影和 dump。
+## Downstream
 
-`SEMANTIC-DYNAMICS-1.close` 已完成语义动力学 overlay 第一段。
+Verified handoff envelope and future WIR runtime.
+13.x output intent gate consumes verified WIR operator/event/guard authority.
 
-`WIR-SEMANTIC-SPINE-2.close` 已完成 semantic dynamics 第一段到 WIR 的 mapping plan、state、dump 和 verifier。
+## Known Risks
 
-`KERNEL-DYNAMICS-CORE-3.5` 已把当前 kernel dynamics core 投影为 WIR state / dump / verifier。
-
-`KERNEL-OBSERVATION-WIR-PROJECTION-1.5.close` 已把 kernel transition observation 投影为 WIR object / relation / event / guard。
-
-`KERNEL-OBSERVATION-WIR-VERIFIER-1.6.close` 已完成 observation WIR projection 的 verifier 收口。
-
-`KERNEL-VERIFIED-WIR-HANDOFF-1.7.close` 已形成 verified WIR handoff envelope。
-
-`KERNEL-SPINE-READINESS-1.8.close` 已确认 kernel 主链 readiness。后续 Runtime / WIR runtime 接入线应从 verified handoff envelope 开始。
-
-## 当前 WIR 文件
-
-```text
-kernel_dynamics_projection.py    # 3.5 kernel dynamics core → WIR state / dump / verifier
-kernel_projection.py             # 早期 kernel schema → WIR 投影
-dump.py                          # 通用 WIR dump
-verifier.py                      # 通用 WIR verifier
-semantic_spine_plan.py           # 2.0 semantic dynamics → WIR mapping plan
-semantic_spine_state.py          # 2.1 mapping plan → in-memory WIR state
-semantic_spine_dump.py           # 2.2 WIR state → serializable WIR dump
-semantic_spine_verifier.py       # 2.3 read-only WIR dump verifier
-```
-
-## 当前 WIR 相关 kernel 文件
-
-```text
-weilan/kernel/observation_wir_projection.py
-weilan/kernel/observation_wir_verifier.py
-weilan/kernel/verified_wir_handoff.py
-```
-
-这三者构成当前 runtime 接入前的 WIR handoff 口径：
-
-```text
-KernelStepObservation
-→ KernelObservationWirProjection
-→ KernelObservationWirVerification
-→ KernelVerifiedWirHandoffEnvelope
-```
-
-## 当前 semantic WIR 统计
-
-```text
-total: 65
-object: 15
-relation: 12
-operator: 13
-event: 13
-guard: 12
-```
-
-## 核心词表
-
-`WirObject` 优先表达：
-
-```text
-carrier
-existence_budget
-holder
-oligarch_state
-pressure_state
-trace
-readout
-semantic_carrier
-semantic_overlay
-competition_field_snapshot
-semantic_projected_kernel_carrier
-semantic_kernel_adapter_projection
-collapse_candidate
-regroup_candidate
-next_competition_readout
-cycle_control_summary
-```
-
-`WirRelation` 优先表达：
-
-```text
-carried_by
-competes_with
-holds
-suppresses
-accumulates_pressure
-collapses_from
-leaves_trace
-regroups_from
-regroups_into
-opens_next_competition
-projects_to
-semantic_lineage_preserved_by
-guarded_by
-yields_to
-reactivated_by
-continues_as
-```
-
-`WirOperator` 优先表达：
-
-```text
-normalize
-compete
-detect_oligarch
-collapse_gate
-collapse
-emit_trace
-regroup
-next_competition
-semantic_project_to_kernel
-readout
-yield_gate
-perturb
-close_cycle
-run_dry_cycle
-```
-
-`WirEvent` 优先表达：
-
-```text
-semantic_projected_to_kernel
-competition_step
-holder_formed
-holder_persisted
-pressure_accumulated
-collapse_ready_observed
-collapse_triggered
-trace_emitted
-regroup_created
-next_competition_opened
-yield_allowed
-difference_reentered
-cycle_closed
-multi_cycle_completed
-```
-
-`WirGuard` 优先表达：
-
-```text
-total_q_conserved
-void_blocked
-collapse_is_discrete_jump
-old_identity_not_continued
-old_active_holder_identity_not_continued
-trace_not_direct_holder
-semantic_lineage_ref_preserved
-legacy_semantic_collapse_not_used_as_primary
-legacy_semantic_regroup_not_used_as_primary
-semantic_memory_not_mutated
-semantic_memory_not_written
-runtime_not_started
-corpus_not_loaded
-output_not_created
-real_holder_not_selected
-real_competition_not_committed
-memory_write_control_not_started
-output_control_not_started
-```
-
-## 空无工程化在 WIR 中的位置
-
-空无不能成为 `WirObject`。
-
-空无只作为 `WirGuard` / boundary condition 表达：
-
-```text
-void_blocked
-has_carrier
-has_difference
-has_transfer_effect
-```
-
-它不阻止微澜表达、试探性语言或自说自话；它只决定某个候选能否稳定化、写入 memory 或成为 committed structure。
-
-## 当前边界
-
-这里不负责读取语料，也不直接修改 core memory。
-
-后续 kernel、memory、semantic_dynamics、runtime、output、feedback 的运行对象都应能被转写为 WIR 结构。
-
-WIR 的价值不是多一层 schema，而是把对象、关系、演化、约束、验证和运行契约从 Python 里抽出来，降低漂移风险，并为后续 WIR-runtime 和自修改准备结构语言。
-
-## 下一主干
-
-下一主干是：
-
-```text
-Runtime / WIR runtime 接入线
-```
-
-下一步从 `KernelVerifiedWirHandoffEnvelope` 开始做 runtime 受控读取和 runtime decision，不写 memory，不创建 output。
+WIR currently verifies structure and authorizes output intent. WIR operators do
+not yet own execution authority. 14.x real output must consume the verified
+13.x WIR-authorized output intent before opening user-facing output.

@@ -70,6 +70,7 @@ class SemanticDynamics110Receipt:
     closure_next_yield_allowed: bool
     closure_next_holder_candidate_ready: bool
     closure_q_conserved: bool
+    closure_blocked_and_yielded: bool
     stable_semantic_memory_preserved: bool
     source_overlay_not_mutated: bool
     real_holder_not_selected: bool
@@ -161,6 +162,14 @@ def generate_semantic_dynamics_1_10_receipt() -> Dict[str, Any]:
     perturbed_regroup_candidates = source_chain["perturbed_regroup_candidates"]
     closure = build_semantic_cycle_closure_readout(perturbed_regroup_candidates)
     details = closure.details
+    closure_blocked_and_yielded = bool(
+        closure.closure_apply_blocked_by_readiness
+        and not closure.closure_real_overlay_collapsed
+        and not closure.closure_regroup_candidate_ready
+        and closure.closure_regroup_candidate_count == 0
+        and closure.closure_next_yield_allowed
+        and not closure.closure_next_cycle_continue_required
+    )
 
     receipt = SemanticDynamics110Receipt(
         current_version=CURRENT_VERSION,
@@ -196,6 +205,7 @@ def generate_semantic_dynamics_1_10_receipt() -> Dict[str, Any]:
         closure_next_yield_allowed=closure.closure_next_yield_allowed,
         closure_next_holder_candidate_ready=closure.closure_next_holder_candidate_ready,
         closure_q_conserved=closure.closure_q_conserved,
+        closure_blocked_and_yielded=closure_blocked_and_yielded,
         stable_semantic_memory_preserved=closure.stable_semantic_memory_preserved,
         source_overlay_not_mutated=closure.source_overlay_not_mutated,
         real_holder_not_selected=closure.real_holder_not_selected,

@@ -1,0 +1,1689 @@
+# WEILAN_ROADMAP
+
+Current as of 2026-06-05.
+
+This file is the forward execution plan for agent work. It is mutable, but it is
+not a chronological log and not a proof source. Current implemented truth comes
+from `WEILAN_STATE.md` plus gates and verifiers.
+
+## How To Use This File
+
+Use this file when starting a new stage, changing the stage order, or deciding
+which receipts and gates must be built next.
+
+Do not use this file to prove that a stage is complete. Completion must be
+promoted through code, receipts, gates, and `WEILAN_STATE.md`.
+
+## Status Model
+
+Each stage uses one status:
+
+```text
+planned      Defined but not started.
+active       Current implementation target.
+implemented  Code and machine evidence exist.
+verified     Included in the main gate or a named verifier.
+superseded   Replaced by a newer stage definition.
+blocked      Cannot proceed without a theory or engineering decision.
+```
+
+Promotion rules:
+
+- `planned -> active`: stage has entry evidence and hard boundaries.
+- `active -> implemented`: code and receipt exist.
+- `implemented -> verified`: stage is covered by `weilan.agent_gate` or a named verifier.
+- `verified -> WEILAN_STATE.md`: only durable current truth is summarized in state.
+- `superseded`: keep a short reason and replacement pointer; do not silently delete.
+
+## Stage Spec Format
+
+Each stage should keep this shape:
+
+```text
+Status:
+Goal:
+Entry evidence:
+Allowed change:
+Forbidden change:
+Completion evidence:
+Verification command:
+Implementation binding:
+Roadmap mutation note:
+```
+
+This format exists because roadmap items will often become implementation. The
+`Implementation binding` field records which module, receipt, or gate absorbed
+the plan once it is no longer just planning.
+
+## Current Route
+
+```text
+8.x  Bias Controlled Next-Decision Influence
+9.x  Runtime-Memory Minimal Loop
+10.x Language-First Percept Frame
+11.x Output Readout Shadow
+12.x Feedback Shadow
+13.x Runtime Decision / Output Intent Gate
+14.x Real Output Gate
+15.x Closed Loop Effect Proof
+16.x WIR Incremental Operator Runtime Base
+17.x WIR Coverage Expansion / Ingress Boundary
+18.x Corpus / Vector / Scale Re-entry
+19.x WIR-guided Self-modification Proposal
+```
+
+## 8.x Bias Controlled Next-Decision Influence
+
+Status: verified.
+
+Goal:
+Allow a guarded memory pressure candidate to affect the next decision candidate
+for the first time.
+
+Entry evidence:
+
+- `runtime_bias_7_close_ready = True`
+- `pressure_candidate_readable_for_next_decision_context = True`
+- `controlled_next_decision_influence_still_closed = True`
+
+Allowed change:
+
+- A pressure candidate may change a `next_decision_candidate`.
+- Influence must remain within cap and pass anti-monopoly guard checks.
+
+Forbidden change:
+
+- Do not finalize a runtime decision.
+- Do not start runtime execution.
+- Do not write memory.
+- Do not create output.
+- Do not connect corpus, vector, frontend, or external scale machinery.
+
+Completion evidence:
+
+```text
+source_runtime_bias_7_close_ready = True
+pressure_readable = True
+anti_monopoly_guard_checked = True
+influence_within_cap = True
+next_decision_candidate_changed = True
+runtime_decision_finalized = False
+runtime_execution_started = False
+memory_write_performed = False
+output_created = False
+runtime_bias_8_0_next_decision_influence_ready = True
+```
+
+Verification command:
+
+```bash
+python -m weilan.receipts.runtime_bias_next_decision_influence_8_0
+python -m weilan.agent_gate
+```
+
+Implementation binding:
+
+- Runtime module: `weilan/runtime/bias_next_decision_influence.py` for 8.0.
+- Receipt: `weilan/receipts/runtime_bias_next_decision_influence_8_0.py`.
+- Main gate field: `runtime_bias_8_0_next_decision_influence_ready`.
+
+Roadmap mutation note:
+8.x is closed by the 8.0 implementation plus main gate coverage. Do not create
+a separate 8.close receipt unless future 8.x sub-stages add distinct behavior
+that needs aggregation.
+
+### 8.0 Runtime Bias Next-Decision Influence
+
+Status: verified.
+
+Goal:
+Let cycle-1 dry-read `memory_activation_light_pressure` change a
+`next_decision_candidate` for the first time.
+
+Entry evidence:
+
+- `runtime_bias_7_close_ready = True`
+- `pressure_candidate_readable_for_next_decision_context = True`
+- `controlled_next_decision_influence_still_closed = True`
+
+Allowed change:
+
+- The next-decision candidate id and score may change under anti-monopoly and
+  cap checks.
+
+Forbidden change:
+
+- Do not finalize a runtime decision.
+- Do not start runtime execution.
+- Do not write memory.
+- Do not create output.
+- Do not connect corpus, vector, frontend, or external scale machinery.
+
+Completion evidence:
+
+```text
+source_runtime_bias_7_close_ready = True
+pressure_readable = True
+anti_monopoly_guard_checked = True
+influence_within_cap = True
+next_decision_candidate_changed = True
+runtime_decision_finalized = False
+runtime_execution_started = False
+memory_write_performed = False
+output_created = False
+runtime_bias_8_0_next_decision_influence_ready = True
+```
+
+Verification command:
+
+```bash
+python -m weilan.receipts.runtime_bias_next_decision_influence_8_0
+python -m weilan.agent_gate
+```
+
+Implementation binding:
+
+- Runtime module: `weilan/runtime/bias_next_decision_influence.py`
+- Receipt: `weilan/receipts/runtime_bias_next_decision_influence_8_0.py`
+- Main gate field: `runtime_bias_8_0_next_decision_influence_ready`
+
+Roadmap mutation note:
+8.0 is the only required 8.x implementation slice. 9.x has since verified the
+guarded runtime-memory candidate loop downstream from this influence trace; do
+not reopen 8.x unless its guard contract changes.
+
+## 9.x Runtime-Memory Minimal Loop
+
+Status: verified.
+
+Goal:
+Close the minimal live loop:
+
+```text
+runtime decision trace
+-> memory write
+-> recall
+-> bias / activation
+-> runtime
+-> next decision candidate
+```
+
+Entry evidence:
+
+- 8.x verified next-decision candidate influence.
+- Runtime pressure influence remains guarded and traceable.
+
+Allowed change:
+
+- A controlled runtime trace may be written to memory.
+- Recall may read that same trace back as a derived bias.
+- A derived bias may return to runtime and influence only a
+  next-decision candidate under guard and cap checks.
+
+Forbidden change:
+
+- Do not use receipt-built sample chains as proof of a live loop.
+- Do not let memory override the current frame or force the next frame.
+- Do not finalize runtime decisions or start runtime execution.
+- Do not create user-facing output.
+
+Completion evidence:
+
+```text
+runtime_memory_minimal_loop_ready = True
+runtime_memory_9_close_ready = True
+runtime_trace_written_to_memory = True
+recall_reads_same_trace = True
+derived_bias_returns_to_runtime = True
+derived_bias_read_by_runtime = True
+next_decision_candidate_influenced_by_recall = True
+candidate_score_changed = True
+receipt_sample_chain_used_as_loop = False
+runtime_decision_finalized = False
+runtime_execution_started = False
+memory_write_performed_again = False
+output_created = False
+```
+
+Verification command:
+
+```bash
+python -m weilan.receipts.runtime_memory_9_close
+python -m weilan.agent_gate
+```
+
+Implementation binding:
+
+- Runtime module: `weilan/runtime/memory_trace_write.py` for 9.0.
+- Runtime module: `weilan/runtime/memory_loop_influence.py` for 9.3.
+- Memory module: `weilan/memory/trace_write.py` for 9.0.
+- Memory module: `weilan/memory/trace_recall.py` for 9.1.
+- Memory module: `weilan/memory/trace_bias_handoff.py` for 9.2.
+- Receipt: `weilan/receipts/runtime_memory_trace_write_9_0.py`.
+- Receipt: `weilan/receipts/runtime_memory_same_trace_recall_9_1.py`.
+- Receipt: `weilan/receipts/runtime_memory_derived_bias_handoff_9_2.py`.
+- Receipt: `weilan/receipts/runtime_memory_loop_influence_9_3.py`.
+- Receipt: `weilan/receipts/runtime_memory_9_close.py`.
+- Main gate field: `runtime_memory_trace_write_9_0_ready`.
+- Main gate field: `runtime_memory_same_trace_recall_9_1_ready`.
+- Main gate field: `runtime_memory_derived_bias_handoff_9_2_ready`.
+- Main gate field: `runtime_memory_loop_influence_9_3_ready`.
+- Main gate field: `runtime_memory_9_close_ready`.
+
+Roadmap mutation note:
+9.x is closed at the candidate-influence layer only. It proves a minimal
+runtime-memory loop without giving runtime execution, output, external
+persistence, corpus, vector, or frontend authority. If persistent storage
+becomes necessary later, document whether the persistence is a test fixture,
+local store, or real runtime-owned memory before implementation.
+
+### 9.0 Runtime Trace Write
+
+Status: verified.
+
+Goal:
+Write the verified 8.0 runtime influence trace into controlled memory for the
+first time.
+
+Entry evidence:
+
+- `runtime_bias_8_0_next_decision_influence_ready = True`
+- 8.0 influence view is readable as a runtime trace.
+
+Allowed change:
+
+- Create a runtime-owned trace write intent.
+- Memory may append one trace record into an internal append-only store.
+- `memory_write_performed = True` only for the internal store.
+
+Forbidden change:
+
+- Do not use external persistent storage.
+- Do not perform recall.
+- Do not return a derived bias to runtime.
+- Do not influence a next-decision candidate from recall.
+- Do not start runtime execution.
+- Do not create output.
+- Do not connect corpus, vector, frontend, or external scale machinery.
+
+Completion evidence:
+
+```text
+runtime_memory_trace_write_9_0_ready = True
+source_runtime_bias_8_0_ready = True
+runtime_trace_readable = True
+memory_write_candidate_created = True
+memory_commit_guard_checked = True
+memory_write_performed = True
+internal_memory_store_written = True
+persistent_external_store_written = False
+written_memory_item_source_is_runtime_trace = True
+recall_performed = False
+derived_bias_returned_to_runtime = False
+next_decision_candidate_influenced_by_recall = False
+runtime_execution_started = False
+output_created = False
+```
+
+Verification command:
+
+```bash
+python -m weilan.receipts.runtime_memory_trace_write_9_0
+python -m weilan.agent_gate
+```
+
+Implementation binding:
+
+- Runtime module: `weilan/runtime/memory_trace_write.py`
+- Memory module: `weilan/memory/trace_write.py`
+- Receipt: `weilan/receipts/runtime_memory_trace_write_9_0.py`
+- Main gate field: `runtime_memory_trace_write_9_0_ready`
+
+Roadmap mutation note:
+9.0 is verified. 9.1 may read back the 9.0 written trace but must not yet
+return derived bias to runtime or influence a next-decision candidate.
+
+### 9.1 Same Trace Recall
+
+Status: verified.
+
+Goal:
+Recall the same runtime trace written by 9.0 using exact
+`source_runtime_trace_id` lookup.
+
+Entry evidence:
+
+- `runtime_memory_trace_write_9_0_ready = True`
+- 9.0 internal memory store is readable.
+- 9.0 written item preserves `source_runtime_trace_id`.
+
+Allowed change:
+
+- Create a same-trace recall query.
+- Use exact `source_runtime_trace_id` lookup.
+- Create a recalled trace candidate.
+- `recall_performed = True`.
+
+Forbidden change:
+
+- Do not return the candidate to runtime.
+- Do not create derived bias.
+- Do not create a runtime bias handoff.
+- Do not influence a next-decision candidate from recall.
+- Do not start runtime execution.
+- Do not create output.
+- Do not read external persistent storage.
+- Do not connect corpus, vector, frontend, or external scale machinery.
+
+Completion evidence:
+
+```text
+runtime_memory_same_trace_recall_9_1_ready = True
+source_runtime_memory_trace_write_9_0_ready = True
+written_memory_store_readable = True
+recall_query_created = True
+recall_guard_checked = True
+same_trace_lookup_used = True
+recalled_trace_candidate_created = True
+recalled_trace_source_matches_written_trace = True
+recall_performed = True
+candidate_returned_to_runtime = False
+derived_bias_created = False
+derived_bias_returned_to_runtime = False
+runtime_bias_handoff_created = False
+next_decision_candidate_influenced_by_recall = False
+runtime_execution_started = False
+output_created = False
+persistent_external_store_read = False
+```
+
+Verification command:
+
+```bash
+python -m weilan.receipts.runtime_memory_same_trace_recall_9_1
+python -m weilan.agent_gate
+```
+
+Implementation binding:
+
+- Memory module: `weilan/memory/trace_recall.py`
+- Receipt: `weilan/receipts/runtime_memory_same_trace_recall_9_1.py`
+- Main gate field: `runtime_memory_same_trace_recall_9_1_ready`
+
+Roadmap mutation note:
+9.1 is the recall-only slice. 9.2 packages the recalled trace as a derived bias
+handoff, and 9.3 is the first runtime candidate influence from that recalled
+bias.
+
+### 9.2 Derived Bias Handoff
+
+Status: verified.
+
+Goal:
+Package the 9.1 same-trace recall candidate as a capped derived bias handoff
+that a later runtime stage can read.
+
+Entry evidence:
+
+- `runtime_memory_same_trace_recall_9_1_ready = True`
+- Same-trace recall candidate is payload-ref-only and source-matched to the
+  9.0 written trace.
+
+Allowed change:
+
+- Create a derived bias from the same-trace recall candidate.
+- Create a runtime-readable bias handoff envelope.
+- Allow the next runtime read of that handoff.
+
+Forbidden change:
+
+- Do not influence a next-decision candidate in 9.2.
+- Do not finalize a runtime decision.
+- Do not start runtime execution.
+- Do not write memory again.
+- Do not create output or read external persistent storage.
+
+Completion evidence:
+
+```text
+runtime_memory_derived_bias_handoff_9_2_ready = True
+source_runtime_memory_same_trace_recall_9_1_ready = True
+same_trace_recall_candidate_readable = True
+recalled_trace_source_matches_written_trace = True
+derived_bias_created = True
+derived_bias_source_is_recalled_trace = True
+derived_bias_strength_within_cap = True
+runtime_bias_handoff_created = True
+derived_bias_returned_to_runtime = True
+next_runtime_read_allowed = True
+next_decision_candidate_influenced_by_recall = False
+runtime_decision_finalized = False
+runtime_execution_started = False
+memory_write_performed_again = False
+output_created = False
+```
+
+Verification command:
+
+```bash
+python -m weilan.receipts.runtime_memory_derived_bias_handoff_9_2
+python -m weilan.agent_gate
+```
+
+Implementation binding:
+
+- Memory module: `weilan/memory/trace_bias_handoff.py`
+- Receipt: `weilan/receipts/runtime_memory_derived_bias_handoff_9_2.py`
+- Main gate field: `runtime_memory_derived_bias_handoff_9_2_ready`
+
+Roadmap mutation note:
+9.2 opens runtime-readable derived bias handoff only. 9.3 consumes that handoff
+as candidate influence, not as a runtime decision or execution trigger.
+
+### 9.3 Runtime Memory Loop Influence
+
+Status: verified.
+
+Goal:
+Let runtime read the 9.2 derived bias handoff and influence a
+next-decision candidate from recalled memory for the first time.
+
+Entry evidence:
+
+- `runtime_memory_derived_bias_handoff_9_2_ready = True`
+- Derived bias handoff is readable by runtime.
+
+Allowed change:
+
+- Runtime may read the derived bias handoff.
+- A baseline next-decision candidate may become a recalled-bias-influenced
+  candidate under guard and cap checks.
+
+Forbidden change:
+
+- Do not finalize a runtime decision.
+- Do not start runtime execution.
+- Do not write memory again.
+- Do not create output.
+- Do not connect corpus, vector, frontend, or external scale machinery.
+
+Completion evidence:
+
+```text
+runtime_memory_loop_influence_9_3_ready = True
+source_runtime_memory_derived_bias_handoff_9_2_ready = True
+derived_bias_handoff_readable = True
+derived_bias_read_by_runtime = True
+derived_bias_source_is_recalled_trace = True
+derived_bias_strength_within_cap = True
+anti_monopoly_guard_checked = True
+influence_within_cap = True
+baseline_next_decision_candidate_ready = True
+loop_influenced_next_decision_candidate_ready = True
+next_decision_candidate_influenced_by_recall = True
+runtime_decision_finalized = False
+runtime_execution_started = False
+memory_write_performed_again = False
+output_created = False
+```
+
+Verification command:
+
+```bash
+python -m weilan.receipts.runtime_memory_loop_influence_9_3
+python -m weilan.agent_gate
+```
+
+Implementation binding:
+
+- Runtime module: `weilan/runtime/memory_loop_influence.py`
+- Receipt: `weilan/receipts/runtime_memory_loop_influence_9_3.py`
+- Main gate field: `runtime_memory_loop_influence_9_3_ready`
+
+Roadmap mutation note:
+9.3 closes the functional loop at the candidate layer. 9.close aggregates 9.0
+through 9.3 into the durable 9.x close evidence.
+
+### 9.close Runtime-Memory Minimal Loop Close
+
+Status: verified.
+
+Goal:
+Aggregate 9.0 through 9.3 into one machine-readable close receipt for the
+minimal Runtime-Memory loop.
+
+Entry evidence:
+
+- `runtime_memory_trace_write_9_0_ready = True`
+- `runtime_memory_same_trace_recall_9_1_ready = True`
+- `runtime_memory_derived_bias_handoff_9_2_ready = True`
+- `runtime_memory_loop_influence_9_3_ready = True`
+
+Allowed change:
+
+- Verify the object chain from runtime trace write to recalled-bias candidate
+  influence.
+- Promote the 9.x close field into `weilan.agent_gate`.
+
+Forbidden change:
+
+- Do not add runtime execution or output behavior.
+- Do not treat the receipt sample chain as a live runtime loop.
+- Do not add external persistence, corpus, vector, frontend, or scale re-entry.
+
+Completion evidence:
+
+```text
+runtime_memory_9_close_ready = True
+runtime_memory_minimal_loop_ready = True
+runtime_trace_written_to_memory = True
+recall_reads_same_trace = True
+derived_bias_returns_to_runtime = True
+derived_bias_read_by_runtime = True
+next_decision_candidate_influenced_by_recall = True
+candidate_score_changed = True
+same_source_trace_preserved_across_loop = True
+receipt_sample_chain_used_as_loop = False
+runtime_decision_finalized = False
+runtime_execution_started = False
+memory_write_performed_again = False
+persistent_external_store_written = False
+persistent_external_store_read = False
+output_created = False
+```
+
+Verification command:
+
+```bash
+python -m weilan.receipts.runtime_memory_9_close
+python -m weilan.agent_gate
+```
+
+Implementation binding:
+
+- Receipt: `weilan/receipts/runtime_memory_9_close.py`
+- Main gate field: `runtime_memory_9_close_ready`
+
+Roadmap mutation note:
+9.x is complete. Next work is 10.x Language-First Percept Frame, still without
+output readout, feedback controller, runtime execution, or scale re-entry.
+
+## 10.x Language-First Percept Frame
+
+Status: verified.
+
+Goal:
+Create a unified percept frame after the Runtime-Memory loop is stable and
+before output readout starts. Language is the first external input slice, but
+the frame itself is the general carrying layer for runtime, memory, semantic,
+and future output/feedback state.
+
+Entry evidence:
+
+- 9.x verified minimal Runtime-Memory loop.
+
+Allowed change:
+
+- Introduce a frame object that can carry current language input, memory
+  activation, semantic state, runtime state, and output residue as slices of
+  one frame.
+- Route future output and feedback reads through frame slices instead of
+  scattered runtime, memory, or semantic objects.
+
+Forbidden change:
+
+- Do not let output read directly from scattered runtime, memory, or semantic
+objects once this stage is active.
+- Do not treat feedback as an external reward controller.
+- Do not start output readout, feedback control, runtime execution, corpus,
+  vector, frontend, or external scale machinery.
+
+Completion evidence:
+
+```text
+percept_frame_10_close_ready = True
+source_percept_frame_output_residue_slice_10_5_ready = True
+percept_frame_10_0_ready = True
+percept_frame_language_input_slice_10_1_ready = True
+percept_frame_memory_activation_slice_10_2_ready = True
+percept_frame_semantic_state_slice_10_3_ready = True
+percept_frame_runtime_state_slice_10_4_ready = True
+percept_frame_output_residue_slice_10_5_ready = True
+frame_read_boundary_complete = True
+all_required_slices_grounded = True
+future_output_must_read_from_frame = True
+scattered_runtime_memory_semantic_output_reads_blocked = True
+language_input_slice_ready = True
+memory_activation_slice_ready = True
+semantic_state_slice_ready = True
+runtime_state_slice_ready = True
+output_residue_slice_ready = True
+next_frame_candidate_created = False
+output_readout_started = False
+shadow_readout_started = False
+feedback_controller_started = False
+runtime_execution_started = False
+output_intent_created = False
+output_created = False
+```
+
+Verification command:
+
+```bash
+python -m weilan.receipts.percept_frame_10_close
+```
+
+Implementation binding:
+
+- Frame module: `weilan/percept_frame/frame.py`.
+- Receipts: `weilan/receipts/percept_frame_10_0.py`,
+  `weilan/receipts/percept_frame_language_input_10_1.py`,
+  `weilan/receipts/percept_frame_memory_activation_10_2.py`,
+  `weilan/receipts/percept_frame_semantic_state_10_3.py`,
+  `weilan/receipts/percept_frame_runtime_state_10_4.py`,
+  `weilan/receipts/percept_frame_output_residue_10_5.py`, and
+  `weilan/receipts/percept_frame_10_close.py`.
+- Main gate fields: `percept_frame_10_0_ready`,
+  `percept_frame_language_input_slice_10_1_ready`,
+  `percept_frame_memory_activation_slice_10_2_ready`,
+  `percept_frame_semantic_state_slice_10_3_ready`,
+  `percept_frame_runtime_state_slice_10_4_ready`,
+  `percept_frame_output_residue_slice_10_5_ready`, and
+  `percept_frame_10_close_ready`.
+
+Roadmap mutation note:
+The stage is language-first, not language-only. Do not open real output,
+feedback authority, or scale re-entry from 10.x. 11.x must read through the
+closed percept frame instead of scattered runtime, memory, semantic, or output
+objects.
+
+### 10.0 Percept Frame Minimum Carrying Layer
+
+Status: verified.
+
+Goal:
+Create the minimum language-first percept frame object and guard. The frame
+must carry language input, memory activation, semantic state, runtime state,
+and output residue as payload-ref-only slices in one current frame.
+
+Entry evidence:
+
+- `runtime_memory_9_close_ready = True`
+- `runtime_memory_minimal_loop_ready = True`
+
+Allowed change:
+
+- Create `PerceptFrameSlice`, `PerceptFrame`, `PerceptFrameGuard`, and
+  `PerceptFrameView`.
+- Carry five required slices in one frame:
+  `language_input_slice`, `memory_activation_slice`, `semantic_state_slice`,
+  `runtime_state_slice`, and `output_residue_slice`.
+- Preserve current-frame participation and competition loop state.
+
+Forbidden change:
+
+- Do not create a next-frame candidate.
+- Do not start output readout.
+- Do not start feedback control.
+- Do not finalize a runtime decision.
+- Do not start runtime execution.
+- Do not write memory.
+- Do not create output or output intent.
+- Do not connect corpus, vector, frontend, or external scale machinery.
+
+Completion evidence:
+
+```text
+percept_frame_10_0_ready = True
+source_runtime_memory_9_close_ready = True
+source_runtime_memory_minimal_loop_ready = True
+percept_frame_created = True
+language_first = True
+language_input_slice_ready = True
+memory_activation_slice_ready = True
+semantic_state_slice_ready = True
+runtime_state_slice_ready = True
+output_residue_slice_ready = True
+all_slices_payload_ref_only = True
+frame_guard_checked = True
+current_frame_participation_preserved = True
+memory_activation_within_budget = True
+competition_loop_preserved = True
+memory_bias_blocks_current_frame = False
+memory_bias_forces_next_frame = False
+next_frame_candidate_created = False
+output_readout_started = False
+feedback_controller_started = False
+runtime_decision_finalized = False
+runtime_execution_started = False
+memory_write_performed = False
+output_intent_created = False
+output_created = False
+```
+
+Verification command:
+
+```bash
+python -m weilan.receipts.percept_frame_10_0
+python -m weilan.agent_gate
+```
+
+Implementation binding:
+
+- Frame module: `weilan/percept_frame/frame.py`
+- Receipt: `weilan/receipts/percept_frame_10_0.py`
+- Main gate field: `percept_frame_10_0_ready`
+
+Roadmap mutation note:
+10.0 is a carrying-layer proof only. Next work is 10.1 Language Input Slice
+Grounding; it may deepen how current language input becomes a frame slice, but
+must not create a next-frame candidate or output readout.
+
+### 10.1 Language Input Slice Grounding
+
+Status: verified.
+
+Goal:
+Ground the current language input as a frame-local difference slice without
+treating it as an external command or output request.
+
+Entry evidence:
+
+- `percept_frame_10_0_ready = True`
+
+Allowed change:
+
+- Refine the language input slice shape and source trace.
+- Preserve payload-ref-only frame carriage.
+- Keep the slice in the current frame rather than letting it force the next
+  frame.
+
+Forbidden change:
+
+- Do not create a next-frame candidate.
+- Do not start output readout.
+- Do not start feedback control.
+- Do not finalize runtime decisions or start runtime execution.
+- Do not create output or output intent.
+
+Completion evidence:
+
+```text
+percept_frame_language_input_slice_10_1_ready = True
+source_percept_frame_10_0_ready = True
+language_input_grounded_as_current_frame_difference = True
+language_input_treated_as_external_command = False
+language_input_forces_next_frame = False
+next_frame_candidate_created = False
+output_readout_started = False
+runtime_execution_started = False
+output_created = False
+```
+
+Verification command:
+
+```bash
+python -m weilan.receipts.percept_frame_language_input_10_1
+python -m weilan.agent_gate
+```
+
+Implementation binding:
+
+- Frame module: `weilan/percept_frame/frame.py`
+- Receipt: `weilan/receipts/percept_frame_language_input_10_1.py`
+- Main gate field: `percept_frame_language_input_slice_10_1_ready`
+
+Roadmap mutation note:
+If 10.1 needs a real chat-text fixture, keep it as a payload reference or bounded
+literal sample and document that it is not runtime output authority.
+
+### 10.2 Memory Activation Slice Grounding
+
+Status: verified.
+
+Goal:
+Ground memory activation as a frame-local historical trace without treating it
+as an external database value, external controller, language override, or
+next-frame forcing signal.
+
+Entry evidence:
+
+- `percept_frame_language_input_slice_10_1_ready = True`
+
+Completion evidence:
+
+```text
+percept_frame_memory_activation_slice_10_2_ready = True
+source_percept_frame_language_input_slice_10_1_ready = True
+memory_activation_grounded_as_frame_history_trace = True
+memory_activation_payload_ref_only = True
+memory_activation_source_runtime_trace_preserved = True
+memory_activation_within_budget = True
+memory_activation_treated_as_external_database_value = False
+memory_activation_treated_as_external_controller = False
+memory_activation_overrides_language_input = False
+memory_activation_forces_next_frame = False
+output_readout_started = False
+runtime_execution_started = False
+output_created = False
+```
+
+Verification command:
+
+```bash
+python -m weilan.receipts.percept_frame_memory_activation_10_2
+python -m weilan.agent_gate
+```
+
+Implementation binding:
+
+- Frame module: `weilan/percept_frame/frame.py`
+- Receipt: `weilan/receipts/percept_frame_memory_activation_10_2.py`
+- Main gate field: `percept_frame_memory_activation_slice_10_2_ready`
+
+### 10.3 Semantic State Slice Grounding
+
+Status: verified.
+
+Goal:
+Ground semantic state as frame-local semantic context without treating it as an
+external truth source, corpus read, vector result, runtime decision, or override
+of language or memory activation.
+
+Entry evidence:
+
+- `percept_frame_memory_activation_slice_10_2_ready = True`
+
+Completion evidence:
+
+```text
+percept_frame_semantic_state_slice_10_3_ready = True
+source_percept_frame_memory_activation_slice_10_2_ready = True
+semantic_state_grounded_as_frame_semantic_context = True
+semantic_state_payload_ref_only = True
+semantic_state_source_ref_preserved = True
+semantic_state_treated_as_external_truth = False
+semantic_state_treated_as_corpus_read = False
+semantic_state_treated_as_vector_result = False
+semantic_state_treated_as_runtime_decision = False
+semantic_state_forces_next_frame = False
+output_readout_started = False
+runtime_execution_started = False
+output_created = False
+```
+
+Verification command:
+
+```bash
+python -m weilan.receipts.percept_frame_semantic_state_10_3
+python -m weilan.agent_gate
+```
+
+Implementation binding:
+
+- Frame module: `weilan/percept_frame/frame.py`
+- Receipt: `weilan/receipts/percept_frame_semantic_state_10_3.py`
+- Main gate field: `percept_frame_semantic_state_slice_10_3_ready`
+
+### 10.4 Runtime State Slice Grounding
+
+Status: verified.
+
+Goal:
+Ground runtime state as a frame-local runtime candidate trace without creating,
+changing, advancing, or finalizing a runtime decision candidate.
+
+Entry evidence:
+
+- `percept_frame_semantic_state_slice_10_3_ready = True`
+
+Completion evidence:
+
+```text
+percept_frame_runtime_state_slice_10_4_ready = True
+source_percept_frame_semantic_state_slice_10_3_ready = True
+runtime_state_grounded_as_frame_runtime_candidate_trace = True
+runtime_state_payload_ref_only = True
+runtime_state_source_runtime_trace_preserved = True
+runtime_state_treated_as_runtime_decision = False
+runtime_state_treated_as_execution_instruction = False
+runtime_state_treated_as_output_intent = False
+runtime_state_changes_next_decision_candidate = False
+runtime_state_creates_next_frame_candidate = False
+output_readout_started = False
+runtime_execution_started = False
+output_created = False
+```
+
+Verification command:
+
+```bash
+python -m weilan.receipts.percept_frame_runtime_state_10_4
+python -m weilan.agent_gate
+```
+
+Implementation binding:
+
+- Frame module: `weilan/percept_frame/frame.py`
+- Receipt: `weilan/receipts/percept_frame_runtime_state_10_4.py`
+- Main gate field: `percept_frame_runtime_state_slice_10_4_ready`
+
+### 10.5 Output Residue Slice Grounding
+
+Status: verified.
+
+Goal:
+Ground output residue as an empty frame residue boundary. This proves the
+current frame has no prior output and does not start output readout, shadow
+readout, feedback, output intent, or real output.
+
+Entry evidence:
+
+- `percept_frame_runtime_state_slice_10_4_ready = True`
+
+Completion evidence:
+
+```text
+percept_frame_output_residue_slice_10_5_ready = True
+source_percept_frame_runtime_state_slice_10_4_ready = True
+output_residue_grounded_as_empty_frame_residue = True
+output_residue_marks_no_prior_output = True
+output_residue_treated_as_output_readout = False
+output_residue_treated_as_shadow_readout = False
+output_residue_treated_as_output_intent = False
+output_residue_treated_as_real_output = False
+output_residue_requests_output = False
+output_residue_consumes_runtime_candidate = False
+output_residue_opens_feedback = False
+output_readout_started = False
+shadow_readout_started = False
+output_intent_created = False
+output_created = False
+```
+
+Verification command:
+
+```bash
+python -m weilan.receipts.percept_frame_output_residue_10_5
+python -m weilan.agent_gate
+```
+
+Implementation binding:
+
+- Frame module: `weilan/percept_frame/frame.py`
+- Receipt: `weilan/receipts/percept_frame_output_residue_10_5.py`
+- Main gate field: `percept_frame_output_residue_slice_10_5_ready`
+
+### 10.close Percept Frame Read Boundary
+
+Status: verified.
+
+Goal:
+Close the 10.0-10.5 percept-frame chain as one read boundary for 11.x output
+shadow work. All future output and feedback reads must enter through the
+verified frame boundary.
+
+Entry evidence:
+
+- `percept_frame_output_residue_slice_10_5_ready = True`
+
+Completion evidence:
+
+```text
+percept_frame_10_close_ready = True
+frame_read_boundary_complete = True
+all_required_slices_grounded = True
+future_output_must_read_from_frame = True
+scattered_runtime_memory_semantic_output_reads_blocked = True
+next_frame_candidate_created = False
+output_readout_started = False
+shadow_readout_started = False
+output_intent_created = False
+output_created = False
+```
+
+Verification command:
+
+```bash
+python -m weilan.receipts.percept_frame_10_close
+python -m weilan.agent_gate
+```
+
+Implementation binding:
+
+- Close receipt: `weilan/receipts/percept_frame_10_close.py`
+- Main gate field: `percept_frame_10_close_ready`
+
+## 11.x Output Readout Shadow
+
+Status: verified.
+
+Goal:
+Read an output shadow from the closed percept frame without opening real output
+authority.
+
+Entry evidence:
+
+- `percept_frame_10_close_ready = True`
+- 10.x verified language-first percept frame.
+
+Allowed change:
+
+- Create a shadow readout object from verified frame slices.
+- Record trace evidence for what the output would have read.
+
+Forbidden change:
+
+- Do not produce real user-facing output as a runtime side effect.
+- Do not bypass frame slices by reading directly from memory bias or runtime
+  decision internals.
+- Do not create output intent, start runtime execution, write memory, start
+  feedback control, or connect corpus, vector, frontend, or scale machinery.
+
+Completion evidence:
+
+```text
+output_readout_shadow_ready = True
+output_readout_shadow_11_close_ready = True
+source_percept_frame_10_close_ready = True
+frame_read_boundary_complete = True
+all_required_slices_grounded = True
+future_output_must_read_from_frame = True
+scattered_runtime_memory_semantic_output_reads_blocked = True
+readout_source_is_frame = True
+output_shadow_readout_created = True
+shadow_trace_evidence_recorded = True
+all_shadow_reads_payload_ref_only = True
+language_input_shadow_read = True
+memory_activation_shadow_read = True
+semantic_state_shadow_read = True
+runtime_state_shadow_read = True
+output_residue_shadow_read = True
+scattered_runtime_read_used = False
+scattered_memory_read_used = False
+scattered_semantic_read_used = False
+scattered_output_read_used = False
+output_readout_started = False
+shadow_readout_started = True
+feedback_controller_started = False
+memory_write_performed = False
+output_intent_created = False
+real_output_created = False
+output_created = False
+runtime_execution_started = False
+corpus_loaded = False
+vector_connected = False
+frontend_started = False
+```
+
+Verification command:
+
+```bash
+python -m weilan.receipts.output_readout_shadow_11_close
+python -m weilan.agent_gate
+```
+
+Implementation binding:
+
+- Output module: `weilan/output/readout_shadow.py`.
+- Receipt: `weilan/receipts/output_readout_shadow_11_close.py`.
+- Main gate field: `output_readout_shadow_11_close_ready`.
+
+Roadmap mutation note:
+11.x is closed as frame-sourced shadow readout only. If output needs multiple
+forms, keep all forms as shadow readouts until 13.x creates a guarded output
+intent. Real output remains blocked until 14.x.
+
+## 12.x Feedback Shadow
+
+Status: verified.
+
+Goal:
+Return feedback as a next-frame slice or light readiness perturbation without
+letting feedback take over selection. Feedback shadow must prove that feedback
+can become a guarded next-round perturbation candidate, not merely a field
+attached to output evidence.
+
+Entry evidence:
+
+- `output_readout_shadow_11_close_ready = True`
+- 11.x verified output readout shadow.
+
+Allowed change:
+
+- Represent feedback as a frame slice or readiness perturbation candidate.
+- Record trace evidence for the feedback path.
+- Bind feedback to the verified frame and shadow readout evidence.
+- Target the next-frame candidate layer without changing the current runtime
+  decision.
+
+Forbidden change:
+
+- Do not implement feedback as an external reward function that directly
+  overrides competition.
+- Do not let feedback directly finalize a runtime decision, create output
+  intent, create real output, write memory, or bypass frame/shadow boundaries.
+
+Completion evidence:
+
+```text
+feedback_shadow_ready = True
+feedback_shadow_12_close_ready = True
+source_output_readout_shadow_11_close_ready = True
+source_output_readout_shadow_ready = True
+feedback_source_is_shadow_readout = True
+feedback_source_is_frame = True
+feedback_as_frame_slice = True
+feedback_payload_ref_only = True
+shadow_trace_evidence_recorded = True
+feedback_readiness_perturbation_candidate_created = True
+feedback_targets_next_frame_candidate_layer = True
+perturbation_within_cap = True
+feedback_changes_current_runtime_candidate = False
+feedback_overrides_competition = False
+next_frame_candidate_created = False
+feedback_controller_started = False
+memory_write_performed = False
+output_intent_created = False
+real_output_created = False
+runtime_execution_started = False
+output_created = False
+corpus_loaded = False
+vector_connected = False
+frontend_started = False
+```
+
+Verification command:
+
+```bash
+python -m weilan.receipts.feedback_shadow_12_close
+python -m weilan.agent_gate
+```
+
+Implementation binding:
+
+- Feedback module: `weilan/feedback/shadow.py`.
+- Receipt: `weilan/receipts/feedback_shadow_12_close.py`.
+- Main gate field: `feedback_shadow_12_close_ready`.
+
+Roadmap mutation note:
+If feedback semantics need theory revision, mark this stage blocked before
+changing output authority. Feedback shadow is not complete if it only records a
+field; it must create machine evidence for a guarded next-round perturbation
+candidate while keeping competition authority closed.
+
+## 13.x Runtime Decision / Output Intent Gate
+
+Status: verified.
+
+Goal:
+Create the guarded commit boundary between shadow readout and real output by
+turning frame-sourced shadow evidence into an output intent. This stage opens
+intent creation only, not real output side effects. The intent must bind to
+verified WIR operator and guard evidence so runtime does not create a bare
+intent outside the structure authority layer.
+
+Entry evidence:
+
+- 10.x verified language-first percept frame.
+- 11.x verified output readout shadow.
+- `feedback_shadow_12_close_ready = True`
+- 12.x verified feedback shadow.
+
+Allowed change:
+
+- Create a guarded `OutputIntent` or equivalent runtime decision intent.
+- Bind the intent to frame slices, shadow readout evidence, feedback shadow
+  evidence, and guard trace.
+- Bind the intent to verified WIR operator, event, and guard references.
+
+Forbidden change:
+
+- Do not create real user-facing output.
+- Do not start runtime execution.
+- Do not let the intent read directly from memory, runtime, or semantic objects
+  outside the frame.
+- Do not allow runtime to create an output intent without verified WIR
+  operator/guard authority.
+
+Completion evidence:
+
+```text
+runtime_decision_output_intent_gate_ready = True
+source_percept_frame_10_close_ready = True
+source_output_readout_shadow_11_close_ready = True
+source_output_readout_shadow_ready = True
+source_feedback_shadow_12_close_ready = True
+source_feedback_shadow_ready = True
+output_intent_created_under_gate = True
+output_intent_created = True
+intent_source_is_frame = True
+intent_source_is_shadow_readout = True
+intent_source_is_feedback_shadow = True
+intent_source_is_wir_operator = True
+intent_source_wir_guard_refs_present = True
+intent_source_wir_event_refs_present = True
+operator_authority_verified = True
+wir_state_structurally_valid = True
+wir_reference_closure_valid = True
+wir_guard_contracts_passed = True
+intent_guard_trace_ready = True
+runtime_direct_intent_without_wir = False
+runtime_decision_finalized = False
+real_output_created = False
+runtime_execution_started = False
+```
+
+Verification command:
+
+```bash
+python -m weilan.receipts.runtime_decision_output_intent_gate_13_close
+```
+
+Implementation binding:
+
+- Output intent module: `weilan/output/intent_gate.py`.
+- Receipt: `weilan/receipts/runtime_decision_output_intent_gate_13_close.py`.
+- Main gate field: `runtime_decision_output_intent_gate_ready`.
+
+Roadmap mutation note:
+13.x prevents 14.x from bundling decision commitment and output side effects
+into one jump. Any broadening of intent authority must be reflected as a new
+guarded sub-stage before real output. This stage also starts hardening the
+WIR-runtime binding: WIR operators still do not own runtime execution here, but
+output intent authority must already be sourced from verified WIR
+operator/guard evidence.
+
+## 14.x Real Output Gate
+
+Status: active.
+
+Goal:
+Open real output only after frame, shadow output, feedback shadow, and guarded
+output intent are verified. This is the first real side-effect stage, and it
+must stay traceable to WIR-authorized intent evidence.
+
+Entry evidence:
+
+- 10.x verified language-first percept frame.
+- 11.x verified output readout shadow.
+- 12.x verified feedback shadow.
+- `runtime_decision_output_intent_gate_ready = True`
+- 13.x verified runtime decision / output intent gate.
+
+Allowed change:
+
+- A guarded output gate may create real output from a verified output intent.
+- Output must remain traceable to frame slices, intent evidence, and guard
+  trace.
+- Output must retain WIR operator/event/guard authority refs from 13.x.
+
+Forbidden change:
+
+- Do not allow output without frame, intent, guard, and trace evidence.
+- Do not allow runtime to create real output directly.
+- Do not reconnect corpus, vector, or external scale machinery.
+
+Completion evidence:
+
+```text
+real_output_gate_ready = True
+source_percept_frame_10_close_ready = True
+source_output_readout_shadow_11_close_ready = True
+source_output_readout_shadow_ready = True
+source_feedback_shadow_12_close_ready = True
+source_feedback_shadow_ready = True
+source_runtime_decision_output_intent_gate_ready = True
+frame_guard_trace_ready = True
+real_output_source_is_wir_authorized_intent = True
+real_output_created_under_gate = True
+runtime_direct_output_without_intent = False
+corpus_loaded = False
+vector_connected = False
+scale_reentry_started = False
+```
+
+Verification command:
+
+```bash
+python -m weilan.receipts.real_output_gate_14_close
+```
+
+Implementation binding:
+
+- Output gate module: pending.
+- Receipt: pending.
+- Main gate field: pending.
+
+Roadmap mutation note:
+Real output is the first user-facing side effect stage. Any broadening of output
+authority must stay behind frame, intent, and guard evidence.
+
+## 15.x Closed Loop Effect Proof
+
+Status: planned.
+
+Goal:
+Prove the first real closed-loop effect before any corpus, vector, or scale
+re-entry. The loop must show that real output and feedback return to alter a
+later frame or candidate path, instead of only producing a transcript or
+receipt. The feedback return path must remain WIR/frame/guard sourced.
+
+Entry evidence:
+
+- 14.x verified real output gate.
+- 13.x verified output intent includes WIR operator/guard authority evidence.
+
+Allowed change:
+
+- Capture feedback from a guarded real output path.
+- Carry feedback into the next verified frame boundary.
+- Show a next-round candidate, recall, competition, or output-shadow path
+  differs from a baseline because of the feedback.
+- Preserve WIR refs for output, feedback, next-frame entry, and candidate diff.
+
+Forbidden change:
+
+- Do not connect corpus, vector, frontend, or external scale machinery.
+- Do not treat a changed field as enough without showing a downstream candidate
+  or frame effect.
+- Do not let feedback override competition directly.
+
+Completion evidence:
+
+```text
+closed_loop_effect_ready = True
+source_real_output_gate_ready = True
+real_output_created_under_gate = True
+feedback_captured_from_real_output = True
+feedback_enters_next_frame = True
+next_round_candidate_layer_changed = True
+next_round_differs_from_baseline = True
+feedback_return_source_is_wir_authorized_output = True
+feedback_return_enters_verified_frame = True
+next_round_wir_diff_created = True
+feedback_overrides_competition = False
+corpus_loaded = False
+vector_connected = False
+scale_reentry_started = False
+```
+
+Verification command:
+
+```bash
+python -m weilan.receipts.closed_loop_effect_15_close
+```
+
+Implementation binding:
+
+- Closed loop effect module: pending.
+- Receipt: pending.
+- Main gate field: pending.
+
+Roadmap mutation note:
+15.x exists to prevent the project from becoming a mechanism preparation or
+concept-field system. Scale re-entry must wait until a small closed loop proves
+that output and feedback change a later frame or candidate path.
+
+## 16.x WIR Incremental Operator Runtime Base
+
+Status: planned.
+
+Goal:
+Create the first WIR operator-driven incremental runtime path before corpus,
+vector, or scale re-entry. The first path should be
+memory replay / short-family-slow-attractor update, because WIR.md names this
+as the priority WIR-runtime pressure point and it can prove local update without
+opening external content authority.
+
+Entry evidence:
+
+- 15.x verified closed loop effect proof.
+- 13.x verified output intent includes WIR operator/guard authority evidence.
+- WIR state and dump verifier remain available through `weilan.receipts.wir_kernel`.
+
+Allowed change:
+
+- Add a WIR operator for one bounded incremental update path.
+- Read verified WIR state/dump and produce a local WIR diff.
+- Avoid the old full replay path for the selected memory update slice.
+- Verify updated state/dump and structural counts.
+
+Forbidden change:
+
+- Do not connect corpus, vector, frontend, or external scale machinery.
+- Do not allow self-modification or automatic code rewrites.
+- Do not make WIR the full runtime execution owner in this stage.
+- Do not update memory through an unverified non-WIR replay path.
+
+Completion evidence:
+
+```text
+wir_incremental_operator_runtime_base_ready = True
+source_closed_loop_effect_ready = True
+wir_operator_reads_verified_state = True
+wir_state_diff_created = True
+local_incremental_update_used = True
+full_replay_avoided = True
+dump_verifier_passed = True
+object_count_not_drifted = True
+raw_text_leak = False
+runtime_execution_unbounded = False
+corpus_loaded = False
+vector_connected = False
+self_modification_performed = False
+```
+
+Verification command:
+
+```bash
+python -m weilan.receipts.wir_incremental_operator_runtime_16_close
+```
+
+Implementation binding:
+
+- WIR operator runtime module: pending.
+- Memory incremental update module: pending.
+- Receipt: pending.
+- Main gate field: pending.
+
+Roadmap mutation note:
+16.x intentionally delays corpus/vector/scale re-entry. It proves WIR can own a
+small incremental operator path before any external content pressure is allowed
+back into the system.
+
+## 17.x WIR Coverage Expansion / Ingress Boundary
+
+Status: planned.
+
+Goal:
+Expand WIR coverage to the boundaries that external corpus/vector input will
+later use, without connecting real corpus or vector sources yet. This stage
+defines how feedback-to-next-frame, semantic attractor/export, and corpus
+ingress must enter as WIR/frame guarded structure.
+
+Entry evidence:
+
+- 16.x verified WIR incremental operator runtime base.
+- 15.x verified closed loop effect proof.
+
+Allowed change:
+
+- Define WIR objects and relations for feedback-to-next-frame return.
+- Define WIR objects and relations for semantic attractor/export boundaries.
+- Define corpus ingress boundary objects without loading real corpus.
+- Define vector score as bounded evidence/pressure, not as direct control.
+
+Forbidden change:
+
+- Do not load corpus or connect vector stores.
+- Do not allow external content to bypass verified frame slices.
+- Do not let retrieval create runtime decisions, output intent, or real output.
+- Do not start self-modification.
+
+Completion evidence:
+
+```text
+wir_coverage_expansion_ready = True
+source_wir_incremental_operator_runtime_base_ready = True
+feedback_to_next_frame_wir_boundary_defined = True
+semantic_attractor_export_wir_boundary_defined = True
+corpus_ingress_wir_boundary_defined = True
+vector_score_bounded_as_evidence = True
+external_content_bypasses_frame_guard = False
+corpus_loaded = False
+vector_connected = False
+self_modification_performed = False
+```
+
+Verification command:
+
+```bash
+python -m weilan.receipts.wir_coverage_expansion_17_close
+```
+
+Implementation binding:
+
+- WIR coverage module: pending.
+- Receipt: pending.
+- Main gate field: pending.
+
+Roadmap mutation note:
+17.x is a boundary-definition stage. It must make corpus/vector ingress
+structurally legible before 18.x can connect real corpus or vector machinery.
+
+## 18.x Corpus / Vector / Scale Re-entry
+
+Status: planned.
+
+Goal:
+Reconnect corpus, vector, and scale machinery through WIR ingress objects,
+verified frame slices, and bounded candidate pressure instead of as external
+controllers.
+
+Entry evidence:
+
+- 17.x verified WIR coverage expansion / ingress boundary.
+- 16.x verified WIR incremental operator runtime base.
+- 15.x verified closed loop effect proof.
+
+Allowed change:
+
+- Corpus and vector retrieval may participate as WIR ingress objects.
+- Retrieval results may enter verified frame slices.
+- Vector scores may become bounded evidence or pressure candidates.
+- Scale machinery may be connected through frame/WIR/runtime boundaries.
+
+Forbidden change:
+
+- Do not let corpus or vector retrieval bypass WIR, frame competition, and guards.
+- Do not let retrieval directly create runtime decisions, output intent, or real output.
+- Do not allow corpus/vector to overwrite memory or semantic state directly.
+
+Completion evidence:
+
+```text
+scale_reentry_ready = True
+source_wir_coverage_expansion_ready = True
+source_wir_incremental_operator_runtime_base_ready = True
+corpus_enters_as_wir_object = True
+corpus_enters_as_frame_slice = True
+vector_enters_as_bounded_evidence = True
+vector_enters_as_frame_slice = True
+retrieval_bypasses_wir_guard = False
+retrieval_bypasses_frame_guard = False
+retrieval_directly_creates_output = False
+```
+
+Verification command:
+
+```bash
+python -m weilan.receipts.scale_reentry_18_close
+```
+
+Implementation binding:
+
+- Corpus module: pending.
+- Vector module: pending.
+- WIR ingress module: pending.
+- Receipt: pending.
+- Main gate field: pending.
+
+Roadmap mutation note:
+18.x is the first external scale re-entry stage. If retrieval pressure changes
+runtime behavior beyond bounded evidence/candidate pressure, split the change
+into a new guarded sub-stage before broadening scale authority.
+
+## 19.x WIR-guided Self-modification Proposal
+
+Status: planned.
+
+Goal:
+Allow WIR to produce structured self-modification proposals only after
+WIR-runtime, closed-loop effect, and corpus/vector ingress boundaries are
+verified. This stage must not allow autonomous code modification.
+
+Entry evidence:
+
+- 18.x verified corpus/vector/scale re-entry.
+- 16.x verified WIR incremental operator runtime base.
+- 17.x verified WIR coverage expansion / ingress boundary.
+
+Allowed change:
+
+- WIR may create a structured modification proposal.
+- Proposal may include affected WIR objects, relations, operators, guards,
+  expected diff, rollback target, and verification commands.
+- Agent/Codex remains the executor of code changes.
+
+Forbidden change:
+
+- Do not let WIR directly edit code.
+- Do not let proposals bypass agent review, receipts, gates, or rollback.
+- Do not allow self-modification to change kernel dynamics without explicit
+  kernel/WIR proof.
+
+Completion evidence:
+
+```text
+wir_guided_self_modification_proposal_ready = True
+source_scale_reentry_ready = True
+proposal_contains_wir_diff = True
+proposal_contains_rollback_plan = True
+proposal_contains_verification_commands = True
+agent_applies_code_change = True
+wir_direct_code_write_performed = False
+gate_required_after_change = True
+```
+
+Verification command:
+
+```bash
+python -m weilan.receipts.wir_self_modification_proposal_19_close
+```
+
+Implementation binding:
+
+- WIR proposal module: pending.
+- Receipt: pending.
+- Main gate field: pending.
+
+Roadmap mutation note:
+19.x keeps self-modification at the proposal layer. Autonomous modification is
+not opened here; it can only be considered after proposal, rollback, and gate
+contracts are repeatedly verified.
+
+## Superseded Decisions
+
+### 8.close Receipt
+
+Status: superseded.
+
+Reason:
+The proposed 8.close receipt would only duplicate the 8.0 receipt and
+`weilan.agent_gate` field while 8.x contains a single verified implementation
+slice.
+
+Replacement:
+Use `python -m weilan.receipts.runtime_bias_next_decision_influence_8_0` and
+`python -m weilan.agent_gate` as the 8.x close evidence.
