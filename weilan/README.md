@@ -6,13 +6,13 @@ Main Python package for WeiLan.
 
 ```text
 kernel              dynamics authority
-wir                 structure expression and verifier
+wir                 structure expression, verifier, bounded operator runtime
 semantic_dynamics   adapter/readout over semantic carriers
 runtime             side-effect-free control readout
-memory              append-only trace, index, recall, bias handoff
+memory              append-only trace, index, recall, bias handoff, local update artifact
 percept_frame       verified frame read boundary
-output              shadow readout and WIR-authorized intent
-feedback            shadow feedback candidate
+output              shadow readout, WIR-authorized intent, real output artifact
+feedback            shadow feedback candidate and closed-loop effect proof
 receipts            machine evidence and compatibility receipts
 ```
 
@@ -48,8 +48,13 @@ python -m weilan.receipts.memory_5_close
 ## Current Boundary
 
 - Runtime execution is not started.
-- WIR-authorized output intent is created; real output is not created.
+- WIR-authorized output intent, controlled real output artifact, first
+  closed-loop candidate effect, one WIR-driven local incremental update, and
+  the 17.0 WIR coverage source entry plus 17.1 feedback-to-next-frame WIR
+  boundary are created.
 - Corpus/vector/frontend are not connected by the core gate.
-- Memory is a controlled trace/index/recall/bias handoff, not autonomous learning.
-- WIR verifies structure and authorizes output intent, but does not yet execute
-  as the primary runtime.
+- Memory is a controlled trace/index/recall/bias handoff plus bounded local
+  update artifact, not autonomous learning.
+- WIR verifies structure and owns one bounded local incremental update path,
+  plus a coverage-expansion source entry and feedback-to-next-frame boundary,
+  but does not yet execute as the primary runtime.

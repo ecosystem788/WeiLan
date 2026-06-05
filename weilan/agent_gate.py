@@ -70,6 +70,15 @@ from weilan.receipts.feedback_shadow_12_close import (
 from weilan.receipts.runtime_decision_output_intent_gate_13_close import (
     generate_runtime_decision_output_intent_gate_13_close_receipt,
 )
+from weilan.receipts.real_output_gate_14_close import (
+    generate_real_output_gate_14_close_receipt,
+)
+from weilan.receipts.closed_loop_effect_15_close import (
+    generate_closed_loop_effect_15_close_receipt,
+)
+from weilan.receipts.wir_incremental_operator_runtime_16_close import (
+    generate_wir_incremental_operator_runtime_16_close_receipt,
+)
 from weilan.receipts.memory_5_close import generate_memory_5_close_receipt
 from weilan.runtime.bias_anti_monopoly import build_runtime_bias_anti_monopoly_signal
 from weilan.wir.event import WirEvent
@@ -105,6 +114,9 @@ class AgentGateResult:
     output_readout_shadow_11_close_ready: bool
     feedback_shadow_12_close_ready: bool
     runtime_decision_output_intent_gate_ready: bool
+    real_output_gate_ready: bool
+    closed_loop_effect_ready: bool
+    wir_incremental_operator_runtime_base_ready: bool
     memory_5_close_machine_chain_ready: bool
     memory_5_close_elapsed_seconds: float
     gate_passed: bool
@@ -766,6 +778,99 @@ def _runtime_decision_output_intent_gate_ready() -> bool:
     )
 
 
+def _real_output_gate_ready() -> bool:
+    receipt = generate_real_output_gate_14_close_receipt()
+    return bool(
+        receipt["real_output_gate_ready"]
+        and receipt["source_percept_frame_10_close_ready"]
+        and receipt["source_output_readout_shadow_11_close_ready"]
+        and receipt["source_output_readout_shadow_ready"]
+        and receipt["source_feedback_shadow_12_close_ready"]
+        and receipt["source_feedback_shadow_ready"]
+        and receipt["source_runtime_decision_output_intent_gate_ready"]
+        and receipt["output_intent_ready"]
+        and receipt["frame_guard_trace_ready"]
+        and receipt["real_output_source_is_wir_authorized_intent"]
+        and receipt["real_output_created_under_gate"]
+        and receipt["real_output_created"]
+        and receipt["output_created"]
+        and not receipt["runtime_direct_output_without_intent"]
+        and not receipt["runtime_decision_finalized"]
+        and not receipt["runtime_execution_started"]
+        and not receipt["memory_write_performed"]
+        and not receipt["feedback_controller_started"]
+        and not receipt["feedback_captured"]
+        and not receipt["corpus_loaded"]
+        and not receipt["vector_connected"]
+        and not receipt["frontend_started"]
+        and not receipt["scale_reentry_started"]
+    )
+
+
+def _closed_loop_effect_ready() -> bool:
+    receipt = generate_closed_loop_effect_15_close_receipt()
+    return bool(
+        receipt["closed_loop_effect_ready"]
+        and receipt["source_real_output_gate_ready"]
+        and receipt["source_percept_frame_10_close_ready"]
+        and receipt["source_runtime_decision_output_intent_gate_ready"]
+        and receipt["real_output_created_under_gate"]
+        and receipt["real_output_created"]
+        and receipt["output_created"]
+        and receipt["feedback_captured_from_real_output"]
+        and receipt["feedback_captured"]
+        and receipt["feedback_enters_next_frame"]
+        and receipt["feedback_return_source_is_wir_authorized_output"]
+        and receipt["feedback_return_enters_verified_frame"]
+        and receipt["next_round_candidate_layer_changed"]
+        and receipt["next_round_differs_from_baseline"]
+        and receipt["feedback_candidate_score"] > receipt["baseline_candidate_score"]
+        and receipt["next_round_wir_diff_created"]
+        and receipt["wir_state_structurally_valid"]
+        and receipt["wir_reference_closure_valid"]
+        and receipt["wir_guard_contracts_passed"]
+        and not receipt["feedback_overrides_competition"]
+        and not receipt["feedback_controller_started"]
+        and not receipt["runtime_decision_finalized"]
+        and not receipt["runtime_execution_started"]
+        and not receipt["memory_write_performed"]
+        and not receipt["corpus_loaded"]
+        and not receipt["vector_connected"]
+        and not receipt["frontend_started"]
+        and not receipt["scale_reentry_started"]
+    )
+
+
+def _wir_incremental_operator_runtime_base_ready() -> bool:
+    receipt = generate_wir_incremental_operator_runtime_16_close_receipt()
+    return bool(
+        receipt["wir_incremental_operator_runtime_base_ready"]
+        and receipt["source_closed_loop_effect_ready"]
+        and receipt["memory_incremental_update_ready"]
+        and receipt["short_family_slow_attractor_update_created"]
+        and receipt["wir_operator_reads_verified_state"]
+        and receipt["wir_operator_id"]
+        and receipt["wir_event_id"]
+        and receipt["wir_guard_id"]
+        and receipt["wir_state_diff_created"]
+        and receipt["local_incremental_update_used"]
+        and receipt["full_replay_avoided"]
+        and receipt["dump_verifier_passed"]
+        and receipt["object_count_not_drifted"]
+        and receipt["state_object_count"] == receipt["expected_object_count"]
+        and receipt["state_relation_count"] == receipt["expected_relation_count"]
+        and not receipt["raw_text_leak"]
+        and not receipt["runtime_execution_unbounded"]
+        and not receipt["feedback_controller_started"]
+        and not receipt["memory_non_wir_update_used"]
+        and not receipt["corpus_loaded"]
+        and not receipt["vector_connected"]
+        and not receipt["frontend_started"]
+        and not receipt["scale_reentry_started"]
+        and not receipt["self_modification_performed"]
+    )
+
+
 def run_agent_gate() -> Dict[str, object]:
     verifier = WirVerifier()
     valid_wir = verifier.verify_minimal_state(_valid_wir_state())
@@ -798,6 +903,9 @@ def run_agent_gate() -> Dict[str, object]:
         "output_readout_shadow_11_close_ready": _output_readout_shadow_11_close_ready(),
         "feedback_shadow_12_close_ready": _feedback_shadow_12_close_ready(),
         "runtime_decision_output_intent_gate_ready": _runtime_decision_output_intent_gate_ready(),
+        "real_output_gate_ready": _real_output_gate_ready(),
+        "closed_loop_effect_ready": _closed_loop_effect_ready(),
+        "wir_incremental_operator_runtime_base_ready": _wir_incremental_operator_runtime_base_ready(),
         "memory_5_close_machine_chain_ready": bool(
             memory_close["memory_5_close_ready"]
             and memory_elapsed <= 5.0

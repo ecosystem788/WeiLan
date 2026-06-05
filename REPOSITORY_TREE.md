@@ -77,6 +77,7 @@ weilan/
 ├── feedback/
 │   ├── README.md
 │   ├── __init__.py
+│   ├── closed_loop_effect.py
 │   └── shadow.py
 ├── kernel/
 │   ├── KERNEL-PRINCIPLE-CONTRACT.md
@@ -105,6 +106,7 @@ weilan/
 │   ├── __init__.py
 │   ├── commit.py
 │   ├── handoff.py
+│   ├── incremental_update.py
 │   ├── recall.py
 │   ├── semantic.py
 │   ├── structure.py
@@ -115,7 +117,8 @@ weilan/
 │   ├── README.md
 │   ├── __init__.py
 │   ├── intent_gate.py
-│   └── readout_shadow.py
+│   ├── readout_shadow.py
+│   └── real_output_gate.py
 ├── percept_frame/
 │   ├── README.md
 │   ├── __init__.py
@@ -124,6 +127,7 @@ weilan/
 │   ├── README.md
 │   ├── __init__.py
 │   ├── architecture.py
+│   ├── closed_loop_effect_15_close.py
 │   ├── feedback_shadow_12_close.py
 │   ├── kernel_authority_1_1.py
 │   ├── kernel_authority_1_1_close.py
@@ -163,6 +167,7 @@ weilan/
 │   ├── percept_frame_output_residue_10_5.py
 │   ├── percept_frame_runtime_state_10_4.py
 │   ├── percept_frame_semantic_state_10_3.py
+│   ├── real_output_gate_14_close.py
 │   ├── runtime_bias_6_close.py
 │   ├── runtime_bias_7_close.py
 │   ├── runtime_bias_adoption_trace_7_2.py
@@ -194,6 +199,9 @@ weilan/
 │   ├── semantic_dynamics_1_12.py
 │   ├── semantic_dynamics_1_9.py
 │   ├── semantic_dynamics_1_close.py
+│   ├── wir_coverage_expansion_17_0.py
+│   ├── wir_coverage_expansion_17_1.py
+│   ├── wir_incremental_operator_runtime_16_close.py
 │   ├── wir_kernel.py
 │   ├── wir_semantic_spine_2_0.py
 │   ├── wir_semantic_spine_2_1.py
@@ -239,9 +247,11 @@ weilan/
 ├── wir/
 │   ├── README.md
 │   ├── __init__.py
+│   ├── coverage_expansion.py
 │   ├── dump.py
 │   ├── event.py
 │   ├── guard.py
+│   ├── incremental_operator_runtime.py
 │   ├── kernel_dynamics_projection.py
 │   ├── kernel_projection.py
 │   ├── object.py

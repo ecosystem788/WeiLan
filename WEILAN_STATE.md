@@ -42,6 +42,9 @@ percept_frame_10_close_ready = True
 output_readout_shadow_11_close_ready = True
 feedback_shadow_12_close_ready = True
 runtime_decision_output_intent_gate_ready = True
+real_output_gate_ready = True
+closed_loop_effect_ready = True
+wir_incremental_operator_runtime_base_ready = True
 memory_5_close_machine_chain_ready = True
 gate_passed = True
 ```
@@ -125,15 +128,52 @@ gate_passed = True
   and guard references; and keeps direct runtime intent, runtime decision
   finalization, runtime execution, memory writes, feedback control, real output,
   corpus, vector, and frontend closed.
+- `real_output_gate_14_close` verifies the first WIR-authorized real output
+  artifact. It reads only verified 13.x output intent evidence, creates a
+  controlled internal output artifact under gate, and keeps direct runtime
+  output, runtime decision finalization, runtime execution, memory writes,
+  feedback control/capture, corpus, vector, frontend, and scale closed.
+- `closed_loop_effect_15_close` verifies the first real closed-loop effect. It
+  captures feedback only from the verified 14.x real output artifact, carries
+  that feedback into a next verified frame/candidate boundary, proves the
+  feedback-influenced next-round candidate differs from a no-feedback baseline,
+  creates a verified WIR diff for the return path, and keeps feedback control,
+  runtime execution, memory writes, corpus, vector, frontend, and scale closed.
+- `wir_incremental_operator_runtime_16_close` verifies the first WIR
+  operator-driven incremental update path. It reads verified 15.x closed-loop
+  evidence, creates a bounded short/family/slow/attractor local update artifact,
+  builds and verifies a WIR state/dump diff, avoids full replay, preserves
+  object counts, and keeps unbounded runtime execution, feedback control,
+  non-WIR memory update, corpus, vector, frontend, scale, and self-modification
+  closed.
+- `wir_coverage_expansion_17_0` verifies the 17.x source entry only. It packages
+  verified 15.x closed-loop feedback-return WIR refs and verified 16.x
+  incremental-operator WIR refs into a WIR source-entry state/dump. It does not
+  define feedback-to-next-frame, semantic export, corpus ingress, or vector
+  evidence boundaries yet, and keeps corpus, vector, feedback controller,
+  runtime execution, new output intent/output, and self-modification closed.
+- `wir_coverage_expansion_17_1` verifies the feedback-to-next-frame WIR
+  boundary. It defines WIR objects and relations for a verified feedback return
+  source, next-frame feedback slice boundary, and next-round candidate pressure
+  boundary. It does not start a feedback controller, change the current runtime
+  candidate, start runtime execution, write memory, create new output intent or
+  real output, define semantic/corpus/vector boundaries, or perform
+  self-modification.
 
 ## Open Control Gaps
 
 - Many old receipts remain compatibility receipts and may still rebuild deep chains.
 - Runtime remains side-effect-free; it has not taken real execution authority.
-- 13.x has opened output intent under WIR authority only, but real output and
-  runtime execution are not implemented yet.
-- WIR operators authorize output intent, but they do not yet own runtime
-  execution.
+- 16.x has proved one WIR operator-driven local incremental update path only.
+  Feedback controller authority, unbounded runtime execution authority, broader
+  WIR runtime coverage, corpus/vector/scale re-entry, and self-modification are
+  not implemented yet.
+- WIR operators authorize output intent, real output artifact creation, the
+  15.x feedback-return diff, and one 16.x local incremental update, but they do
+  not yet own full runtime execution.
+- 17.0 and 17.1 have verified the WIR coverage source entry and
+  feedback-to-next-frame boundary by receipt, but the 17.x close field is not in
+  `weilan.agent_gate` yet.
 
 ## Next Mainline
 
@@ -142,7 +182,7 @@ The forward plan lives in `WEILAN_ROADMAP.md`.
 Current next stage:
 
 ```text
-14.x Real Output Gate
+17.2 Semantic Attractor / Export WIR Boundary
 ```
 
 8.x is verified through `runtime_bias_8_0_next_decision_influence_ready` in
@@ -157,31 +197,45 @@ only the 8.0 gate-covered slice.
 12.x is verified through `feedback_shadow_12_close_ready` in
 `weilan.agent_gate`.
 13.x is verified through `runtime_decision_output_intent_gate_ready` in
-`weilan.agent_gate`. The hard boundary for 14.x is: real output may be created
-only from the verified frame, output shadow, feedback shadow, and WIR-authorized
-output intent. It must not reconnect corpus, vector, frontend, or scale
-machinery.
+`weilan.agent_gate`.
+14.x is verified through `real_output_gate_ready` in `weilan.agent_gate`.
+15.x is verified through `closed_loop_effect_ready` in `weilan.agent_gate`.
+16.x is verified through `wir_incremental_operator_runtime_base_ready` in
+`weilan.agent_gate`.
+17.0 is verified through
+`python -m weilan.receipts.wir_coverage_expansion_17_0`.
+17.1 is verified through
+`python -m weilan.receipts.wir_coverage_expansion_17_1`.
+The 17.x close field will be promoted to `weilan.agent_gate` only at 17.close.
+The hard boundary for 17.x is: WIR may define broader ingress and return
+boundaries for feedback-to-next-frame, semantic attractor/export, corpus
+ingress, and vector evidence. It must not load real corpus, connect vector
+stores, start feedback control, start runtime execution, create output directly,
+or perform self-modification.
 
 Planning note:
 
 ```text
 13.x is now verified as the Runtime Decision / Output Intent Gate.
-14.x is now the Real Output Gate.
-15.x is now Closed Loop Effect Proof.
-16.x is now WIR Incremental Operator Runtime Base.
-17.x is now WIR Coverage Expansion / Ingress Boundary.
+14.x is now verified as the Real Output Gate.
+15.x is now verified as the Closed Loop Effect Proof.
+16.x is now verified as the WIR Incremental Operator Runtime Base.
+17.0 is now verified as the WIR Coverage Source Entry.
+17.1 is now verified as the Feedback-to-Next-Frame WIR Boundary.
+17.2 is now the Semantic Attractor / Export WIR Boundary target.
 18.x is now Corpus / Vector / Scale Re-entry.
 19.x is now WIR-guided Self-modification Proposal.
 ```
 
 This keeps runtime decision or output-intent commitment separate from the first
-real user-facing output side effect, keeps closed-loop effect proof before WIR
+controlled real output artifact, keeps closed-loop effect proof before WIR
 operator runtime, and keeps corpus/vector/scale re-entry behind WIR incremental
 operator and ingress-boundary proof. WIR is currently a verified structure
-authority for output intent, not an execution owner; 14.x must consume the
-verified 13.x intent before opening real output, and 16.x is planned to prove
-the first bounded WIR operator-driven incremental update before external
-content pressure is reintroduced.
+authority for output intent and 14.x real output artifact creation, not an
+execution owner; 14.x has consumed the verified 13.x intent before opening real
+output, 15.x has proved the first closed-loop effect, and 16.x has proved the
+first bounded WIR operator-driven incremental update before external content
+pressure is reintroduced.
 
 ## Trust Order
 

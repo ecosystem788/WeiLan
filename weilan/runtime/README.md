@@ -39,6 +39,14 @@ Runtime reads verified structure and produces control decisions. It does not own
 - 13.close allows only a WIR-authorized output intent gate. Runtime direct
   intent without WIR authority, runtime decision finalization, and runtime
   execution remain closed.
+- 14.close allows only a WIR-authorized real output artifact. Runtime direct
+  output without intent, runtime decision finalization, runtime execution,
+  memory writes, and feedback capture remain closed.
+- 15.close proves a feedback-return candidate diff after real output, but still
+  does not grant runtime decision finalization, runtime execution, or memory
+  writes.
+- 16.close proves WIR can drive one bounded local incremental update path, but
+  still does not grant full runtime execution or runtime decision finalization.
 
 ## Verify
 
@@ -52,6 +60,9 @@ python -m weilan.receipts.runtime_memory_derived_bias_handoff_9_2
 python -m weilan.receipts.runtime_memory_loop_influence_9_3
 python -m weilan.receipts.runtime_memory_9_close
 python -m weilan.receipts.runtime_decision_output_intent_gate_13_close
+python -m weilan.receipts.real_output_gate_14_close
+python -m weilan.receipts.closed_loop_effect_15_close
+python -m weilan.receipts.wir_incremental_operator_runtime_16_close
 ```
 
 ## Upstream
@@ -61,12 +72,15 @@ Verified WIR handoff and memory runtime-bias handoff.
 ## Downstream
 
 Runtime-Memory 9.x close evidence, percept-frame control, and WIR-authorized
-output intent evidence.
+output intent / real output / closed-loop effect / incremental operator
+evidence.
 
 ## Known Risks
 
 The repeated-promotion detector currently depends on supplied history. 9.x is a
 candidate-layer loop only; it does not grant runtime execution, output, external
 persistence, corpus, vector, or frontend authority.
-13.x creates output intent under WIR authority only; it still does not grant
-runtime execution.
+13.x creates output intent, 14.x creates a controlled real output artifact, and
+15.x proves a feedback-return candidate diff under WIR authority only. 16.x
+adds one WIR-driven local incremental update path. None of these stages grants
+full runtime execution.

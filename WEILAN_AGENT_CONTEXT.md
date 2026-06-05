@@ -55,6 +55,11 @@ python -m weilan.receipts.percept_frame_10_close
 python -m weilan.receipts.output_readout_shadow_11_close
 python -m weilan.receipts.feedback_shadow_12_close
 python -m weilan.receipts.runtime_decision_output_intent_gate_13_close
+python -m weilan.receipts.real_output_gate_14_close
+python -m weilan.receipts.closed_loop_effect_15_close
+python -m weilan.receipts.wir_incremental_operator_runtime_16_close
+python -m weilan.receipts.wir_coverage_expansion_17_0
+python -m weilan.receipts.wir_coverage_expansion_17_1
 ```
 
 The main gate is `weilan.agent_gate`. Historical receipt readiness is not enough unless the receipt is also backed by a current gate or verifier.
@@ -81,11 +86,18 @@ The current mainline starts from the verified 10.x percept-frame read boundary:
 `output_readout_shadow_11_close_ready = True`, and the verified 12.x feedback
 shadow: `feedback_shadow_12_close_ready = True`, plus the verified 13.x
 WIR-authorized output intent gate:
-`runtime_decision_output_intent_gate_ready = True`. The next planned
-implementation area is 14.x Real Output Gate. Real output must be sourced from
-the verified frame, output shadow, feedback shadow, and output intent evidence;
-it must not reconnect corpus, vector, frontend, or scale machinery. The forward
-route keeps 15.x Closed Loop Effect Proof before 16.x WIR Incremental Operator
-Runtime Base, then defines WIR ingress boundaries in 17.x before corpus/vector
-and scale re-enter in 18.x. Self-modification remains proposal-only and is
-deferred to 19.x.
+`runtime_decision_output_intent_gate_ready = True`, and the verified 14.x real
+output gate: `real_output_gate_ready = True`, plus the verified 15.x closed-loop
+effect proof: `closed_loop_effect_ready = True`, plus the verified 16.x WIR
+incremental operator runtime base:
+`wir_incremental_operator_runtime_base_ready = True`. 17.0 WIR coverage source
+entry is verified by `python -m weilan.receipts.wir_coverage_expansion_17_0`,
+and 17.1 feedback-to-next-frame WIR boundary is verified by
+`python -m weilan.receipts.wir_coverage_expansion_17_1`; the 17.x close field
+is not in `weilan.agent_gate` yet. The next implementation area is 17.2
+semantic attractor/export WIR boundary. WIR may define semantic
+attractor/export, corpus ingress, and vector evidence boundaries, but it must
+not load real corpus, connect vector stores, start feedback control, start
+runtime execution, create output directly, or perform self-modification.
+Corpus/vector and scale re-enter in 18.x. Self-modification remains
+proposal-only and is deferred to 19.x.

@@ -120,15 +120,18 @@ Code:
 - `weilan/runtime/bias_anti_monopoly.py`
 
 Remaining risk: 9.close verifies the 9.0-9.3 candidate-layer loop, 10.x builds
-the language-first percept frame carrying layer, 11.x opens output shadow, and
-12.x opens feedback shadow as a next-round perturbation candidate only. 13.x
-creates a WIR-authorized output intent only. The system still does not create a
-real next-frame candidate, finalize runtime decisions, start runtime execution,
-start feedback control, create real output, or prove a real closed-loop effect.
+the language-first percept frame carrying layer, 11.x opens output shadow, 12.x
+opens feedback shadow as a next-round perturbation candidate only, 13.x creates
+a WIR-authorized output intent, 14.x creates a WIR-authorized real output
+artifact, and 15.x proves a feedback-return candidate diff. The system still
+does not finalize runtime decisions, start runtime execution, start feedback
+control, write memory from feedback outside WIR, or open full WIR runtime
+coverage, corpus/vector/frontend/scale.
 
 ## A6 Main Chain Must Prove Mechanism Effect
 
-Status: open planning guard.
+Status: fixed for first closed-loop candidate effect and first WIR local
+incremental update; still a planning guard for runtime execution and scale.
 
 Risk:
 
@@ -140,10 +143,12 @@ collapse/regroup, output, or feedback paths.
 Planning response:
 
 `WEILAN_ROADMAP.md` keeps 12.x as feedback shadow, 13.x as output-intent gate,
-and 14.x as real output gate, then inserts 15.x Closed Loop Effect Proof before
-16.x WIR Incremental Operator Runtime Base. Corpus, vector, and scale re-entry
-are deferred until after 17.x WIR ingress-boundary coverage, now planned as
-18.x.
+14.x as a verified real output artifact gate, 15.x as the verified closed-loop
+effect proof, and 16.x as the verified WIR Incremental Operator Runtime Base.
+17.0 verifies the WIR coverage source entry, and 17.1 verifies the
+feedback-to-next-frame WIR boundary. 17.x WIR Coverage Expansion / Ingress
+Boundary remains active. Corpus, vector, and scale re-entry remain deferred
+until after WIR ingress-boundary coverage.
 
 Evidence to require:
 
@@ -152,13 +157,26 @@ feedback_captured_from_real_output = True
 feedback_enters_next_frame = True
 next_round_candidate_layer_changed = True
 next_round_differs_from_baseline = True
+feedback_return_source_is_wir_authorized_output = True
+feedback_return_enters_verified_frame = True
+next_round_wir_diff_created = True
 feedback_overrides_competition = False
+wir_incremental_operator_runtime_base_ready = True
+wir_operator_reads_verified_state = True
+local_incremental_update_used = True
+memory_non_wir_update_used = False
+wir_coverage_expansion_17_1_ready = True
+feedback_to_next_frame_wir_boundary_defined = True
+feedback_controller_started = False
+current_runtime_candidate_changed = False
 ```
 
-Verification target:
+Verification:
 
 ```bash
 python -m weilan.receipts.closed_loop_effect_15_close
+python -m weilan.receipts.wir_incremental_operator_runtime_16_close
+python -m weilan.receipts.wir_coverage_expansion_17_1
 python -m weilan.agent_gate
 ```
 
@@ -176,9 +194,13 @@ authority.
 Implementation response:
 
 13.x Runtime Decision / Output Intent Gate binds output intent to verified WIR
-operator, event, and guard references before 14.x real output can open. WIR
-operators still do not own runtime execution in 13.x, but intent authority is
-now WIR-sourced and blocked from direct runtime creation.
+operator, event, and guard references, 14.x consumes that verified intent before
+creating a controlled real output artifact, 15.x preserves those WIR refs while
+creating a WIR-verified feedback-return candidate diff, and 16.x lets WIR drive
+one bounded local short/family/slow/attractor incremental update. WIR operators
+still do not own full runtime execution, but output intent, real output
+artifact, the first closed-loop effect, and the first local incremental update
+are now WIR-sourced and blocked from direct runtime creation.
 
 Evidence:
 
@@ -188,6 +210,14 @@ intent_source_wir_guard_refs_present = True
 intent_source_wir_event_refs_present = True
 operator_authority_verified = True
 runtime_direct_intent_without_wir = False
+real_output_source_is_wir_authorized_intent = True
+runtime_direct_output_without_intent = False
+feedback_return_source_is_wir_authorized_output = True
+next_round_wir_diff_created = True
+wir_operator_reads_verified_state = True
+memory_incremental_update_ready = True
+local_incremental_update_used = True
+memory_non_wir_update_used = False
 runtime_execution_started = False
 ```
 
@@ -195,6 +225,9 @@ Verification target:
 
 ```bash
 python -m weilan.receipts.runtime_decision_output_intent_gate_13_close
+python -m weilan.receipts.real_output_gate_14_close
+python -m weilan.receipts.closed_loop_effect_15_close
+python -m weilan.receipts.wir_incremental_operator_runtime_16_close
 python -m weilan.agent_gate
 ```
 
@@ -211,7 +244,10 @@ structure-driven loop.
 
 Planning response:
 
-16.x is now WIR Incremental Operator Runtime Base, and 17.x is WIR Coverage
+15.x proves the first WIR/frame/guard-sourced closed-loop candidate effect.
+16.x proves the first WIR-driven local incremental memory update. 17.0 proves
+the WIR coverage-expansion source entry from verified 15.x and 16.x evidence.
+17.1 proves the feedback-to-next-frame WIR boundary. 17.x remains WIR Coverage
 Expansion / Ingress Boundary. Real corpus/vector/scale re-entry is deferred to
 18.x and must enter through WIR ingress objects, verified frame slices, and
 bounded evidence or pressure.
@@ -220,6 +256,15 @@ Evidence to require:
 
 ```text
 source_wir_incremental_operator_runtime_base_ready = True
+wir_coverage_expansion_17_0_ready = True
+wir_coverage_expansion_17_1_ready = True
+coverage_expansion_source_bundle_ready = True
+source_feedback_return_wir_refs_present = True
+source_incremental_operator_wir_refs_present = True
+feedback_to_next_frame_wir_boundary_defined = True
+semantic_attractor_export_boundary_defined = False
+corpus_ingress_wir_boundary_defined = False
+vector_score_bounded_as_evidence = False
 source_wir_coverage_expansion_ready = True
 corpus_enters_as_wir_object = True
 corpus_enters_as_frame_slice = True
@@ -232,6 +277,8 @@ retrieval_directly_creates_output = False
 Verification target:
 
 ```bash
+python -m weilan.receipts.wir_coverage_expansion_17_0
+python -m weilan.receipts.wir_coverage_expansion_17_1
 python -m weilan.receipts.wir_coverage_expansion_17_close
 python -m weilan.receipts.scale_reentry_18_close
 python -m weilan.agent_gate

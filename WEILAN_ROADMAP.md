@@ -1296,12 +1296,12 @@ operator/guard evidence.
 
 ## 14.x Real Output Gate
 
-Status: active.
+Status: verified.
 
 Goal:
 Open real output only after frame, shadow output, feedback shadow, and guarded
-output intent are verified. This is the first real side-effect stage, and it
-must stay traceable to WIR-authorized intent evidence.
+output intent are verified. This is the first controlled internal real output
+artifact stage, and it must stay traceable to WIR-authorized intent evidence.
 
 Entry evidence:
 
@@ -1322,7 +1322,9 @@ Forbidden change:
 
 - Do not allow output without frame, intent, guard, and trace evidence.
 - Do not allow runtime to create real output directly.
-- Do not reconnect corpus, vector, or external scale machinery.
+- Do not finalize runtime decisions or start runtime execution.
+- Do not capture feedback or start feedback control.
+- Do not reconnect corpus, vector, frontend, or external scale machinery.
 
 Completion evidence:
 
@@ -1337,9 +1339,17 @@ source_runtime_decision_output_intent_gate_ready = True
 frame_guard_trace_ready = True
 real_output_source_is_wir_authorized_intent = True
 real_output_created_under_gate = True
+real_output_created = True
+output_created = True
 runtime_direct_output_without_intent = False
+runtime_decision_finalized = False
+runtime_execution_started = False
+memory_write_performed = False
+feedback_controller_started = False
+feedback_captured = False
 corpus_loaded = False
 vector_connected = False
+frontend_started = False
 scale_reentry_started = False
 ```
 
@@ -1347,21 +1357,22 @@ Verification command:
 
 ```bash
 python -m weilan.receipts.real_output_gate_14_close
+python -m weilan.agent_gate
 ```
 
 Implementation binding:
 
-- Output gate module: pending.
-- Receipt: pending.
-- Main gate field: pending.
+- Output gate module: `weilan/output/real_output_gate.py`.
+- Receipt: `weilan/receipts/real_output_gate_14_close.py`.
+- Main gate field: `real_output_gate_ready`.
 
 Roadmap mutation note:
-Real output is the first user-facing side effect stage. Any broadening of output
-authority must stay behind frame, intent, and guard evidence.
+Real output is opened only as a controlled internal artifact. Any broadening of
+output authority must stay behind frame, intent, WIR, and guard evidence.
 
 ## 15.x Closed Loop Effect Proof
 
-Status: planned.
+Status: verified.
 
 Goal:
 Prove the first real closed-loop effect before any corpus, vector, or scale
@@ -1372,6 +1383,7 @@ receipt. The feedback return path must remain WIR/frame/guard sourced.
 Entry evidence:
 
 - 14.x verified real output gate.
+- `real_output_gate_ready = True`
 - 13.x verified output intent includes WIR operator/guard authority evidence.
 
 Allowed change:
@@ -1412,22 +1424,24 @@ Verification command:
 
 ```bash
 python -m weilan.receipts.closed_loop_effect_15_close
+python -m weilan.agent_gate
 ```
 
 Implementation binding:
 
-- Closed loop effect module: pending.
-- Receipt: pending.
-- Main gate field: pending.
+- Closed loop effect module: `weilan/feedback/closed_loop_effect.py`.
+- Receipt: `weilan/receipts/closed_loop_effect_15_close.py`.
+- Main gate field: `closed_loop_effect_ready`.
 
 Roadmap mutation note:
-15.x exists to prevent the project from becoming a mechanism preparation or
-concept-field system. Scale re-entry must wait until a small closed loop proves
-that output and feedback change a later frame or candidate path.
+15.x proves the first real closed-loop effect at candidate layer only. Feedback
+capture is open only from verified 14.x output, and the return path creates a
+WIR-verified next-round candidate diff without starting feedback control,
+runtime execution, memory update, or external scale.
 
 ## 16.x WIR Incremental Operator Runtime Base
 
-Status: planned.
+Status: verified.
 
 Goal:
 Create the first WIR operator-driven incremental runtime path before corpus,
@@ -1439,6 +1453,7 @@ opening external content authority.
 Entry evidence:
 
 - 15.x verified closed loop effect proof.
+- `closed_loop_effect_ready = True`
 - 13.x verified output intent includes WIR operator/guard authority evidence.
 - WIR state and dump verifier remain available through `weilan.receipts.wir_kernel`.
 
@@ -1461,6 +1476,8 @@ Completion evidence:
 ```text
 wir_incremental_operator_runtime_base_ready = True
 source_closed_loop_effect_ready = True
+memory_incremental_update_ready = True
+short_family_slow_attractor_update_created = True
 wir_operator_reads_verified_state = True
 wir_state_diff_created = True
 local_incremental_update_used = True
@@ -1469,8 +1486,12 @@ dump_verifier_passed = True
 object_count_not_drifted = True
 raw_text_leak = False
 runtime_execution_unbounded = False
+feedback_controller_started = False
+memory_non_wir_update_used = False
 corpus_loaded = False
 vector_connected = False
+frontend_started = False
+scale_reentry_started = False
 self_modification_performed = False
 ```
 
@@ -1478,23 +1499,25 @@ Verification command:
 
 ```bash
 python -m weilan.receipts.wir_incremental_operator_runtime_16_close
+python -m weilan.agent_gate
 ```
 
 Implementation binding:
 
-- WIR operator runtime module: pending.
-- Memory incremental update module: pending.
-- Receipt: pending.
-- Main gate field: pending.
+- WIR operator runtime module: `weilan/wir/incremental_operator_runtime.py`.
+- Memory incremental update module: `weilan/memory/incremental_update.py`.
+- Receipt: `weilan/receipts/wir_incremental_operator_runtime_16_close.py`.
+- Main gate field: `wir_incremental_operator_runtime_base_ready`.
 
 Roadmap mutation note:
-16.x intentionally delays corpus/vector/scale re-entry. It proves WIR can own a
-small incremental operator path before any external content pressure is allowed
-back into the system.
+16.x intentionally delays corpus/vector/scale re-entry. It proves WIR can own
+one bounded short/family/slow/attractor local incremental update path from
+verified 15.x evidence before any external content pressure is allowed back
+into the system.
 
 ## 17.x WIR Coverage Expansion / Ingress Boundary
 
-Status: planned.
+Status: active.
 
 Goal:
 Expand WIR coverage to the boundaries that external corpus/vector input will
@@ -1505,11 +1528,104 @@ ingress must enter as WIR/frame guarded structure.
 Entry evidence:
 
 - 16.x verified WIR incremental operator runtime base.
+- `wir_incremental_operator_runtime_base_ready = True`
 - 15.x verified closed loop effect proof.
+
+17.0 substage:
+
+Status: verified.
+
+Goal:
+Package verified 15.x feedback-return WIR refs and verified 16.x incremental
+operator WIR refs as a single WIR coverage-expansion source entry. This is the
+construction permit for later 17.x boundary definitions; it must not define
+those boundaries itself.
+
+Completion evidence:
+
+```text
+wir_coverage_expansion_17_0_ready = True
+source_closed_loop_effect_ready = True
+source_wir_incremental_operator_runtime_base_ready = True
+source_feedback_return_wir_refs_present = True
+source_incremental_operator_wir_refs_present = True
+source_wir_state_verified = True
+source_frame_boundary_verified = True
+coverage_expansion_source_bundle_ready = True
+source_entry_wir_state_verified = True
+entry_wir_dump_verifier_passed = True
+boundary_definitions_started = False
+feedback_to_next_frame_boundary_defined = False
+semantic_attractor_export_boundary_defined = False
+corpus_ingress_wir_boundary_defined = False
+vector_score_bounded_as_evidence = False
+corpus_loaded = False
+vector_connected = False
+feedback_controller_started = False
+runtime_execution_started = False
+output_intent_created = False
+real_output_created = False
+self_modification_performed = False
+```
+
+Verification command:
+
+```bash
+python -m weilan.receipts.wir_coverage_expansion_17_0
+```
+
+17.1 substage:
+
+Status: verified.
+
+Goal:
+Define the feedback-to-next-frame WIR boundary from the verified 17.0 source
+entry. This lifts the 15.x feedback return into reusable WIR boundary structure
+without starting a feedback controller, mutating the current runtime candidate,
+or creating output.
+
+Completion evidence:
+
+```text
+wir_coverage_expansion_17_1_ready = True
+source_wir_coverage_expansion_17_0_ready = True
+feedback_return_source_is_wir_authorized = True
+feedback_return_enters_verified_frame = True
+feedback_payload_ref_only = True
+feedback_to_next_frame_wir_boundary_defined = True
+next_frame_feedback_slice_boundary_defined = True
+next_round_candidate_pressure_boundary_defined = True
+feedback_boundary_wir_state_verified = True
+feedback_boundary_dump_verifier_passed = True
+semantic_attractor_export_boundary_defined = False
+corpus_ingress_wir_boundary_defined = False
+vector_score_bounded_as_evidence = False
+external_content_bypasses_frame_guard = False
+feedback_controller_started = False
+current_runtime_candidate_changed = False
+runtime_execution_started = False
+memory_write_performed = False
+output_intent_created = False
+real_output_created = False
+corpus_loaded = False
+vector_connected = False
+self_modification_performed = False
+```
+
+Verification command:
+
+```bash
+python -m weilan.receipts.wir_coverage_expansion_17_1
+```
+
+17.2 target:
+
+Define semantic attractor/export WIR boundaries from verified 17.1 evidence.
+This must keep semantic export as structure, not external truth, corpus read,
+vector result, runtime decision, output intent, or real output.
 
 Allowed change:
 
-- Define WIR objects and relations for feedback-to-next-frame return.
 - Define WIR objects and relations for semantic attractor/export boundaries.
 - Define corpus ingress boundary objects without loading real corpus.
 - Define vector score as bounded evidence/pressure, not as direct control.
@@ -1539,18 +1655,24 @@ self_modification_performed = False
 Verification command:
 
 ```bash
+python -m weilan.receipts.wir_coverage_expansion_17_0
+python -m weilan.receipts.wir_coverage_expansion_17_1
 python -m weilan.receipts.wir_coverage_expansion_17_close
 ```
 
 Implementation binding:
 
-- WIR coverage module: pending.
-- Receipt: pending.
+- WIR coverage source-entry module: `weilan/wir/coverage_expansion.py`.
+- 17.0 receipt: `weilan/receipts/wir_coverage_expansion_17_0.py`.
+- 17.1 receipt: `weilan/receipts/wir_coverage_expansion_17_1.py`.
+- 17.close receipt: pending.
 - Main gate field: pending.
 
 Roadmap mutation note:
-17.x is a boundary-definition stage. It must make corpus/vector ingress
-structurally legible before 18.x can connect real corpus or vector machinery.
+17.0 is verified as the source-entry substage, and 17.1 is verified as the
+feedback-to-next-frame boundary substage. 17.x remains a boundary-definition
+stage. It must make semantic export and corpus/vector ingress structurally
+legible before 18.x can connect real corpus or vector machinery.
 
 ## 18.x Corpus / Vector / Scale Re-entry
 

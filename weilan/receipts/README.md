@@ -41,6 +41,11 @@ python -m weilan.receipts.percept_frame_10_close
 python -m weilan.receipts.output_readout_shadow_11_close
 python -m weilan.receipts.feedback_shadow_12_close
 python -m weilan.receipts.runtime_decision_output_intent_gate_13_close
+python -m weilan.receipts.real_output_gate_14_close
+python -m weilan.receipts.closed_loop_effect_15_close
+python -m weilan.receipts.wir_incremental_operator_runtime_16_close
+python -m weilan.receipts.wir_coverage_expansion_17_0
+python -m weilan.receipts.wir_coverage_expansion_17_1
 ```
 
 ## Anti-Pattern
@@ -144,7 +149,7 @@ feedback control, runtime decision finalization, runtime execution, memory
 writes, output intent, real output, corpus, vector, and frontend closed, and is
 covered by `weilan.agent_gate` through `percept_frame_10_close_ready`.
 
-## Current Output / Feedback / Intent 11.x-13.x
+## Current Output / Feedback / Intent 11.x-15.x
 
 - `output_readout_shadow_11_close.py` proves the first frame-sourced output
   shadow readout while keeping output intent and real output closed.
@@ -154,9 +159,53 @@ covered by `weilan.agent_gate` through `percept_frame_10_close_ready`.
 - `runtime_decision_output_intent_gate_13_close.py` proves a WIR-authorized
   output intent can be created under gate while real output, runtime execution,
   memory writes, feedback control, corpus, vector, and frontend remain closed.
+- `real_output_gate_14_close.py` proves a WIR-authorized real output artifact
+  can be created under gate while direct runtime output, runtime execution,
+  memory writes, feedback control/capture, corpus, vector, frontend, and scale
+  remain closed.
+- `closed_loop_effect_15_close.py` proves feedback can be captured from the
+  verified 14.x real output artifact, enter a next verified frame/candidate
+  boundary, and change a next-round candidate from baseline while feedback
+  control, runtime execution, memory writes, corpus, vector, frontend, and scale
+  remain closed.
 
 Each receipt is covered by `weilan.agent_gate` through its matching 11.x, 12.x,
-or 13.x ready field.
+13.x, 14.x, or 15.x ready field.
+
+## Current WIR Incremental Runtime 16.x
+
+`wir_incremental_operator_runtime_16_close.py` proves WIR can read verified
+15.x closed-loop evidence and drive one bounded short/family/slow/attractor
+local incremental update. It avoids full replay, verifies WIR state/dump,
+preserves object counts, blocks raw text leak, and keeps unbounded runtime
+execution, feedback controller, non-WIR memory update, corpus, vector,
+frontend, scale, and self-modification closed.
+
+The receipt is covered by `weilan.agent_gate` through
+`wir_incremental_operator_runtime_base_ready`.
+
+## Current WIR Coverage Expansion 17.0
+
+`wir_coverage_expansion_17_0.py` proves the source entry for 17.x coverage
+expansion. It packages verified 15.x feedback-return WIR refs and verified 16.x
+incremental-operator WIR refs into a WIR state/dump, and keeps boundary
+definition, corpus, vector, feedback controller, runtime execution, new output
+intent/output, and self-modification closed.
+
+The full 17.x close field is not in `weilan.agent_gate` yet; 17.0 is a
+receipt-backed source-entry substage.
+
+## Current WIR Coverage Expansion 17.1
+
+`wir_coverage_expansion_17_1.py` proves the feedback-to-next-frame WIR boundary
+from the verified 17.0 source entry. It defines the feedback boundary, the
+next-frame feedback slice boundary, and the next-round candidate pressure
+boundary while keeping semantic/corpus/vector boundaries, feedback controller,
+current runtime mutation, runtime execution, memory writes, output, corpus,
+vector, and self-modification closed.
+
+The full 17.x close field is not in `weilan.agent_gate` yet; 17.1 is a
+receipt-backed boundary-definition substage.
 
 ## Known Risks
 
