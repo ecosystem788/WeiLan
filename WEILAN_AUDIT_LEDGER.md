@@ -47,7 +47,7 @@ Code:
 
 ## A3 WIR Verifier Must Check Reference Closure
 
-Status: fixed for current WIR kernel sample and dump.
+Status: fixed for current WIR kernel sample and dump; still open for full WIR type and execution-contract verification.
 
 Evidence:
 
@@ -68,6 +68,13 @@ Code:
 - `weilan/wir/verifier.py`
 - `weilan/wir/kernel_projection.py`
 - `weilan/receipts/wir_kernel.py`
+
+Remaining risk:
+
+The generic WIR verifier currently checks registry shape, key/id alignment,
+reference closure, operator guard refs, and guard pass state. It does not yet
+fully verify operator input/output object types, guard evidence predicates, q
+contracts, ontology/version rules, or non-empty ready-state requirements.
 
 ## A4 Receipt Close Must Be Agent-Usable
 
@@ -324,3 +331,82 @@ python -m weilan.receipts.wir_coverage_expansion_17_close
 python -m weilan.receipts.scale_reentry_18_close
 python -m weilan.agent_gate
 ```
+
+## A9 LLM / Language Ingress Must Reach Kernel Before Semantic Deposition
+
+Status: open audit finding.
+
+Audit finding:
+
+Current code is not ready to connect real LLM, retrieval, vector, or corpus
+libraries as active semantic inputs. The verified 17.x chain defines corpus and
+vector ingress/evidence boundaries, but the main line from external language
+observation into kernel dynamics is not implemented.
+
+The missing line is:
+
+```text
+LLM / tokenizer / embedding / retrieval observation
+-> WIR language ingress object
+-> language-derived Carrier set
+-> kernel competition / collapse / trace / regroup
+-> WIR-verified semantic deposition proposal
+-> memory candidate
+```
+
+Without this line, external libraries can accidentally become the semantic
+authority. That would invert WeiLan: embedding clusters, parser labels,
+retrieval results, or LLM summaries would create semantic identity before kernel
+competition/collapse/regroup has produced trace evidence.
+
+Code review notes:
+
+- `runtime` currently implements a side-effect-free readout seed, not the final
+  running / scheduling layer. It does not yet schedule verified WIR operators.
+- `wir` has schemas, state, dump, and a structural verifier. It also participates
+  in 13.x output intent authority and 16.x bounded local incremental update. The
+  generic verifier is still too thin for full WIR-runtime use.
+- `kernel` consumes `Carrier` objects. There is no verified language-ingress
+  carrier builder yet.
+- `semantic_dynamics` consumes existing semantic attractors and projects them
+  toward kernel dynamics. It does not generate semantic attractors from raw
+  language, corpus records, embeddings, or LLM observations.
+- `memory` has semantic schemas and a WIR-consumed local update artifact, but it
+  does not yet receive kernel-mediated semantic deposition candidates.
+
+Required implementation evidence:
+
+```text
+llm_observation_bundle_created = True
+llm_observation_is_payload_ref_only = True
+llm_label_creates_semantic_binding = False
+embedding_score_creates_semantic_identity = False
+retrieval_result_creates_runtime_decision = False
+wir_language_ingress_object_created = True
+wir_language_ingress_state_structurally_valid = True
+language_derived_carrier_set_created = True
+language_carriers_enter_kernel = True
+kernel_trace_from_language_carriers_created = True
+kernel_regroup_or_next_competition_evidence_created = True
+semantic_deposition_requires_kernel_trace = True
+semantic_binding_without_kernel_trace_blocked = True
+single_trace_creates_stable_attractor = False
+memory_receives_only_wir_verified_deposition_candidate = True
+runtime_schedules_verified_wir_operator = True
+runtime_direct_llm_call_blocked = True
+runtime_direct_memory_write_blocked = True
+```
+
+Verification target:
+
+```bash
+python -m weilan.receipts.language_ingress_18_0
+python -m weilan.receipts.language_carrier_kernel_run_18_1
+python -m weilan.receipts.semantic_deposition_proposal_18_2
+python -m weilan.receipts.llm_language_ingress_18_close
+python -m weilan.agent_gate
+```
+
+These receipt names are audit targets, not implemented evidence. Do not add them
+to `WEILAN_STATE.md` or treat them as current readiness until code, receipts, and
+a gate or named verifier exist.
