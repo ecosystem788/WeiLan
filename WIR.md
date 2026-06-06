@@ -1,4 +1,5 @@
-下文中WIR具体构建的内容是参考的我们前面的开发阶段，所以不必在意。
+下文中 WIR 具体构建的内容是参考我们前面的开发阶段，所以不必把其中每个历史阶段都当成当前实现状态。
+
 一、WIR 的定义
 
 WIR = Weilan Intermediate Representation
@@ -21,6 +22,25 @@ WIR = Weilan Intermediate Representation
 Python 是当前的工程载体；
 中文是人类交流载体；
 WIR 是未来微澜内部理解、运行、验证、自我修改的结构载体。
+
+补充定义：
+
+WIR 是载体，不是运行层本身。
+
+runtime 才是理论上的运行层 / 总调度层。未来 runtime 应该运行 WIR，调度 verified WIR operators，读取 WIR events 和 receipts，再决定下一步调度什么。也就是说，runtime 的目标形态不是裸 Python 总控，而是 WIR-runtime。
+
+二者关系是：
+
+WIR object = 运行对象；
+WIR relation = 运行依赖；
+WIR operator = 可执行动作模板；
+WIR guard = 执行条件和约束；
+WIR event = 执行痕迹；
+WIR dump = 可验证快照；
+runtime = 读取这些结构并调度 verified WIR operators 的运行层。
+
+所以，WIR 是微澜自己的结构载体；runtime 是让这些结构被调度和运行起来的层；kernel 是动力学权威层。
+
 二、为什么需要 WIR
 
 当前的问题是：
@@ -34,6 +54,7 @@ Python 表达太偏工程细节；
 
 把“微澜的底层逻辑”从自然语言和 Python 代码里抽出来，
 变成一套可读、可查、可验证、可运行的中间结构语言。
+
 三、WIR 要表达什么
 
 WIR 主要表达五类东西。
@@ -97,6 +118,19 @@ language frame
 → semantic attractor
 → semantic export
 
+今天对这条链的校正是：语言、语料、LLM observation 不能直接生成 semantic binding 或 semantic attractor。它们应该先成为 observation / ingress object，再转成 carrier，进入 kernel 竞争、塌缩、重组。语义沉淀必须引用 kernel trace、collapse、regroup、q conservation 和 lineage evidence。
+
+更准确的未来链路是：
+
+LLM / tokenizer / embedding / retrieval observation
+→ WIR ingress object
+→ language-derived Carrier set
+→ kernel competition / collapse / trace / regroup
+→ WIR-verified semantic deposition proposal
+→ memory candidate
+→ repeated compatible proposals
+→ semantic binding / semantic attractor
+
 4. 约束
 
 raw_text 不下沉；
@@ -107,11 +141,21 @@ ready flag 稳定；
 runtime 可以被分段；
 recompute 风险可以被观测。
 
+补充约束：
+
+LLM label 不成为语义权威；
+embedding score 不直接创建 semantic binding；
+retrieval result 不直接创建 runtime decision；
+没有 kernel trace 不创建 semantic binding proposal；
+一次 trace 只能形成 proposal，不能直接形成 stable attractor；
+runtime 只能调度 verified WIR operators，不能裸调用外部库后直接写 memory。
+
 5. 性能契约
 
 当前已经确认：
 language_memory_replay 是 WIR-runtime 的第一优先对象；
 short_family_slow_attractor_update 是未来 incremental operator 的第一优先改造点。
+
 四、本窗口形成的方法判断
 
 我们一开始讨论过“是否要创造一种新的机器语言”。
@@ -136,6 +180,9 @@ short_family_slow_attractor_update 是未来 incremental operator 的第一优�
 当前 Python 是母体；
 WIR 是从母体里长出来的结构语言；
 以后 WIR-runtime 才逐步替代旧 Python replay。
+
+今天对 runtime 的校正是：runtime 理论上应该是运行层 / 总调度层。当前实现如果只是 readout seed，那只是安全收缩后的阶段，不是最终定义。未来要恢复 runtime 的调度作用，但应恢复为 WIR-authorized scheduler，而不是裸 Python 总控。
+
 五、关于“从头开始还是逐步修改”的判断
 
 本窗口反复讨论后，判断是：
@@ -155,6 +202,7 @@ WIR 是从母体里长出来的结构语言；
 
 从头写会丢失大量已验证机制；
 只在旧代码上修补，又会继续被 Python 表达和旧 replay 拖住。
+
 六、关于 WIR-0.1～0.7 的校正
 
 本窗口后面纠正了一个重要问题：
@@ -186,6 +234,7 @@ state → WIR dump
 dump verifier
 
 然后与当前 PERF-1b 合并。
+
 七、当前性能问题与 WIR 的关系
 
 ARCH9c 定位到旧瓶颈：
@@ -216,6 +265,7 @@ n13b_3_ready_flag = True。:contentReference[oaicite:0]{index=0}
 WIR-runtime 不是空想。
 它要解决的问题已经在 PERF-1b 中被小规模验证：
 同样语义下，只要把旧 Python replay 换成更接近 operator / local mutable / incremental 的方式，性能会大幅改善。
+
 八、WIR 能带来的好处
 
 1. 表达更高效
@@ -305,6 +355,7 @@ WIR 是微澜自身结构演化的表达。
 演化过程本身是句子；
 约束本身是语义边界；
 runtime 本身是语用场景。
+
 九、理论意义
 
 WIR 对微澜理论的意义是：
@@ -324,6 +375,7 @@ WIR 是中间桥：
 
 所以 WIR 实际上是微澜从“被 Python 实现的系统”
 走向“用自己的结构语言描述和运行自己的系统”的过渡层。
+
 十、当前下一步建议
 
 下一步不要直接重做 WIR-0.1。
@@ -362,5 +414,4 @@ WIR 是微澜自己的结构中间语言。
 
 当前应先做 WIR-BASE-RECOVER-1，
 确认旧 WIR-0.7 成果没有丢，
-再与 PERF-1b 合并。# WIR
-
+再与 PERF-1b 合并。
