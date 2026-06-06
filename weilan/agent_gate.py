@@ -79,6 +79,9 @@ from weilan.receipts.closed_loop_effect_15_close import (
 from weilan.receipts.wir_incremental_operator_runtime_16_close import (
     generate_wir_incremental_operator_runtime_16_close_receipt,
 )
+from weilan.receipts.wir_coverage_expansion_17_close import (
+    generate_wir_coverage_expansion_17_close_receipt,
+)
 from weilan.receipts.memory_5_close import generate_memory_5_close_receipt
 from weilan.runtime.bias_anti_monopoly import build_runtime_bias_anti_monopoly_signal
 from weilan.wir.event import WirEvent
@@ -117,6 +120,7 @@ class AgentGateResult:
     real_output_gate_ready: bool
     closed_loop_effect_ready: bool
     wir_incremental_operator_runtime_base_ready: bool
+    wir_coverage_expansion_17_close_ready: bool
     memory_5_close_machine_chain_ready: bool
     memory_5_close_elapsed_seconds: float
     gate_passed: bool
@@ -871,6 +875,58 @@ def _wir_incremental_operator_runtime_base_ready() -> bool:
     )
 
 
+def _wir_coverage_expansion_17_close_ready() -> bool:
+    receipt = generate_wir_coverage_expansion_17_close_receipt()
+    return bool(
+        receipt["wir_coverage_expansion_17_close_ready"]
+        and receipt["source_closed_loop_effect_ready"]
+        and receipt["source_wir_incremental_operator_runtime_base_ready"]
+        and receipt["wir_coverage_expansion_17_0_ready"]
+        and receipt["wir_coverage_expansion_17_1_ready"]
+        and receipt["wir_coverage_expansion_17_2_ready"]
+        and receipt["wir_coverage_expansion_17_3_ready"]
+        and receipt["wir_coverage_expansion_17_4_ready"]
+        and receipt["feedback_to_next_frame_wir_boundary_defined"]
+        and receipt["semantic_attractor_export_wir_boundary_defined"]
+        and receipt["corpus_ingress_wir_boundary_defined"]
+        and receipt["corpus_payload_ref_only"]
+        and receipt["corpus_enters_verified_frame_slice"]
+        and receipt["vector_evidence_wir_boundary_defined"]
+        and receipt["vector_score_bounded_as_evidence"]
+        and receipt["vector_score_ref_only"]
+        and receipt["vector_score_enters_verified_frame_slice"]
+        and receipt["vector_score_projects_to_bounded_pressure"]
+        and receipt["all_wir_states_verified"]
+        and receipt["all_dump_verifiers_passed"]
+        and receipt["all_operator_refs_present"]
+        and receipt["total_wir_state_object_count"] == receipt["expected_total_wir_state_object_count"]
+        and receipt["total_wir_state_relation_count"] == receipt["expected_total_wir_state_relation_count"]
+        and not receipt["external_content_bypasses_frame_guard"]
+        and not receipt["external_content_treated_as_truth"]
+        and not receipt["semantic_export_treated_as_external_truth"]
+        and not receipt["semantic_export_reads_corpus"]
+        and not receipt["semantic_export_reads_vector"]
+        and not receipt["corpus_text_materialized"]
+        and not receipt["corpus_loaded"]
+        and not receipt["vector_connected"]
+        and not receipt["retrieval_started"]
+        and not receipt["vector_score_treated_as_truth"]
+        and not receipt["vector_score_value_materialized"]
+        and not receipt["vector_score_creates_runtime_decision"]
+        and not receipt["vector_score_creates_output_intent"]
+        and not receipt["vector_score_creates_real_output"]
+        and not receipt["runtime_execution_started"]
+        and not receipt["feedback_controller_started"]
+        and not receipt["output_intent_created_by_17x"]
+        and not receipt["real_output_created_by_17x"]
+        and not receipt["memory_write_performed"]
+        and not receipt["semantic_memory_mutated"]
+        and not receipt["frontend_started"]
+        and not receipt["scale_reentry_started"]
+        and not receipt["self_modification_performed"]
+    )
+
+
 def run_agent_gate() -> Dict[str, object]:
     verifier = WirVerifier()
     valid_wir = verifier.verify_minimal_state(_valid_wir_state())
@@ -906,6 +962,7 @@ def run_agent_gate() -> Dict[str, object]:
         "real_output_gate_ready": _real_output_gate_ready(),
         "closed_loop_effect_ready": _closed_loop_effect_ready(),
         "wir_incremental_operator_runtime_base_ready": _wir_incremental_operator_runtime_base_ready(),
+        "wir_coverage_expansion_17_close_ready": _wir_coverage_expansion_17_close_ready(),
         "memory_5_close_machine_chain_ready": bool(
             memory_close["memory_5_close_ready"]
             and memory_elapsed <= 5.0

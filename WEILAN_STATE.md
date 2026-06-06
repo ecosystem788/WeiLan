@@ -45,6 +45,7 @@ runtime_decision_output_intent_gate_ready = True
 real_output_gate_ready = True
 closed_loop_effect_ready = True
 wir_incremental_operator_runtime_base_ready = True
+wir_coverage_expansion_17_close_ready = True
 memory_5_close_machine_chain_ready = True
 gate_passed = True
 ```
@@ -159,6 +160,34 @@ gate_passed = True
   candidate, start runtime execution, write memory, create new output intent or
   real output, define semantic/corpus/vector boundaries, or perform
   self-modification.
+- `wir_coverage_expansion_17_2` verifies the semantic attractor/export WIR
+  boundary. It defines WIR objects and relations for semantic attractor,
+  semantic export, verified-frame-slice export, and bounded-pressure export
+  boundaries from verified 17.1 feedback-boundary evidence. It does not treat
+  semantic export as external truth, read corpus/vector, create runtime
+  decisions, create output intent or real output, mutate semantic memory, load
+  corpus, connect vector stores, start runtime execution, or perform
+  self-modification.
+- `wir_coverage_expansion_17_3` verifies the corpus ingress WIR boundary. It
+  defines corpus ingress, payload-ref-only ingress, verified-frame-slice
+  ingress, and bounded-pressure ingress boundaries from verified 17.2 semantic
+  boundary evidence. It keeps raw corpus/text materialization, corpus load,
+  vector connection, retrieval, runtime decisions, output intent, real output,
+  memory writes, semantic memory mutation, runtime execution, and
+  self-modification closed.
+- `wir_coverage_expansion_17_4` verifies the vector score bounded evidence WIR
+  boundary. It defines vector evidence, ref-only score evidence,
+  verified-frame-slice evidence, and bounded-pressure evidence boundaries from
+  verified 17.3 corpus ingress evidence. It keeps vector connection, retrieval,
+  score-as-truth, value materialization, runtime decisions, output intent, real
+  output, memory writes, semantic memory mutation, runtime execution, and
+  self-modification closed.
+- `wir_coverage_expansion_17_close` verifies the full 17.0-17.4 WIR coverage
+  expansion / ingress boundary chain and is promoted into `weilan.agent_gate`.
+  It verifies 23 WIR state objects and 18 WIR state relations across source,
+  feedback, semantic, corpus, and vector evidence boundaries while keeping all
+  external content re-entry, runtime execution, output creation, memory
+  mutation, semantic mutation, frontend, scale, and self-modification closed.
 
 ## Open Control Gaps
 
@@ -171,9 +200,11 @@ gate_passed = True
 - WIR operators authorize output intent, real output artifact creation, the
   15.x feedback-return diff, and one 16.x local incremental update, but they do
   not yet own full runtime execution.
-- 17.0 and 17.1 have verified the WIR coverage source entry and
-  feedback-to-next-frame boundary by receipt, but the 17.x close field is not in
-  `weilan.agent_gate` yet.
+- 17.0-17.4 and 17.close have verified the WIR coverage source entry,
+  feedback-to-next-frame boundary, semantic attractor/export boundary, corpus
+  ingress boundary, and vector evidence boundary by receipt and main-gate close
+  field. WIR still does not own full runtime execution, feedback controller
+  authority, real corpus/vector/scale re-entry, or self-modification.
 
 ## Next Mainline
 
@@ -182,7 +213,7 @@ The forward plan lives in `WEILAN_ROADMAP.md`.
 Current next stage:
 
 ```text
-17.2 Semantic Attractor / Export WIR Boundary
+18.x Corpus / Vector / Scale Re-entry
 ```
 
 8.x is verified through `runtime_bias_8_0_next_decision_influence_ready` in
@@ -206,12 +237,20 @@ only the 8.0 gate-covered slice.
 `python -m weilan.receipts.wir_coverage_expansion_17_0`.
 17.1 is verified through
 `python -m weilan.receipts.wir_coverage_expansion_17_1`.
-The 17.x close field will be promoted to `weilan.agent_gate` only at 17.close.
-The hard boundary for 17.x is: WIR may define broader ingress and return
-boundaries for feedback-to-next-frame, semantic attractor/export, corpus
-ingress, and vector evidence. It must not load real corpus, connect vector
-stores, start feedback control, start runtime execution, create output directly,
-or perform self-modification.
+17.2 is verified through
+`python -m weilan.receipts.wir_coverage_expansion_17_2`.
+17.3 is verified through
+`python -m weilan.receipts.wir_coverage_expansion_17_3`.
+17.4 is verified through
+`python -m weilan.receipts.wir_coverage_expansion_17_4`.
+17.x is verified through `wir_coverage_expansion_17_close_ready` in
+`weilan.agent_gate` and through
+`python -m weilan.receipts.wir_coverage_expansion_17_close`.
+The hard boundary for 18.x is: real corpus/vector/scale may re-enter only
+through verified 17.close WIR ingress boundaries, verified frame slices, and
+bounded evidence/pressure. Retrieval must not bypass WIR/frame guards, directly
+create runtime decisions, output intent, or real output, overwrite memory or
+semantic state, or start self-modification.
 
 Planning note:
 
@@ -222,8 +261,11 @@ Planning note:
 16.x is now verified as the WIR Incremental Operator Runtime Base.
 17.0 is now verified as the WIR Coverage Source Entry.
 17.1 is now verified as the Feedback-to-Next-Frame WIR Boundary.
-17.2 is now the Semantic Attractor / Export WIR Boundary target.
-18.x is now Corpus / Vector / Scale Re-entry.
+17.2 is now verified as the Semantic Attractor / Export WIR Boundary.
+17.3 is now verified as the Corpus Ingress WIR Boundary.
+17.4 is now verified as the Vector Score Bounded Evidence Boundary.
+17.close is now verified as the WIR Coverage Expansion / Ingress Boundary close.
+18.x is now the Corpus / Vector / Scale Re-entry target.
 19.x is now WIR-guided Self-modification Proposal.
 ```
 
@@ -233,9 +275,10 @@ operator runtime, and keeps corpus/vector/scale re-entry behind WIR incremental
 operator and ingress-boundary proof. WIR is currently a verified structure
 authority for output intent and 14.x real output artifact creation, not an
 execution owner; 14.x has consumed the verified 13.x intent before opening real
-output, 15.x has proved the first closed-loop effect, and 16.x has proved the
-first bounded WIR operator-driven incremental update before external content
-pressure is reintroduced.
+output, 15.x has proved the first closed-loop effect, 16.x has proved the first
+bounded WIR operator-driven incremental update, and 17.x has closed the WIR
+ingress/evidence boundaries that external corpus/vector/scale must pass through
+before external content pressure is reintroduced.
 
 ## Trust Order
 

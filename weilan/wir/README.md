@@ -23,8 +23,8 @@ still closed.
 - `kernel_dynamics_projection.py`: kernel dynamics projection.
 - `incremental_operator_runtime.py`: 16.x bounded WIR incremental operator
   runtime proof.
-- `coverage_expansion.py`: 17.0 coverage-expansion source entry and 17.1
-  feedback-to-next-frame WIR boundary from verified WIR evidence.
+- `coverage_expansion.py`: 17.0-17.close WIR coverage expansion / ingress
+  boundary definitions from verified WIR evidence.
 - `semantic_spine_*`: semantic dynamics to WIR spine.
 
 ## Current Hard Gates
@@ -46,6 +46,19 @@ still closed.
 - 17.1 verifies the feedback-to-next-frame WIR boundary while keeping feedback
   controller, current runtime mutation, runtime execution, memory write, output,
   corpus/vector, and self-modification closed.
+- 17.2 verifies semantic attractor/export WIR boundaries while keeping semantic
+  truth, corpus/vector readout, runtime decision, output, semantic memory
+  mutation, and self-modification closed.
+- 17.3 verifies corpus ingress WIR boundaries while keeping raw corpus/text
+  materialization, retrieval, runtime decision, output, memory mutation,
+  semantic mutation, and self-modification closed.
+- 17.4 verifies vector score as bounded WIR evidence/pressure while keeping
+  vector connection, retrieval, score-as-truth, value materialization, runtime
+  decision, output, memory mutation, semantic mutation, and self-modification
+  closed.
+- 17.close verifies and gate-promotes the full 17.0-17.4 chain while keeping
+  external content re-entry, runtime execution, frontend, scale, and
+  self-modification closed.
 
 ## Verify
 
@@ -55,6 +68,10 @@ python -m weilan.receipts.wir_kernel
 python -m weilan.receipts.wir_incremental_operator_runtime_16_close
 python -m weilan.receipts.wir_coverage_expansion_17_0
 python -m weilan.receipts.wir_coverage_expansion_17_1
+python -m weilan.receipts.wir_coverage_expansion_17_2
+python -m weilan.receipts.wir_coverage_expansion_17_3
+python -m weilan.receipts.wir_coverage_expansion_17_4
+python -m weilan.receipts.wir_coverage_expansion_17_close
 ```
 
 ## Upstream
@@ -69,7 +86,6 @@ Verified handoff envelope, output/feedback gates, and WIR runtime expansion.
 ## Known Risks
 
 WIR currently verifies structure, owns one bounded local incremental update,
-has a verified 17.0 source entry, and has a verified 17.1 feedback-to-next-frame
-boundary. WIR operators do not yet own full runtime execution, feedback
-controller authority, semantic export coverage, corpus/vector ingress, or
-self-modification.
+and has a verified 17.close coverage expansion / ingress boundary. WIR
+operators do not yet own full runtime execution, feedback controller authority,
+real corpus/vector re-entry, scale re-entry, or self-modification.

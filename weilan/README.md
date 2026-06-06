@@ -50,11 +50,14 @@ python -m weilan.receipts.memory_5_close
 - Runtime execution is not started.
 - WIR-authorized output intent, controlled real output artifact, first
   closed-loop candidate effect, one WIR-driven local incremental update, and
-  the 17.0 WIR coverage source entry plus 17.1 feedback-to-next-frame WIR
-  boundary are created.
+  the full 17.x WIR coverage expansion / ingress boundary are created and
+  covered by the main gate.
 - Corpus/vector/frontend are not connected by the core gate.
+- Vector score is defined only as a bounded WIR evidence boundary, not as a
+  connected vector store or retrieval path.
 - Memory is a controlled trace/index/recall/bias handoff plus bounded local
   update artifact, not autonomous learning.
 - WIR verifies structure and owns one bounded local incremental update path,
-  plus a coverage-expansion source entry and feedback-to-next-frame boundary,
-  but does not yet execute as the primary runtime.
+  plus source, feedback-to-next-frame, semantic attractor/export, corpus
+  ingress, and vector evidence boundaries, but does not yet execute as the
+  primary runtime.

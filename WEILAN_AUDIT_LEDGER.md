@@ -145,10 +145,12 @@ Planning response:
 `WEILAN_ROADMAP.md` keeps 12.x as feedback shadow, 13.x as output-intent gate,
 14.x as a verified real output artifact gate, 15.x as the verified closed-loop
 effect proof, and 16.x as the verified WIR Incremental Operator Runtime Base.
-17.0 verifies the WIR coverage source entry, and 17.1 verifies the
-feedback-to-next-frame WIR boundary. 17.x WIR Coverage Expansion / Ingress
-Boundary remains active. Corpus, vector, and scale re-entry remain deferred
-until after WIR ingress-boundary coverage.
+17.0 verifies the WIR coverage source entry, 17.1 verifies the
+feedback-to-next-frame WIR boundary, 17.2 verifies semantic attractor/export,
+17.3 verifies corpus ingress, 17.4 verifies vector score as bounded evidence,
+and 17.close promotes the full WIR Coverage Expansion / Ingress Boundary into
+the main gate. Corpus, vector, and scale re-entry remain deferred to 18.x and
+must pass through those verified WIR/frame/evidence boundaries.
 
 Evidence to require:
 
@@ -166,7 +168,15 @@ wir_operator_reads_verified_state = True
 local_incremental_update_used = True
 memory_non_wir_update_used = False
 wir_coverage_expansion_17_1_ready = True
+wir_coverage_expansion_17_2_ready = True
+wir_coverage_expansion_17_3_ready = True
+wir_coverage_expansion_17_4_ready = True
+wir_coverage_expansion_17_close_ready = True
 feedback_to_next_frame_wir_boundary_defined = True
+semantic_attractor_export_wir_boundary_defined = True
+corpus_ingress_wir_boundary_defined = True
+vector_evidence_wir_boundary_defined = True
+vector_score_bounded_as_evidence = True
 feedback_controller_started = False
 current_runtime_candidate_changed = False
 ```
@@ -177,6 +187,10 @@ Verification:
 python -m weilan.receipts.closed_loop_effect_15_close
 python -m weilan.receipts.wir_incremental_operator_runtime_16_close
 python -m weilan.receipts.wir_coverage_expansion_17_1
+python -m weilan.receipts.wir_coverage_expansion_17_2
+python -m weilan.receipts.wir_coverage_expansion_17_3
+python -m weilan.receipts.wir_coverage_expansion_17_4
+python -m weilan.receipts.wir_coverage_expansion_17_close
 python -m weilan.agent_gate
 ```
 
@@ -247,10 +261,15 @@ Planning response:
 15.x proves the first WIR/frame/guard-sourced closed-loop candidate effect.
 16.x proves the first WIR-driven local incremental memory update. 17.0 proves
 the WIR coverage-expansion source entry from verified 15.x and 16.x evidence.
-17.1 proves the feedback-to-next-frame WIR boundary. 17.x remains WIR Coverage
-Expansion / Ingress Boundary. Real corpus/vector/scale re-entry is deferred to
-18.x and must enter through WIR ingress objects, verified frame slices, and
-bounded evidence or pressure.
+17.1 proves the feedback-to-next-frame WIR boundary. 17.2 proves the semantic
+attractor/export WIR boundary without semantic truth, corpus/vector reads,
+runtime decision, output, memory mutation, or self-modification. 17.3 proves
+corpus ingress as payload-ref-only verified frame boundary without loading
+corpus. 17.4 proves vector score as bounded evidence/pressure without
+connecting vector stores or starting retrieval. 17.close promotes the full WIR
+Coverage Expansion / Ingress Boundary into the main gate. Real
+corpus/vector/scale re-entry is deferred to 18.x and must enter through WIR
+ingress objects, verified frame slices, and bounded evidence or pressure.
 
 Evidence to require:
 
@@ -258,14 +277,33 @@ Evidence to require:
 source_wir_incremental_operator_runtime_base_ready = True
 wir_coverage_expansion_17_0_ready = True
 wir_coverage_expansion_17_1_ready = True
+wir_coverage_expansion_17_2_ready = True
+wir_coverage_expansion_17_3_ready = True
+wir_coverage_expansion_17_4_ready = True
+wir_coverage_expansion_17_close_ready = True
 coverage_expansion_source_bundle_ready = True
 source_feedback_return_wir_refs_present = True
 source_incremental_operator_wir_refs_present = True
 feedback_to_next_frame_wir_boundary_defined = True
-semantic_attractor_export_boundary_defined = False
-corpus_ingress_wir_boundary_defined = False
-vector_score_bounded_as_evidence = False
-source_wir_coverage_expansion_ready = True
+semantic_attractor_export_wir_boundary_defined = True
+semantic_export_treated_as_external_truth = False
+semantic_export_reads_corpus = False
+semantic_export_reads_vector = False
+corpus_ingress_wir_boundary_defined = True
+corpus_payload_ref_only = True
+corpus_enters_verified_frame_slice = True
+vector_evidence_wir_boundary_defined = True
+vector_score_bounded_as_evidence = True
+vector_score_ref_only = True
+vector_score_enters_verified_frame_slice = True
+vector_score_projects_to_bounded_pressure = True
+external_content_bypasses_frame_guard = False
+corpus_loaded = False
+vector_connected = False
+retrieval_started = False
+vector_score_creates_runtime_decision = False
+vector_score_creates_output_intent = False
+vector_score_creates_real_output = False
 corpus_enters_as_wir_object = True
 corpus_enters_as_frame_slice = True
 vector_enters_as_bounded_evidence = True
@@ -279,6 +317,9 @@ Verification target:
 ```bash
 python -m weilan.receipts.wir_coverage_expansion_17_0
 python -m weilan.receipts.wir_coverage_expansion_17_1
+python -m weilan.receipts.wir_coverage_expansion_17_2
+python -m weilan.receipts.wir_coverage_expansion_17_3
+python -m weilan.receipts.wir_coverage_expansion_17_4
 python -m weilan.receipts.wir_coverage_expansion_17_close
 python -m weilan.receipts.scale_reentry_18_close
 python -m weilan.agent_gate

@@ -1517,13 +1517,13 @@ into the system.
 
 ## 17.x WIR Coverage Expansion / Ingress Boundary
 
-Status: active.
+Status: verified.
 
 Goal:
 Expand WIR coverage to the boundaries that external corpus/vector input will
 later use, without connecting real corpus or vector sources yet. This stage
-defines how feedback-to-next-frame, semantic attractor/export, and corpus
-ingress must enter as WIR/frame guarded structure.
+defines how feedback-to-next-frame, semantic attractor/export, corpus ingress,
+and vector evidence must enter as WIR/frame guarded structure.
 
 Entry evidence:
 
@@ -1618,15 +1618,65 @@ Verification command:
 python -m weilan.receipts.wir_coverage_expansion_17_1
 ```
 
-17.2 target:
+17.2 substage:
 
+Status: verified.
+
+Goal:
 Define semantic attractor/export WIR boundaries from verified 17.1 evidence.
-This must keep semantic export as structure, not external truth, corpus read,
-vector result, runtime decision, output intent, or real output.
+This keeps semantic export as structure, not external truth, corpus read,
+vector result, runtime decision, output intent, real output, memory mutation,
+or self-modification.
+
+Completion evidence:
+
+```text
+wir_coverage_expansion_17_2_ready = True
+source_wir_coverage_expansion_17_1_ready = True
+feedback_to_next_frame_wir_boundary_defined = True
+semantic_attractor_export_wir_boundary_defined = True
+semantic_attractor_boundary_defined = True
+semantic_export_boundary_defined = True
+semantic_export_frame_slice_boundary_defined = True
+semantic_export_pressure_boundary_defined = True
+semantic_boundary_wir_state_verified = True
+semantic_boundary_dump_verifier_passed = True
+semantic_boundary_state_object_count = 5
+semantic_boundary_state_relation_count = 4
+corpus_ingress_wir_boundary_defined = False
+vector_score_bounded_as_evidence = False
+external_content_bypasses_frame_guard = False
+semantic_export_treated_as_external_truth = False
+semantic_export_reads_corpus = False
+semantic_export_reads_vector = False
+semantic_export_creates_runtime_decision = False
+semantic_export_creates_output_intent = False
+semantic_export_creates_real_output = False
+semantic_memory_mutated = False
+corpus_loaded = False
+vector_connected = False
+runtime_execution_started = False
+self_modification_performed = False
+```
+
+Verification command:
+
+```bash
+python -m weilan.receipts.wir_coverage_expansion_17_2
+```
+
+17.3 substage:
+
+Status: verified.
+
+Goal:
+
+Define corpus ingress WIR boundary objects from verified 17.2 evidence without
+loading real corpus, accepting external text as truth, or bypassing verified
+frame slices.
 
 Allowed change:
 
-- Define WIR objects and relations for semantic attractor/export boundaries.
 - Define corpus ingress boundary objects without loading real corpus.
 - Define vector score as bounded evidence/pressure, not as direct control.
 
@@ -1640,15 +1690,122 @@ Forbidden change:
 Completion evidence:
 
 ```text
-wir_coverage_expansion_ready = True
+wir_coverage_expansion_17_3_ready = True
+source_wir_coverage_expansion_17_2_ready = True
+feedback_to_next_frame_wir_boundary_defined = True
+semantic_attractor_export_wir_boundary_defined = True
+corpus_ingress_wir_boundary_defined = True
+corpus_payload_ref_only = True
+corpus_enters_verified_frame_slice = True
+corpus_ingress_wir_state_verified = True
+corpus_ingress_dump_verifier_passed = True
+vector_score_bounded_as_evidence = False
+external_content_bypasses_frame_guard = False
+corpus_loaded = False
+vector_connected = False
+raw_corpus_text_materialized = False
+retrieval_started = False
+runtime_decision_created = False
+output_intent_created = False
+real_output_created = False
+memory_write_performed = False
+semantic_memory_mutated = False
+runtime_execution_started = False
+self_modification_performed = False
+```
+
+Verification command:
+
+```bash
+python -m weilan.receipts.wir_coverage_expansion_17_3
+```
+
+17.4 substage:
+
+Status: verified.
+
+Goal:
+
+Define vector score as bounded evidence/pressure from verified 17.3 evidence,
+without connecting a real vector store or letting retrieval directly control
+runtime/output.
+
+Completion evidence:
+
+```text
+wir_coverage_expansion_17_4_ready = True
+source_wir_coverage_expansion_17_3_ready = True
+corpus_ingress_wir_boundary_defined = True
+vector_evidence_wir_boundary_defined = True
+vector_score_bounded_as_evidence = True
+vector_score_ref_only = True
+vector_score_enters_verified_frame_slice = True
+vector_score_projects_to_bounded_pressure = True
+vector_evidence_wir_state_verified = True
+vector_evidence_dump_verifier_passed = True
+external_content_bypasses_frame_guard = False
+vector_score_treated_as_truth = False
+vector_score_value_materialized = False
+corpus_loaded = False
+vector_connected = False
+retrieval_started = False
+vector_score_creates_runtime_decision = False
+vector_score_creates_output_intent = False
+vector_score_creates_real_output = False
+memory_write_performed = False
+semantic_memory_mutated = False
+runtime_execution_started = False
+self_modification_performed = False
+```
+
+Verification command:
+
+```bash
+python -m weilan.receipts.wir_coverage_expansion_17_4
+```
+
+17.close substage:
+
+Status: verified.
+
+Goal:
+Package 17.0-17.4 as the verified WIR coverage expansion / ingress boundary
+and promote the close field into `weilan.agent_gate`.
+
+Completion evidence:
+
+```text
+wir_coverage_expansion_17_close_ready = True
+wir_coverage_expansion_17_0_ready = True
+wir_coverage_expansion_17_1_ready = True
+wir_coverage_expansion_17_2_ready = True
+wir_coverage_expansion_17_3_ready = True
+wir_coverage_expansion_17_4_ready = True
+source_closed_loop_effect_ready = True
 source_wir_incremental_operator_runtime_base_ready = True
 feedback_to_next_frame_wir_boundary_defined = True
 semantic_attractor_export_wir_boundary_defined = True
 corpus_ingress_wir_boundary_defined = True
+vector_evidence_wir_boundary_defined = True
 vector_score_bounded_as_evidence = True
+total_wir_state_object_count = 23
+expected_total_wir_state_object_count = 23
+total_wir_state_relation_count = 18
+expected_total_wir_state_relation_count = 18
+all_wir_states_verified = True
+all_dump_verifiers_passed = True
+all_operator_refs_present = True
 external_content_bypasses_frame_guard = False
 corpus_loaded = False
 vector_connected = False
+retrieval_started = False
+runtime_execution_started = False
+output_intent_created_by_17x = False
+real_output_created_by_17x = False
+memory_write_performed = False
+semantic_memory_mutated = False
+frontend_started = False
+scale_reentry_started = False
 self_modification_performed = False
 ```
 
@@ -1657,7 +1814,11 @@ Verification command:
 ```bash
 python -m weilan.receipts.wir_coverage_expansion_17_0
 python -m weilan.receipts.wir_coverage_expansion_17_1
+python -m weilan.receipts.wir_coverage_expansion_17_2
+python -m weilan.receipts.wir_coverage_expansion_17_3
+python -m weilan.receipts.wir_coverage_expansion_17_4
 python -m weilan.receipts.wir_coverage_expansion_17_close
+python -m weilan.agent_gate
 ```
 
 Implementation binding:
@@ -1665,14 +1826,20 @@ Implementation binding:
 - WIR coverage source-entry module: `weilan/wir/coverage_expansion.py`.
 - 17.0 receipt: `weilan/receipts/wir_coverage_expansion_17_0.py`.
 - 17.1 receipt: `weilan/receipts/wir_coverage_expansion_17_1.py`.
-- 17.close receipt: pending.
-- Main gate field: pending.
+- 17.2 receipt: `weilan/receipts/wir_coverage_expansion_17_2.py`.
+- 17.3 receipt: `weilan/receipts/wir_coverage_expansion_17_3.py`.
+- 17.4 receipt: `weilan/receipts/wir_coverage_expansion_17_4.py`.
+- 17.close receipt: `weilan/receipts/wir_coverage_expansion_17_close.py`.
+- Main gate field: `wir_coverage_expansion_17_close_ready`.
 
 Roadmap mutation note:
-17.0 is verified as the source-entry substage, and 17.1 is verified as the
-feedback-to-next-frame boundary substage. 17.x remains a boundary-definition
-stage. It must make semantic export and corpus/vector ingress structurally
-legible before 18.x can connect real corpus or vector machinery.
+17.0 is verified as the source-entry substage, 17.1 is verified as the
+feedback-to-next-frame boundary substage, 17.2 is verified as the semantic
+attractor/export boundary substage, 17.3 is verified as the corpus ingress WIR
+boundary, 17.4 is verified as the vector score bounded evidence boundary, and
+17.close is promoted into the main gate. 18.x is now the next stage and may
+connect real corpus/vector/scale machinery only through these verified
+WIR/frame/evidence boundaries.
 
 ## 18.x Corpus / Vector / Scale Re-entry
 
@@ -1706,7 +1873,7 @@ Completion evidence:
 
 ```text
 scale_reentry_ready = True
-source_wir_coverage_expansion_ready = True
+wir_coverage_expansion_17_close_ready = True
 source_wir_incremental_operator_runtime_base_ready = True
 corpus_enters_as_wir_object = True
 corpus_enters_as_frame_slice = True

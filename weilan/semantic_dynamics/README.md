@@ -19,6 +19,12 @@ Project semantic memory structures into dynamics carriers, then hand dynamics au
 - Regroup candidates are generated only when real overlay collapse happened and the collapse contract is valid.
 - If collapse is blocked, regroup is blocked and the cycle can yield.
 - Stable semantic memory is not mutated by this layer.
+- 17.2 WIR coverage defines semantic attractor/export boundaries as structure
+  only; it does not convert semantic export into external truth, corpus/vector
+  readout, runtime decisions, output, or semantic memory mutation.
+- 17.close preserves that semantic boundary while adding corpus ingress and
+  vector evidence boundaries; semantic state still cannot be overwritten by
+  corpus/vector re-entry.
 
 ## Verify
 

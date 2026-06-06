@@ -201,6 +201,10 @@ weilan/
 │   ├── semantic_dynamics_1_close.py
 │   ├── wir_coverage_expansion_17_0.py
 │   ├── wir_coverage_expansion_17_1.py
+│   ├── wir_coverage_expansion_17_2.py
+│   ├── wir_coverage_expansion_17_3.py
+│   ├── wir_coverage_expansion_17_4.py
+│   ├── wir_coverage_expansion_17_close.py
 │   ├── wir_incremental_operator_runtime_16_close.py
 │   ├── wir_kernel.py
 │   ├── wir_semantic_spine_2_0.py

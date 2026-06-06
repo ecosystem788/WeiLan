@@ -46,11 +46,26 @@ python -m weilan.receipts.closed_loop_effect_15_close
 python -m weilan.receipts.wir_incremental_operator_runtime_16_close
 python -m weilan.receipts.wir_coverage_expansion_17_0
 python -m weilan.receipts.wir_coverage_expansion_17_1
+python -m weilan.receipts.wir_coverage_expansion_17_2
+python -m weilan.receipts.wir_coverage_expansion_17_3
+python -m weilan.receipts.wir_coverage_expansion_17_4
+python -m weilan.receipts.wir_coverage_expansion_17_close
 ```
 
 ## Anti-Pattern
 
 Do not recursively rebuild all prior receipt stages inside a close receipt. Use one current machine sample chain and read object state directly.
+
+## Current WIR Coverage Expansion 17.x
+
+`wir_coverage_expansion_17_0.py` through
+`wir_coverage_expansion_17_close.py` prove the WIR coverage expansion / ingress
+boundary chain. The chain defines source entry, feedback-to-next-frame,
+semantic attractor/export, corpus ingress, and vector score bounded evidence
+boundaries, then promotes `wir_coverage_expansion_17_close_ready` into
+`weilan.agent_gate`. It keeps real corpus load, vector connection, retrieval,
+external content guard bypass, runtime execution, output creation, memory
+mutation, semantic mutation, frontend, scale, and self-modification false.
 
 ## Current Converted Close
 
@@ -184,18 +199,13 @@ frontend, scale, and self-modification closed.
 The receipt is covered by `weilan.agent_gate` through
 `wir_incremental_operator_runtime_base_ready`.
 
-## Current WIR Coverage Expansion 17.0
+## Current WIR Coverage Expansion 17.0-17.close
 
 `wir_coverage_expansion_17_0.py` proves the source entry for 17.x coverage
 expansion. It packages verified 15.x feedback-return WIR refs and verified 16.x
 incremental-operator WIR refs into a WIR state/dump, and keeps boundary
 definition, corpus, vector, feedback controller, runtime execution, new output
 intent/output, and self-modification closed.
-
-The full 17.x close field is not in `weilan.agent_gate` yet; 17.0 is a
-receipt-backed source-entry substage.
-
-## Current WIR Coverage Expansion 17.1
 
 `wir_coverage_expansion_17_1.py` proves the feedback-to-next-frame WIR boundary
 from the verified 17.0 source entry. It defines the feedback boundary, the
@@ -204,8 +214,24 @@ boundary while keeping semantic/corpus/vector boundaries, feedback controller,
 current runtime mutation, runtime execution, memory writes, output, corpus,
 vector, and self-modification closed.
 
-The full 17.x close field is not in `weilan.agent_gate` yet; 17.1 is a
-receipt-backed boundary-definition substage.
+`wir_coverage_expansion_17_2.py` proves the semantic attractor/export WIR
+boundary from verified 17.1 evidence while keeping semantic truth,
+corpus/vector reads, runtime decision, output, semantic memory mutation, and
+self-modification closed.
+
+`wir_coverage_expansion_17_3.py` proves the corpus ingress WIR boundary from
+verified 17.2 evidence while keeping raw corpus/text materialization, corpus
+load, retrieval, runtime decision, output, memory mutation, semantic mutation,
+and self-modification closed.
+
+`wir_coverage_expansion_17_4.py` proves vector score as bounded WIR
+evidence/pressure from verified 17.3 evidence while keeping vector connection,
+retrieval, score-as-truth, value materialization, runtime decision, output,
+memory mutation, semantic mutation, and self-modification closed.
+
+`wir_coverage_expansion_17_close.py` closes 17.0-17.4 as one
+machine-readable receipt and is covered by `weilan.agent_gate` through
+`wir_coverage_expansion_17_close_ready`.
 
 ## Known Risks
 

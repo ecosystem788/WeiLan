@@ -60,6 +60,10 @@ python -m weilan.receipts.closed_loop_effect_15_close
 python -m weilan.receipts.wir_incremental_operator_runtime_16_close
 python -m weilan.receipts.wir_coverage_expansion_17_0
 python -m weilan.receipts.wir_coverage_expansion_17_1
+python -m weilan.receipts.wir_coverage_expansion_17_2
+python -m weilan.receipts.wir_coverage_expansion_17_3
+python -m weilan.receipts.wir_coverage_expansion_17_4
+python -m weilan.receipts.wir_coverage_expansion_17_close
 ```
 
 The main gate is `weilan.agent_gate`. Historical receipt readiness is not enough unless the receipt is also backed by a current gate or verifier.
@@ -90,14 +94,14 @@ WIR-authorized output intent gate:
 output gate: `real_output_gate_ready = True`, plus the verified 15.x closed-loop
 effect proof: `closed_loop_effect_ready = True`, plus the verified 16.x WIR
 incremental operator runtime base:
-`wir_incremental_operator_runtime_base_ready = True`. 17.0 WIR coverage source
-entry is verified by `python -m weilan.receipts.wir_coverage_expansion_17_0`,
-and 17.1 feedback-to-next-frame WIR boundary is verified by
-`python -m weilan.receipts.wir_coverage_expansion_17_1`; the 17.x close field
-is not in `weilan.agent_gate` yet. The next implementation area is 17.2
-semantic attractor/export WIR boundary. WIR may define semantic
-attractor/export, corpus ingress, and vector evidence boundaries, but it must
-not load real corpus, connect vector stores, start feedback control, start
-runtime execution, create output directly, or perform self-modification.
-Corpus/vector and scale re-enter in 18.x. Self-modification remains
-proposal-only and is deferred to 19.x.
+`wir_incremental_operator_runtime_base_ready = True`, plus the verified 17.x
+WIR coverage expansion / ingress boundary:
+`wir_coverage_expansion_17_close_ready = True`. 17.0-17.4 are verified by
+their receipts and 17.close is promoted into `weilan.agent_gate`. The next
+implementation area is 18.x Corpus / Vector / Scale Re-entry. 18.x may
+reconnect real corpus/vector/scale machinery only through verified 17.close WIR
+ingress boundaries, verified frame slices, and bounded evidence/pressure. It
+must not let retrieval bypass WIR/frame guards, directly create runtime
+decisions/output intent/real output, overwrite memory/semantic state, or start
+self-modification. Self-modification remains proposal-only and is deferred to
+19.x.
