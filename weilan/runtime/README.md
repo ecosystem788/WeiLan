@@ -1,14 +1,30 @@
 # runtime
 
-Side-effect-free control readout layer.
+Runtime layer and scheduler seed.
 
 ## Responsibility
 
-Runtime reads verified structure and produces control decisions. It does not own kernel dynamics and does not execute side effects in the current state.
+Runtime is the WeiLan running and coordination layer in the long-form architecture.
+Its target role is to schedule verified WIR operators, read their resulting events,
+and decide which verified step should be attempted next.
+
+The current implementation is an early readout seed of that target. It reads
+verified structure and produces side-effect-free control decisions. It does not
+currently execute the full system, own kernel dynamics, call external language
+providers, write memory directly, or create semantic bindings.
+
+The intended evolution is:
+
+```text
+verified WIR state -> runtime schedule proposal -> verified WIR operator dispatch
+-> WIR event / receipt -> next runtime scheduling read
+```
+
+Runtime should become a WIR-authorized scheduler, not a direct Python super-controller.
 
 ## Key Files
 
-- `control.py`: runtime boundary, read view, context, decision.
+- `control.py`: current read view, context, and side-effect-free decision seed.
 - `bias_read.py`: memory bias read side channel.
 - `bias_consume.py`: bias prior.
 - `bias_trace.py`: decision-side trace.
@@ -19,6 +35,41 @@ Runtime reads verified structure and produces control decisions. It does not own
 - `bias_next_decision_influence.py`: guarded 8.0 pressure influence on a next-decision candidate.
 - `memory_trace_write.py`: 9.0 runtime trace and guarded write intent for memory.
 - `memory_loop_influence.py`: 9.3 runtime read of derived memory bias and candidate-only influence.
+
+## Current Implemented Role
+
+- Runtime can read verified structure.
+- Runtime can build a control context.
+- Runtime can emit a side-effect-free decision object.
+- Runtime can participate in the 8.x and 9.x candidate-layer influence loop.
+- Runtime participates in 13.x through 16.x only through WIR-authorized evidence paths.
+
+## Target Role
+
+Runtime should next grow into a scheduler for verified WIR operators. The first
+scheduler shape should be proposal-based:
+
+```text
+RuntimeScheduleProposal
+RuntimeScheduledStep
+RuntimeOperatorQueue
+RuntimeGuardedDispatchView
+RuntimeDispatchReceipt
+```
+
+For language / LLM ingress, runtime should eventually schedule steps such as:
+
+```text
+observe_language_payload
+build_language_ingress_wir_objects
+build_language_derived_carriers
+run_kernel_on_language_carriers
+build_semantic_deposition_proposal
+```
+
+Each scheduled step should be backed by a WIR operator, guard, event, and receipt.
+Runtime should not directly interpret LLM output, create carriers without WIR
+admission, write memory, or create semantic attractors.
 
 ## Current Hard Gates
 
@@ -33,20 +84,11 @@ Runtime reads verified structure and produces control decisions. It does not own
   create output.
 - Runtime may read a 9.2 derived bias handoff and use it only to influence a
   9.3 next-decision candidate under guard and cap checks.
-- 9.close verifies the 9.0-9.3 Runtime-Memory loop at candidate layer only;
-  runtime decision finalization, runtime execution, repeat memory write, output,
-  corpus, vector, and frontend remain closed.
-- 13.close allows only a WIR-authorized output intent gate. Runtime direct
-  intent without WIR authority, runtime decision finalization, and runtime
-  execution remain closed.
-- 14.close allows only a WIR-authorized real output artifact. Runtime direct
-  output without intent, runtime decision finalization, runtime execution,
-  memory writes, and feedback capture remain closed.
-- 15.close proves a feedback-return candidate diff after real output, but still
-  does not grant runtime decision finalization, runtime execution, or memory
-  writes.
-- 16.close proves WIR can drive one bounded local incremental update path, but
-  still does not grant full runtime execution or runtime decision finalization.
+- 9.close verifies the 9.0-9.3 Runtime-Memory loop at candidate layer only.
+- 13.close allows only a WIR-authorized output intent gate.
+- 14.close allows only a WIR-authorized real output artifact.
+- 15.close proves a feedback-return candidate diff after real output.
+- 16.close proves WIR can drive one bounded local incremental update path.
 
 ## Verify
 
@@ -69,18 +111,22 @@ python -m weilan.receipts.wir_incremental_operator_runtime_16_close
 
 Verified WIR handoff and memory runtime-bias handoff.
 
+Future upstream for scheduler work should be verified WIR operator queues and
+language-ingress WIR events, not raw LLM provider objects.
+
 ## Downstream
 
 Runtime-Memory 9.x close evidence, percept-frame control, and WIR-authorized
-output intent / real output / closed-loop effect / incremental operator
-evidence.
+output intent / real output / closed-loop effect / incremental operator evidence.
+
+Future downstream should be WIR dispatch receipts and module-local receipts for
+language ingress, kernel language-carrier runs, and semantic deposition proposals.
 
 ## Known Risks
 
-The repeated-promotion detector currently depends on supplied history. 9.x is a
-candidate-layer loop only; it does not grant runtime execution, output, external
-persistence, corpus, vector, or frontend authority.
-13.x creates output intent, 14.x creates a controlled real output artifact, and
-15.x proves a feedback-return candidate diff under WIR authority only. 16.x
-adds one WIR-driven local incremental update path. None of these stages grants
-full runtime execution.
+The current implementation is still a readout seed, not the full running layer.
+The repeated-promotion detector depends on supplied history. 9.x is a
+candidate-layer loop only. 13.x creates output intent, 14.x creates a controlled
+real output artifact, 15.x proves a feedback-return candidate diff, and 16.x adds
+one WIR-driven local incremental update path. None of these stages yet implements
+runtime as the WIR-authorized scheduler.
