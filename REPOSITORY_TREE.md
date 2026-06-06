@@ -13,6 +13,7 @@ weilan/
 微澜过程代码文件备份/
 .gitattributes
 .gitignore
+LLM成熟库利用.md
 REPOSITORY_TREE.md
 WEILAN_AGENT_CONTEXT.md
 WEILAN_AUDIT_LEDGER.md
@@ -293,6 +294,7 @@ weilan/
 └── 说明.txt
 .gitattributes
 .gitignore
+LLM成熟库利用.md
 REPOSITORY_TREE.md
 WEILAN_AGENT_CONTEXT.md
 WEILAN_AUDIT_LEDGER.md

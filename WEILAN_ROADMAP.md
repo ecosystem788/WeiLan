@@ -68,7 +68,7 @@ the plan once it is no longer just planning.
 15.x Closed Loop Effect Proof
 16.x WIR Incremental Operator Runtime Base
 17.x WIR Coverage Expansion / Ingress Boundary
-18.x Corpus / Vector / Scale Re-entry
+18.x Language Observation to Kernel Deposition
 19.x WIR-guided Self-modification Proposal
 ```
 
@@ -1841,67 +1841,358 @@ boundary, 17.4 is verified as the vector score bounded evidence boundary, and
 connect real corpus/vector/scale machinery only through these verified
 WIR/frame/evidence boundaries.
 
-## 18.x Corpus / Vector / Scale Re-entry
+## 18.x Language Observation to Kernel Deposition
 
 Status: planned.
 
 Goal:
-Reconnect corpus, vector, and scale machinery through WIR ingress objects,
-verified frame slices, and bounded candidate pressure instead of as external
-controllers.
+Build the first end-to-end path that lets external language, corpus, vector, or
+LLM-library observations enter WeiLan as observations, become WIR-admitted
+language-derived carriers, run through kernel dynamics, and produce a
+WIR-verified semantic deposition proposal.
+
+This stage is one large version with several small subversions. The close target
+is not "connect a library" by itself. The close target is the verified chain:
+
+```text
+LLM / tokenizer / embedding observation
+-> WIR language ingress
+-> language-derived Carrier set
+-> kernel competition / collapse / trace / regroup
+-> WIR-verified semantic deposition proposal
+-> memory candidate
+```
 
 Entry evidence:
 
-- 17.x verified WIR coverage expansion / ingress boundary.
-- 16.x verified WIR incremental operator runtime base.
-- 15.x verified closed loop effect proof.
+17.x verified WIR coverage expansion / ingress boundary.
+16.x verified WIR incremental operator runtime base.
+15.x verified closed-loop effect proof.
+Current audit item A9 identifies the missing language/LLM-to-kernel chain.
 
 Allowed change:
 
-- Corpus and vector retrieval may participate as WIR ingress objects.
-- Retrieval results may enter verified frame slices.
-- Vector scores may become bounded evidence or pressure candidates.
-- Scale machinery may be connected through frame/WIR/runtime boundaries.
+External language tools may provide observation data only.
+Tokenizer output may become payload-ref-only token/span/offset evidence.
+Embedding output may become bounded vector evidence or pressure.
+Retrieval output may become candidate corpus evidence.
+WIR may admit language observation objects.
+A carrier builder may create language-derived carriers from verified WIR ingress.
+Kernel may run competition/collapse/trace/regroup over those carriers.
+A semantic deposition proposal may be created only from kernel evidence.
+Runtime may begin as a scheduler seed for verified WIR operators.
 
 Forbidden change:
 
-- Do not let corpus or vector retrieval bypass WIR, frame competition, and guards.
-- Do not let retrieval directly create runtime decisions, output intent, or real output.
-- Do not allow corpus/vector to overwrite memory or semantic state directly.
+Do not let LLM labels create semantic bindings.
+Do not let embedding similarity create semantic identity.
+Do not let retrieval results directly create runtime decisions, output intent,
+real output, memory writes, or semantic attractors.
+Do not let language ingress bypass WIR admission.
+Do not create semantic binding proposals without kernel trace/regroup evidence.
+Do not write stable semantic memory directly from LLM output, parser output,
+vector score, retrieval result, or raw corpus text.
+Do not connect real libraries before the mock observation-to-kernel chain is
+implemented and verified.
 
 Completion evidence:
 
-```text
-scale_reentry_ready = True
-wir_coverage_expansion_17_close_ready = True
-source_wir_incremental_operator_runtime_base_ready = True
-corpus_enters_as_wir_object = True
-corpus_enters_as_frame_slice = True
-vector_enters_as_bounded_evidence = True
-vector_enters_as_frame_slice = True
-retrieval_bypasses_wir_guard = False
-retrieval_bypasses_frame_guard = False
-retrieval_directly_creates_output = False
-```
+llm_language_observation_to_kernel_deposition_18_close_ready = True
+language_observation_bundle_ready = True
+wir_language_ingress_ready = True
+language_derived_carrier_builder_ready = True
+language_carriers_enter_kernel = True
+kernel_trace_from_language_carriers_created = True
+kernel_regroup_or_next_competition_evidence_created = True
+semantic_deposition_proposal_ready = True
+semantic_deposition_requires_kernel_trace = True
+semantic_binding_without_kernel_trace_blocked = True
+memory_receives_only_wir_verified_deposition_candidate = True
+runtime_schedules_verified_wir_operator = True
+llm_label_creates_semantic_binding = False
+embedding_score_creates_semantic_identity = False
+retrieval_result_creates_runtime_decision = False
+single_trace_creates_stable_attractor = False
+runtime_direct_llm_call_blocked = True
+runtime_direct_memory_write_blocked = True
 
 Verification command:
 
-```bash
-python -m weilan.receipts.scale_reentry_18_close
-```
+python -m weilan.receipts.language_ingress_18_0
+python -m weilan.receipts.wir_language_ingress_18_1
+python -m weilan.receipts.language_carrier_builder_18_2
+python -m weilan.receipts.language_carrier_kernel_run_18_3
+python -m weilan.receipts.semantic_deposition_proposal_18_4
+python -m weilan.receipts.runtime_scheduler_seed_18_5
+python -m weilan.receipts.llm_language_observation_to_kernel_deposition_18_close
+python -m weilan.agent_gate
 
 Implementation binding:
 
-- Corpus module: pending.
-- Vector module: pending.
-- WIR ingress module: pending.
-- Receipt: pending.
-- Main gate field: pending.
+Language ingress module: pending, expected weilan/language_ingress/.
+Semantic deposition module: pending, expected weilan/semantic_deposition/.
+Runtime scheduler seed: pending, expected extension under weilan/runtime/.
+WIR language ingress objects/operators: pending, expected extension under weilan/wir/.
+Kernel language-carrier run receipt: pending.
+Main gate field: pending.
 
 Roadmap mutation note:
-18.x is the first external scale re-entry stage. If retrieval pressure changes
-runtime behavior beyond bounded evidence/candidate pressure, split the change
-into a new guarded sub-stage before broadening scale authority.
+18.x replaces the older broad "Corpus / Vector / Scale Re-entry" target with a
+narrower first close: language / LLM / corpus observations must first reach
+kernel dynamics and produce deposition evidence. Real tokenizer, embedding,
+retrieval, vector, or corpus libraries should be connected only after the mock
+observation-to-kernel chain is verified.
+
+### 18.0 Language Observation Bundle
+
+Status: planned.
+
+Goal:
+Define the common observation bundle used to receive output from tokenizer,
+embedding, retrieval, logprob, parser, or LLM-library providers.
+
+Initial implementation should use mock data. The first real provider should be a
+tokenizer, not a free-form LLM summary.
+
+Allowed change:
+
+Create LanguageObservationBundle.
+Store provider name/version, source payload ref, raw text hash, token ids ref,
+token span refs, offsets ref, attention mask ref, and optional evidence refs.
+Keep all large values behind refs.
+
+Forbidden change:
+
+Do not create semantic binding.
+Do not create semantic attractor.
+Do not write memory.
+Do not create runtime decision.
+Do not treat provider label as semantic truth.
+
+Completion evidence:
+
+language_observation_bundle_ready = True
+source_payload_ref_present = True
+raw_text_hash_present = True
+token_refs_present = True
+offset_refs_present = True
+payload_ref_only = True
+semantic_binding_created = False
+semantic_attractor_created = False
+memory_write_performed = False
+runtime_decision_created = False
+
+Verification command:
+
+python -m weilan.receipts.language_ingress_18_0
+
+Implementation binding:
+
+Module: pending, expected weilan/language_ingress/observation.py.
+Receipt: pending, expected weilan/receipts/language_ingress_18_0.py.
+
+### 18.1 WIR Language Ingress
+
+Status: planned.
+
+Goal:
+Admit a LanguageObservationBundle into WIR as structure. WIR should record the
+observation bundle, token/span evidence, offset lineage, provider evidence, and
+ingress event.
+
+Allowed change:
+
+Create WIR objects for language observation, token/span evidence, offset
+lineage, vector evidence refs, parser evidence refs, or retrieval candidate
+refs.
+Create WIR relations tying observations to source payload refs and evidence
+refs.
+Create WIR event for language observation ingress.
+Create WIR guards proving this is observation admission, not semantic creation.
+
+Forbidden change:
+
+Do not create semantic binding.
+Do not create semantic attractor.
+Do not write memory.
+Do not start runtime execution.
+Do not create output intent or real output.
+
+Completion evidence:
+
+wir_language_ingress_ready = True
+language_observation_wir_object_created = True
+token_span_evidence_wir_object_created = True
+offset_lineage_wir_relation_created = True
+language_ingress_wir_event_created = True
+language_ingress_guard_refs_present = True
+wir_language_ingress_state_structurally_valid = True
+semantic_binding_created = False
+semantic_attractor_created = False
+memory_write_performed = False
+runtime_execution_started = False
+
+Verification command:
+
+python -m weilan.receipts.wir_language_ingress_18_1
+
+Implementation binding:
+
+Module: pending, expected weilan/language_ingress/wir_ingress.py.
+WIR extension: pending.
+Receipt: pending, expected weilan/receipts/wir_language_ingress_18_1.py.
+
+### 18.2 Language-derived Carrier Builder
+
+Status: planned.
+
+Goal:
+Convert verified WIR language ingress objects into kernel-compatible carriers.
+These carriers are language-derived, not semantic carriers.
+
+Allowed change:
+
+Create carrier candidates from token spans, offsets, adjacency, containment,
+co-occurrence, and optional bounded evidence refs.
+Initialize q from conserved existence budget.
+Map embedding/logprob/retrieval signals only to bounded support, field match,
+pressure, or relation candidates.
+
+Forbidden change:
+
+Do not let LLM importance directly set semantic identity.
+Do not let vector similarity directly merge carriers into semantic binding.
+Do not create stable semantic attractor.
+Do not write memory.
+
+Completion evidence:
+
+language_derived_carrier_builder_ready = True
+source_wir_language_ingress_ready = True
+language_derived_carrier_set_created = True
+carrier_count_gt_zero = True
+carrier_source_refs_present = True
+carrier_q_normalized = True
+carrier_q_conserved = True
+embedding_used_only_as_bounded_evidence = True
+llm_label_used_as_semantic_identity = False
+semantic_binding_created = False
+memory_write_performed = False
+
+Verification command:
+
+python -m weilan.receipts.language_carrier_builder_18_2
+
+Implementation binding:
+
+Module: pending, expected weilan/language_ingress/carrier_builder.py.
+Receipt: pending, expected weilan/receipts/language_carrier_builder_18_2.py.
+
+### 18.3 Kernel Run From Language Carriers
+
+Status: planned.
+
+Goal:
+Run language-derived carriers through kernel dynamics and produce trace/regroup
+evidence.
+
+Allowed change:
+
+Feed language-derived carriers into the kernel loop.
+Run competition, holder/oligarch readout, pressure, collapse, trace, regroup,
+and next competition opening where applicable.
+Project the resulting kernel observation into WIR.
+
+Forbidden change:
+
+Do not bypass kernel dynamics.
+Do not create semantic binding before kernel trace exists.
+Do not treat embedding or retrieval as collapse authority.
+Do not write memory.
+
+Completion evidence:
+
+language_carrier_kernel_run_ready = True
+source_language_derived_carrier_builder_ready = True
+language_carriers_enter_kernel = True
+kernel_competition_created = True
+kernel_trace_from_language_carriers_created = True
+kernel_regroup_or_next_competition_evidence_created = True
+kernel_q_conserved = True
+kernel_observation_projected_to_wir = True
+semantic_binding_created_before_kernel_trace = False
+memory_write_performed = False
+
+Verification command:
+
+python -m weilan.receipts.language_carrier_kernel_run_18_3
+
+Implementation binding:
+
+Kernel receipt: pending.
+WIR projection extension: pending if needed.
+Receipt: pending, expected weilan/receipts/language_carrier_kernel_run_18_3.py.
+
+### 18.4 Semantic Deposition Proposal
+
+Status: planned.
+
+Goal:
+Create the first semantic deposition proposal from kernel evidence. This is not
+yet stable semantic memory and not yet a semantic attractor.
+
+Allowed change:
+
+Build a proposal that cites source observation, WIR ingress, carrier set,
+kernel competition, collapse/trace/regroup, q conservation, and lineage refs.
+Pass proposal through WIR verification.
+Hand proposal to memory as a candidate.
+
+Forbidden change:
+
+Do not create proposal without kernel trace.
+Do not create stable semantic attractor from a single trace.
+Do not allow LLM label, embedding cluster, retrieval result, or parser output
+to create binding directly.
+Do not overwrite stable semantic memory.
+
+Completion evidence:
+
+semantic_deposition_proposal_ready = True
+source_language_carrier_kernel_run_ready = True
+proposal_source_observation_ref_present = True
+proposal_source_wir_ingress_ref_present = True
+proposal_source_carrier_set_ref_present = True
+proposal_kernel_trace_ref_present = True
+proposal_kernel_regroup_ref_present = True
+proposal_q_conservation_ref_present = True
+semantic_deposition_requires_kernel_trace = True
+semantic_binding_without_kernel_trace_blocked = True
+single_trace_creates_stable_attractor = False
+memory_receives_only_wir_verified_deposition_candidate = True
+
+Verification command:
+
+python -m weilan.receipts.semantic_deposition_proposal_18_4
+
+Implementation binding:
+
+Module: pending, expected weilan/semantic_deposition/proposal.py.
+Memory candidate path: pending.
+Receipt: pending, expected weilan/receipts/semantic_deposition_proposal_18_4.py.
+
+### 18.5 Runtime Scheduler Seed
+
+Status: planned.
+
+Goal:
+Let runtime begin acting as the scheduler seed for verified WIR operators without
+opening direct execution authority.
+
+Allowed change:
+
+Create a runtime schedule proposal for the language-observation-to-kernel path.
+Reference verified WIR operators, guards, input refs.
 
 ## 19.x WIR-guided Self-modification Proposal
 
