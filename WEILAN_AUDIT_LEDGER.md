@@ -400,13 +400,61 @@ runtime_direct_memory_write_blocked = True
 Verification target:
 
 ```bash
-python -m weilan.receipts.language_ingress_18_0
-python -m weilan.receipts.language_carrier_kernel_run_18_1
-python -m weilan.receipts.semantic_deposition_proposal_18_2
-python -m weilan.receipts.llm_language_ingress_18_close
+python -m weilan.receipts.sensation_frame_reposition_18_0
+python -m weilan.receipts.language_ingress_18_1
+python -m weilan.receipts.wir_language_ingress_18_2
+python -m weilan.receipts.language_carrier_builder_18_3
+python -m weilan.receipts.language_carrier_kernel_run_18_4
+python -m weilan.receipts.semantic_deposition_proposal_18_5
+python -m weilan.receipts.runtime_scheduler_seed_18_6
+python -m weilan.receipts.frame_safe_language_observation_to_kernel_18_close
 python -m weilan.agent_gate
 ```
 
 These receipt names are audit targets, not implemented evidence. Do not add them
 to `WEILAN_STATE.md` or treat them as current readiness until code, receipts, and
 a gate or named verifier exist.
+
+### Frame Repositioning Addendum
+
+Current audit clarification:
+Before LLM/library observation ingress, the frame concept must be repositioned.
+Existing 10.x `PerceptFrame` is a verified working-frame/read-boundary layer. It
+carries language input, memory activation, semantic state, runtime state, and
+output residue for later output/feedback reads. It is not the primitive sensation
+frame.
+
+The primitive planned frame is `SensationFrame`. In the current text-only stage,
+`SensationFrame` should contain only current language/text sensation as
+payload-ref-only sensation quantum. Tokenizer, embedding, retrieval, parser, and
+LLM outputs are not sensation; they are observation evidence over sensation.
+
+Risk:
+If tokenizer/embedding/retrieval/parser/LLM outputs are treated as sensation or
+semantic authority, the system can again let external tools define what WeiLan
+feels or understands before WIR admission and kernel dynamics.
+
+Required evidence to add:
+
+```text
+sensation_frame_contract_defined = True
+text_enters_as_language_sensation = True
+sensation_frame_language_only_before_multisensor = True
+library_output_enters_sensation_frame = False
+library_output_is_observation_evidence = True
+existing_percept_frame_10x_repositioned_as_working_frame = True
+sensation_frame_projects_to_working_frame_language_slice = True
+existing_10x_read_boundary_compat_preserved = True
+```
+
+Verification target:
+
+```bash
+python -m weilan.receipts.sensation_frame_reposition_18_0
+python -m weilan.receipts.frame_safe_language_observation_to_kernel_18_close
+python -m weilan.agent_gate
+```
+
+These receipt names are audit targets, not implemented evidence. Do not add them
+to `WEILAN_STATE.md` or treat them as readiness until code, receipts, and a gate
+or named verifier exist.

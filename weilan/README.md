@@ -10,7 +10,7 @@ wir                 internal structure carrier: objects, relations, events, oper
 runtime             current readout seed; target WIR-authorized scheduler / running layer
 semantic_dynamics   adapter/readout over existing semantic carriers
 memory              append-only trace, index, recall, bias handoff, local update artifact, future deposition store
-percept_frame       verified frame read boundary
+percept_frame       10.x verified working-frame/read boundary; 18.x will add primitive language-only SensationFrame
 output              shadow readout, WIR-authorized intent, real output artifact
 feedback            shadow feedback candidate and closed-loop effect proof
 receipts            machine evidence and compatibility receipts
@@ -34,10 +34,18 @@ sources. Their output should be admitted through WIR, converted into carriers,
 run through kernel dynamics, and only then become evidence for semantic
 deposition.
 
+Before library observation, current text should first be represented as primitive
+language sensation. In the text-only stage, the first frame content is the
+language sensation itself. Tokenizer, embedding, retrieval, parser, and LLM
+outputs are observation evidence over that sensation, not the sensation layer
+itself.
+
 ## Target Data Path For Language / LLM Ingress
 
 ```text
-LLM / tokenizer / embedding / retrieval observation
+current text sensation
+-> SensationFrame
+-> LanguageObservationBundle
 -> WIR ingress objects
 -> language-derived carriers
 -> kernel competition / collapse / trace / regroup
@@ -47,6 +55,9 @@ LLM / tokenizer / embedding / retrieval observation
 
 The LLM/library side provides observations. It should not create semantic
 bindings, semantic attractors, runtime decisions, or memory writes directly.
+
+Existing 10.x PerceptFrame remains the working-frame/read-boundary layer used by
+output and feedback; SensationFrame is the planned primitive frame layer for 18.x.
 
 ## Agent Entry
 
@@ -97,13 +108,17 @@ python -m weilan.receipts.memory_5_close
 
 ## Missing Main Chain For Language / LLM Work
 
-The repository does not yet implement the full chain from LLM or corpus
-observation into kernel-mediated semantic deposition:
+The repository does not yet implement the full chain from current text sensation
+through observation providers into kernel-mediated semantic deposition:
 
 ```text
-observation provider -> WIR language ingress -> carrier builder
+current text sensation -> SensationFrame -> observation provider
+-> WIR language ingress -> carrier builder
 -> kernel language-carrier run -> semantic deposition proposal -> memory candidate
 ```
 
 This chain should be implemented and verified before connecting real LLM,
 retrieval, vector, or corpus libraries as active inputs.
+
+Existing 10.x PerceptFrame remains the working-frame/read-boundary layer used by
+output and feedback; SensationFrame is the planned primitive frame layer for 18.x.

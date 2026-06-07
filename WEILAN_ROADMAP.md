@@ -68,7 +68,7 @@ the plan once it is no longer just planning.
 15.x Closed Loop Effect Proof
 16.x WIR Incremental Operator Runtime Base
 17.x WIR Coverage Expansion / Ingress Boundary
-18.x Language Observation to Kernel Deposition
+18.x Frame-Safe Language Observation to Kernel
 19.x WIR-guided Self-modification Proposal
 ```
 
@@ -1841,21 +1841,41 @@ boundary, 17.4 is verified as the vector score bounded evidence boundary, and
 connect real corpus/vector/scale machinery only through these verified
 WIR/frame/evidence boundaries.
 
-## 18.x Language Observation to Kernel Deposition
+## 18.x Frame-Safe Language Observation to Kernel
 
 Status: planned.
 
 Goal:
-Build the first end-to-end path that lets external language, corpus, vector, or
-LLM-library observations enter WeiLan as observations, become WIR-admitted
-language-derived carriers, run through kernel dynamics, and produce a
-WIR-verified semantic deposition proposal.
+Build the first end-to-end path that starts from current text as primitive
+language sensation, places it into a planned SensationFrame, records library/tool
+outputs as observation evidence, admits those observations through WIR, converts
+them into language-derived carriers, runs them through kernel dynamics, and
+produces a WIR-verified semantic deposition proposal.
+
+This stage begins with frame repositioning:
+
+1. Current 10.x PerceptFrame is useful and should not be deleted or renamed in code.
+2. Current 10.x PerceptFrame should be documented as a verified working-frame /
+   read-boundary layer, not the primitive sensation frame.
+3. The primitive frame concept should be called SensationFrame.
+4. In the current text-only stage, SensationFrame contains only the current
+   language/text sensation, not tokenizer output, embedding output, retrieval
+   output, parser output, memory activation, semantic state, runtime state, or
+   output residue.
+5. Library outputs are observation evidence, not sensation itself.
+6. The 18.x chain should start with frame repositioning:
+   current text sensation -> SensationFrame -> LanguageObservationBundle -> WIR
+   language ingress -> language-derived carriers -> kernel run -> semantic
+   deposition proposal -> runtime scheduler seed -> 18.close.
+7. This is planning and module positioning, not verified current state.
 
 This stage is one large version with several small subversions. The close target
 is not "connect a library" by itself. The close target is the verified chain:
 
 ```text
-LLM / tokenizer / embedding observation
+current text sensation
+-> SensationFrame
+-> LanguageObservationBundle
 -> WIR language ingress
 -> language-derived Carrier set
 -> kernel competition / collapse / trace / regroup
@@ -1868,7 +1888,12 @@ Entry evidence:
 17.x verified WIR coverage expansion / ingress boundary.
 16.x verified WIR incremental operator runtime base.
 15.x verified closed-loop effect proof.
-Current audit item A9 identifies the missing language/LLM-to-kernel chain.
+10.x verified PerceptFrame read boundary exists and remains the working-frame/
+read-boundary layer.
+18.x must reposition frame semantics before connecting language libraries.
+Current audit item A9 identifies the missing language/LLM-to-kernel chain; frame
+repositioning clarifies that libraries observe sensation rather than becoming
+sensation.
 
 Allowed change:
 
@@ -1881,6 +1906,11 @@ A carrier builder may create language-derived carriers from verified WIR ingress
 Kernel may run competition/collapse/trace/regroup over those carriers.
 A semantic deposition proposal may be created only from kernel evidence.
 Runtime may begin as a scheduler seed for verified WIR operators.
+Define planned SensationFrame and SensationQuantum contracts.
+Represent current text as language sensation before library observation.
+Project SensationFrame language sensation into the existing 10.x PerceptFrame
+language input slice for compatibility.
+Preserve existing 10.x PerceptFrame as WorkingFrame / ReadBoundaryFrame.
 
 Forbidden change:
 
@@ -1894,10 +1924,23 @@ Do not write stable semantic memory directly from LLM output, parser output,
 vector score, retrieval result, or raw corpus text.
 Do not connect real libraries before the mock observation-to-kernel chain is
 implemented and verified.
+Do not treat tokenizer output, embedding output, retrieval output, parser output,
+or LLM output as primitive sensation.
+Do not rename or break existing 10.x PerceptFrame code paths in planning.
+Do not treat existing 10.x PerceptFrame as the primitive sensation layer.
+Do not update WEILAN_STATE.md until implementation, receipts, and gates exist.
 
 Completion evidence:
 
 llm_language_observation_to_kernel_deposition_18_close_ready = True
+sensation_frame_contract_defined = True
+text_enters_as_language_sensation = True
+sensation_frame_language_only_before_multisensor = True
+library_output_enters_sensation_frame = False
+library_output_is_observation_evidence = True
+existing_percept_frame_10x_repositioned_as_working_frame = True
+sensation_frame_projects_to_working_frame_language_slice = True
+existing_10x_read_boundary_compat_preserved = True
 language_observation_bundle_ready = True
 wir_language_ingress_ready = True
 language_derived_carrier_builder_ready = True
@@ -1918,17 +1961,19 @@ runtime_direct_memory_write_blocked = True
 
 Verification command:
 
-python -m weilan.receipts.language_ingress_18_0
-python -m weilan.receipts.wir_language_ingress_18_1
-python -m weilan.receipts.language_carrier_builder_18_2
-python -m weilan.receipts.language_carrier_kernel_run_18_3
-python -m weilan.receipts.semantic_deposition_proposal_18_4
-python -m weilan.receipts.runtime_scheduler_seed_18_5
-python -m weilan.receipts.llm_language_observation_to_kernel_deposition_18_close
+python -m weilan.receipts.sensation_frame_reposition_18_0
+python -m weilan.receipts.language_ingress_18_1
+python -m weilan.receipts.wir_language_ingress_18_2
+python -m weilan.receipts.language_carrier_builder_18_3
+python -m weilan.receipts.language_carrier_kernel_run_18_4
+python -m weilan.receipts.semantic_deposition_proposal_18_5
+python -m weilan.receipts.runtime_scheduler_seed_18_6
+python -m weilan.receipts.frame_safe_language_observation_to_kernel_18_close
 python -m weilan.agent_gate
 
 Implementation binding:
 
+SensationFrame module: pending, expected weilan/percept_frame/sensation.py.
 Language ingress module: pending, expected weilan/language_ingress/.
 Semantic deposition module: pending, expected weilan/semantic_deposition/.
 Runtime scheduler seed: pending, expected extension under weilan/runtime/.
@@ -1939,11 +1984,63 @@ Main gate field: pending.
 Roadmap mutation note:
 18.x replaces the older broad "Corpus / Vector / Scale Re-entry" target with a
 narrower first close: language / LLM / corpus observations must first reach
-kernel dynamics and produce deposition evidence. Real tokenizer, embedding,
-retrieval, vector, or corpus libraries should be connected only after the mock
-observation-to-kernel chain is verified.
+kernel dynamics and produce deposition evidence. Frame repositioning clarifies
+that libraries observe sensation rather than becoming sensation. Real tokenizer,
+embedding, retrieval, vector, or corpus libraries should be connected only after
+the mock observation-to-kernel chain is verified.
 
-### 18.0 Language Observation Bundle
+### 18.0 Frame Repositioning / SensationFrame
+
+Status: planned.
+
+Goal:
+Define the primitive text-only SensationFrame contract and reposition the
+existing 10.x PerceptFrame as a working-frame/read-boundary layer. In the current
+stage, the only primitive sensation is current text/language sensation. Library
+outputs are observation evidence, not sensation itself.
+
+Allowed change:
+- Define `SensationFrame` and `SensationQuantum` as planned contracts.
+- Define current text as a payload-ref-only language sensation quantum.
+- Define projection from SensationFrame language sensation to existing PerceptFrame
+  language input slice.
+- Document existing PerceptFrame 10.x as WorkingFrame / ReadBoundaryFrame.
+
+Forbidden change:
+- Do not treat tokenizer, embedding, retrieval, parser, or LLM output as primitive
+  sensation.
+- Do not create WIR language ingress yet.
+- Do not create carriers yet.
+- Do not run kernel yet.
+- Do not create semantic deposition proposal.
+- Do not rename or break existing 10.x PerceptFrame code or receipts.
+
+Completion evidence:
+sensation_frame_reposition_18_0_ready = True
+sensation_frame_contract_defined = True
+sensation_quantum_contract_defined = True
+text_enters_as_language_sensation = True
+language_sensation_payload_ref_only = True
+language_sensation_treated_as_external_command = False
+language_sensation_treated_as_semantic_truth = False
+language_sensation_treated_as_memory = False
+language_sensation_treated_as_runtime_instruction = False
+language_sensation_treated_as_output_request = False
+library_output_enters_sensation_frame = False
+library_output_is_observation_evidence = True
+existing_percept_frame_10x_repositioned_as_working_frame = True
+existing_10x_read_boundary_compat_preserved = True
+sensation_frame_projects_to_working_frame_language_slice = True
+
+Verification command:
+python -m weilan.receipts.sensation_frame_reposition_18_0
+
+Implementation binding:
+Planned module: `weilan/percept_frame/sensation.py`.
+Planned projection helper: under `weilan/percept_frame/`.
+Planned receipt: `weilan/receipts/sensation_frame_reposition_18_0.py`.
+
+### 18.1 Language Observation Bundle
 
 Status: planned.
 
@@ -1956,42 +2053,43 @@ tokenizer, not a free-form LLM summary.
 
 Allowed change:
 
-Create LanguageObservationBundle.
-Store provider name/version, source payload ref, raw text hash, token ids ref,
-token span refs, offsets ref, attention mask ref, and optional evidence refs.
-Keep all large values behind refs.
+Create observation bundle structure for tokenizer/span/offset evidence.
+Create observation bundle structure for embedding/vector evidence refs.
+Create observation bundle structure for retrieval candidate refs.
+Create observation bundle structure for parser/POS evidence refs.
+Create observation bundle structure for logprob/uncertainty evidence.
+Preserve payload-ref-only design to avoid large object pollution.
 
 Forbidden change:
 
 Do not create semantic binding.
 Do not create semantic attractor.
 Do not write memory.
-Do not create runtime decision.
-Do not treat provider label as semantic truth.
+Do not start runtime execution.
+Do not create output intent or real output.
 
 Completion evidence:
 
 language_observation_bundle_ready = True
-source_payload_ref_present = True
-raw_text_hash_present = True
-token_refs_present = True
-offset_refs_present = True
-payload_ref_only = True
+tokenizer_span_offset_evidence_ref_created = True
+embedding_vector_evidence_ref_created = True
+retrieval_candidate_ref_created = True
+parser_pos_evidence_ref_created = True
+logprob_uncertainty_evidence_ref_created = True
+payload_ref_only_design_preserved = True
 semantic_binding_created = False
-semantic_attractor_created = False
 memory_write_performed = False
-runtime_decision_created = False
 
 Verification command:
 
-python -m weilan.receipts.language_ingress_18_0
+python -m weilan.receipts.language_ingress_18_1
 
 Implementation binding:
 
-Module: pending, expected weilan/language_ingress/observation.py.
-Receipt: pending, expected weilan/receipts/language_ingress_18_0.py.
+Module: pending, expected weilan/language_ingress/bundle.py.
+Receipt: pending, expected weilan/receipts/language_ingress_18_1.py.
 
-### 18.1 WIR Language Ingress
+### 18.2 WIR Language Ingress
 
 Status: planned.
 
@@ -2034,15 +2132,15 @@ runtime_execution_started = False
 
 Verification command:
 
-python -m weilan.receipts.wir_language_ingress_18_1
+python -m weilan.receipts.wir_language_ingress_18_2
 
 Implementation binding:
 
 Module: pending, expected weilan/language_ingress/wir_ingress.py.
 WIR extension: pending.
-Receipt: pending, expected weilan/receipts/wir_language_ingress_18_1.py.
+Receipt: pending, expected weilan/receipts/wir_language_ingress_18_2.py.
 
-### 18.2 Language-derived Carrier Builder
+### 18.3 Language-derived Carrier Builder
 
 Status: planned.
 
@@ -2088,7 +2186,7 @@ Implementation binding:
 Module: pending, expected weilan/language_ingress/carrier_builder.py.
 Receipt: pending, expected weilan/receipts/language_carrier_builder_18_2.py.
 
-### 18.3 Kernel Run From Language Carriers
+### 18.4 Kernel Run From Language Carriers
 
 Status: planned.
 
@@ -2125,15 +2223,15 @@ memory_write_performed = False
 
 Verification command:
 
-python -m weilan.receipts.language_carrier_kernel_run_18_3
+python -m weilan.receipts.language_carrier_kernel_run_18_4
 
 Implementation binding:
 
 Kernel receipt: pending.
 WIR projection extension: pending if needed.
-Receipt: pending, expected weilan/receipts/language_carrier_kernel_run_18_3.py.
+Receipt: pending, expected weilan/receipts/language_carrier_kernel_run_18_4.py.
 
-### 18.4 Semantic Deposition Proposal
+### 18.5 Semantic Deposition Proposal
 
 Status: planned.
 
@@ -2173,15 +2271,15 @@ memory_receives_only_wir_verified_deposition_candidate = True
 
 Verification command:
 
-python -m weilan.receipts.semantic_deposition_proposal_18_4
+python -m weilan.receipts.semantic_deposition_proposal_18_5
 
 Implementation binding:
 
 Module: pending, expected weilan/semantic_deposition/proposal.py.
 Memory candidate path: pending.
-Receipt: pending, expected weilan/receipts/semantic_deposition_proposal_18_4.py.
+Receipt: pending, expected weilan/receipts/semantic_deposition_proposal_18_5.py.
 
-### 18.5 Runtime Scheduler Seed
+### 18.6 Runtime Scheduler Seed
 
 Status: planned.
 
@@ -2194,6 +2292,147 @@ Allowed change:
 Create a runtime schedule proposal for the language-observation-to-kernel path.
 Reference verified WIR operators, guards, input refs.
 
+Completion evidence:
+
+runtime_scheduler_seed_ready = True
+source_semantic_deposition_proposal_ready = True
+runtime_schedule_proposal_created = True
+schedule_references_verified_wir_operators = True
+schedule_references_guards = True
+schedule_references_input_refs = True
+runtime_direct_execution_not_opened = True
+
+Verification command:
+
+python -m weilan.receipts.runtime_scheduler_seed_18_6
+
+Implementation binding:
+
+Module: pending, expected extension under weilan/runtime/.
+Receipt: pending, expected weilan/receipts/runtime_scheduler_seed_18_6.py.
+
+### 18.close Mock Frame-Safe Language Observation to Kernel Close
+
+Status: planned.
+
+Goal:
+Prove the mock end-to-end chain:
+current text sensation -> SensationFrame -> LanguageObservationBundle -> WIR ingress -> language-derived carriers -> kernel run -> semantic deposition proposal -> runtime scheduler seed.
+
+Entry evidence:
+
+18.0 Frame Repositioning / SensationFrame ready.
+18.1 Language Observation Bundle ready.
+18.2 WIR Language Ingress ready.
+18.3 Language-derived Carrier Builder ready.
+18.4 Kernel Run From Language Carriers ready.
+18.5 Semantic Deposition Proposal ready.
+18.6 Runtime Scheduler Seed ready.
+
+Allowed change:
+
+Connect all 18.x substages into one end-to-end mock chain.
+Use mock data for all observation providers.
+Run full chain from current text sensation to runtime scheduler seed.
+Generate comprehensive receipt proving each stage completed.
+Pass agent gate verification.
+
+Forbidden change:
+
+Do not connect real libraries yet.
+Do not skip any substage in the chain.
+Do not allow any provider to create semantic identity, runtime decision, output intent, or memory write directly.
+
+Completion evidence:
+
+frame_safe_language_observation_to_kernel_18_close_ready = True
+all_18x_substages_completed = True
+mock_chain_end_to_end_verified = True
+sensation_frame_contract_defined = True
+text_enters_as_language_sensation = True
+language_observation_bundle_ready = True
+wir_language_ingress_ready = True
+language_derived_carrier_builder_ready = True
+language_carriers_enter_kernel = True
+kernel_trace_from_language_carriers_created = True
+semantic_deposition_proposal_ready = True
+runtime_scheduler_seed_ready = True
+llm_label_creates_semantic_binding = False
+embedding_score_creates_semantic_identity = False
+retrieval_result_creates_runtime_decision = False
+memory_receives_only_wir_verified_deposition_candidate = True
+
+Verification command:
+
+python -m weilan.receipts.frame_safe_language_observation_to_kernel_18_close
+python -m weilan.agent_gate
+
+Implementation binding:
+
+Receipt: pending, expected weilan/receipts/frame_safe_language_observation_to_kernel_18_close.py.
+Mock data generator: pending, expected under weilan/language_ingress/mock/.
+End-to-end test: pending.
+
+### 18.lib Real Library Observation Adapters
+
+Status: planned (after 18.close).
+
+Goal:
+After 18.close, connect real libraries only as observation providers.
+
+Planned order:
+18.lib.0 tokenizer adapter
+18.lib.1 small embedding adapter
+18.lib.2 small controlled corpus retrieval adapter
+18.lib.close real library observation close
+
+Entry evidence:
+
+18.close verified frame-safe language observation to kernel close.
+All mock chain receipts passed.
+Agent gate passed.
+
+Allowed change:
+
+Connect tokenizer as first real observation provider.
+Connect small embedding model as second observation provider.
+Connect small controlled corpus retrieval as third observation provider.
+Each adapter must produce observation evidence only, not semantic bindings.
+Each adapter must pass through WIR admission.
+Each adapter's output must become language-derived carriers and run through kernel.
+
+Forbidden change:
+
+Do not connect parser/reranker/full LLM/vector DB as first provider.
+Do not let any provider create semantic identity, runtime decision, output intent, or memory write.
+Do not bypass WIR admission.
+Do not skip kernel dynamics.
+Do not create semantic deposition proposal without kernel trace.
+
+Completion evidence:
+
+tokenizer_adapter_connected = True
+embedding_adapter_connected = True
+retrieval_adapter_connected = True
+all_adapters_produce_observation_evidence_only = True
+all_adapters_pass_wir_admission = True
+all_adapters_run_through_kernel = True
+no_provider_creates_semantic_identity = True
+no_provider_creates_runtime_decision = True
+no_provider_creates_memory_write = True
+
+Verification command:
+
+python -m weilan.receipts.real_library_observation_18_lib_close
+python -m weilan.agent_gate
+
+Implementation binding:
+
+Tokenizer adapter: pending, expected weilan/language_ingress/adapters/tokenizer_adapter.py.
+Embedding adapter: pending, expected weilan/language_ingress/adapters/embedding_adapter.py.
+Retrieval adapter: pending, expected weilan/language_ingress/adapters/retrieval_adapter.py.
+Receipt: pending, expected weilan/receipts/real_library_observation_18_lib_close.py.
+
 ## 19.x WIR-guided Self-modification Proposal
 
 Status: planned.
@@ -2205,7 +2444,7 @@ verified. This stage must not allow autonomous code modification.
 
 Entry evidence:
 
-- 18.x verified corpus/vector/scale re-entry.
+- 18.x verified frame-safe language observation to kernel close.
 - 16.x verified WIR incremental operator runtime base.
 - 17.x verified WIR coverage expansion / ingress boundary.
 
