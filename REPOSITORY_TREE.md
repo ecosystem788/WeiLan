@@ -107,6 +107,7 @@ weilan/
 │   ├── __init__.py
 │   ├── bundle.py
 │   ├── carrier_builder.py
+│   ├── kernel_run.py
 │   └── wir_ingress.py
 ├── memory/
 │   ├── README.md
@@ -161,6 +162,7 @@ weilan/
 │   ├── kernel_verified_wir_handoff_1_7.py
 │   ├── kernel_verified_wir_handoff_1_7_close.py
 │   ├── language_carrier_builder_18_3.py
+│   ├── language_carrier_kernel_run_18_4.py
 │   ├── language_ingress_18_1.py
 │   ├── memory_5_close.py
 │   ├── memory_commit_gate_5_0.py
@@ -203,6 +205,7 @@ weilan/
 │   ├── runtime_memory_loop_influence_9_3.py
 │   ├── runtime_memory_same_trace_recall_9_1.py
 │   ├── runtime_memory_trace_write_9_0.py
+│   ├── semantic_deposition_proposal_18_5.py
 │   ├── semantic_dynamics.py
 │   ├── semantic_dynamics_1_10.py
 │   ├── semantic_dynamics_1_11.py
@@ -243,6 +246,9 @@ weilan/
 │   ├── control.py
 │   ├── memory_loop_influence.py
 │   └── memory_trace_write.py
+├── semantic_deposition/
+│   ├── __init__.py
+│   └── proposal.py
 ├── semantic_dynamics/
 │   ├── README.md
 │   ├── __init__.py
