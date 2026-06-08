@@ -82,6 +82,18 @@ from weilan.receipts.wir_incremental_operator_runtime_16_close import (
 from weilan.receipts.wir_coverage_expansion_17_close import (
     generate_wir_coverage_expansion_17_close_receipt,
 )
+from weilan.receipts.sensation_frame_reposition_18_0 import (
+    generate_sensation_frame_reposition_18_0_receipt,
+)
+from weilan.receipts.language_ingress_18_1 import (
+    generate_language_ingress_18_1_receipt,
+)
+from weilan.receipts.wir_language_ingress_18_2 import (
+    generate_wir_language_ingress_18_2_receipt,
+)
+from weilan.receipts.language_carrier_builder_18_3 import (
+    generate_language_carrier_builder_18_3_receipt,
+)
 from weilan.receipts.memory_5_close import generate_memory_5_close_receipt
 from weilan.runtime.bias_anti_monopoly import build_runtime_bias_anti_monopoly_signal
 from weilan.wir.event import WirEvent
@@ -121,6 +133,10 @@ class AgentGateResult:
     closed_loop_effect_ready: bool
     wir_incremental_operator_runtime_base_ready: bool
     wir_coverage_expansion_17_close_ready: bool
+    sensation_frame_reposition_18_0_ready: bool
+    language_observation_bundle_18_1_ready: bool
+    wir_language_ingress_18_2_ready: bool
+    language_carrier_builder_18_3_ready: bool
     memory_5_close_machine_chain_ready: bool
     memory_5_close_elapsed_seconds: float
     gate_passed: bool
@@ -927,6 +943,149 @@ def _wir_coverage_expansion_17_close_ready() -> bool:
     )
 
 
+def _sensation_frame_reposition_18_0_ready() -> bool:
+    receipt = generate_sensation_frame_reposition_18_0_receipt()
+    return bool(
+        receipt["sensation_frame_reposition_18_0_ready"]
+        and receipt["source_wir_coverage_expansion_17_close_ready"]
+        and receipt["sensation_frame_contract_defined"]
+        and receipt["sensation_quantum_contract_defined"]
+        and receipt["text_enters_as_language_sensation"]
+        and receipt["language_sensation_payload_ref_only"]
+        and receipt["sensation_frame_language_only_before_multisensor"]
+        and not receipt["library_output_enters_sensation_frame"]
+        and receipt["library_output_is_observation_evidence"]
+        and receipt["existing_percept_frame_10x_repositioned_as_working_frame"]
+        and receipt["existing_10x_read_boundary_compat_preserved"]
+        and receipt["sensation_frame_projects_to_working_frame_language_slice"]
+        and receipt["projected_working_frame_language_slice_ready"]
+        and not receipt["language_sensation_treated_as_external_command"]
+        and not receipt["language_sensation_treated_as_semantic_truth"]
+        and not receipt["language_sensation_treated_as_memory"]
+        and not receipt["language_sensation_treated_as_runtime_instruction"]
+        and not receipt["language_sensation_treated_as_output_request"]
+        and not receipt["wir_language_ingress_created"]
+        and not receipt["language_derived_carriers_created"]
+        and not receipt["kernel_run_started"]
+        and not receipt["semantic_deposition_proposal_created"]
+        and not receipt["memory_write_performed"]
+        and not receipt["runtime_execution_started"]
+        and not receipt["output_created"]
+    )
+
+
+def _language_observation_bundle_18_1_ready() -> bool:
+    receipt = generate_language_ingress_18_1_receipt()
+    return bool(
+        receipt["language_observation_bundle_ready"]
+        and receipt["source_sensation_frame_reposition_18_0_ready"]
+        and receipt["source_is_sensation_frame"]
+        and receipt["source_working_frame_language_slice_ready"]
+        and receipt["tokenizer_span_offset_evidence_ref_created"]
+        and receipt["offset_lineage_ref_created"]
+        and receipt["token_count"] > 0
+        and receipt["span_count"] > 0
+        and receipt["optional_embedding_vector_evidence_slot_defined"]
+        and not receipt["optional_embedding_vector_evidence_ref_created"]
+        and receipt["optional_retrieval_candidate_slot_defined"]
+        and not receipt["optional_retrieval_candidate_ref_created"]
+        and receipt["optional_parser_evidence_slot_defined"]
+        and not receipt["optional_parser_evidence_ref_created"]
+        and receipt["optional_logprob_uncertainty_slot_defined"]
+        and not receipt["optional_logprob_uncertainty_ref_created"]
+        and receipt["payload_ref_only_design_preserved"]
+        and not receipt["library_output_enters_sensation_frame"]
+        and not receipt["raw_text_materialized"]
+        and not receipt["token_text_materialized"]
+        and not receipt["embedding_vector_materialized"]
+        and not receipt["parser_label_materialized"]
+        and not receipt["retrieval_result_materialized"]
+        and not receipt["semantic_binding_created"]
+        and not receipt["semantic_attractor_created"]
+        and not receipt["memory_write_performed"]
+        and not receipt["runtime_execution_started"]
+        and not receipt["output_created"]
+        and not receipt["wir_language_ingress_created"]
+        and not receipt["language_derived_carriers_created"]
+        and not receipt["kernel_run_started"]
+    )
+
+
+def _wir_language_ingress_18_2_ready() -> bool:
+    receipt = generate_wir_language_ingress_18_2_receipt()
+    return bool(
+        receipt["wir_language_ingress_ready"]
+        and receipt["source_language_observation_bundle_18_1_ready"]
+        and receipt["language_observation_wir_object_created"]
+        and receipt["token_span_evidence_wir_object_created"]
+        and receipt["offset_lineage_wir_relation_created"]
+        and receipt["language_ingress_wir_event_created"]
+        and receipt["language_ingress_guard_refs_present"]
+        and receipt["wir_language_ingress_state_structurally_valid"]
+        and receipt["wir_language_ingress_dump_verifier_passed"]
+        and receipt["language_ingress_wir_operator_id"]
+        and receipt["language_ingress_wir_event_id"]
+        and receipt["language_ingress_wir_guard_id"]
+        and receipt["state_object_count"] == receipt["expected_object_count"]
+        and receipt["state_relation_count"] == receipt["expected_relation_count"]
+        and receipt["optional_embedding_vector_slot_wir_object_created"]
+        and receipt["optional_retrieval_candidate_slot_wir_object_created"]
+        and receipt["optional_parser_slot_wir_object_created"]
+        and receipt["optional_logprob_uncertainty_slot_wir_object_created"]
+        and not receipt["optional_embedding_vector_evidence_ref_wir_object_created"]
+        and not receipt["optional_retrieval_candidate_ref_wir_object_created"]
+        and not receipt["optional_parser_evidence_ref_wir_object_created"]
+        and not receipt["optional_logprob_uncertainty_ref_wir_object_created"]
+        and not receipt["raw_text_materialized"]
+        and not receipt["token_text_materialized"]
+        and not receipt["embedding_vector_materialized"]
+        and not receipt["parser_label_materialized"]
+        and not receipt["retrieval_result_materialized"]
+        and not receipt["semantic_binding_created"]
+        and not receipt["semantic_attractor_created"]
+        and not receipt["carrier_object_created"]
+        and not receipt["semantic_object_created"]
+        and not receipt["language_derived_carriers_created"]
+        and not receipt["kernel_run_started"]
+        and not receipt["memory_write_performed"]
+        and not receipt["runtime_execution_started"]
+        and not receipt["output_created"]
+    )
+
+
+def _language_carrier_builder_18_3_ready() -> bool:
+    receipt = generate_language_carrier_builder_18_3_receipt()
+    return bool(
+        receipt["language_derived_carrier_builder_ready"]
+        and receipt["source_wir_language_ingress_18_2_ready"]
+        and receipt["language_derived_carrier_set_created"]
+        and receipt["carrier_count"] > 0
+        and receipt["carrier_count_gt_zero"]
+        and receipt["carrier_source_refs_present"]
+        and receipt["carrier_q_normalized"]
+        and receipt["carrier_q_conserved"]
+        and receipt["carrier_payload_ref_only"]
+        and receipt["carrier_void_guard_passed"]
+        and receipt["q_initialization_mode"] == "uniform_conserved_existence_budget"
+        and receipt["optional_embedding_slot_preserved"]
+        and not receipt["embedding_evidence_ref_consumed"]
+        and not receipt["carrier_raw_text_materialized"]
+        and not receipt["carrier_token_text_materialized"]
+        and not receipt["llm_label_used_as_semantic_identity"]
+        and not receipt["embedding_similarity_used_as_semantic_identity"]
+        and not receipt["language_carriers_treated_as_semantic_identity"]
+        and not receipt["stable_semantic_identity_created"]
+        and not receipt["semantic_binding_created"]
+        and not receipt["semantic_attractor_created"]
+        and not receipt["semantic_deposition_proposal_created"]
+        and not receipt["memory_write_performed"]
+        and not receipt["runtime_execution_started"]
+        and not receipt["output_created"]
+        and not receipt["kernel_run_started"]
+        and not receipt["kernel_trace_from_language_carriers_created"]
+    )
+
+
 def run_agent_gate() -> Dict[str, object]:
     verifier = WirVerifier()
     valid_wir = verifier.verify_minimal_state(_valid_wir_state())
@@ -963,6 +1122,10 @@ def run_agent_gate() -> Dict[str, object]:
         "closed_loop_effect_ready": _closed_loop_effect_ready(),
         "wir_incremental_operator_runtime_base_ready": _wir_incremental_operator_runtime_base_ready(),
         "wir_coverage_expansion_17_close_ready": _wir_coverage_expansion_17_close_ready(),
+        "sensation_frame_reposition_18_0_ready": _sensation_frame_reposition_18_0_ready(),
+        "language_observation_bundle_18_1_ready": _language_observation_bundle_18_1_ready(),
+        "wir_language_ingress_18_2_ready": _wir_language_ingress_18_2_ready(),
+        "language_carrier_builder_18_3_ready": _language_carrier_builder_18_3_ready(),
         "memory_5_close_machine_chain_ready": bool(
             memory_close["memory_5_close_ready"]
             and memory_elapsed <= 5.0

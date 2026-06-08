@@ -1932,7 +1932,7 @@ Do not update WEILAN_STATE.md until implementation, receipts, and gates exist.
 
 Completion evidence:
 
-llm_language_observation_to_kernel_deposition_18_close_ready = True
+frame_safe_language_observation_to_kernel_18_close_ready = True
 sensation_frame_contract_defined = True
 text_enters_as_language_sensation = True
 sensation_frame_language_only_before_multisensor = True
@@ -2072,10 +2072,10 @@ Completion evidence:
 
 language_observation_bundle_ready = True
 tokenizer_span_offset_evidence_ref_created = True
-embedding_vector_evidence_ref_created = True
-retrieval_candidate_ref_created = True
-parser_pos_evidence_ref_created = True
-logprob_uncertainty_evidence_ref_created = True
+optional_embedding_vector_evidence_slot_defined = True
+optional_retrieval_candidate_slot_defined = True
+optional_parser_evidence_slot_defined = True
+optional_logprob_uncertainty_slot_defined = True
 payload_ref_only_design_preserved = True
 semantic_binding_created = False
 memory_write_performed = False
@@ -2179,12 +2179,12 @@ memory_write_performed = False
 
 Verification command:
 
-python -m weilan.receipts.language_carrier_builder_18_2
+python -m weilan.receipts.language_carrier_builder_18_3
 
 Implementation binding:
 
 Module: pending, expected weilan/language_ingress/carrier_builder.py.
-Receipt: pending, expected weilan/receipts/language_carrier_builder_18_2.py.
+Receipt: pending, expected weilan/receipts/language_carrier_builder_18_3.py.
 
 ### 18.4 Kernel Run From Language Carriers
 
