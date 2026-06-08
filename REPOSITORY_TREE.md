@@ -25,6 +25,7 @@ convert_docx.py
 generate_repo_tree.py
 元寂计划.md
 关于微澜内核的讨论.txt
+感知层和感知帧的相关讨论.md
 ```
 
 ## Tree
@@ -102,6 +103,11 @@ weilan/
 │   ├── step.py
 │   ├── transition_observation.py
 │   └── verified_wir_handoff.py
+├── language_ingress/
+│   ├── __init__.py
+│   ├── bundle.py
+│   ├── carrier_builder.py
+│   └── wir_ingress.py
 ├── memory/
 │   ├── README.md
 │   ├── __init__.py
@@ -123,7 +129,8 @@ weilan/
 ├── percept_frame/
 │   ├── README.md
 │   ├── __init__.py
-│   └── frame.py
+│   ├── frame.py
+│   └── sensation.py
 ├── receipts/
 │   ├── README.md
 │   ├── __init__.py
@@ -153,6 +160,8 @@ weilan/
 │   ├── kernel_transition_observation_1_4_close.py
 │   ├── kernel_verified_wir_handoff_1_7.py
 │   ├── kernel_verified_wir_handoff_1_7_close.py
+│   ├── language_carrier_builder_18_3.py
+│   ├── language_ingress_18_1.py
 │   ├── memory_5_close.py
 │   ├── memory_commit_gate_5_0.py
 │   ├── memory_index_5_2.py
@@ -200,6 +209,7 @@ weilan/
 │   ├── semantic_dynamics_1_12.py
 │   ├── semantic_dynamics_1_9.py
 │   ├── semantic_dynamics_1_close.py
+│   ├── sensation_frame_reposition_18_0.py
 │   ├── wir_coverage_expansion_17_0.py
 │   ├── wir_coverage_expansion_17_1.py
 │   ├── wir_coverage_expansion_17_2.py
@@ -208,6 +218,7 @@ weilan/
 │   ├── wir_coverage_expansion_17_close.py
 │   ├── wir_incremental_operator_runtime_16_close.py
 │   ├── wir_kernel.py
+│   ├── wir_language_ingress_18_2.py
 │   ├── wir_semantic_spine_2_0.py
 │   ├── wir_semantic_spine_2_1.py
 │   ├── wir_semantic_spine_2_2.py
@@ -306,4 +317,5 @@ convert_docx.py
 generate_repo_tree.py
 元寂计划.md
 关于微澜内核的讨论.txt
+感知层和感知帧的相关讨论.md
 ```
