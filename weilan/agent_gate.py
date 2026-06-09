@@ -94,6 +94,12 @@ from weilan.receipts.wir_language_ingress_18_2 import (
 from weilan.receipts.language_carrier_builder_18_3 import (
     generate_language_carrier_builder_18_3_receipt,
 )
+from weilan.receipts.language_carrier_kernel_run_18_4 import (
+    generate_language_carrier_kernel_run_18_4_receipt,
+)
+from weilan.receipts.semantic_deposition_proposal_18_5 import (
+    generate_semantic_deposition_proposal_18_5_receipt,
+)
 from weilan.receipts.memory_5_close import generate_memory_5_close_receipt
 from weilan.runtime.bias_anti_monopoly import build_runtime_bias_anti_monopoly_signal
 from weilan.wir.event import WirEvent
@@ -137,6 +143,8 @@ class AgentGateResult:
     language_observation_bundle_18_1_ready: bool
     wir_language_ingress_18_2_ready: bool
     language_carrier_builder_18_3_ready: bool
+    language_carrier_kernel_run_18_4_ready: bool
+    semantic_deposition_proposal_18_5_ready: bool
     memory_5_close_machine_chain_ready: bool
     memory_5_close_elapsed_seconds: float
     gate_passed: bool
@@ -1086,6 +1094,73 @@ def _language_carrier_builder_18_3_ready() -> bool:
     )
 
 
+def _language_carrier_kernel_run_18_4_ready() -> bool:
+    receipt = generate_language_carrier_kernel_run_18_4_receipt()
+    return bool(
+        receipt["language_carrier_kernel_run_ready"]
+        and receipt["source_language_carrier_builder_18_3_ready"]
+        and receipt["language_carriers_enter_kernel"]
+        and receipt["kernel_competition_created"]
+        and receipt["kernel_transition_from_language_carriers_created"]
+        and receipt["kernel_next_competition_evidence_created"]
+        and not receipt["kernel_collapse_regroup_applied"]
+        and receipt["kernel_q_conserved"]
+        and receipt["kernel_void_boundary_valid"]
+        and receipt["kernel_observation_projected_to_wir"]
+        and receipt["kernel_wir_projection_dump_verifier_passed"]
+        and receipt["kernel_wir_projection_operator_id"]
+        and receipt["kernel_wir_projection_event_id"]
+        and receipt["kernel_wir_projection_guard_id"]
+        and receipt["kernel_wir_projection_state_object_count"] == receipt["kernel_wir_projection_expected_object_count"]
+        and receipt["kernel_wir_projection_state_relation_count"] == receipt["kernel_wir_projection_expected_relation_count"]
+        and not receipt["semantic_binding_created_before_kernel_trace"]
+        and not receipt["semantic_binding_created"]
+        and not receipt["semantic_attractor_created"]
+        and not receipt["semantic_deposition_proposal_created"]
+        and not receipt["memory_write_performed"]
+        and not receipt["runtime_execution_started"]
+        and not receipt["output_created"]
+        and not receipt["feedback_controller_started"]
+        and not receipt["corpus_loaded"]
+        and not receipt["vector_connected"]
+    )
+
+
+def _semantic_deposition_proposal_18_5_ready() -> bool:
+    receipt = generate_semantic_deposition_proposal_18_5_receipt()
+    return bool(
+        receipt["semantic_deposition_proposal_ready"]
+        and receipt["source_language_carrier_kernel_run_18_4_ready"]
+        and receipt["proposal_source_observation_ref_present"]
+        and receipt["proposal_source_wir_ingress_ref_present"]
+        and receipt["proposal_source_carrier_set_ref_present"]
+        and receipt["proposal_kernel_trace_ref_present"]
+        and receipt["proposal_kernel_trace_ref_kind"] == "kernel_transition_evidence"
+        and not receipt["proposal_kernel_regroup_ref_present"]
+        and receipt["proposal_kernel_next_competition_ref_present"]
+        and receipt["proposal_q_conservation_ref_present"]
+        and receipt["proposal_wir_state_verified"]
+        and receipt["proposal_wir_dump_verifier_passed"]
+        and receipt["proposal_wir_projection_operator_id"]
+        and receipt["proposal_wir_projection_event_id"]
+        and receipt["proposal_wir_projection_guard_id"]
+        and receipt["proposal_wir_projection_state_object_count"] == receipt["proposal_wir_projection_expected_object_count"]
+        and receipt["proposal_wir_projection_state_relation_count"] == receipt["proposal_wir_projection_expected_relation_count"]
+        and receipt["semantic_deposition_requires_kernel_trace"]
+        and receipt["semantic_binding_without_kernel_trace_blocked"]
+        and not receipt["single_trace_creates_stable_attractor"]
+        and receipt["memory_receives_only_wir_verified_deposition_candidate"]
+        and receipt["memory_candidate_boundary_defined"]
+        and not receipt["memory_candidate_written"]
+        and not receipt["semantic_binding_created"]
+        and not receipt["semantic_attractor_created"]
+        and not receipt["stable_semantic_memory_write_performed"]
+        and not receipt["memory_write_performed"]
+        and not receipt["runtime_execution_started"]
+        and not receipt["output_created"]
+    )
+
+
 def run_agent_gate() -> Dict[str, object]:
     verifier = WirVerifier()
     valid_wir = verifier.verify_minimal_state(_valid_wir_state())
@@ -1126,6 +1201,8 @@ def run_agent_gate() -> Dict[str, object]:
         "language_observation_bundle_18_1_ready": _language_observation_bundle_18_1_ready(),
         "wir_language_ingress_18_2_ready": _wir_language_ingress_18_2_ready(),
         "language_carrier_builder_18_3_ready": _language_carrier_builder_18_3_ready(),
+        "language_carrier_kernel_run_18_4_ready": _language_carrier_kernel_run_18_4_ready(),
+        "semantic_deposition_proposal_18_5_ready": _semantic_deposition_proposal_18_5_ready(),
         "memory_5_close_machine_chain_ready": bool(
             memory_close["memory_5_close_ready"]
             and memory_elapsed <= 5.0
