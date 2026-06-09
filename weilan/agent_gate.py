@@ -103,6 +103,9 @@ from weilan.receipts.semantic_deposition_proposal_18_5 import (
 from weilan.receipts.runtime_scheduler_seed_18_6 import (
     generate_runtime_scheduler_seed_18_6_receipt,
 )
+from weilan.receipts.frame_safe_language_observation_to_kernel_18_close import (
+    generate_frame_safe_language_observation_to_kernel_18_close_receipt,
+)
 from weilan.receipts.memory_5_close import generate_memory_5_close_receipt
 from weilan.runtime.bias_anti_monopoly import build_runtime_bias_anti_monopoly_signal
 from weilan.wir.event import WirEvent
@@ -149,6 +152,7 @@ class AgentGateResult:
     language_carrier_kernel_run_18_4_ready: bool
     semantic_deposition_proposal_18_5_ready: bool
     runtime_scheduler_seed_18_6_ready: bool
+    frame_safe_language_observation_to_kernel_18_close_ready: bool
     memory_5_close_machine_chain_ready: bool
     memory_5_close_elapsed_seconds: float
     gate_passed: bool
@@ -1196,6 +1200,56 @@ def _runtime_scheduler_seed_18_6_ready() -> bool:
     )
 
 
+def _frame_safe_language_observation_to_kernel_18_close_ready() -> bool:
+    receipt = generate_frame_safe_language_observation_to_kernel_18_close_receipt()
+    return bool(
+        receipt["frame_safe_language_observation_to_kernel_18_close_ready"]
+        and receipt["all_18x_substages_completed"]
+        and receipt["mock_chain_end_to_end_verified"]
+        and receipt["sensation_frame_contract_defined"]
+        and receipt["text_enters_as_language_sensation"]
+        and receipt["language_observation_bundle_ready"]
+        and receipt["wir_language_ingress_ready"]
+        and receipt["language_derived_carrier_builder_ready"]
+        and receipt["language_carriers_enter_kernel"]
+        and receipt["kernel_trace_from_language_carriers_created"]
+        and receipt["kernel_next_competition_evidence_created"]
+        and receipt["semantic_deposition_proposal_ready"]
+        and receipt["runtime_scheduler_seed_ready"]
+        and receipt["source_lineage_continuous"]
+        and receipt["wir_operator_guard_input_refs_continuous"]
+        and receipt["semantic_deposition_references_kernel_trace"]
+        and receipt["memory_receives_only_wir_verified_deposition_candidate"]
+        and receipt["memory_candidate_boundary_defined"]
+        and not receipt["llm_label_creates_semantic_binding"]
+        and not receipt["embedding_score_creates_semantic_identity"]
+        and not receipt["retrieval_result_creates_runtime_decision"]
+        and not receipt["language_sensation_treated_as_semantic_truth"]
+        and not receipt["library_output_enters_sensation_frame"]
+        and not receipt["raw_text_materialized"]
+        and not receipt["token_text_materialized"]
+        and not receipt["embedding_vector_materialized"]
+        and not receipt["parser_label_materialized"]
+        and not receipt["retrieval_result_materialized"]
+        and not receipt["language_carriers_treated_as_semantic_identity"]
+        and not receipt["stable_semantic_identity_created"]
+        and not receipt["semantic_binding_created"]
+        and not receipt["semantic_attractor_created"]
+        and not receipt["stable_semantic_memory_write_performed"]
+        and not receipt["kernel_collapse_regroup_applied"]
+        and not receipt["memory_candidate_written"]
+        and not receipt["memory_write_performed"]
+        and not receipt["runtime_dispatch_started"]
+        and not receipt["runtime_direct_execution_started"]
+        and not receipt["runtime_execution_started"]
+        and not receipt["output_created"]
+        and not receipt["feedback_controller_started"]
+        and not receipt["corpus_loaded"]
+        and not receipt["vector_connected"]
+        and not receipt["self_modification_performed"]
+    )
+
+
 def run_agent_gate() -> Dict[str, object]:
     verifier = WirVerifier()
     valid_wir = verifier.verify_minimal_state(_valid_wir_state())
@@ -1239,6 +1293,7 @@ def run_agent_gate() -> Dict[str, object]:
         "language_carrier_kernel_run_18_4_ready": _language_carrier_kernel_run_18_4_ready(),
         "semantic_deposition_proposal_18_5_ready": _semantic_deposition_proposal_18_5_ready(),
         "runtime_scheduler_seed_18_6_ready": _runtime_scheduler_seed_18_6_ready(),
+        "frame_safe_language_observation_to_kernel_18_close_ready": _frame_safe_language_observation_to_kernel_18_close_ready(),
         "memory_5_close_machine_chain_ready": bool(
             memory_close["memory_5_close_ready"]
             and memory_elapsed <= 5.0
