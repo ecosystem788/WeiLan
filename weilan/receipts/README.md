@@ -225,6 +225,20 @@ Each substage and the close receipt are covered by `weilan.agent_gate`, includin
 `runtime_scheduler_seed_18_6_ready` and
 `frame_safe_language_observation_to_kernel_18_close_ready`.
 
+## Planned 19.x Semantic Deposition Memory Receipts
+
+19.x will verify the memory-side path after 18.5 / 18.close:
+semantic deposition proposal -> memory admission -> semantic candidate record ->
+candidate store/index -> repeated trace strengthening -> recall probe -> weak
+semantic pressure -> close.
+
+19.0 should prove semantic deposition proposal admission only. It must not create
+stable semantic binding, semantic attractor, stable semantic memory write,
+output, runtime execution, corpus/vector connection, or self-modification.
+
+19.x will also include an implementation maturity audit after 19.1 so that later
+stages do not remain single-sample contract shells.
+
 ## Current WIR Incremental Runtime 16.x
 
 `wir_incremental_operator_runtime_16_close.py` proves WIR can read verified

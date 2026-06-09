@@ -262,11 +262,22 @@ The forward plan lives in `WEILAN_ROADMAP.md`.
 Current next stage:
 
 ```text
-18.lib Real Library Observation Adapters
+19.x Semantic Deposition Memory
 ```
 
-The 18.x mock frame-safe chain is closed through 18.close. Next stage may connect
-real libraries only as observation providers, not semantic authority.
+18.x has verified the legal entrance for semantic deposition. The current gap is
+not adding more external input providers, but verifying whether semantic
+deposition proposals can enter memory admission and become semantic candidates
+that can be recorded, strengthened, recalled, and form weak pressure.
+
+Current semantic status:
+- WeiLan has verified the legal entrance for semantic deposition.
+- WeiLan has not yet verified stable semantic memory, semantic binding,
+  semantic attractor, recall-induced semantic pressure, or multi-cycle semantic
+  consolidation.
+- 19.x is responsible for testing whether semantic deposition proposals can
+  become memory-side semantic candidates and later influence the system through
+  guarded recall/pressure.
 
 8.x is verified through `runtime_bias_8_0_next_decision_influence_ready` in
 `weilan.agent_gate`. No separate 8.close receipt is required while 8.x contains
@@ -337,8 +348,8 @@ Planning note:
 18.5 is now verified as Semantic Deposition Proposal boundary.
 18.6 is now verified as Runtime Scheduler Seed.
 18.close is now verified as Frame-Safe Language Observation to Kernel close.
-18.lib is the next Real Library Observation Adapters target.
-19.x is now WIR-guided Self-modification Proposal.
+19.x is now Semantic Deposition Memory.
+Future: WIR-guided Self-modification Proposal (deferred).
 ```
 
 This keeps runtime decision or output-intent commitment separate from the first

@@ -462,3 +462,18 @@ python -m weilan.agent_gate
 These receipt names are audit targets, not implemented evidence. Do not add them
 to `WEILAN_STATE.md` or treat them as readiness until code, receipts, and a gate
 or named verifier exist.
+
+## A10 Semantic Deposition Must Reach Memory Before Claiming Stable Semantics
+
+Status: open audit target for 19.x.
+
+Audit finding:
+
+18.x verified the legal entrance to semantic deposition but stopped at proposal
+boundary. WeiLan has not yet verified stable semantic memory, semantic binding,
+semantic attractor, recall-induced semantic pressure, or multi-cycle semantic
+consolidation.
+
+19.x must verify that semantic deposition proposals can be admitted into
+memory-side semantic candidates under guard before any stable semantic binding,
+attractor, output, runtime execution, or self-modification is allowed.

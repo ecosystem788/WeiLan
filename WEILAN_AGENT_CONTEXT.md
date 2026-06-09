@@ -112,8 +112,21 @@ before kernel dynamics. Runtime execution, output, feedback controller, real
 corpus/vector adapters, and self-modification remain closed.
 
 Next implementation area:
-18.lib Real Library Observation Adapters.
+19.x Semantic Deposition Memory.
 
-Real tokenizer / embedding / retrieval / LLM-library providers may only enter as
-observation evidence after 18.close. They must not create semantic identity,
-runtime decision, output intent, memory write, or runtime execution directly.
+18.x closed the mock frame-safe language observation to kernel chain. The next
+problem is not adding more external input providers, but proving whether
+semantic deposition proposals can become memory-side semantic candidates.
+
+19.x must connect:
+18.5 semantic deposition proposal
+-> memory admission
+-> semantic candidate record
+-> candidate store/index
+-> repeated trace strengthening
+-> recall probe
+-> weak semantic pressure
+-> close
+
+Do not start with self-modification. Do not start with real LLM/vector
+providers. Do not treat old 19.x roadmap as binding.

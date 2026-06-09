@@ -153,15 +153,22 @@ Current forward route:
 15.x Closed Loop Effect Proof
 16.x WIR Incremental Operator Runtime Base
 17.x WIR Coverage Expansion / Ingress Boundary
-18.x Frame-Safe Language Observation to Kernel (18.close verified)
-18.lib Real Library Observation Adapters (next)
+18.x Frame-Safe Language Observation to Kernel
+19.x Semantic Deposition Memory
 ```
 
 The key planning adjustment is that runtime decision or output-intent
 commitment is now separate from real output side effects. The full 18.x mock
-chain is now verified through 18.close. Corpus, vector, tokenizer, embedding,
-retrieval, parser, and LLM-library adapters may next enter only as observation
-providers under 18.lib, not as semantic authority or runtime execution.
+chain is now verified through 18.close. 19.x extends this path into memory-side
+semantic deposition: proposal -> memory admission -> candidate record ->
+store/index -> strengthening -> recall -> weak pressure.
+
+19.x uses `semantic_deposition/proposal.py` as upstream and memory-side modules
+as downstream. Existing `memory/semantic.py` contains stable semantic binding /
+attractor / export schemas, but 19.0 must not directly create stable semantic
+binding or attractor. Existing 5.x memory commit/recall modules are reference
+patterns for guarded append-only memory and recall, not direct substitutes for
+semantic deposition memory.
 
 ## Corpus Resources
 

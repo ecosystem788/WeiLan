@@ -107,3 +107,13 @@ artifact, not a broad memory writer.
 The real language-to-semantic deposition path is not implemented yet. Treating
 semantic memory schemas as proof that language can already create semantic
 attractors would be incorrect.
+
+## Planned 19.x Semantic Deposition Memory
+
+Existing 5.x memory commit/recall modules are runtime-trace memory gates. They
+are useful as patterns for append-only guards, payload-ref-only records,
+store/index, and recall-side bias, but 19.x should not directly reuse them as if
+semantic deposition proposals were runtime decisions.
+
+19.x should define semantic deposition memory admission and candidate records
+from 18.5 proposal evidence.

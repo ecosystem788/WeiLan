@@ -2385,10 +2385,16 @@ Agent gate field: `frame_safe_language_observation_to_kernel_18_close_ready = Tr
 
 ### 18.lib Real Library Observation Adapters
 
-Status: planned (after 18.close).
+Status: deferred/reference (not immediate next step).
 
 Goal:
 After 18.close, connect real libraries only as observation providers.
+
+Note:
+18.lib remains useful for real library observation adapters, but it is not the
+immediate next step. Real tokenizer / embedding / retrieval providers should be
+connected only after semantic deposition memory has a stronger internal path,
+or when explicitly chosen later.
 
 Planned order:
 18.lib.0 tokenizer adapter
@@ -2443,64 +2449,82 @@ Embedding adapter: pending, expected weilan/language_ingress/adapters/embedding_
 Retrieval adapter: pending, expected weilan/language_ingress/adapters/retrieval_adapter.py.
 Receipt: pending, expected weilan/receipts/real_library_observation_18_lib_close.py.
 
-## 19.x WIR-guided Self-modification Proposal
+## 19.x Semantic Deposition Memory
 
 Status: planned.
 
 Goal:
-Allow WIR to produce structured self-modification proposals only after
-WIR-runtime, closed-loop effect, and corpus/vector ingress boundaries are
-verified. This stage must not allow autonomous code modification.
+Verify the memory-side semantic deposition chain after 18.close:
+semantic deposition proposal -> memory admission -> semantic candidate record ->
+candidate store/index -> repeated trace strengthening -> recall probe -> weak
+semantic pressure -> 19.close.
+
+Planned order:
+
+```text
+19.0 Semantic Deposition Memory Admission
+19.1 Semantic Memory Candidate Record
+19.audit Implementation Maturity Audit
+19.2 Semantic Candidate Store / Index
+19.3 Repeated Trace Strengthening
+19.4 Semantic Candidate Recall Probe
+19.5 Recalled Semantic Pressure Candidate
+19.close Semantic Deposition Memory Close
+```
 
 Entry evidence:
 
 - 18.x verified frame-safe language observation to kernel close.
-- 16.x verified WIR incremental operator runtime base.
-- 17.x verified WIR coverage expansion / ingress boundary.
+- 18.5 semantic deposition proposal boundary exists.
+- 18.6 runtime scheduler seed ready.
 
 Allowed change:
 
-- WIR may create a structured modification proposal.
-- Proposal may include affected WIR objects, relations, operators, guards,
-  expected diff, rollback target, and verification commands.
-- Agent/Codex remains the executor of code changes.
+- Take the 18.5 `SemanticDepositionProposal`.
+- Verify source proposal is ready.
+- Verify `MemoryCandidateBoundary` exists.
+- Verify kernel trace ref, WIR ingress ref, carrier set ref, q conservation ref,
+  and language lineage refs are present.
+- Admit the proposal as a semantic memory candidate admission.
+- Create semantic candidate records from proposal evidence.
+- Build candidate store/index for multiple candidates.
+- Test repeated trace strengthening on same semantic candidates.
+- Test recall by candidate/source keys.
+- Test weak pressure influence without decision override.
 
 Forbidden change:
 
-- Do not let WIR directly edit code.
-- Do not let proposals bypass agent review, receipts, gates, or rollback.
-- Do not allow self-modification to change kernel dynamics without explicit
-  kernel/WIR proof.
+- Do not write stable semantic memory in 19.0.
+- Do not create semantic binding in 19.0.
+- Do not create semantic attractor in 19.0.
+- Do not start recall before 19.4.
+- Do not start runtime execution or output.
+- Do not connect real LLM/vector providers yet.
+- Do not perform self-modification.
 
-Completion evidence:
+19.x hard rule:
+19.x is not a general cleanup line. It only thickens/hardens the parts required
+for semantic deposition memory.
 
-```text
-wir_guided_self_modification_proposal_ready = True
-source_scale_reentry_ready = True
-proposal_contains_wir_diff = True
-proposal_contains_rollback_plan = True
-proposal_contains_verification_commands = True
-agent_applies_code_change = True
-wir_direct_code_write_performed = False
-gate_required_after_change = True
-```
+Implementation maturity rule:
 
-Verification command:
+- 19.0 may remain minimal and contract-driven.
+- 19.1 starts candidate record formation.
+- After 19.1, insert `19.audit Implementation Maturity Audit`.
+- 19.2 and later must not remain single-sample toy receipts only.
+- 19.2 must support multiple candidates.
+- 19.3 must test repeated trace strengthening.
+- 19.4 must test recall by candidate/source keys.
+- 19.5 must test weak pressure influence without decision override.
+- 19.close must verify a real semantic deposition memory loop, not just
+  aggregate ready fields.
 
-```bash
-python -m weilan.receipts.wir_self_modification_proposal_19_close
-```
+## Future: WIR-guided Self-modification Proposal
 
-Implementation binding:
+Status: deferred (not current 19.x mainline).
 
-- WIR proposal module: pending.
-- Receipt: pending.
-- Main gate field: pending.
-
-Roadmap mutation note:
-19.x keeps self-modification at the proposal layer. Autonomous modification is
-not opened here; it can only be considered after proposal, rollback, and gate
-contracts are repeatedly verified.
+This is not the current 19.x mainline. It is deferred until semantic deposition
+memory and guarded recall/pressure are verified.
 
 ## Superseded Decisions
 
