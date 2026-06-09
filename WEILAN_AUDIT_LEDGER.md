@@ -334,14 +334,16 @@ python -m weilan.agent_gate
 
 ## A9 LLM / Language Ingress Must Reach Kernel Before Semantic Deposition
 
-Status: open audit finding.
+Status: resolved (18.0-18.5 verified).
 
-Audit finding:
+Audit resolution:
 
-Current code is not ready to connect real LLM, retrieval, vector, or corpus
-libraries as active semantic inputs. The verified 17.x chain defines corpus and
-vector ingress/evidence boundaries, but the main line from external language
-observation into kernel dynamics is not implemented.
+The frame-safe language observation to kernel path has been implemented and
+verified through 18.0-18.5. Current text enters as primitive language sensation
+(18.0), library outputs are recorded as observation evidence (18.1), admitted
+through WIR (18.2), converted to language-derived carriers (18.3), run through
+kernel dynamics producing transition evidence (18.4), and produce a WIR-verified
+semantic deposition proposal boundary (18.5).
 
 The missing line is:
 

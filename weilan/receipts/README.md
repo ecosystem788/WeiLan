@@ -187,6 +187,36 @@ covered by `weilan.agent_gate` through `percept_frame_10_close_ready`.
 Each receipt is covered by `weilan.agent_gate` through its matching 11.x, 12.x,
 13.x, 14.x, or 15.x ready field.
 
+## 18.x Frame-Safe Language Observation to Kernel Receipts
+
+The 18.x receipts verify the first end-to-end path from primitive language
+sensation through observation evidence, WIR ingress, language-derived carriers,
+kernel dynamics, to semantic deposition proposal boundary:
+
+- `sensation_frame_reposition_18_0.py` proves the primitive text-only
+  `SensationFrame` contract is defined and current text enters as a
+  payload-ref-only language sensation quantum. Existing 10.x `PerceptFrame` is
+  documented as a verified working-frame/read-boundary layer.
+- `language_ingress_18_1.py` proves the common observation bundle can receive
+  output from tokenizer, embedding, retrieval, logprob, parser, or LLM-library
+  providers with mock data. Optional slots for embedding/vector, retrieval
+  candidate, parser evidence, and logprob/uncertainty are defined.
+- `wir_language_ingress_18_2.py` proves the LanguageObservationBundle can be
+  admitted into WIR as structure with observation bundle, token/span evidence,
+  offset lineage, provider evidence, and ingress event.
+- `language_carrier_builder_18_3.py` proves verified WIR language ingress
+  objects can be converted into kernel-compatible language-derived carriers with
+  conserved q budget and bounded evidence mapping.
+- `language_carrier_kernel_run_18_4.py` proves language-derived carriers can
+  enter the kernel loop and produce competition/transition/next competition
+  evidence projected to WIR without applying collapse/regroup.
+- `semantic_deposition_proposal_18_5.py` proves a WIR-verified semantic
+  deposition proposal boundary can be created from 18.4 kernel evidence without
+  creating stable semantic identity, semantic attractor, or writing memory.
+
+Each receipt is covered by `weilan.agent_gate` through its matching 18.0-18.5
+ready field.
+
 ## Current WIR Incremental Runtime 16.x
 
 `wir_incremental_operator_runtime_16_close.py` proves WIR can read verified

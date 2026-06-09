@@ -150,13 +150,20 @@ Current forward route:
 12.x Feedback Shadow
 13.x Runtime Decision / Output Intent Gate
 14.x Real Output Gate
-15.x Corpus / Vector / Scale Re-entry
+15.x Closed Loop Effect Proof
+16.x WIR Incremental Operator Runtime Base
+17.x WIR Coverage Expansion / Ingress Boundary
+18.x Frame-Safe Language Observation to Kernel (18.0-18.5 verified)
 ```
 
 The key planning adjustment is that runtime decision or output-intent
-commitment is now separate from real output side effects. Corpus, vector, and
-scale resources remain re-entry material only after the real output gate is
-verified.
+commitment is now separate from real output side effects. 18.0-18.5 have
+verified the frame-safe language observation to kernel path: current text enters
+as primitive language sensation, library outputs are observation evidence
+admitted through WIR, converted to language-derived carriers, run through kernel
+dynamics, and produce a WIR-verified semantic deposition proposal boundary.
+Corpus, vector, and scale resources remain re-entry material only after the full
+18.x chain (including 18.6 and 18.close) is verified.
 
 ## Corpus Resources
 
