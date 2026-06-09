@@ -109,6 +109,9 @@ from weilan.receipts.frame_safe_language_observation_to_kernel_18_close import (
 from weilan.receipts.semantic_deposition_memory_admission_19_0 import (
     generate_semantic_deposition_memory_admission_19_0_receipt,
 )
+from weilan.receipts.semantic_memory_candidate_record_19_1 import (
+    generate_semantic_memory_candidate_record_19_1_receipt,
+)
 from weilan.receipts.memory_5_close import generate_memory_5_close_receipt
 from weilan.runtime.bias_anti_monopoly import build_runtime_bias_anti_monopoly_signal
 from weilan.wir.event import WirEvent
@@ -157,6 +160,7 @@ class AgentGateResult:
     runtime_scheduler_seed_18_6_ready: bool
     frame_safe_language_observation_to_kernel_18_close_ready: bool
     semantic_deposition_memory_admission_19_0_ready: bool
+    semantic_memory_candidate_record_19_1_ready: bool
     memory_5_close_machine_chain_ready: bool
     memory_5_close_elapsed_seconds: float
     gate_passed: bool
@@ -1291,6 +1295,46 @@ def _semantic_deposition_memory_admission_19_0_ready() -> bool:
     )
 
 
+def _semantic_memory_candidate_record_19_1_ready() -> bool:
+    receipt = generate_semantic_memory_candidate_record_19_1_receipt()
+    return bool(
+        receipt["semantic_memory_candidate_record_19_1_ready"]
+        and receipt["source_semantic_deposition_memory_admission_19_0_ready"]
+        and receipt["source_admission_ref_present"]
+        and receipt["source_proposal_ref_present"]
+        and receipt["source_kernel_trace_ref_present"]
+        and receipt["source_wir_ingress_ref_present"]
+        and receipt["source_carrier_set_ref_present"]
+        and receipt["source_q_conservation_ref_present"]
+        and receipt["source_language_lineage_ref_present"]
+        and receipt["semantic_memory_candidate_record_created"]
+        and receipt["candidate_record_payload_ref_only"]
+        and receipt["candidate_record_append_only"]
+        and receipt["candidate_record_single_record_only"]
+        and receipt["candidate_record_evidence_count"] == 1
+        and receipt["candidate_record_initial_strength"] == 1.0
+        and receipt["candidate_record_wir_projected"]
+        and receipt["candidate_record_wir_projection_verified"]
+        and receipt["candidate_record_wir_projection_state_object_count"]
+        == receipt["candidate_record_wir_projection_expected_object_count"]
+        and receipt["candidate_record_wir_projection_state_relation_count"]
+        == receipt["candidate_record_wir_projection_expected_relation_count"]
+        and receipt["memory_record_created"]
+        and not receipt["memory_store_written"]
+        and not receipt["memory_index_created"]
+        and not receipt["candidate_strengthening_started"]
+        and not receipt["semantic_binding_created"]
+        and not receipt["semantic_attractor_created"]
+        and not receipt["stable_semantic_memory_write_performed"]
+        and not receipt["recall_started"]
+        and not receipt["runtime_execution_started"]
+        and not receipt["output_created"]
+        and not receipt["corpus_loaded"]
+        and not receipt["vector_connected"]
+        and not receipt["self_modification_performed"]
+    )
+
+
 def run_agent_gate() -> Dict[str, object]:
     verifier = WirVerifier()
     valid_wir = verifier.verify_minimal_state(_valid_wir_state())
@@ -1336,6 +1380,7 @@ def run_agent_gate() -> Dict[str, object]:
         "runtime_scheduler_seed_18_6_ready": _runtime_scheduler_seed_18_6_ready(),
         "frame_safe_language_observation_to_kernel_18_close_ready": _frame_safe_language_observation_to_kernel_18_close_ready(),
         "semantic_deposition_memory_admission_19_0_ready": _semantic_deposition_memory_admission_19_0_ready(),
+        "semantic_memory_candidate_record_19_1_ready": _semantic_memory_candidate_record_19_1_ready(),
         "memory_5_close_machine_chain_ready": bool(
             memory_close["memory_5_close_ready"]
             and memory_elapsed <= 5.0
