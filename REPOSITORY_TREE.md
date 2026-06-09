@@ -121,6 +121,7 @@ weilan/
 │   ├── semantic_candidate_recall.py
 │   ├── semantic_candidate_store.py
 │   ├── semantic_candidate_strengthening.py
+│   ├── semantic_pressure_candidate.py
 │   ├── structure.py
 │   ├── trace_bias_handoff.py
 │   ├── trace_recall.py
@@ -223,6 +224,7 @@ weilan/
 │   ├── semantic_dynamics_1_9.py
 │   ├── semantic_dynamics_1_close.py
 │   ├── semantic_memory_candidate_record_19_1.py
+│   ├── semantic_pressure_candidate_19_5.py
 │   ├── sensation_frame_reposition_18_0.py
 │   ├── wir_coverage_expansion_17_0.py
 │   ├── wir_coverage_expansion_17_1.py
