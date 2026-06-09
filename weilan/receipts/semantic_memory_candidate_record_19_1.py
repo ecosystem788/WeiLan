@@ -5,7 +5,6 @@ from typing import Dict
 
 from weilan.receipts.semantic_deposition_memory_admission_19_0 import (
     build_semantic_deposition_memory_admission_19_0_sample,
-    generate_semantic_deposition_memory_admission_19_0_receipt,
 )
 from weilan.memory.semantic_candidate import (
     SEMANTIC_MEMORY_CANDIDATE_RECORD_19_1_SOURCE_VERSION,
@@ -73,7 +72,6 @@ class SemanticMemoryCandidateRecord191Receipt:
 def build_semantic_memory_candidate_record_19_1_sample() -> Dict[str, object]:
     """Build 19.1 semantic memory candidate record sample from 19.0."""
 
-    source_receipt = generate_semantic_deposition_memory_admission_19_0_receipt()
     source_sample = build_semantic_deposition_memory_admission_19_0_sample()
     admission = source_sample["semantic_memory_candidate_admission"]
     guard = build_semantic_memory_candidate_record_guard(admission)
@@ -85,7 +83,6 @@ def build_semantic_memory_candidate_record_19_1_sample() -> Dict[str, object]:
         projection=projection,
     )
     return {
-        "source_semantic_deposition_memory_admission_19_0_receipt": source_receipt,
         "source_semantic_deposition_memory_admission_19_0_sample": source_sample,
         "semantic_memory_candidate_record_guard": guard,
         "semantic_memory_candidate_record": record,
@@ -98,13 +95,14 @@ def generate_semantic_memory_candidate_record_19_1_receipt() -> Dict[str, object
     """Generate the SEMANTIC-MEMORY-CANDIDATE-RECORD-19.1 receipt."""
 
     sample = build_semantic_memory_candidate_record_19_1_sample()
-    source_receipt = sample["source_semantic_deposition_memory_admission_19_0_receipt"]
+    source_sample = sample["source_semantic_deposition_memory_admission_19_0_sample"]
+    source_view = source_sample["semantic_deposition_memory_admission_view"]
     record = sample["semantic_memory_candidate_record"]
     projection = sample["semantic_memory_candidate_record_wir_projection"]
     view = sample["semantic_memory_candidate_record_view"]
 
     source_semantic_deposition_memory_admission_19_0_ready = bool(
-        source_receipt["semantic_deposition_memory_admission_19_0_ready"]
+        source_view.semantic_deposition_memory_admission_ready
     )
     ready = all((
         source_semantic_deposition_memory_admission_19_0_ready,

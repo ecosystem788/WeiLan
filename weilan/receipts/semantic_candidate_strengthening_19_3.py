@@ -5,7 +5,6 @@ from typing import Dict, Tuple
 
 from weilan.receipts.semantic_candidate_store_index_19_2 import (
     build_semantic_candidate_store_index_19_2_sample,
-    generate_semantic_candidate_store_index_19_2_receipt,
 )
 from weilan.memory.semantic_candidate_strengthening import (
     SEMANTIC_CANDIDATE_STRENGTHENING_19_3_SOURCE_VERSION,
@@ -79,7 +78,6 @@ class SemanticCandidateStrengthening193Receipt:
 def build_semantic_candidate_strengthening_19_3_sample() -> Dict[str, object]:
     """Build 19.3 strengthening sample from 19.2 store/index."""
 
-    source_receipt = generate_semantic_candidate_store_index_19_2_receipt()
     source_sample = build_semantic_candidate_store_index_19_2_sample()
     store = source_sample["semantic_candidate_store"]
     candidate_index = source_sample["semantic_candidate_index"]
@@ -102,11 +100,10 @@ def build_semantic_candidate_strengthening_19_3_sample() -> Dict[str, object]:
         record=record,
         projection=projection,
         source_semantic_candidate_store_index_19_2_ready=bool(
-            source_receipt["semantic_candidate_store_index_19_2_ready"]
+            source_sample["semantic_candidate_store_index_view"].semantic_candidate_store_index_ready
         ),
     )
     return {
-        "source_semantic_candidate_store_index_19_2_receipt": source_receipt,
         "source_semantic_candidate_store_index_19_2_sample": source_sample,
         "semantic_candidate_repeated_trace_group": group,
         "semantic_candidate_strengthening_guard": guard,
@@ -120,13 +117,14 @@ def generate_semantic_candidate_strengthening_19_3_receipt() -> Dict[str, object
     """Generate the SEMANTIC-CANDIDATE-STRENGTHENING-19.3 receipt."""
 
     sample = build_semantic_candidate_strengthening_19_3_sample()
-    source_receipt = sample["source_semantic_candidate_store_index_19_2_receipt"]
+    source_sample = sample["source_semantic_candidate_store_index_19_2_sample"]
+    source_view = source_sample["semantic_candidate_store_index_view"]
     group = sample["semantic_candidate_repeated_trace_group"]
     record = sample["semantic_candidate_strengthening_record"]
     projection = sample["semantic_candidate_strengthening_wir_projection"]
     view = sample["semantic_candidate_strengthening_view"]
 
-    source_ready = bool(source_receipt["semantic_candidate_store_index_19_2_ready"])
+    source_ready = bool(source_view.semantic_candidate_store_index_ready)
     ready = all((
         source_ready,
         view.view_ready,

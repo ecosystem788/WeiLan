@@ -5,7 +5,6 @@ from typing import Dict
 
 from weilan.receipts.semantic_deposition_proposal_18_5 import (
     build_semantic_deposition_proposal_18_5_sample,
-    generate_semantic_deposition_proposal_18_5_receipt,
 )
 from weilan.semantic_deposition.memory_admission import (
     SEMANTIC_DEPOSITION_MEMORY_ADMISSION_19_0_SOURCE_VERSION,
@@ -74,17 +73,17 @@ class SemanticDepositionMemoryAdmission190Receipt:
 def build_semantic_deposition_memory_admission_19_0_sample() -> Dict[str, object]:
     """Build 19.0 semantic deposition memory admission sample from 18.5."""
 
-    source_receipt = generate_semantic_deposition_proposal_18_5_receipt()
     source_sample = build_semantic_deposition_proposal_18_5_sample()
     proposal = source_sample["semantic_deposition_proposal"]
     proposal_projection = source_sample["semantic_deposition_proposal_wir_projection"]
     proposal_guard = source_sample["semantic_deposition_proposal_guard"]
+    proposal_view = source_sample["semantic_deposition_proposal_view"]
     source = build_semantic_deposition_memory_admission_source(
         proposal=proposal,
         projection=proposal_projection,
         guard=proposal_guard,
         source_semantic_deposition_proposal_ready=bool(
-            source_receipt["semantic_deposition_proposal_ready"]
+            proposal_view.semantic_deposition_proposal_ready
         ),
     )
     guard = build_semantic_deposition_memory_admission_guard(source)
@@ -96,7 +95,6 @@ def build_semantic_deposition_memory_admission_19_0_sample() -> Dict[str, object
         projection=projection,
     )
     return {
-        "source_semantic_deposition_proposal_18_5_receipt": source_receipt,
         "source_semantic_deposition_proposal_18_5_sample": source_sample,
         "semantic_deposition_memory_admission_source": source,
         "semantic_deposition_memory_admission_guard": guard,
@@ -110,13 +108,14 @@ def generate_semantic_deposition_memory_admission_19_0_receipt() -> Dict[str, ob
     """Generate the SEMANTIC-DEPOSITION-MEMORY-ADMISSION-19.0 receipt."""
 
     sample = build_semantic_deposition_memory_admission_19_0_sample()
-    source_receipt = sample["source_semantic_deposition_proposal_18_5_receipt"]
+    source_sample = sample["source_semantic_deposition_proposal_18_5_sample"]
+    source_view = source_sample["semantic_deposition_proposal_view"]
     source = sample["semantic_deposition_memory_admission_source"]
     projection = sample["semantic_deposition_memory_admission_wir_projection"]
     view = sample["semantic_deposition_memory_admission_view"]
 
     source_semantic_deposition_proposal_18_5_ready = bool(
-        source_receipt["semantic_deposition_proposal_ready"]
+        source_view.semantic_deposition_proposal_ready
     )
     ready = all((
         source_semantic_deposition_proposal_18_5_ready,

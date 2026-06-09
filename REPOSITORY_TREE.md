@@ -117,6 +117,10 @@ weilan/
 │   ├── incremental_update.py
 │   ├── recall.py
 │   ├── semantic.py
+│   ├── semantic_candidate.py
+│   ├── semantic_candidate_recall.py
+│   ├── semantic_candidate_store.py
+│   ├── semantic_candidate_strengthening.py
 │   ├── structure.py
 │   ├── trace_bias_handoff.py
 │   ├── trace_recall.py
@@ -207,6 +211,10 @@ weilan/
 │   ├── runtime_memory_same_trace_recall_9_1.py
 │   ├── runtime_memory_trace_write_9_0.py
 │   ├── runtime_scheduler_seed_18_6.py
+│   ├── semantic_candidate_recall_probe_19_4.py
+│   ├── semantic_candidate_store_index_19_2.py
+│   ├── semantic_candidate_strengthening_19_3.py
+│   ├── semantic_deposition_memory_admission_19_0.py
 │   ├── semantic_deposition_proposal_18_5.py
 │   ├── semantic_dynamics.py
 │   ├── semantic_dynamics_1_10.py
@@ -214,6 +222,7 @@ weilan/
 │   ├── semantic_dynamics_1_12.py
 │   ├── semantic_dynamics_1_9.py
 │   ├── semantic_dynamics_1_close.py
+│   ├── semantic_memory_candidate_record_19_1.py
 │   ├── sensation_frame_reposition_18_0.py
 │   ├── wir_coverage_expansion_17_0.py
 │   ├── wir_coverage_expansion_17_1.py
@@ -250,7 +259,9 @@ weilan/
 │   ├── memory_trace_write.py
 │   └── scheduler_seed.py
 ├── semantic_deposition/
+│   ├── README.md
 │   ├── __init__.py
+│   ├── memory_admission.py
 │   └── proposal.py
 ├── semantic_dynamics/
 │   ├── README.md
@@ -290,7 +301,8 @@ weilan/
 │   └── verifier.py
 ├── README.md
 ├── __init__.py
-└── agent_gate.py
+├── agent_gate.py
+└── agent_gate_latest.py
 微澜过程代码文件备份/
 ├── AI.N13b.8b-a.py
 ├── CARE6.48.py

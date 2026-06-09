@@ -5,7 +5,6 @@ from typing import Dict, Tuple
 
 from weilan.receipts.semantic_memory_candidate_record_19_1 import (
     build_semantic_memory_candidate_record_19_1_sample,
-    generate_semantic_memory_candidate_record_19_1_receipt,
 )
 from weilan.memory.semantic_candidate import (
     SemanticMemoryCandidateRecord,
@@ -117,7 +116,6 @@ def _clone_record_from_base(base_record: SemanticMemoryCandidateRecord, index: i
 def build_semantic_candidate_store_index_19_2_sample() -> Dict[str, object]:
     """Build 19.2 candidate store/index sample from 19.1."""
 
-    source_receipt = generate_semantic_memory_candidate_record_19_1_receipt()
     source_sample = build_semantic_memory_candidate_record_19_1_sample()
     base_admission = source_sample["source_semantic_deposition_memory_admission_19_0_sample"][
         "semantic_memory_candidate_admission"
@@ -138,11 +136,10 @@ def build_semantic_candidate_store_index_19_2_sample() -> Dict[str, object]:
         index=candidate_index,
         projection=projection,
         source_semantic_memory_candidate_record_19_1_ready=bool(
-            source_receipt["semantic_memory_candidate_record_19_1_ready"]
+            source_sample["semantic_memory_candidate_record_view"].semantic_memory_candidate_record_ready
         ),
     )
     return {
-        "source_semantic_memory_candidate_record_19_1_receipt": source_receipt,
         "source_semantic_memory_candidate_record_19_1_sample": source_sample,
         "semantic_memory_candidate_records": records,
         "semantic_candidate_store_guard": store_guard,
@@ -160,12 +157,13 @@ def generate_semantic_candidate_store_index_19_2_receipt() -> Dict[str, object]:
     """Generate the SEMANTIC-CANDIDATE-STORE-INDEX-19.2 receipt."""
 
     sample = build_semantic_candidate_store_index_19_2_sample()
-    source_receipt = sample["source_semantic_memory_candidate_record_19_1_receipt"]
+    source_sample = sample["source_semantic_memory_candidate_record_19_1_sample"]
+    source_view = source_sample["semantic_memory_candidate_record_view"]
     records = sample["semantic_memory_candidate_records"]
     projection = sample["semantic_candidate_store_index_wir_projection"]
     view = sample["semantic_candidate_store_index_view"]
 
-    source_ready = bool(source_receipt["semantic_memory_candidate_record_19_1_ready"])
+    source_ready = bool(source_view.semantic_memory_candidate_record_ready)
     ready = all((
         source_ready,
         view.view_ready,

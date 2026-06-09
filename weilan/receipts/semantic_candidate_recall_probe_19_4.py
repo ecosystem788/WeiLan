@@ -5,7 +5,6 @@ from typing import Dict, Tuple
 
 from weilan.receipts.semantic_candidate_strengthening_19_3 import (
     build_semantic_candidate_strengthening_19_3_sample,
-    generate_semantic_candidate_strengthening_19_3_receipt,
 )
 from weilan.memory.semantic_candidate_recall import (
     SEMANTIC_CANDIDATE_RECALL_PROBE_19_4_SOURCE_VERSION,
@@ -81,7 +80,6 @@ class SemanticCandidateRecallProbe194Receipt:
 def build_semantic_candidate_recall_probe_19_4_sample() -> Dict[str, object]:
     """Build 19.4 recall probe sample from 19.3 strengthening."""
 
-    source_receipt = generate_semantic_candidate_strengthening_19_3_receipt()
     source_sample = build_semantic_candidate_strengthening_19_3_sample()
     source_store_index_sample = source_sample["source_semantic_candidate_store_index_19_2_sample"]
     store = source_store_index_sample["semantic_candidate_store"]
@@ -121,11 +119,10 @@ def build_semantic_candidate_recall_probe_19_4_sample() -> Dict[str, object]:
         probe_record=probe_record,
         projection=projection,
         source_semantic_candidate_strengthening_19_3_ready=bool(
-            source_receipt["semantic_candidate_strengthening_19_3_ready"]
+            source_sample["semantic_candidate_strengthening_view"].semantic_candidate_strengthening_ready
         ),
     )
     return {
-        "source_semantic_candidate_strengthening_19_3_receipt": source_receipt,
         "source_semantic_candidate_strengthening_19_3_sample": source_sample,
         "semantic_candidate_recall_query": query,
         "semantic_candidate_recall_guard": guard,
@@ -140,13 +137,14 @@ def generate_semantic_candidate_recall_probe_19_4_receipt() -> Dict[str, object]
     """Generate the SEMANTIC-CANDIDATE-RECALL-PROBE-19.4 receipt."""
 
     sample = build_semantic_candidate_recall_probe_19_4_sample()
-    source_receipt = sample["source_semantic_candidate_strengthening_19_3_receipt"]
+    source_sample = sample["source_semantic_candidate_strengthening_19_3_sample"]
+    source_view = source_sample["semantic_candidate_strengthening_view"]
     query = sample["semantic_candidate_recall_query"]
     candidate = sample["semantic_candidate_recall_candidate"]
     projection = sample["semantic_candidate_recall_wir_projection"]
     view = sample["semantic_candidate_recall_view"]
 
-    source_ready = bool(source_receipt["semantic_candidate_strengthening_19_3_ready"])
+    source_ready = bool(source_view.semantic_candidate_strengthening_ready)
     ready = all((
         source_ready,
         view.view_ready,
