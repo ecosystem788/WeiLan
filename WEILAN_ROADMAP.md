@@ -1991,7 +1991,7 @@ the mock observation-to-kernel chain is verified.
 
 ### 18.0 Frame Repositioning / SensationFrame
 
-Status: planned.
+Status: verified.
 
 Goal:
 Define the primitive text-only SensationFrame contract and reposition the
@@ -2036,13 +2036,14 @@ Verification command:
 python -m weilan.receipts.sensation_frame_reposition_18_0
 
 Implementation binding:
-Planned module: `weilan/percept_frame/sensation.py`.
-Planned projection helper: under `weilan/percept_frame/`.
-Planned receipt: `weilan/receipts/sensation_frame_reposition_18_0.py`.
+Module: `weilan/percept_frame/sensation.py`.
+Projection helper: under `weilan/percept_frame/`.
+Receipt: `weilan/receipts/sensation_frame_reposition_18_0.py`.
+Agent gate field: `sensation_frame_reposition_18_0_ready = True`.
 
 ### 18.1 Language Observation Bundle
 
-Status: planned.
+Status: verified.
 
 Goal:
 Define the common observation bundle used to receive output from tokenizer,
@@ -2085,13 +2086,13 @@ Verification command:
 python -m weilan.receipts.language_ingress_18_1
 
 Implementation binding:
-
-Module: pending, expected weilan/language_ingress/bundle.py.
-Receipt: pending, expected weilan/receipts/language_ingress_18_1.py.
+Module: `weilan/language_ingress/bundle.py`.
+Receipt: `weilan/receipts/language_ingress_18_1.py`.
+Agent gate field: `language_observation_bundle_18_1_ready = True`.
 
 ### 18.2 WIR Language Ingress
 
-Status: planned.
+Status: verified.
 
 Goal:
 Admit a LanguageObservationBundle into WIR as structure. WIR should record the
@@ -2135,14 +2136,14 @@ Verification command:
 python -m weilan.receipts.wir_language_ingress_18_2
 
 Implementation binding:
-
-Module: pending, expected weilan/language_ingress/wir_ingress.py.
+Module: `weilan/language_ingress/wir_ingress.py`.
 WIR extension: pending.
-Receipt: pending, expected weilan/receipts/wir_language_ingress_18_2.py.
+Receipt: `weilan/receipts/wir_language_ingress_18_2.py`.
+Agent gate field: `wir_language_ingress_18_2_ready = True`.
 
 ### 18.3 Language-derived Carrier Builder
 
-Status: planned.
+Status: verified.
 
 Goal:
 Convert verified WIR language ingress objects into kernel-compatible carriers.
@@ -2182,13 +2183,13 @@ Verification command:
 python -m weilan.receipts.language_carrier_builder_18_3
 
 Implementation binding:
-
-Module: pending, expected weilan/language_ingress/carrier_builder.py.
-Receipt: pending, expected weilan/receipts/language_carrier_builder_18_3.py.
+Module: `weilan/language_ingress/carrier_builder.py`.
+Receipt: `weilan/receipts/language_carrier_builder_18_3.py`.
+Agent gate field: `language_carrier_builder_18_3_ready = True`.
 
 ### 18.4 Kernel Run From Language Carriers
 
-Status: planned.
+Status: verified.
 
 Goal:
 Run language-derived carriers through kernel dynamics and produce trace/regroup
@@ -2226,14 +2227,15 @@ Verification command:
 python -m weilan.receipts.language_carrier_kernel_run_18_4
 
 Implementation binding:
-
+Module: `weilan/language_ingress/kernel_run.py`.
 Kernel receipt: pending.
 WIR projection extension: pending if needed.
-Receipt: pending, expected weilan/receipts/language_carrier_kernel_run_18_4.py.
+Receipt: `weilan/receipts/language_carrier_kernel_run_18_4.py`.
+Agent gate field: `language_carrier_kernel_run_18_4_ready = True`.
 
 ### 18.5 Semantic Deposition Proposal
 
-Status: planned.
+Status: verified.
 
 Goal:
 Create the first semantic deposition proposal from kernel evidence. This is not
@@ -2274,10 +2276,10 @@ Verification command:
 python -m weilan.receipts.semantic_deposition_proposal_18_5
 
 Implementation binding:
-
-Module: pending, expected weilan/semantic_deposition/proposal.py.
+Module: `weilan/semantic_deposition/proposal.py`.
 Memory candidate path: pending.
-Receipt: pending, expected weilan/receipts/semantic_deposition_proposal_18_5.py.
+Receipt: `weilan/receipts/semantic_deposition_proposal_18_5.py`.
+Agent gate field: `semantic_deposition_proposal_18_5_ready = True`.
 
 ### 18.6 Runtime Scheduler Seed
 

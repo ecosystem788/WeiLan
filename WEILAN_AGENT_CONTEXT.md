@@ -98,10 +98,16 @@ incremental operator runtime base:
 WIR coverage expansion / ingress boundary:
 `wir_coverage_expansion_17_close_ready = True`. 17.0-17.4 are verified by
 their receipts and 17.close is promoted into `weilan.agent_gate`. The next
-implementation area is 18.x Corpus / Vector / Scale Re-entry. 18.x may
-reconnect real corpus/vector/scale machinery only through verified 17.close WIR
-ingress boundaries, verified frame slices, and bounded evidence/pressure. It
-must not let retrieval bypass WIR/frame guards, directly create runtime
-decisions/output intent/real output, overwrite memory/semantic state, or start
-self-modification. Self-modification remains proposal-only and is deferred to
-19.x.
+implementation area is 18.x Frame-Safe Language Observation to Kernel. 18.0-18.5
+are now verified: sensation frame repositioning (18.0), language observation
+bundle (18.1), WIR language ingress (18.2), language-derived carrier builder
+(18.3), kernel run from language carriers (18.4), and semantic deposition
+proposal boundary (18.5). Current text enters as primitive language sensation,
+library outputs are observation evidence admitted through WIR, converted to
+language-derived carriers, run through kernel dynamics producing transition
+evidence, and produce a WIR-verified semantic deposition proposal boundary.
+Library outputs must not be treated as primitive sensation or semantic authority
+before kernel dynamics. Runtime execution, output, feedback controller, real
+corpus/vector adapters, and self-modification remain closed. Next steps are 18.6
+Runtime Scheduler Seed and 18.close Frame-Safe Language Observation to Kernel
+Close.

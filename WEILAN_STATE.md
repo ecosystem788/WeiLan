@@ -46,6 +46,12 @@ real_output_gate_ready = True
 closed_loop_effect_ready = True
 wir_incremental_operator_runtime_base_ready = True
 wir_coverage_expansion_17_close_ready = True
+sensation_frame_reposition_18_0_ready = True
+language_observation_bundle_18_1_ready = True
+wir_language_ingress_18_2_ready = True
+language_carrier_builder_18_3_ready = True
+language_carrier_kernel_run_18_4_ready = True
+semantic_deposition_proposal_18_5_ready = True
 memory_5_close_machine_chain_ready = True
 gate_passed = True
 ```
@@ -188,6 +194,38 @@ gate_passed = True
   feedback, semantic, corpus, and vector evidence boundaries while keeping all
   external content re-entry, runtime execution, output creation, memory
   mutation, semantic mutation, frontend, scale, and self-modification closed.
+- Sensation Frame Repositioning 18.0 defines the primitive text-only
+  `SensationFrame` contract. Current text enters as a payload-ref-only language
+  sensation quantum. Existing 10.x `PerceptFrame` is documented as a verified
+  working-frame/read-boundary layer, not the primitive sensation frame. Library
+  outputs are observation evidence over sensation, not sensation itself.
+- Language Observation Bundle 18.1 creates the common observation bundle used to
+  receive output from tokenizer, embedding, retrieval, logprob, parser, or
+  LLM-library providers. Initial implementation uses mock data with mock
+  tokenizer/span/offset as observation evidence only. Optional slots for
+  embedding/vector, retrieval candidate, parser evidence, and logprob/
+  uncertainty are defined but not required.
+- WIR Language Ingress 18.2 admits the LanguageObservationBundle into WIR as
+  structure. WIR records the observation bundle, token/span evidence, offset
+  lineage, provider evidence, and ingress event through WIR objects and
+  relations. This is observation admission, not semantic creation.
+- Language-derived Carrier Builder 18.3 converts verified WIR language ingress
+  objects into kernel-compatible carriers. These carriers are language-derived,
+  not semantic carriers. Carrier q is initialized from conserved existence
+  budget. Embedding/logprob/retrieval signals map only to bounded support, field
+  match, pressure, or relation candidates.
+- Kernel Run From Language Carriers 18.4 feeds language-derived carriers into
+  the kernel loop and produces competition/transition/next competition evidence.
+  The kernel runs competition, holder/oligarch readout, pressure, and transition
+  trace, then projects the resulting kernel observation into WIR. This stage
+  does not apply collapse/regroup; it only produces kernel transition evidence.
+- Semantic Deposition Proposal 18.5 creates the first WIR-verified semantic
+  deposition proposal boundary from 18.4 kernel evidence. The proposal cites
+  source observation, WIR ingress, carrier set, kernel competition, transition
+  trace, q conservation, and lineage refs. This stage does not create stable
+  semantic identity, does not create semantic attractor, does not write stable
+  semantic memory, and does not write memory candidate; it only defines the
+  memory candidate boundary.
 
 ## Open Control Gaps
 
@@ -205,6 +243,13 @@ gate_passed = True
   ingress boundary, and vector evidence boundary by receipt and main-gate close
   field. WIR still does not own full runtime execution, feedback controller
   authority, real corpus/vector/scale re-entry, or self-modification.
+- 18.0-18.5 have verified the frame-safe language observation to kernel path.
+  Current text enters as primitive language sensation (18.0), library outputs
+  are recorded as observation evidence (18.1), admitted through WIR (18.2),
+  converted to language-derived carriers (18.3), run through kernel dynamics
+  producing transition evidence (18.4), and produce a WIR-verified semantic
+  deposition proposal boundary (18.5). Runtime execution, output, feedback
+  controller, corpus/vector real adapter, and self-modification remain closed.
 
 ## Next Mainline
 
@@ -213,7 +258,7 @@ The forward plan lives in `WEILAN_ROADMAP.md`.
 Current next stage:
 
 ```text
-18.x Corpus / Vector / Scale Re-entry
+18.x Frame-Safe Language Observation to Kernel
 ```
 
 8.x is verified through `runtime_bias_8_0_next_decision_influence_ready` in
@@ -246,11 +291,23 @@ only the 8.0 gate-covered slice.
 17.x is verified through `wir_coverage_expansion_17_close_ready` in
 `weilan.agent_gate` and through
 `python -m weilan.receipts.wir_coverage_expansion_17_close`.
-The hard boundary for 18.x is: real corpus/vector/scale may re-enter only
-through verified 17.close WIR ingress boundaries, verified frame slices, and
-bounded evidence/pressure. Retrieval must not bypass WIR/frame guards, directly
-create runtime decisions, output intent, or real output, overwrite memory or
-semantic state, or start self-modification.
+18.0 is verified through
+`sensation_frame_reposition_18_0_ready` in `weilan.agent_gate`.
+18.1 is verified through
+`language_observation_bundle_18_1_ready` in `weilan.agent_gate`.
+18.2 is verified through
+`wir_language_ingress_18_2_ready` in `weilan.agent_gate`.
+18.3 is verified through
+`language_carrier_builder_18_3_ready` in `weilan.agent_gate`.
+18.4 is verified through
+`language_carrier_kernel_run_18_4_ready` in `weilan.agent_gate`.
+18.5 is verified through
+`semantic_deposition_proposal_18_5_ready` in `weilan.agent_gate`.
+The hard boundary for 18.x is: language/library observation must first enter as
+primitive language sensation, then as observation evidence through WIR ingress,
+become language-derived carriers, run through kernel dynamics, and only then
+produce a WIR-verified semantic deposition proposal. Library outputs must not be
+treated as primitive sensation or semantic authority before kernel dynamics.
 
 Planning note:
 
@@ -265,7 +322,13 @@ Planning note:
 17.3 is now verified as the Corpus Ingress WIR Boundary.
 17.4 is now verified as the Vector Score Bounded Evidence Boundary.
 17.close is now verified as the WIR Coverage Expansion / Ingress Boundary close.
-18.x is now the Corpus / Vector / Scale Re-entry target.
+18.0 is now verified as Sensation Frame Repositioning.
+18.1 is now verified as Language Observation Bundle.
+18.2 is now verified as WIR Language Ingress.
+18.3 is now verified as Language-derived Carrier Builder.
+18.4 is now verified as Kernel Run From Language Carriers.
+18.5 is now verified as Semantic Deposition Proposal boundary.
+18.x is now the Frame-Safe Language Observation to Kernel target.
 19.x is now WIR-guided Self-modification Proposal.
 ```
 
