@@ -138,6 +138,7 @@ weilan/
 │   ├── architecture.py
 │   ├── closed_loop_effect_15_close.py
 │   ├── feedback_shadow_12_close.py
+│   ├── frame_safe_language_observation_to_kernel_18_close.py
 │   ├── kernel_authority_1_1.py
 │   ├── kernel_authority_1_1_close.py
 │   ├── kernel_collapse_regroup_path_1_3.py
@@ -205,6 +206,7 @@ weilan/
 │   ├── runtime_memory_loop_influence_9_3.py
 │   ├── runtime_memory_same_trace_recall_9_1.py
 │   ├── runtime_memory_trace_write_9_0.py
+│   ├── runtime_scheduler_seed_18_6.py
 │   ├── semantic_deposition_proposal_18_5.py
 │   ├── semantic_dynamics.py
 │   ├── semantic_dynamics_1_10.py
@@ -245,7 +247,8 @@ weilan/
 │   ├── bias_trace.py
 │   ├── control.py
 │   ├── memory_loop_influence.py
-│   └── memory_trace_write.py
+│   ├── memory_trace_write.py
+│   └── scheduler_seed.py
 ├── semantic_deposition/
 │   ├── __init__.py
 │   └── proposal.py
