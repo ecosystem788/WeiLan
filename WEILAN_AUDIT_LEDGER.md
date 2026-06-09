@@ -334,16 +334,17 @@ python -m weilan.agent_gate
 
 ## A9 LLM / Language Ingress Must Reach Kernel Before Semantic Deposition
 
-Status: resolved (18.0-18.5 verified).
+Status: resolved (18.close verified).
 
 Audit resolution:
 
 The frame-safe language observation to kernel path has been implemented and
-verified through 18.0-18.5. Current text enters as primitive language sensation
+verified through 18.close. Current text enters as primitive language sensation
 (18.0), library outputs are recorded as observation evidence (18.1), admitted
 through WIR (18.2), converted to language-derived carriers (18.3), run through
-kernel dynamics producing transition evidence (18.4), and produce a WIR-verified
-semantic deposition proposal boundary (18.5).
+kernel dynamics producing transition evidence (18.4), produce a WIR-verified
+semantic deposition proposal boundary (18.5), and runtime creates a side-effect-
+free schedule proposal (18.6). The full mock chain is verified through 18.close.
 
 The missing line is:
 
@@ -351,7 +352,7 @@ The missing line is:
 LLM / tokenizer / embedding / retrieval observation
 -> WIR language ingress object
 -> language-derived Carrier set
--> kernel competition / collapse / trace / regroup
+-> kernel competition / transition evidence / next competition evidence
 -> WIR-verified semantic deposition proposal
 -> memory candidate
 ```
@@ -363,8 +364,9 @@ competition/collapse/regroup has produced trace evidence.
 
 Code review notes:
 
-- `runtime` currently implements a side-effect-free readout seed, not the final
-  running / scheduling layer. It does not yet schedule verified WIR operators.
+- `runtime` currently implements a side-effect-free readout seed and, through
+  18.6, can create a schedule proposal referencing verified WIR operators,
+  guards, events, and input refs. Runtime dispatch and execution remain closed.
 - `wir` has schemas, state, dump, and a structural verifier. It also participates
   in 13.x output intent authority and 16.x bounded local incremental update. The
   generic verifier is still too thin for full WIR-runtime use.

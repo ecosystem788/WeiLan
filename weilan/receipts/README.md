@@ -213,9 +213,17 @@ kernel dynamics, to semantic deposition proposal boundary:
 - `semantic_deposition_proposal_18_5.py` proves a WIR-verified semantic
   deposition proposal boundary can be created from 18.4 kernel evidence without
   creating stable semantic identity, semantic attractor, or writing memory.
+- `runtime_scheduler_seed_18_6.py` proves runtime can create a schedule proposal
+  referencing verified WIR operators, guards, events, and input refs from the
+  18.2 / 18.4 / 18.5 path, without dispatch or execution.
+- `frame_safe_language_observation_to_kernel_18_close.py` proves the full
+  18.0-18.6 mock chain end-to-end, checks source lineage continuity and WIR
+  operator/guard/input refs continuity, and keeps runtime execution, memory
+  write, output, feedback controller, corpus/vector, and self-modification closed.
 
-Each receipt is covered by `weilan.agent_gate` through its matching 18.0-18.5
-ready field.
+Each substage and the close receipt are covered by `weilan.agent_gate`, including
+`runtime_scheduler_seed_18_6_ready` and
+`frame_safe_language_observation_to_kernel_18_close_ready`.
 
 ## Current WIR Incremental Runtime 16.x
 

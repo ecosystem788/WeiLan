@@ -2283,7 +2283,7 @@ Agent gate field: `semantic_deposition_proposal_18_5_ready = True`.
 
 ### 18.6 Runtime Scheduler Seed
 
-Status: planned.
+Status: verified.
 
 Goal:
 Let runtime begin acting as the scheduler seed for verified WIR operators without
@@ -2309,13 +2309,13 @@ Verification command:
 python -m weilan.receipts.runtime_scheduler_seed_18_6
 
 Implementation binding:
-
-Module: pending, expected extension under weilan/runtime/.
-Receipt: pending, expected weilan/receipts/runtime_scheduler_seed_18_6.py.
+Module: `weilan/runtime/scheduler_seed.py`.
+Receipt: `weilan/receipts/runtime_scheduler_seed_18_6.py`.
+Agent gate field: `runtime_scheduler_seed_18_6_ready = True`.
 
 ### 18.close Mock Frame-Safe Language Observation to Kernel Close
 
-Status: planned.
+Status: verified.
 
 Goal:
 Prove the mock end-to-end chain:
@@ -2359,10 +2359,20 @@ language_carriers_enter_kernel = True
 kernel_trace_from_language_carriers_created = True
 semantic_deposition_proposal_ready = True
 runtime_scheduler_seed_ready = True
+source_lineage_continuous = True
+wir_operator_guard_input_refs_continuous = True
 llm_label_creates_semantic_binding = False
 embedding_score_creates_semantic_identity = False
 retrieval_result_creates_runtime_decision = False
 memory_receives_only_wir_verified_deposition_candidate = True
+runtime_dispatch_started = False
+runtime_execution_started = False
+memory_write_performed = False
+output_created = False
+feedback_controller_started = False
+corpus_loaded = False
+vector_connected = False
+self_modification_performed = False
 
 Verification command:
 
@@ -2370,10 +2380,8 @@ python -m weilan.receipts.frame_safe_language_observation_to_kernel_18_close
 python -m weilan.agent_gate
 
 Implementation binding:
-
-Receipt: pending, expected weilan/receipts/frame_safe_language_observation_to_kernel_18_close.py.
-Mock data generator: pending, expected under weilan/language_ingress/mock/.
-End-to-end test: pending.
+Receipt: `weilan/receipts/frame_safe_language_observation_to_kernel_18_close.py`.
+Agent gate field: `frame_safe_language_observation_to_kernel_18_close_ready = True`.
 
 ### 18.lib Real Library Observation Adapters
 

@@ -153,17 +153,15 @@ Current forward route:
 15.x Closed Loop Effect Proof
 16.x WIR Incremental Operator Runtime Base
 17.x WIR Coverage Expansion / Ingress Boundary
-18.x Frame-Safe Language Observation to Kernel (18.0-18.5 verified)
+18.x Frame-Safe Language Observation to Kernel (18.close verified)
+18.lib Real Library Observation Adapters (next)
 ```
 
 The key planning adjustment is that runtime decision or output-intent
-commitment is now separate from real output side effects. 18.0-18.5 have
-verified the frame-safe language observation to kernel path: current text enters
-as primitive language sensation, library outputs are observation evidence
-admitted through WIR, converted to language-derived carriers, run through kernel
-dynamics, and produce a WIR-verified semantic deposition proposal boundary.
-Corpus, vector, and scale resources remain re-entry material only after the full
-18.x chain (including 18.6 and 18.close) is verified.
+commitment is now separate from real output side effects. The full 18.x mock
+chain is now verified through 18.close. Corpus, vector, tokenizer, embedding,
+retrieval, parser, and LLM-library adapters may next enter only as observation
+providers under 18.lib, not as semantic authority or runtime execution.
 
 ## Corpus Resources
 

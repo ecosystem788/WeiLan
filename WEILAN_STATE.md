@@ -52,6 +52,8 @@ wir_language_ingress_18_2_ready = True
 language_carrier_builder_18_3_ready = True
 language_carrier_kernel_run_18_4_ready = True
 semantic_deposition_proposal_18_5_ready = True
+runtime_scheduler_seed_18_6_ready = True
+frame_safe_language_observation_to_kernel_18_close_ready = True
 memory_5_close_machine_chain_ready = True
 gate_passed = True
 ```
@@ -243,13 +245,15 @@ gate_passed = True
   ingress boundary, and vector evidence boundary by receipt and main-gate close
   field. WIR still does not own full runtime execution, feedback controller
   authority, real corpus/vector/scale re-entry, or self-modification.
-- 18.0-18.5 have verified the frame-safe language observation to kernel path.
-  Current text enters as primitive language sensation (18.0), library outputs
-  are recorded as observation evidence (18.1), admitted through WIR (18.2),
-  converted to language-derived carriers (18.3), run through kernel dynamics
-  producing transition evidence (18.4), and produce a WIR-verified semantic
-  deposition proposal boundary (18.5). Runtime execution, output, feedback
-  controller, corpus/vector real adapter, and self-modification remain closed.
+- 18.0-18.6 and 18.close have verified the frame-safe language observation to
+  kernel path. Current text enters as primitive language sensation (18.0),
+  library outputs are recorded as observation evidence (18.1), admitted through
+  WIR (18.2), converted to language-derived carriers (18.3), run through kernel
+  dynamics producing transition evidence (18.4), produce a WIR-verified semantic
+  deposition proposal boundary (18.5), and runtime creates a side-effect-free
+  schedule proposal (18.6). The full mock chain is verified through 18.close.
+  Runtime execution, output, feedback controller, corpus/vector real adapter,
+  and self-modification remain closed.
 
 ## Next Mainline
 
@@ -258,8 +262,11 @@ The forward plan lives in `WEILAN_ROADMAP.md`.
 Current next stage:
 
 ```text
-18.x Frame-Safe Language Observation to Kernel
+18.lib Real Library Observation Adapters
 ```
+
+The 18.x mock frame-safe chain is closed through 18.close. Next stage may connect
+real libraries only as observation providers, not semantic authority.
 
 8.x is verified through `runtime_bias_8_0_next_decision_influence_ready` in
 `weilan.agent_gate`. No separate 8.close receipt is required while 8.x contains
@@ -328,7 +335,9 @@ Planning note:
 18.3 is now verified as Language-derived Carrier Builder.
 18.4 is now verified as Kernel Run From Language Carriers.
 18.5 is now verified as Semantic Deposition Proposal boundary.
-18.x is now the Frame-Safe Language Observation to Kernel target.
+18.6 is now verified as Runtime Scheduler Seed.
+18.close is now verified as Frame-Safe Language Observation to Kernel close.
+18.lib is the next Real Library Observation Adapters target.
 19.x is now WIR-guided Self-modification Proposal.
 ```
 

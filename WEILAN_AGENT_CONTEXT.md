@@ -98,16 +98,22 @@ incremental operator runtime base:
 WIR coverage expansion / ingress boundary:
 `wir_coverage_expansion_17_close_ready = True`. 17.0-17.4 are verified by
 their receipts and 17.close is promoted into `weilan.agent_gate`. The next
-implementation area is 18.x Frame-Safe Language Observation to Kernel. 18.0-18.5
-are now verified: sensation frame repositioning (18.0), language observation
-bundle (18.1), WIR language ingress (18.2), language-derived carrier builder
-(18.3), kernel run from language carriers (18.4), and semantic deposition
-proposal boundary (18.5). Current text enters as primitive language sensation,
-library outputs are observation evidence admitted through WIR, converted to
-language-derived carriers, run through kernel dynamics producing transition
-evidence, and produce a WIR-verified semantic deposition proposal boundary.
+implementation area is 18.x Frame-Safe Language Observation to Kernel. 18.0-18.6
+and 18.close are now verified: sensation frame repositioning (18.0), language
+observation bundle (18.1), WIR language ingress (18.2), language-derived carrier
+builder (18.3), kernel run from language carriers (18.4), semantic deposition
+proposal boundary (18.5), runtime scheduler seed (18.6), and the full mock chain
+close (18.close). The verified chain is:
+current text sensation -> SensationFrame -> LanguageObservationBundle -> WIR
+language ingress -> language-derived carriers -> kernel transition evidence ->
+semantic deposition proposal boundary -> runtime scheduler seed.
 Library outputs must not be treated as primitive sensation or semantic authority
 before kernel dynamics. Runtime execution, output, feedback controller, real
-corpus/vector adapters, and self-modification remain closed. Next steps are 18.6
-Runtime Scheduler Seed and 18.close Frame-Safe Language Observation to Kernel
-Close.
+corpus/vector adapters, and self-modification remain closed.
+
+Next implementation area:
+18.lib Real Library Observation Adapters.
+
+Real tokenizer / embedding / retrieval / LLM-library providers may only enter as
+observation evidence after 18.close. They must not create semantic identity,
+runtime decision, output intent, memory write, or runtime execution directly.

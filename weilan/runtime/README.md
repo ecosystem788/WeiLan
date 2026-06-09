@@ -35,6 +35,8 @@ Runtime should become a WIR-authorized scheduler, not a direct Python super-cont
 - `bias_next_decision_influence.py`: guarded 8.0 pressure influence on a next-decision candidate.
 - `memory_trace_write.py`: 9.0 runtime trace and guarded write intent for memory.
 - `memory_loop_influence.py`: 9.3 runtime read of derived memory bias and candidate-only influence.
+- `scheduler_seed.py`: 18.6 side-effect-free runtime schedule proposal seed for
+  the verified 18.2 / 18.4 / 18.5 WIR path.
 
 ## Current Implemented Role
 
@@ -43,6 +45,8 @@ Runtime should become a WIR-authorized scheduler, not a direct Python super-cont
 - Runtime can emit a side-effect-free decision object.
 - Runtime can participate in the 8.x and 9.x candidate-layer influence loop.
 - Runtime participates in 13.x through 16.x only through WIR-authorized evidence paths.
+- Runtime can now create a side-effect-free schedule proposal through 18.6,
+  referencing verified WIR operators, guards, events, and input refs.
 
 ## Target Role
 
@@ -89,6 +93,9 @@ admission, write memory, or create semantic attractors.
 - 14.close allows only a WIR-authorized real output artifact.
 - 15.close proves a feedback-return candidate diff after real output.
 - 16.close proves WIR can drive one bounded local incremental update path.
+- 18.6 creates a schedule proposal only; dispatch and execution remain closed.
+- 18.close verifies the full mock language-observation-to-kernel chain; runtime
+  still does not own direct execution authority.
 
 ## Verify
 
@@ -105,6 +112,8 @@ python -m weilan.receipts.runtime_decision_output_intent_gate_13_close
 python -m weilan.receipts.real_output_gate_14_close
 python -m weilan.receipts.closed_loop_effect_15_close
 python -m weilan.receipts.wir_incremental_operator_runtime_16_close
+python -m weilan.receipts.runtime_scheduler_seed_18_6
+python -m weilan.receipts.frame_safe_language_observation_to_kernel_18_close
 ```
 
 ## Upstream
@@ -128,5 +137,7 @@ The current implementation is still a readout seed, not the full running layer.
 The repeated-promotion detector depends on supplied history. 9.x is a
 candidate-layer loop only. 13.x creates output intent, 14.x creates a controlled
 real output artifact, 15.x proves a feedback-return candidate diff, and 16.x adds
-one WIR-driven local incremental update path. None of these stages yet implements
-runtime as the WIR-authorized scheduler.
+one WIR-driven local incremental update path. 18.6 implements only the proposal
+seed of runtime scheduling. Runtime dispatch, operator execution, full queue
+ownership, real library observation adapters, memory writes, and self-modification
+remain closed.
