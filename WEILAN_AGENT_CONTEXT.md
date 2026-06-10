@@ -65,6 +65,7 @@ python -m weilan.receipts.wir_coverage_expansion_17_3
 python -m weilan.receipts.wir_coverage_expansion_17_4
 python -m weilan.receipts.wir_coverage_expansion_17_close
 python -m weilan.receipts.semantic_pressure_chain_audit_close_19
+python -m weilan.receipts.semantic_pressure_decision_merge_close_20
 ```
 
 The main gate is `weilan.agent_gate`. Historical receipt readiness is not enough unless the receipt is also backed by a current gate or verifier.
@@ -112,23 +113,18 @@ Library outputs must not be treated as primitive sensation or semantic authority
 before kernel dynamics. Runtime execution, output, feedback controller, real
 corpus/vector adapters, and self-modification remain closed.
 
-The current mainline has verified 19.x Semantic Deposition Memory / Semantic Pressure Chain by:
-python -m weilan.receipts.semantic_pressure_chain_audit_close_19
+The current mainline has verified 20.x Semantic Pressure Decision Merge Boundary by:
+python -m weilan.receipts.semantic_pressure_decision_merge_close_20
 
-19.x verifies:
-18.5 semantic deposition proposal
--> memory admission
--> semantic candidate record
--> candidate store/index
--> repeated trace strengthening
--> recall probe
--> semantic pressure candidate
--> runtime read boundary
--> runtime influence candidate
+20.x verifies:
+19.7 semantic pressure runtime influence candidate
+-> decision merge boundary
+-> baseline decision candidate
+-> bounded pressure-adjusted candidate
+-> merge diff / cap / anti-monopoly audit
+-> close verification.
 
-It does not create stable semantic memory, semantic binding, semantic attractor, runtime decision finalization, runtime execution, output, corpus/vector connection, or self-modification.
-
-agent_gate_latest is currently not the 19.x verification entry. It only covers an older early 19.x slice. Do not use it as the latest 19.x close verifier. Use semantic_pressure_chain_audit_close_19 instead until gate policy is redesigned.
+It does not create a decision merge candidate, finalize runtime decision, start execution, create output, write stable semantic memory, create semantic binding/attractor, connect corpus/vector, or self-modify.
 
 Next implementation area:
-20.x Semantic Pressure Decision Merge Boundary, planned only. Do not start directly; discuss decision merge boundary first.
+21.x Decision Merge Candidate, planned. Do not start directly; discuss decision merge candidate boundary first.

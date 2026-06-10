@@ -164,7 +164,8 @@ Current forward route:
 17.x WIR Coverage Expansion / Ingress Boundary
 18.x Frame-Safe Language Observation to Kernel
 19.x Semantic Deposition Memory / Semantic Pressure Chain (verified)
-20.x Semantic Pressure Decision Merge Boundary, planned
+20.x Semantic Pressure Decision Merge Boundary (verified by named close receipt)
+21.x Decision Merge Candidate (planned)
 ```
 
 Memory:
@@ -177,6 +178,10 @@ weilan/memory/semantic_pressure_candidate.py
 Runtime:
 weilan/runtime/semantic_pressure_read.py
 weilan/runtime/semantic_pressure_influence.py
+weilan/runtime/semantic_pressure_decision_merge.py
+weilan/runtime/semantic_pressure_decision_baseline.py
+weilan/runtime/semantic_pressure_decision_adjustment.py
+weilan/runtime/semantic_pressure_decision_merge_diff.py
 
 agent_gate_latest.py currently covers an older early 19.x slice only and is not the current 19.x close verifier. Use semantic_pressure_chain_audit_close_19 for 19.x until gate policy is redesigned.
 
@@ -192,6 +197,24 @@ attractor / export schemas, but 19.0 must not directly create stable semantic
 binding or attractor. Existing 5.x memory commit/recall modules are reference
 patterns for guarded append-only memory and recall, not direct substitutes for
 semantic deposition memory.
+
+Current semantic pressure decision merge chain 20.x:
+
+Runtime:
+weilan/runtime/semantic_pressure_decision_merge.py
+weilan/runtime/semantic_pressure_decision_baseline.py
+weilan/runtime/semantic_pressure_decision_adjustment.py
+weilan/runtime/semantic_pressure_decision_merge_diff.py
+
+Receipts:
+weilan/receipts/semantic_pressure_decision_merge_boundary_20_0.py
+weilan/receipts/semantic_pressure_decision_baseline_20_1.py
+weilan/receipts/semantic_pressure_decision_adjustment_20_2.py
+weilan/receipts/semantic_pressure_decision_merge_diff_20_3.py
+weilan/receipts/semantic_pressure_decision_merge_close_20.py
+
+Verification:
+python -m weilan.receipts.semantic_pressure_decision_merge_close_20
 
 ## Corpus Resources
 

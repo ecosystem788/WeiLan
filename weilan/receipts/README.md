@@ -50,6 +50,8 @@ python -m weilan.receipts.wir_coverage_expansion_17_2
 python -m weilan.receipts.wir_coverage_expansion_17_3
 python -m weilan.receipts.wir_coverage_expansion_17_4
 python -m weilan.receipts.wir_coverage_expansion_17_close
+python -m weilan.receipts.semantic_pressure_chain_audit_close_19
+python -m weilan.receipts.semantic_pressure_decision_merge_close_20
 ```
 
 ## Anti-Pattern
@@ -284,6 +286,29 @@ memory mutation, semantic mutation, and self-modification closed.
 `wir_coverage_expansion_17_close.py` closes 17.0-17.4 as one
 machine-readable receipt and is covered by `weilan.agent_gate` through
 `wir_coverage_expansion_17_close_ready`.
+
+## Current Semantic Pressure Decision Merge 20.x
+
+20.x receipts verify the semantic pressure decision-candidate boundary chain:
+20.0 boundary contract
+-> 20.1 pressure-unconsumed baseline candidate
+-> 20.2 bounded pressure-adjusted candidate
+-> 20.3 merge diff / cap / anti-monopoly audit
+-> 20.close full chain verification.
+
+The close receipt rebuilds the current sample chain and reads real object state directly, while also checking earlier receipt readiness. It keeps decision merge candidate creation, decision merge start, runtime decision finalization, execution, output, semantic binding/attractor creation, stable semantic memory write, corpus/vector connection, and self-modification false.
+
+Receipt files:
+- `semantic_pressure_decision_merge_boundary_20_0.py`
+- `semantic_pressure_decision_baseline_20_1.py`
+- `semantic_pressure_decision_adjustment_20_2.py`
+- `semantic_pressure_decision_merge_diff_20_3.py`
+- `semantic_pressure_decision_merge_close_20.py`
+
+Verification:
+```bash
+python -m weilan.receipts.semantic_pressure_decision_merge_close_20
+```
 
 ## Known Risks
 

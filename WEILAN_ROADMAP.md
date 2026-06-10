@@ -70,7 +70,8 @@ the plan once it is no longer just planning.
 17.x WIR Coverage Expansion / Ingress Boundary
 18.x Frame-Safe Language Observation to Kernel
 19.x Semantic Deposition Memory / Semantic Pressure Chain
-20.x Semantic Pressure Decision Merge Boundary, planned
+20.x Semantic Pressure Decision Merge Boundary, verified by named close receipt
+21.x Decision Merge Candidate, planned
 ```
 
 ## 8.x Bias Controlled Next-Decision Influence
@@ -2538,13 +2539,67 @@ Roadmap mutation note:
 
 ## 20.x Semantic Pressure Decision Merge Boundary
 
+Status: verified.
+
+Goal:
+Let semantic pressure legally enter the decision-candidate layer through boundary, baseline, bounded adjustment, and diff/cap/anti-monopoly audit.
+
+Entry evidence:
+19.x Semantic Pressure Chain close ready.
+
+Allowed change:
+pressure may be consumed into a bounded pressure-adjusted candidate.
+
+Forbidden change:
+no decision merge candidate, no decision merge start, no runtime decision finalization, no execution, no output, no stable semantic memory write, no semantic binding/attractor, no corpus/vector, no self-modification.
+
+Completion evidence:
+semantic_pressure_decision_merge_close_20_ready = True
+
+Verification command:
+python -m weilan.receipts.semantic_pressure_decision_merge_close_20
+
+Implementation binding:
+runtime files and receipt files listed in RESOURCE_MAP.
+
+Roadmap mutation note:
+20.x is closed at audited candidate layer only. It does not create final decision authority.
+
+## 21.x Decision Merge Candidate
+
 Status: planned.
 
 Goal:
-Define whether a verified 19.7 runtime influence candidate may enter a future decision merge boundary.
+Create the first decision merge candidate from verified 20.close evidence.
+
+Entry evidence:
+semantic_pressure_decision_merge_close_20_ready = True
+20.3 merge diff / cap / anti-monopoly audit ready
+
+Allowed change:
+Create decision_merge_candidate_created = True only under 20.close evidence.
 
 Forbidden change:
-Do not finalize runtime decision, start execution, create output, write stable semantic memory, create semantic binding/attractor, or connect corpus/vector/self-modification without a separate verified boundary.
+Do not finalize runtime decision.
+Do not start runtime execution.
+Do not create output.
+Do not write stable semantic memory.
+Do not create semantic binding or semantic attractor.
+Do not connect corpus/vector.
+Do not perform self-modification.
+
+Completion evidence:
+decision_merge_candidate_ready = True
+decision_merge_started = False
+runtime_decision_finalized = False
+runtime_execution_started = False
+output_created = False
+
+Verification command:
+TBD for 21.x receipt.
+
+Implementation binding:
+TBD.
 
 ## Superseded Decisions
 

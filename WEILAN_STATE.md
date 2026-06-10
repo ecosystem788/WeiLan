@@ -66,6 +66,14 @@ python -m weilan.receipts.semantic_pressure_chain_audit_close_19
 
 semantic_pressure_chain_audit_close_19_ready = True
 
+Named close verifier for 20.x:
+
+```bash
+python -m weilan.receipts.semantic_pressure_decision_merge_close_20
+```
+
+semantic_pressure_decision_merge_close_20_ready = True
+
 ## Current Hardening Status
 
 - `VoidGuard` is now used before kernel competition field construction.
@@ -246,6 +254,17 @@ semantic_pressure_chain_audit_close_19_ready = True
   return, runtime decision influence/finalization, runtime execution, output,
   semantic binding, semantic attractor, stable semantic memory write,
   corpus/vector connection, and self-modification closed.
+- `semantic_pressure_decision_merge_close_20` verifies the full 20.x Semantic
+  Pressure Decision Merge Boundary chain: 19.7 semantic pressure runtime
+  influence candidate -> 20.0 decision merge boundary contract -> 20.1
+  pressure-unconsumed baseline decision candidate -> 20.2 bounded
+  pressure-adjusted decision candidate -> 20.3 merge diff / cap / anti-monopoly
+  audit -> 20.close full chain verification. It proves pressure value 1.2 is
+  consumed into an adjusted candidate, bounded by pressure_delta_cap = 0.1,
+  producing adjusted_score = 1.1 from baseline_score = 1.0, while decision merge
+  candidate creation, decision merge start, runtime decision finalization,
+  execution, output, semantic binding, semantic attractor, stable semantic
+  memory write, corpus/vector connection, and self-modification remain closed.
 
 ## Open Control Gaps
 
@@ -272,20 +291,21 @@ semantic_pressure_chain_audit_close_19_ready = True
   schedule proposal (18.6). The full mock chain is verified through 18.close.
   Runtime execution, output, feedback controller, corpus/vector real adapter,
   and self-modification remain closed.
-- 19.x reaches runtime influence candidate only. Decision merge, decision
-  finalization, runtime execution, stable semantic memory, semantic binding,
-  semantic attractor creation, real corpus/vector adapters, and
-  self-modification remain closed.
+- 19.x reaches runtime influence candidate only. 20.x now reaches audited
+  pressure-adjusted decision candidate only. Decision merge candidate creation,
+  runtime decision finalization, runtime execution, output, stable semantic
+  memory, semantic binding, semantic attractor creation, real corpus/vector
+  adapters, and self-modification remain closed.
 
 ## Next Mainline
 
 The forward plan lives in `WEILAN_ROADMAP.md`.
 
 Current completed stage:
-19.x Semantic Deposition Memory / Semantic Pressure Chain
+20.x Semantic Pressure Decision Merge Boundary
 
 Next planning area:
-20.x Semantic Pressure Decision Merge Boundary, planned only. Do not start directly; discuss decision merge boundary first.
+21.x Decision Merge Candidate, planned. It may create a decision merge candidate from verified 20.close evidence, but must still keep runtime decision finalization, execution, output, memory write, semantic binding/attractor, corpus/vector, and self-modification closed.
 
 18.x has verified the legal entrance for semantic deposition. The current gap is
 not adding more external input providers, but verifying whether semantic
@@ -371,6 +391,8 @@ Planning note:
 18.6 is now verified as Runtime Scheduler Seed.
 18.close is now verified as Frame-Safe Language Observation to Kernel close.
 19.x is now verified as Semantic Deposition Memory / Semantic Pressure Chain.
+20.x is now verified as Semantic Pressure Decision Merge Boundary by:
+python -m weilan.receipts.semantic_pressure_decision_merge_close_20
 Future: WIR-guided Self-modification Proposal (deferred).
 ```
 

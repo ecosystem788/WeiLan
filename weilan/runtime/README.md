@@ -37,6 +37,12 @@ Runtime should become a WIR-authorized scheduler, not a direct Python super-cont
 - `memory_loop_influence.py`: 9.3 runtime read of derived memory bias and candidate-only influence.
 - `scheduler_seed.py`: 18.6 side-effect-free runtime schedule proposal seed for
   the verified 18.2 / 18.4 / 18.5 WIR path.
+- `semantic_pressure_read.py`: 19.6 runtime read boundary for semantic pressure.
+- `semantic_pressure_influence.py`: 19.7 runtime influence candidate from semantic pressure.
+- `semantic_pressure_decision_merge.py`: 20.0 decision merge boundary contract.
+- `semantic_pressure_decision_baseline.py`: 20.1 pressure-unconsumed baseline decision candidate.
+- `semantic_pressure_decision_adjustment.py`: 20.2 bounded pressure-adjusted candidate.
+- `semantic_pressure_decision_merge_diff.py`: 20.3 merge diff / cap / anti-monopoly audit.
 
 ## Current Implemented Role
 
@@ -47,6 +53,11 @@ Runtime should become a WIR-authorized scheduler, not a direct Python super-cont
 - Runtime participates in 13.x through 16.x only through WIR-authorized evidence paths.
 - Runtime can now create a side-effect-free schedule proposal through 18.6,
   referencing verified WIR operators, guards, events, and input refs.
+- Runtime can now host the 20.x semantic pressure decision-candidate boundary
+  chain: semantic pressure may be consumed into a bounded adjusted candidate
+  and audited by cap / anti-monopoly guards, but runtime decision finalization,
+  execution, output, memory writes, semantic binding/attractor creation,
+  corpus/vector, and self-modification remain closed.
 
 ## Target Role
 
@@ -96,6 +107,9 @@ admission, write memory, or create semantic attractors.
 - 18.6 creates a schedule proposal only; dispatch and execution remain closed.
 - 18.close verifies the full mock language-observation-to-kernel chain; runtime
   still does not own direct execution authority.
+- 20.close verifies pressure can enter only the candidate adjustment layer and
+  remain audited; it does not create a decision merge candidate or final runtime
+  decision.
 
 ## Verify
 
@@ -114,6 +128,8 @@ python -m weilan.receipts.closed_loop_effect_15_close
 python -m weilan.receipts.wir_incremental_operator_runtime_16_close
 python -m weilan.receipts.runtime_scheduler_seed_18_6
 python -m weilan.receipts.frame_safe_language_observation_to_kernel_18_close
+python -m weilan.receipts.semantic_pressure_chain_audit_close_19
+python -m weilan.receipts.semantic_pressure_decision_merge_close_20
 ```
 
 ## Upstream
