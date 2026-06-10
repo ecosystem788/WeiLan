@@ -127,4 +127,18 @@ python -m weilan.receipts.semantic_pressure_decision_merge_close_20
 It does not create a decision merge candidate, finalize runtime decision, start execution, create output, write stable semantic memory, create semantic binding/attractor, connect corpus/vector, or self-modify.
 
 Next implementation area:
-21.x Decision Merge Candidate, planned. Do not start directly; discuss decision merge candidate boundary first.
+Semantic validation branch between 20.close and 21.x:
+- 20.5 Mature LLM Library Adapter Boundary, planned
+- 20.6 Small Semantic Corpus Validation, planned
+- 20.7 Semantic Deposition Audit, planned
+- 21.x Decision Merge Candidate, planned (after 20.5-20.7 verification)
+
+Current route:
+20.close
+-> 20.5 Mature LLM Library Adapter Boundary
+-> 20.6 Small Semantic Corpus Validation
+-> 20.7 Semantic Deposition Audit
+-> 21.x Decision Merge Candidate
+
+首选库：sentence-transformers
+首选模型：sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2

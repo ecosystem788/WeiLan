@@ -157,3 +157,16 @@ one WIR-driven local incremental update path. 18.6 implements only the proposal
 seed of runtime scheduling. Runtime dispatch, operator execution, full queue
 ownership, real library observation adapters, memory writes, and self-modification
 remain closed.
+
+## Planned Mature LLM Library Adapter Boundary
+
+Runtime may eventually接入成熟 LLM 库 as semantic signal providers through planned adapters:
+
+- `SemanticEmbeddingAdapter`: generate embedding vectors from text spans using sentence-transformers
+- `SemanticSimilarityAdapter`: compute cosine similarity between embedding vectors
+- `SemanticTopKRecallAdapter`: retrieve top-k similar candidates from corpus
+
+These adapters will provide bounded signals (embedding refs, similarity scores, candidate lists) to WeiLan kernel. External libraries must remain adapter-only; they cannot create semantic binding, write memory, or bypass kernel dynamics. WeiLan kernel retains full authority over semantic candidate creation, pressure generation, deposition proposals, source trace, competition, and decision boundaries.
+
+First validation library: sentence-transformers
+First validation model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2

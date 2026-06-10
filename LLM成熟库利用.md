@@ -338,3 +338,34 @@ Hugging Face tokenizer
 ## 更新历史
 
 - 2026-06-05: 创建文档，记录成熟库利用策略与四层接入方案
+- 2026-06-10: 新增 Current Practical Use Boundary，明确 20.5-20.7 语义验证分支计划
+
+---
+
+## Current Practical Use Boundary
+
+成熟 LLM 库作为外部语义工具，在微澜中的实际使用边界：
+
+**第一验证库：** sentence-transformers
+**第一验证模型：** sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+**第一验证任务：** 30 到 100 条短文本，验证 embedding / similarity / top-k signal
+
+**职责分工：**
+- 外部库负责：提供 embedding vectors、cosine similarity scores、top-k candidate lists
+- 微澜负责：semantic candidate、pressure、deposition、source trace、competition、decision boundary 和 feedback
+
+**关键约束：**
+- 外部库不作为微澜内核
+- 外部库只提供信号，不创造语义身份
+- 所有 semantic deposition 必须来自微澜 kernel trace
+- 外部 embedding 只能作为 bounded evidence，不能作为 semantic authority
+- 必须先通过 20.5 adapter boundary、20.6 small corpus validation、20.7 semantic deposition audit，才能进入 21.x Decision Merge Candidate
+
+**验证路线：**
+```
+20.close (verified)
+-> 20.5 Mature LLM Library Adapter Boundary (planned)
+-> 20.6 Small Semantic Corpus Validation (planned)
+-> 20.7 Semantic Deposition Audit (planned)
+-> 21.x Decision Merge Candidate (planned, after validation)
+```

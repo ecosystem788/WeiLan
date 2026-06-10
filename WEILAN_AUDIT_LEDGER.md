@@ -488,3 +488,20 @@ output_created = False
 
 Remaining risk:
 21.x may create a decision merge candidate, but must still keep runtime decision finalization, execution, output, memory writes, semantic binding/attractor, corpus/vector, and self-modification closed.
+
+## A11 External Semantic Library Must Not Become WeiLan Kernel
+
+Status: planned audit target for 20.5-20.7 semantic validation branch.
+
+Risk:
+成熟 LLM 库可能绕过微澜自己的语义压力、沉淀、记忆和决策边界，直接成为语义权威。
+
+Plan:
+20.5 adapter boundary: external library provides only embedding/similarity/top-k signals
+20.6 small corpus validation: verify WeiLan converts signals to internal candidates/pressure
+20.7 semantic deposition audit: ensure all depositions originate from WeiLan kernel trace
+
+Constraints:
+外部库只提供 embedding / similarity / top-k signal。
+微澜负责 semantic candidate、pressure、deposition、source trace、competition、decision boundary。
+External library must remain adapter-only; it cannot create semantic binding, write memory, or bypass kernel dynamics.

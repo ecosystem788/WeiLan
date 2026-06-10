@@ -305,7 +305,13 @@ Current completed stage:
 20.x Semantic Pressure Decision Merge Boundary
 
 Next planning area:
-21.x Decision Merge Candidate, planned. It may create a decision merge candidate from verified 20.close evidence, but must still keep runtime decision finalization, execution, output, memory write, semantic binding/attractor, corpus/vector, and self-modification closed.
+Semantic validation branch between 20.close and 21.x:
+- 20.5 Mature LLM Library Adapter Boundary, planned
+- 20.6 Small Semantic Corpus Validation, planned
+- 20.7 Semantic Deposition Audit, planned
+- 21.x Decision Merge Candidate, planned (after 20.5-20.7 verification)
+
+Do not start 21.x directly. Complete semantic validation branch first.
 
 18.x has verified the legal entrance for semantic deposition. The current gap is
 not adding more external input providers, but verifying whether semantic

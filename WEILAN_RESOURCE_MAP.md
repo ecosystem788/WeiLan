@@ -165,7 +165,10 @@ Current forward route:
 18.x Frame-Safe Language Observation to Kernel
 19.x Semantic Deposition Memory / Semantic Pressure Chain (verified)
 20.x Semantic Pressure Decision Merge Boundary (verified by named close receipt)
-21.x Decision Merge Candidate (planned)
+20.5 Mature LLM Library Adapter Boundary (planned)
+20.6 Small Semantic Corpus Validation (planned)
+20.7 Semantic Deposition Audit (planned)
+21.x Decision Merge Candidate (planned, after 20.5-20.7 verification)
 ```
 
 Memory:
@@ -215,6 +218,26 @@ weilan/receipts/semantic_pressure_decision_merge_close_20.py
 
 Verification:
 python -m weilan.receipts.semantic_pressure_decision_merge_close_20
+
+Planned semantic validation branch resources:
+
+Planned libraries:
+sentence-transformers
+numpy cosine similarity
+FAISS later
+
+Planned adapters:
+weilan/runtime/semantic_embedding_adapter.py
+weilan/runtime/semantic_similarity_adapter.py
+weilan/runtime/semantic_topk_recall_adapter.py
+
+Planned receipts:
+weilan/receipts/mature_llm_library_adapter_boundary_20_5.py
+weilan/receipts/small_semantic_corpus_validation_20_6.py
+weilan/receipts/semantic_deposition_audit_20_7.py
+
+Planned corpus:
+30 到 100 条小文本语义验证集。
 
 ## Corpus Resources
 
