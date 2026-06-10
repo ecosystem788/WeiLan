@@ -112,6 +112,9 @@ from weilan.receipts.semantic_deposition_memory_admission_19_0 import (
 from weilan.receipts.semantic_memory_candidate_record_19_1 import (
     generate_semantic_memory_candidate_record_19_1_receipt,
 )
+from weilan.receipts.semantic_candidate_store_index_19_2 import (
+    generate_semantic_candidate_store_index_19_2_receipt,
+)
 from weilan.receipts.memory_5_close import generate_memory_5_close_receipt
 from weilan.runtime.bias_anti_monopoly import build_runtime_bias_anti_monopoly_signal
 from weilan.wir.event import WirEvent
@@ -161,6 +164,7 @@ class AgentGateResult:
     frame_safe_language_observation_to_kernel_18_close_ready: bool
     semantic_deposition_memory_admission_19_0_ready: bool
     semantic_memory_candidate_record_19_1_ready: bool
+    semantic_candidate_store_index_19_2_ready: bool
     memory_5_close_machine_chain_ready: bool
     memory_5_close_elapsed_seconds: float
     gate_passed: bool
@@ -1335,6 +1339,50 @@ def _semantic_memory_candidate_record_19_1_ready() -> bool:
     )
 
 
+def _semantic_candidate_store_index_19_2_ready() -> bool:
+    receipt = generate_semantic_candidate_store_index_19_2_receipt()
+    return bool(
+        receipt["semantic_candidate_store_index_19_2_ready"]
+        and receipt["source_semantic_memory_candidate_record_19_1_ready"]
+        and receipt["source_candidate_records_created"]
+        and receipt["candidate_record_count"] >= 3
+        and receipt["candidate_record_min_count_met"]
+        and receipt["candidate_record_ids_unique"]
+        and receipt["candidate_records_payload_ref_only"]
+        and receipt["candidate_records_append_only"]
+        and receipt["semantic_candidate_store_created"]
+        and receipt["store_entry_count"] == receipt["candidate_record_count"]
+        and receipt["store_append_only"]
+        and receipt["store_payload_ref_only"]
+        and not receipt["store_external_persistent_write_performed"]
+        and receipt["semantic_candidate_index_created"]
+        and receipt["index_entry_count"] == receipt["store_entry_count"]
+        and receipt["index_covers_all_store_entries"]
+        and receipt["index_by_record_id_ready"]
+        and receipt["index_by_proposal_id_ready"]
+        and receipt["index_by_kernel_trace_ref_ready"]
+        and receipt["index_by_language_lineage_ref_ready"]
+        and receipt["index_by_evidence_signature_ready"]
+        and receipt["same_evidence_signature_group_detected"]
+        and receipt["store_index_wir_projected"]
+        and receipt["store_index_wir_projection_verified"]
+        and receipt["store_index_wir_projection_state_object_count"]
+        == receipt["store_index_wir_projection_expected_object_count"]
+        and receipt["store_index_wir_projection_state_relation_count"]
+        == receipt["store_index_wir_projection_expected_relation_count"]
+        and not receipt["candidate_strengthening_started"]
+        and not receipt["semantic_binding_created"]
+        and not receipt["semantic_attractor_created"]
+        and not receipt["stable_semantic_memory_write_performed"]
+        and not receipt["recall_started"]
+        and not receipt["runtime_execution_started"]
+        and not receipt["output_created"]
+        and not receipt["corpus_loaded"]
+        and not receipt["vector_connected"]
+        and not receipt["self_modification_performed"]
+    )
+
+
 def run_agent_gate() -> Dict[str, object]:
     verifier = WirVerifier()
     valid_wir = verifier.verify_minimal_state(_valid_wir_state())
@@ -1381,6 +1429,7 @@ def run_agent_gate() -> Dict[str, object]:
         "frame_safe_language_observation_to_kernel_18_close_ready": _frame_safe_language_observation_to_kernel_18_close_ready(),
         "semantic_deposition_memory_admission_19_0_ready": _semantic_deposition_memory_admission_19_0_ready(),
         "semantic_memory_candidate_record_19_1_ready": _semantic_memory_candidate_record_19_1_ready(),
+        "semantic_candidate_store_index_19_2_ready": _semantic_candidate_store_index_19_2_ready(),
         "memory_5_close_machine_chain_ready": bool(
             memory_close["memory_5_close_ready"]
             and memory_elapsed <= 5.0
