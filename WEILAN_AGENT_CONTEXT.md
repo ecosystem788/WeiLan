@@ -64,6 +64,7 @@ python -m weilan.receipts.wir_coverage_expansion_17_2
 python -m weilan.receipts.wir_coverage_expansion_17_3
 python -m weilan.receipts.wir_coverage_expansion_17_4
 python -m weilan.receipts.wir_coverage_expansion_17_close
+python -m weilan.receipts.semantic_pressure_chain_audit_close_19
 ```
 
 The main gate is `weilan.agent_gate`. Historical receipt readiness is not enough unless the receipt is also backed by a current gate or verifier.
@@ -111,22 +112,23 @@ Library outputs must not be treated as primitive sensation or semantic authority
 before kernel dynamics. Runtime execution, output, feedback controller, real
 corpus/vector adapters, and self-modification remain closed.
 
-Next implementation area:
-19.x Semantic Deposition Memory.
+The current mainline has verified 19.x Semantic Deposition Memory / Semantic Pressure Chain by:
+python -m weilan.receipts.semantic_pressure_chain_audit_close_19
 
-18.x closed the mock frame-safe language observation to kernel chain. The next
-problem is not adding more external input providers, but proving whether
-semantic deposition proposals can become memory-side semantic candidates.
-
-19.x must connect:
+19.x verifies:
 18.5 semantic deposition proposal
 -> memory admission
 -> semantic candidate record
 -> candidate store/index
 -> repeated trace strengthening
 -> recall probe
--> weak semantic pressure
--> close
+-> semantic pressure candidate
+-> runtime read boundary
+-> runtime influence candidate
 
-Do not start with self-modification. Do not start with real LLM/vector
-providers. Do not treat old 19.x roadmap as binding.
+It does not create stable semantic memory, semantic binding, semantic attractor, runtime decision finalization, runtime execution, output, corpus/vector connection, or self-modification.
+
+agent_gate_latest is currently not the 19.x verification entry. It only covers an older early 19.x slice. Do not use it as the latest 19.x close verifier. Use semantic_pressure_chain_audit_close_19 instead until gate policy is redesigned.
+
+Next implementation area:
+20.x Semantic Pressure Decision Merge Boundary, planned only. Do not start directly; discuss decision merge boundary first.

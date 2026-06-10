@@ -48,10 +48,19 @@ current text sensation
 -> LanguageObservationBundle
 -> WIR ingress objects
 -> language-derived carriers
--> kernel competition / collapse / trace / regroup
+-> kernel competition / transition evidence
 -> WIR-verified semantic deposition proposal
--> memory candidate
+-> memory admission
+-> semantic candidate record
+-> candidate store/index
+-> repeated trace strengthening
+-> recall probe
+-> semantic pressure candidate
+-> runtime read boundary
+-> runtime influence candidate
 ```
+
+This path is verified through 19.audit_close at candidate boundary only. It still does not create stable semantic memory, semantic binding, semantic attractor, runtime decision finalization, runtime execution, output, real corpus/vector adapters, or self-modification.
 
 The LLM/library side provides observations. It should not create semantic
 bindings, semantic attractors, runtime decisions, or memory writes directly.
@@ -105,6 +114,13 @@ python -m weilan.receipts.memory_5_close
   plus source, feedback-to-next-frame, semantic attractor/export, corpus ingress,
   and vector evidence boundaries, but does not yet execute as the primary
   runtime substrate.
+- 19.x Semantic Deposition Memory / Semantic Pressure Chain is now verified by
+  `semantic_pressure_chain_audit_close_19`. It proves the chain from 18.5
+  semantic deposition proposal to memory admission, candidate record,
+  store/index, repeated trace strengthening, recall probe, semantic pressure
+  candidate, runtime read boundary, and runtime influence candidate. It keeps
+  runtime decision finalization, execution, output, stable semantic memory,
+  semantic binding/attractor creation, and self-modification closed.
 
 ## Missing Main Chain For Language / LLM Work
 

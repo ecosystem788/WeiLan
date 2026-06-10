@@ -128,11 +128,20 @@ close evidence. It keeps external persistence, runtime decision finalization,
 runtime execution, repeat memory write, output, corpus, vector, and frontend
 closed.
 
-Known current percept-frame chain:
+Current semantic pressure chain 19.x:
 
-```text
-percept_frame_10_0.py
-```
+weilan/receipts/semantic_deposition_memory_admission_19_0.py
+weilan/receipts/semantic_memory_candidate_record_19_1.py
+weilan/receipts/semantic_candidate_store_index_19_2.py
+weilan/receipts/semantic_candidate_strengthening_19_3.py
+weilan/receipts/semantic_candidate_recall_probe_19_4.py
+weilan/receipts/semantic_pressure_candidate_19_5.py
+weilan/receipts/semantic_pressure_runtime_read_19_6.py
+weilan/receipts/semantic_pressure_runtime_influence_19_7.py
+weilan/receipts/semantic_pressure_chain_audit_close_19.py
+
+Verification:
+python -m weilan.receipts.semantic_pressure_chain_audit_close_19
 
 10.0 creates the minimum language-first percept frame carrying layer. It carries
 language input, memory activation, semantic state, runtime state, and output
@@ -154,8 +163,22 @@ Current forward route:
 16.x WIR Incremental Operator Runtime Base
 17.x WIR Coverage Expansion / Ingress Boundary
 18.x Frame-Safe Language Observation to Kernel
-19.x Semantic Deposition Memory
+19.x Semantic Deposition Memory / Semantic Pressure Chain (verified)
+20.x Semantic Pressure Decision Merge Boundary, planned
 ```
+
+Memory:
+weilan/memory/semantic_candidate.py
+weilan/memory/semantic_candidate_store.py
+weilan/memory/semantic_candidate_strengthening.py
+weilan/memory/semantic_candidate_recall.py
+weilan/memory/semantic_pressure_candidate.py
+
+Runtime:
+weilan/runtime/semantic_pressure_read.py
+weilan/runtime/semantic_pressure_influence.py
+
+agent_gate_latest.py currently covers an older early 19.x slice only and is not the current 19.x close verifier. Use semantic_pressure_chain_audit_close_19 for 19.x until gate policy is redesigned.
 
 The key planning adjustment is that runtime decision or output-intent
 commitment is now separate from real output side effects. The full 18.x mock

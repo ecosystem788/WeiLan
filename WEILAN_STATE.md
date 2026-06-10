@@ -1,6 +1,6 @@
 # WEILAN_STATE
 
-Current as of 2026-06-05.
+Current as of 2026-06-10.
 
 ## Verified Core
 
@@ -57,6 +57,14 @@ frame_safe_language_observation_to_kernel_18_close_ready = True
 memory_5_close_machine_chain_ready = True
 gate_passed = True
 ```
+
+Named close verifier outside main gate:
+
+```bash
+python -m weilan.receipts.semantic_pressure_chain_audit_close_19
+```
+
+semantic_pressure_chain_audit_close_19_ready = True
 
 ## Current Hardening Status
 
@@ -228,6 +236,16 @@ gate_passed = True
   semantic identity, does not create semantic attractor, does not write stable
   semantic memory, and does not write memory candidate; it only defines the
   memory candidate boundary.
+- `semantic_pressure_chain_audit_close_19` verifies the full 19.x Semantic
+  Deposition Memory / Semantic Pressure Chain: semantic deposition proposal
+  admission, semantic memory candidate record, candidate store/index, repeated
+  trace strengthening, recall probe, semantic pressure candidate, runtime read
+  boundary, and runtime influence candidate. It preserves source continuity,
+  pressure value continuity at 1.2, cap continuity at 1.5, runtime read
+  boundary, and runtime influence candidate boundary. It keeps runtime pressure
+  return, runtime decision influence/finalization, runtime execution, output,
+  semantic binding, semantic attractor, stable semantic memory write,
+  corpus/vector connection, and self-modification closed.
 
 ## Open Control Gaps
 
@@ -254,16 +272,20 @@ gate_passed = True
   schedule proposal (18.6). The full mock chain is verified through 18.close.
   Runtime execution, output, feedback controller, corpus/vector real adapter,
   and self-modification remain closed.
+- 19.x reaches runtime influence candidate only. Decision merge, decision
+  finalization, runtime execution, stable semantic memory, semantic binding,
+  semantic attractor creation, real corpus/vector adapters, and
+  self-modification remain closed.
 
 ## Next Mainline
 
 The forward plan lives in `WEILAN_ROADMAP.md`.
 
-Current next stage:
+Current completed stage:
+19.x Semantic Deposition Memory / Semantic Pressure Chain
 
-```text
-19.x Semantic Deposition Memory
-```
+Next planning area:
+20.x Semantic Pressure Decision Merge Boundary, planned only. Do not start directly; discuss decision merge boundary first.
 
 18.x has verified the legal entrance for semantic deposition. The current gap is
 not adding more external input providers, but verifying whether semantic
@@ -348,7 +370,7 @@ Planning note:
 18.5 is now verified as Semantic Deposition Proposal boundary.
 18.6 is now verified as Runtime Scheduler Seed.
 18.close is now verified as Frame-Safe Language Observation to Kernel close.
-19.x is now Semantic Deposition Memory.
+19.x is now verified as Semantic Deposition Memory / Semantic Pressure Chain.
 Future: WIR-guided Self-modification Proposal (deferred).
 ```
 

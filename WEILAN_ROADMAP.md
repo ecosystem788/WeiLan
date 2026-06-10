@@ -69,7 +69,8 @@ the plan once it is no longer just planning.
 16.x WIR Incremental Operator Runtime Base
 17.x WIR Coverage Expansion / Ingress Boundary
 18.x Frame-Safe Language Observation to Kernel
-19.x WIR-guided Self-modification Proposal
+19.x Semantic Deposition Memory / Semantic Pressure Chain
+20.x Semantic Pressure Decision Merge Boundary, planned
 ```
 
 ## 8.x Bias Controlled Next-Decision Influence
@@ -2449,82 +2450,101 @@ Embedding adapter: pending, expected weilan/language_ingress/adapters/embedding_
 Retrieval adapter: pending, expected weilan/language_ingress/adapters/retrieval_adapter.py.
 Receipt: pending, expected weilan/receipts/real_library_observation_18_lib_close.py.
 
-## 19.x Semantic Deposition Memory
+## 19.x Semantic Deposition Memory / Semantic Pressure Chain
+
+Status: verified.
+
+Goal:
+Verify whether WIR-verified semantic deposition proposals can become memory-side semantic candidates, be stored/indexed, strengthened by repeated trace evidence, recalled, converted into weak semantic pressure, read by runtime, and converted into a runtime influence candidate.
+
+Entry evidence:
+
+* 18.5 semantic deposition proposal ready.
+* 18.close frame-safe language observation to kernel chain verified.
+* Runtime execution, output, stable semantic memory, semantic binding, semantic attractor, corpus/vector, and self-modification closed.
+
+Allowed change:
+
+* Create semantic deposition memory admission.
+* Create semantic memory candidate records.
+* Create append-only candidate store/index.
+* Create repeated trace strengthening overlay.
+* Create recall probe by evidence signature.
+* Convert recalled candidate to capped semantic pressure candidate.
+* Let runtime read the pressure.
+* Convert read pressure to runtime influence candidate.
+
+Forbidden change:
+
+* Do not create stable semantic memory.
+* Do not create semantic binding.
+* Do not create semantic attractor.
+* Do not return runtime pressure as a decision.
+* Do not influence or finalize runtime decision.
+* Do not start runtime execution.
+* Do not create output.
+* Do not load corpus, connect vector, or perform self-modification.
+* Do not use agent_gate_latest as the 19.x close verifier.
+
+Completion evidence:
+semantic_pressure_chain_audit_close_19_ready = True
+chain_all_stages_ready = True
+chain_source_continuity_verified = True
+pressure_value_continuity_verified = True
+pressure_cap_continuity_verified = True
+runtime_read_boundary_verified = True
+runtime_influence_candidate_boundary_verified = True
+runtime_decision_influenced = False
+runtime_decision_finalized = False
+runtime_execution_started = False
+output_created = False
+stable_semantic_memory_write_performed = False
+decision_merge_started = False
+corpus_loaded = False
+vector_connected = False
+self_modification_performed = False
+
+Verification command:
+python -m weilan.receipts.semantic_pressure_chain_audit_close_19
+
+Implementation binding:
+
+* Semantic deposition: weilan/semantic_deposition/
+* Memory modules:
+
+  * weilan/memory/semantic_candidate.py
+  * weilan/memory/semantic_candidate_store.py
+  * weilan/memory/semantic_candidate_strengthening.py
+  * weilan/memory/semantic_candidate_recall.py
+  * weilan/memory/semantic_pressure_candidate.py
+* Runtime modules:
+
+  * weilan/runtime/semantic_pressure_read.py
+  * weilan/runtime/semantic_pressure_influence.py
+* Receipts:
+
+  * weilan/receipts/semantic_deposition_memory_admission_19_0.py
+  * weilan/receipts/semantic_memory_candidate_record_19_1.py
+  * weilan/receipts/semantic_candidate_store_index_19_2.py
+  * weilan/receipts/semantic_candidate_strengthening_19_3.py
+  * weilan/receipts/semantic_candidate_recall_probe_19_4.py
+  * weilan/receipts/semantic_pressure_candidate_19_5.py
+  * weilan/receipts/semantic_pressure_runtime_read_19_6.py
+  * weilan/receipts/semantic_pressure_runtime_influence_19_7.py
+  * weilan/receipts/semantic_pressure_chain_audit_close_19.py
+
+Roadmap mutation note:
+19.x is closed by audit-close receipt, not by agent_gate_latest. Do not add a separate 19.close receipt. Next work should not enter decision merge until 20.x boundary is explicitly planned.
+
+## 20.x Semantic Pressure Decision Merge Boundary
 
 Status: planned.
 
 Goal:
-Verify the memory-side semantic deposition chain after 18.close:
-semantic deposition proposal -> memory admission -> semantic candidate record ->
-candidate store/index -> repeated trace strengthening -> recall probe -> weak
-semantic pressure -> 19.close.
-
-Planned order:
-
-```text
-19.0 Semantic Deposition Memory Admission
-19.1 Semantic Memory Candidate Record
-19.audit Implementation Maturity Audit
-19.2 Semantic Candidate Store / Index
-19.3 Repeated Trace Strengthening
-19.4 Semantic Candidate Recall Probe
-19.5 Recalled Semantic Pressure Candidate
-19.close Semantic Deposition Memory Close
-```
-
-Entry evidence:
-
-- 18.x verified frame-safe language observation to kernel close.
-- 18.5 semantic deposition proposal boundary exists.
-- 18.6 runtime scheduler seed ready.
-
-Allowed change:
-
-- Take the 18.5 `SemanticDepositionProposal`.
-- Verify source proposal is ready.
-- Verify `MemoryCandidateBoundary` exists.
-- Verify kernel trace ref, WIR ingress ref, carrier set ref, q conservation ref,
-  and language lineage refs are present.
-- Admit the proposal as a semantic memory candidate admission.
-- Create semantic candidate records from proposal evidence.
-- Build candidate store/index for multiple candidates.
-- Test repeated trace strengthening on same semantic candidates.
-- Test recall by candidate/source keys.
-- Test weak pressure influence without decision override.
+Define whether a verified 19.7 runtime influence candidate may enter a future decision merge boundary.
 
 Forbidden change:
-
-- Do not write stable semantic memory in 19.0.
-- Do not create semantic binding in 19.0.
-- Do not create semantic attractor in 19.0.
-- Do not start recall before 19.4.
-- Do not start runtime execution or output.
-- Do not connect real LLM/vector providers yet.
-- Do not perform self-modification.
-
-19.x hard rule:
-19.x is not a general cleanup line. It only thickens/hardens the parts required
-for semantic deposition memory.
-
-Implementation maturity rule:
-
-- 19.0 may remain minimal and contract-driven.
-- 19.1 starts candidate record formation.
-- After 19.1, insert `19.audit Implementation Maturity Audit`.
-- 19.2 and later must not remain single-sample toy receipts only.
-- 19.2 must support multiple candidates.
-- 19.3 must test repeated trace strengthening.
-- 19.4 must test recall by candidate/source keys.
-- 19.5 must test weak pressure influence without decision override.
-- 19.close must verify a real semantic deposition memory loop, not just
-  aggregate ready fields.
-
-## Future: WIR-guided Self-modification Proposal
-
-Status: deferred (not current 19.x mainline).
-
-This is not the current 19.x mainline. It is deferred until semantic deposition
-memory and guarded recall/pressure are verified.
+Do not finalize runtime decision, start execution, create output, write stable semantic memory, create semantic binding/attractor, or connect corpus/vector/self-modification without a separate verified boundary.
 
 ## Superseded Decisions
 

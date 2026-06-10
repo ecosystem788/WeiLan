@@ -463,17 +463,39 @@ These receipt names are audit targets, not implemented evidence. Do not add them
 to `WEILAN_STATE.md` or treat them as readiness until code, receipts, and a gate
 or named verifier exist.
 
-## A10 Semantic Deposition Must Reach Memory Before Claiming Stable Semantics
+## A10 Semantic Deposition Memory Must Stop Before Decision Merge
 
-Status: open audit target for 19.x.
+Status: fixed for 19.x candidate boundary; decision merge remains future work.
 
-Audit finding:
+Risk:
+Semantic deposition memory could accidentally turn recall pressure into current runtime decision authority, stable semantic memory, semantic binding, semantic attractor, output, or self-modification.
 
-18.x verified the legal entrance to semantic deposition but stopped at proposal
-boundary. WeiLan has not yet verified stable semantic memory, semantic binding,
-semantic attractor, recall-induced semantic pressure, or multi-cycle semantic
-consolidation.
+Resolution:
+19.x is verified by semantic_pressure_chain_audit_close_19. It proves the chain from 18.5 semantic deposition proposal to memory admission, candidate record, store/index, repeated trace strengthening, recall probe, semantic pressure candidate, runtime read boundary, and runtime influence candidate. It stops before decision merge.
 
-19.x must verify that semantic deposition proposals can be admitted into
-memory-side semantic candidates under guard before any stable semantic binding,
-attractor, output, runtime execution, or self-modification is allowed.
+Evidence:
+python -m weilan.receipts.semantic_pressure_chain_audit_close_19
+
+Verified boundaries:
+chain_all_stages_ready = True
+chain_source_continuity_verified = True
+pressure_value_continuity_verified = True
+pressure_cap_continuity_verified = True
+runtime_read_boundary_verified = True
+runtime_influence_candidate_boundary_verified = True
+
+Still closed:
+runtime_decision_influenced = False
+runtime_decision_finalized = False
+runtime_execution_started = False
+output_created = False
+semantic_binding_created = False
+semantic_attractor_created = False
+stable_semantic_memory_write_performed = False
+decision_merge_started = False
+corpus_loaded = False
+vector_connected = False
+self_modification_performed = False
+
+Remaining risk:
+20.x must define the decision merge boundary before any influence candidate can affect actual runtime decision.
