@@ -263,6 +263,7 @@ weilan/
 │   ├── memory_loop_influence.py
 │   ├── memory_trace_write.py
 │   ├── scheduler_seed.py
+│   ├── semantic_pressure_decision_merge.py
 │   ├── semantic_pressure_influence.py
 │   └── semantic_pressure_read.py
 ├── semantic_deposition/
