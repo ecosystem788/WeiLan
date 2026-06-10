@@ -225,6 +225,8 @@ weilan/
 │   ├── semantic_dynamics_1_close.py
 │   ├── semantic_memory_candidate_record_19_1.py
 │   ├── semantic_pressure_candidate_19_5.py
+│   ├── semantic_pressure_runtime_influence_19_7.py
+│   ├── semantic_pressure_runtime_read_19_6.py
 │   ├── sensation_frame_reposition_18_0.py
 │   ├── wir_coverage_expansion_17_0.py
 │   ├── wir_coverage_expansion_17_1.py
@@ -259,7 +261,9 @@ weilan/
 │   ├── control.py
 │   ├── memory_loop_influence.py
 │   ├── memory_trace_write.py
-│   └── scheduler_seed.py
+│   ├── scheduler_seed.py
+│   ├── semantic_pressure_influence.py
+│   └── semantic_pressure_read.py
 ├── semantic_deposition/
 │   ├── README.md
 │   ├── __init__.py
