@@ -95,6 +95,6 @@ and future output/feedback slices.
 Historical receipts may still describe earlier softer gate behavior. Trust current
 gate output over old ready fields.
 
-The language / LLM to kernel carrier path is not implemented yet. Do not treat
-LLM observations, corpus records, embeddings, parser outputs, or labels as kernel
-carriers until a verified carrier-builder and kernel-run receipt exist.
+18.x has verified a mock language-observation-to-kernel chain using language-derived structural carriers. The planned 20.4a-d work upgrades this into real occurrence/type carriers and multi-step trajectory semantics.
+
+Kernel internals should not be modified to store DynamicEdge. DynamicEdgeEvidence is derived at the WIR projection layer in 20.4c from holder, pressure state, support evidence, trace, and trajectory observations. PressureState remains a dynamics quantity, not a semantic relation.

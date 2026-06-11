@@ -165,10 +165,14 @@ Current forward route:
 18.x Frame-Safe Language Observation to Kernel
 19.x Semantic Deposition Memory / Semantic Pressure Chain (verified)
 20.x Semantic Pressure Decision Merge Boundary (verified by named close receipt)
+20.4a Occurrence-Type Identity Chain / Type Split Boundary (planned)
+20.4b Multi-step Language Carrier Kernel Run (planned)
+20.4c WIR Trajectory Projection / DynamicEdgeEvidence (planned)
+20.4d Semantic Role Candidate Competition / Deposition Gate (planned)
 20.5 Mature LLM Library Adapter Boundary (planned)
 20.6 Small Semantic Corpus Validation (planned)
 20.7 Semantic Deposition Audit (planned)
-21.x Decision Merge Candidate (planned, after 20.5-20.7 verification)
+21.x Decision Merge Candidate (planned, after 20.4a-d and 20.5-20.7 verification)
 ```
 
 Memory:
@@ -218,6 +222,32 @@ weilan/receipts/semantic_pressure_decision_merge_close_20.py
 
 Verification:
 python -m weilan.receipts.semantic_pressure_decision_merge_close_20
+
+Planned pre-20.5 trajectory semantics foundation resources:
+
+Language ingress planned modules:
+weilan/language_ingress/occurrence_carrier.py
+weilan/language_ingress/type_carrier.py
+weilan/language_ingress/symbolic_field_match.py
+weilan/language_ingress/multi_step_kernel_run.py
+
+WIR planned modules:
+weilan/wir/trajectory_projection.py
+weilan/wir/dynamic_edge_evidence.py
+
+Semantic deposition planned modules:
+weilan/semantic_deposition/role_candidate.py
+weilan/semantic_deposition/role_competition.py
+weilan/semantic_deposition/deposition_gate.py
+weilan/semantic_deposition/recall_signature.py
+
+Planned 20.4 receipts:
+weilan/receipts/occurrence_type_identity_chain_20_4a.py
+weilan/receipts/multi_step_language_carrier_kernel_run_20_4b.py
+weilan/receipts/wir_trajectory_projection_dynamic_edge_evidence_20_4c.py
+weilan/receipts/semantic_role_candidate_competition_deposition_gate_20_4d.py
+
+Note: 20.5 embedding/similarity/top-k adapters must attach to real occurrence/type carriers after 20.4d. They must not attach to the old structural carrier slots.
 
 Planned semantic validation branch resources:
 

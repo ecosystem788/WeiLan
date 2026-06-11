@@ -415,3 +415,19 @@ WIR 是微澜自己的结构中间语言。
 当前应先做 WIR-BASE-RECOVER-1，
 确认旧 WIR-0.7 成果没有丢，
 再与 PERF-1b 合并。
+
+---
+
+## 补充：轨迹语义与 WIR 关系边
+
+q field is not semantic identity. Multi-center coactivation only produces candidate pressure. Semantic relation must be deposited from trajectory evidence: holder order, pressure/support direction, trace, transition, collapse/regroup evidence, source lineage, and later role candidate competition.
+
+WIR must carry:
+
+- occurrence/type identity chain
+- trajectory bundle
+- dynamic relation evidence
+- semantic role candidate
+- recall signature
+
+This is theory/source material only, not implementation status.

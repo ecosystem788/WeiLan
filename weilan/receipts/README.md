@@ -310,6 +310,25 @@ Verification:
 python -m weilan.receipts.semantic_pressure_decision_merge_close_20
 ```
 
+## Planned 20.4 Receipts
+
+The following receipts are planned for the 20.4a-d trajectory semantics foundation stages:
+
+- `occurrence_type_identity_chain_20_4a.py`: verify occurrence/type identity chain and symbolic split boundary.
+- `multi_step_language_carrier_kernel_run_20_4b.py`: verify multi-step kernel trajectory evidence.
+- `wir_trajectory_projection_dynamic_edge_evidence_20_4c.py`: verify WIR trajectory projection and DynamicEdgeEvidence.
+- `semantic_role_candidate_competition_deposition_gate_20_4d.py`: verify semantic role candidate competition and deposition gate.
+
+These are planned receipts only. Do not list them as verified until code and gate/named verifier evidence exist.
+
+Verification commands (planned):
+```bash
+python -m weilan.receipts.occurrence_type_identity_chain_20_4a
+python -m weilan.receipts.multi_step_language_carrier_kernel_run_20_4b
+python -m weilan.receipts.wir_trajectory_projection_dynamic_edge_evidence_20_4c
+python -m weilan.receipts.semantic_role_candidate_competition_deposition_gate_20_4d
+```
+
 ## Planned Semantic Validation Receipts
 
 The following receipts are planned for the semantic validation branch between 20.close and 21.x:

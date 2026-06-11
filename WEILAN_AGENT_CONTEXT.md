@@ -128,13 +128,23 @@ It does not create a decision merge candidate, finalize runtime decision, start 
 
 Next implementation area:
 Semantic validation branch between 20.close and 21.x:
+- 20.4a Occurrence-Type Identity Chain / Type Split Boundary, planned
+- 20.4b Multi-step Language Carrier Kernel Run, planned
+- 20.4c WIR Trajectory Projection / DynamicEdgeEvidence, planned
+- 20.4d Semantic Role Candidate Competition / Deposition Gate, planned
 - 20.5 Mature LLM Library Adapter Boundary, planned
 - 20.6 Small Semantic Corpus Validation, planned
 - 20.7 Semantic Deposition Audit, planned
-- 21.x Decision Merge Candidate, planned (after 20.5-20.7 verification)
+- 21.x Decision Merge Candidate, planned (after 20.4a-d and 20.5-20.7 verification)
+
+20.4a-d are planned pre-20.5 foundation stages. 20.5 embedding/similarity adapters must not be implemented before real occurrence/type carriers, multi-step trajectory bundles, WIR DynamicEdgeEvidence, and semantic role candidate competition are verified.
 
 Current route:
 20.close
+-> 20.4a Occurrence-Type Identity Chain / Type Split Boundary
+-> 20.4b Multi-step Language Carrier Kernel Run
+-> 20.4c WIR Trajectory Projection / DynamicEdgeEvidence
+-> 20.4d Semantic Role Candidate Competition / Deposition Gate
 -> 20.5 Mature LLM Library Adapter Boundary
 -> 20.6 Small Semantic Corpus Validation
 -> 20.7 Semantic Deposition Audit

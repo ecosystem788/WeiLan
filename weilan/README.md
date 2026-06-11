@@ -47,15 +47,16 @@ current text sensation
 -> SensationFrame
 -> LanguageObservationBundle
 -> WIR ingress objects
--> language-derived carriers
--> kernel competition / transition evidence
+-> language occurrence carriers
+-> provisional type carriers / instance_of WIR chain
+-> multi-step kernel trajectory
+-> WIR TrajectoryBundle / DynamicEdgeEvidence
+-> semantic role candidate competition
 -> WIR-verified semantic deposition proposal
 -> memory admission
 -> semantic candidate record
 -> candidate store/index
--> repeated trace strengthening
--> recall probe
--> semantic pressure candidate
+-> strengthening / recall / weak pressure
 -> runtime read boundary
 -> runtime influence candidate
 ```
@@ -124,17 +125,7 @@ python -m weilan.receipts.memory_5_close
 
 ## Missing Main Chain For Language / LLM Work
 
-The repository does not yet implement the full chain from current text sensation
-through observation providers into kernel-mediated semantic deposition:
-
-```text
-current text sensation -> SensationFrame -> observation provider
--> WIR language ingress -> carrier builder
--> kernel language-carrier run -> semantic deposition proposal -> memory candidate
-```
-
-This chain should be implemented and verified before connecting real LLM,
-retrieval, vector, or corpus libraries as active inputs.
+The old mock chain through 18.x and the 19.x candidate-pressure chain are verified at candidate boundary. The current missing chain is trajectory-structured semantics: real occurrence/type carriers, multi-step trajectory bundles, WIR DynamicEdgeEvidence, semantic role candidate competition, and deposition gates before external embedding adapters.
 
 Existing 10.x PerceptFrame remains the working-frame/read-boundary layer used by
 output and feedback; SensationFrame is the planned primitive frame layer for 18.x.

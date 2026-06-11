@@ -505,3 +505,29 @@ Constraints:
 外部库只提供 embedding / similarity / top-k signal。
 微澜负责 semantic candidate、pressure、deposition、source trace、competition、decision boundary。
 External library must remain adapter-only; it cannot create semantic binding, write memory, or bypass kernel dynamics.
+
+## A12 Semantic Relation Must Come From Trajectory, Not Coactivation
+
+Status: planned audit target for 20.4a-d and 20.7.
+
+Risk:
+Multi-center fields or embedding similarity may only show coactivation and importance. They cannot by themselves express role, direction, dominance, modification, predication, agent/patient reversal, or causal direction. If semantic deposition reads only final q, embedding similarity, parser labels, or static coactivation, WeiLan regresses into embedding-style semantic blur.
+
+Planning response:
+20.4a creates occurrence/type identity chain and provisional type split boundary.
+20.4b creates multi-step trajectory evidence.
+20.4c projects trajectory into WIR objects and DynamicEdgeEvidence.
+20.4d makes semantic role candidates compete and creates deposition gates.
+20.7 must audit that semantic deposition proposals originate from trajectory-derived role structure, not from final q, direct rules, embedding similarity, or parser authority.
+
+Required evidence:
+semantic_relation_from_final_q_only = False
+semantic_relation_from_embedding_similarity_only = False
+semantic_relation_from_parser_claim_only = False
+dynamic_edge_evidence_present = True
+semantic_role_candidate_competition_completed = True
+winner_margin_top2_used_as_gate = True
+recall_signature_v1_created = True
+raw_trajectory_layers_not_modified = True
+role_outcome_written_to_derived_extensions = True
+stable_semantic_memory_created = False

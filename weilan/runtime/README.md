@@ -166,6 +166,8 @@ Runtime may eventually接入成熟 LLM 库 as semantic signal providers through 
 - `SemanticSimilarityAdapter`: compute cosine similarity between embedding vectors
 - `SemanticTopKRecallAdapter`: retrieve top-k similar candidates from corpus
 
+20.5 real embedding/similarity/top-k adapters are planned only after 20.4a-d. Runtime adapters must attach external signals to real occurrence/type carriers and bounded field_match/pressure, not to structural slots or semantic binding.
+
 These adapters will provide bounded signals (embedding refs, similarity scores, candidate lists) to WeiLan kernel. External libraries must remain adapter-only; they cannot create semantic binding, write memory, or bypass kernel dynamics. WeiLan kernel retains full authority over semantic candidate creation, pressure generation, deposition proposals, source trace, competition, and decision boundaries.
 
 First validation library: sentence-transformers

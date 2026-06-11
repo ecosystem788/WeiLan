@@ -108,12 +108,8 @@ The real language-to-semantic deposition path is not implemented yet. Treating
 semantic memory schemas as proof that language can already create semantic
 attractors would be incorrect.
 
-## Planned 19.x Semantic Deposition Memory
+## Future memory principle
 
-Existing 5.x memory commit/recall modules are runtime-trace memory gates. They
-are useful as patterns for append-only guards, payload-ref-only records,
-store/index, and recall-side bias, but 19.x should not directly reuse them as if
-semantic deposition proposals were runtime decisions.
+Memory must preserve semantic competition history, not only the winning edge. Candidate records should retain winner, losing candidates, conflict records, recall_signature, source_lineage, and trajectory refs. Context-sensitive recall should match current field/trajectory against stored recall signatures.
 
-19.x should define semantic deposition memory admission and candidate records
-from 18.5 proposal evidence.
+RecallSignatureV1 is a retrieval key for semantic candidates, not semantic truth.

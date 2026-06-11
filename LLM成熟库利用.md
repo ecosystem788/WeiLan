@@ -342,6 +342,22 @@ Hugging Face tokenizer
 
 ---
 
+## 20.4 pre-20.5 前置条件
+
+Embedding adapter must not be connected directly after 20.close. Before 20.5, WeiLan needs:
+
+- real occurrence/type carriers
+- provisional type identity chain
+- symbolic split boundary
+- multi-step trajectory bundle
+- WIR DynamicEdgeEvidence
+- semantic role candidate competition
+
+原因：
+Embedding/similarity must enter field_match or bounded pressure on real occurrence/type carriers. If carriers are still structural slots such as language_sensation or token_span_evidence, embedding signal is semantically meaningless and may reinforce coactivation blur.
+
+---
+
 ## Current Practical Use Boundary
 
 成熟 LLM 库作为外部语义工具，在微澜中的实际使用边界：

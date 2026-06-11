@@ -119,3 +119,18 @@ corpus/vector re-entry, scale re-entry, or self-modification.
 The generic verifier is still thin. Until it checks operator type contracts,
 guard evidence, q contracts, and ontology/version rules, WIR should not be
 considered a complete WIR-runtime substrate.
+
+## Planned 20.4 trajectory WIR
+
+20.4c will add WIR-verifiable trajectory structure:
+- TrajectoryBundle
+- HolderEvent
+- PressureStateSnapshot
+- SupportEvidence
+- DynamicEdgeEvidence
+- holder_succession
+- pressure_direction
+- support_direction
+- trace_direction
+
+DynamicEdgeEvidence is projection evidence, not kernel-internal state. WIR carries trajectory structure so semantic deposition reads trajectory evidence rather than final q.
