@@ -18,7 +18,7 @@ attractor.
 
 Semantic deposition does not read final q alone. It must read WIR trajectory evidence.
 
-## Planned 20.4d
+## Current 20.4d
 
 - role candidates are carriers:
   - modifies
@@ -45,3 +45,8 @@ Semantic deposition does not read final q alone. It must read WIR trajectory evi
   - source_lineage_ref
 - role outcome refs append to TrajectorySignature.derived_extensions only. Do not modify raw_context_features or raw_dynamic_refs.
 - no stable semantic binding or attractor here.
+- role-slot competition verified: correct winner wins, wrong-role candidate exists and loses, unknown_or_defer exists and loses.
+- negative path audit (20.7): missing DynamicEdgeEvidence fails, missing competition outcome fails, insufficient winner margin fails, missing wrong-role candidate fails, external similarity direct binding fails.
+
+Verified by: `python -m weilan.receipts.semantic_role_candidate_competition_deposition_gate_20_4d`
+Verified by: `python -m weilan.receipts.semantic_deposition_audit_20_7`

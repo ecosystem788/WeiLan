@@ -15,7 +15,7 @@ language_ingress turns primitive language sensation and observation evidence int
 
 These support the 18.x mock chain using structural carrier slots.
 
-## Planned 20.4a
+## Current 20.4a
 
 - `occurrence_carrier.py`: LanguageOccurrenceCarrier carries surface_form, sentence_context_refs, provisional_type_ref, raw_trajectory_signature.
 - `type_carrier.py`: ProvisionalTypeCarrier accumulates trajectory_signatures, split_candidate, split_closed, child_type_refs.
@@ -25,9 +25,17 @@ These support the 18.x mock chain using structural carrier slots.
 - 0.45 / 0.20 / 0.25 thresholds are CALIBRATION_PARAM, not theoretical constants.
 - split uses forward cutoff, not retrospective relabeling.
 
-## Planned 20.4b
+Verified by: `python -m weilan.receipts.occurrence_type_identity_chain_20_4a`
+
+## Current 20.4b
 
 - `multi_step_kernel_run.py`: creates at least 3-step trajectory data.
+- stable-support trajectory sample verified.
+- holder-switch trajectory sample verified.
+- support/pressure/q_history non-trivial change verified.
+- q conservation verified across steps.
+
+Verified by: `python -m weilan.receipts.multi_step_language_carrier_kernel_run_20_4b`
 
 ## Boundary
 

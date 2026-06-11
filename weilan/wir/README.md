@@ -120,6 +120,20 @@ The generic verifier is still thin. Until it checks operator type contracts,
 guard evidence, q contracts, and ontology/version rules, WIR should not be
 considered a complete WIR-runtime substrate.
 
+## Current 20.4c WIR Trajectory Projection
+
+WIR trajectory projection and DynamicEdgeEvidence are verified by receipt.
+DynamicEdgeEvidence remains projection-layer evidence, not kernel-internal state.
+
+- TrajectoryBundle WIR object created.
+- HolderEvent WIR objects created.
+- PressureStateSnapshot WIR objects created.
+- SupportEvidence WIR objects created.
+- DynamicEdgeEvidence WIR objects created.
+- kernel internals not modified.
+
+Verified by: `python -m weilan.receipts.wir_trajectory_projection_dynamic_edge_evidence_20_4c`
+
 ## Planned 20.4 trajectory WIR
 
 20.4c will add WIR-verifiable trajectory structure:

@@ -66,6 +66,14 @@ python -m weilan.receipts.wir_coverage_expansion_17_4
 python -m weilan.receipts.wir_coverage_expansion_17_close
 python -m weilan.receipts.semantic_pressure_chain_audit_close_19
 python -m weilan.receipts.semantic_pressure_decision_merge_close_20
+python -m weilan.receipts.occurrence_type_identity_chain_20_4a
+python -m weilan.receipts.multi_step_language_carrier_kernel_run_20_4b
+python -m weilan.receipts.wir_trajectory_projection_dynamic_edge_evidence_20_4c
+python -m weilan.receipts.semantic_role_candidate_competition_deposition_gate_20_4d
+python -m weilan.receipts.mature_llm_library_adapter_boundary_20_5
+python -m weilan.receipts.small_semantic_corpus_validation_20_6
+python -m weilan.receipts.semantic_deposition_audit_20_7
+python -m weilan.receipts.semantic_trajectory_adapter_validation_close_20_4_20_7
 ```
 
 The main gate is `weilan.agent_gate`. Historical receipt readiness is not enough unless the receipt is also backed by a current gate or verifier.
@@ -128,26 +136,28 @@ It does not create a decision merge candidate, finalize runtime decision, start 
 
 Next implementation area:
 Semantic validation branch between 20.close and 21.x:
-- 20.4a Occurrence-Type Identity Chain / Type Split Boundary, planned
-- 20.4b Multi-step Language Carrier Kernel Run, planned
-- 20.4c WIR Trajectory Projection / DynamicEdgeEvidence, planned
-- 20.4d Semantic Role Candidate Competition / Deposition Gate, planned
-- 20.5 Mature LLM Library Adapter Boundary, planned
-- 20.6 Small Semantic Corpus Validation, planned
-- 20.7 Semantic Deposition Audit, planned
-- 21.x Decision Merge Candidate, planned (after 20.4a-d and 20.5-20.7 verification)
+- 20.4a Occurrence-Type Identity Chain / Type Split Boundary, verified by named receipt
+- 20.4b Multi-step Language Carrier Kernel Run, verified by named receipt
+- 20.4c WIR Trajectory Projection / DynamicEdgeEvidence, verified by named receipt
+- 20.4d Semantic Role Candidate Competition / Deposition Gate, verified by named receipt
+- 20.5 Mature LLM Library Adapter Boundary, verified by named receipt, fake provider boundary only
+- 20.6 Small Semantic Corpus Validation, verified by named receipt, controlled corpus 42 samples
+- 20.7 Semantic Deposition Audit, verified by named receipt
+- 20.4-20.7 close-hardening, verified by aggregate named receipt
+- 21.x Decision Merge Candidate, planned (after 20.4-20.7 verification)
 
-20.4a-d are planned pre-20.5 foundation stages. 20.5 embedding/similarity adapters must not be implemented before real occurrence/type carriers, multi-step trajectory bundles, WIR DynamicEdgeEvidence, and semantic role candidate competition are verified.
+The next implementation area should be chosen after reviewing WEILAN_ROADMAP.md. Do not start 21.x until explicitly selected.
 
 Current route:
 20.close
--> 20.4a Occurrence-Type Identity Chain / Type Split Boundary
--> 20.4b Multi-step Language Carrier Kernel Run
--> 20.4c WIR Trajectory Projection / DynamicEdgeEvidence
--> 20.4d Semantic Role Candidate Competition / Deposition Gate
--> 20.5 Mature LLM Library Adapter Boundary
--> 20.6 Small Semantic Corpus Validation
--> 20.7 Semantic Deposition Audit
+-> 20.4a Occurrence-Type Identity Chain / Type Split Boundary [verified]
+-> 20.4b Multi-step Language Carrier Kernel Run [verified]
+-> 20.4c WIR Trajectory Projection / DynamicEdgeEvidence [verified]
+-> 20.4d Semantic Role Candidate Competition / Deposition Gate [verified]
+-> 20.5 Mature LLM Library Adapter Boundary [verified]
+-> 20.6 Small Semantic Corpus Validation [verified]
+-> 20.7 Semantic Deposition Audit [verified]
+-> 20.4-20.7 close-hardening [verified]
 -> 21.x Decision Merge Candidate
 
 首选库：sentence-transformers

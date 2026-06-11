@@ -1,6 +1,6 @@
 # WEILAN_ROADMAP
 
-Current as of 2026-06-05.
+Current as of 2026-06-11.
 
 This file is the forward execution plan for agent work. It is mutable, but it is
 not a chronological log and not a proof source. Current implemented truth comes
@@ -71,13 +71,14 @@ the plan once it is no longer just planning.
 18.x Frame-Safe Language Observation to Kernel
 19.x Semantic Deposition Memory / Semantic Pressure Chain
 20.x Semantic Pressure Decision Merge Boundary, verified by named close receipt
-20.4a Occurrence-Type Identity Chain / Type Split Boundary, planned
-20.4b Multi-step Language Carrier Kernel Run, planned
-20.4c WIR Trajectory Projection / DynamicEdgeEvidence, planned
-20.4d Semantic Role Candidate Competition / Deposition Gate, planned
-20.5 Mature LLM Library Adapter Boundary, planned
-20.6 Small Semantic Corpus Validation, planned
-20.7 Semantic Deposition Audit, planned
+20.4a Occurrence-Type Identity Chain / Type Split Boundary, verified by named receipt
+20.4b Multi-step Language Carrier Kernel Run, verified by named receipt
+20.4c WIR Trajectory Projection / DynamicEdgeEvidence, verified by named receipt
+20.4d Semantic Role Candidate Competition / Deposition Gate, verified by named receipt
+20.5 Mature LLM Library Adapter Boundary, verified by named receipt, fake provider boundary only
+20.6 Small Semantic Corpus Validation, verified by named receipt, controlled corpus 42 samples
+20.7 Semantic Deposition Audit, verified by named receipt
+20.4-20.7 close-hardening, verified by aggregate named receipt
 21.x Decision Merge Candidate, planned
 ```
 
@@ -2574,7 +2575,7 @@ Roadmap mutation note:
 
 ## 20.4a Occurrence-Type Identity Chain / Type Split Boundary
 
-Status: planned.
+Status: verified.
 
 Goal:
 Build the first real token-level occurrence carrier and provisional type carrier
@@ -2671,7 +2672,7 @@ meaningful dynamic content.
 
 ## 20.4b Multi-step Language Carrier Kernel Run
 
-Status: planned.
+Status: verified.
 
 Goal:
 Run occurrence carriers through the kernel for at least 3 steps per sentence,
@@ -2718,6 +2719,9 @@ q_conservation_verified_across_steps = True
 discrimination_receipt_created = True
 discrimination_sentence_pair_holder_history_differs = True
 stable_semantic_memory_not_created = True
+stable_support_trajectory_verified = True
+holder_switch_trajectory_verified = True
+support_pressure_q_history_nontrivial = True
 ```
 
 Verification command:
@@ -2741,7 +2745,7 @@ between semantically different sentences.
 
 ## 20.4c WIR Trajectory Projection / DynamicEdgeEvidence
 
-Status: planned.
+Status: verified.
 
 Goal:
 Project multi-step kernel trajectory data into WIR structure. Create
@@ -2818,7 +2822,7 @@ richer trajectory evidence.
 
 ## 20.4d Semantic Role Candidate Competition / Deposition Gate
 
-Status: planned.
+Status: verified.
 
 Goal:
 Build semantic role candidate competition: role candidates (modifies,
@@ -2914,6 +2918,10 @@ dog_bite_human_agent_patient_correct = True
 human_bite_dog_agent_patient_reversed = True
 stable_semantic_memory_not_created = True
 coarse_competition_note_documented = True
+role_slot_competition_verified = True
+correct_winner_verified = True
+wrong_role_candidate_exists_and_loses = True
+unknown_or_defer_exists_and_loses = True
 ```
 
 Verification command:
@@ -2940,7 +2948,7 @@ adapter will connect to real occurrence/type carriers, not structural slots.
 
 ## 20.5 Mature LLM Library Adapter Boundary
 
-Status: planned.
+Status: verified.
 
 Goal:
 接入成熟 LLM 库 adapter boundary，让外部语义库只提供 embedding / similarity / top-k signal。
@@ -2971,6 +2979,10 @@ topk_recall_adapter_created = True
 external_library_remains_adapter_only = True
 semantic_binding_created_by_external_library = False
 memory_write_by_external_library = False
+real_provider_loaded = False
+```
+
+Verified scope: adapter boundary with fake provider only. Real sentence-transformers provider deferred. No model file downloaded. External library remains adapter-only.
 
 Verification command:
 python -m weilan.receipts.mature_llm_library_adapter_boundary_20_5
@@ -2984,7 +2996,7 @@ Roadmap mutation note:
 
 ## 20.6 Small Semantic Corpus Validation
 
-Status: planned.
+Status: verified.
 
 Goal:
 用 30 到 100 条小文本做语义验证，包含意思相近但字面不同的句子组，也包含无关干扰句。目标是验证微澜能否把相似信号转成自己的 semantic candidate / pressure。
@@ -3026,7 +3038,11 @@ similarity_signals_converted_to_pressure = True
 kernel_trace_required_for_binding = True
 overmerge_controlled = True
 external_similarity_creates_binding = False
-
+corpus_size = 42
+passive_direction_perturbation_tested = True
+negation_perturbation_tested = True
+type_split_perturbation_tested = True
+```
 Verification command:
 python -m weilan.receipts.small_semantic_corpus_validation_20_6
 
@@ -3039,7 +3055,7 @@ Roadmap mutation note:
 
 ## 20.7 Semantic Deposition Audit
 
-Status: planned.
+Status: verified.
 
 Goal:
 审计 semantic deposition 是否属于微澜自身。检查 source trace、overmerge、外部 embedding 是否只作为信号、semantic pressure 是否由微澜规则产生。
@@ -3074,6 +3090,11 @@ recall_signature_lineage_traces_to_occurrence_carrier = True
 external_library_bypasses_kernel = False
 stable_semantic_memory_created = False
 decision_merge_started = False
+missing_dynamic_edge_evidence_fails = True
+missing_competition_outcome_fails = True
+insufficient_winner_margin_fails = True
+missing_wrong_role_candidate_fails = True
+external_similarity_direct_binding_fails = True
 
 Verification command:
 python -m weilan.receipts.semantic_deposition_audit_20_7
@@ -3084,6 +3105,30 @@ Receipt: weilan/receipts/semantic_deposition_audit_20_7.py
 Roadmap mutation note:
 20.7 is the final validation gate before 21.x. It ensures WeiLan retains full semantic sovereignty even when using mature external libraries. Only after 20.7 passes should 21.x Decision Merge Candidate begin.
 
+## 20.4-20.7 Semantic Trajectory Adapter Validation Close-Hardening
+
+Status: verified.
+
+Goal:
+Aggregate verification of the full 20.4a through 20.7 semantic trajectory adapter validation close.
+
+Completion evidence:
+semantic_trajectory_adapter_validation_close_20_4_20_7_ready = True
+embedding_used = False
+real_provider_loaded = False
+stable_memory_created = False
+stable_semantic_memory_created = False
+semantic_attractor_created = False
+runtime_execution_started = False
+output_created = False
+decision_merge_started = False
+
+Verification command:
+python -m weilan.receipts.semantic_trajectory_adapter_validation_close_20_4_20_7
+
+Implementation binding:
+Receipt: weilan/receipts/semantic_trajectory_adapter_validation_close_20_4_20_7.py
+
 ## 21.x Decision Merge Candidate
 
 Status: planned.
@@ -3093,10 +3138,15 @@ Create the first decision merge candidate from verified 20.close evidence.
 
 Entry evidence:
 semantic_pressure_decision_merge_close_20_ready = True
-20.5-20.7 semantic validation branch completed:
+20.4-20.7 semantic trajectory adapter validation close completed:
+- occurrence_type_identity_chain_20_4a_ready = True
+- multi_step_language_carrier_kernel_run_20_4b_ready = True
+- wir_trajectory_projection_dynamic_edge_evidence_20_4c_ready = True
+- semantic_role_candidate_competition_deposition_gate_20_4d_ready = True
 - mature_llm_library_adapter_boundary_20_5_ready = True
 - small_semantic_corpus_validation_20_6_ready = True
 - semantic_deposition_audit_20_7_ready = True
+- semantic_trajectory_adapter_validation_close_20_4_20_7_ready = True
 20.3 merge diff / cap / anti-monopoly audit ready
 
 Allowed change:

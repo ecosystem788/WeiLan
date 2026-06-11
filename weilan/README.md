@@ -125,7 +125,18 @@ python -m weilan.receipts.memory_5_close
 
 ## Missing Main Chain For Language / LLM Work
 
-The old mock chain through 18.x and the 19.x candidate-pressure chain are verified at candidate boundary. The current missing chain is trajectory-structured semantics: real occurrence/type carriers, multi-step trajectory bundles, WIR DynamicEdgeEvidence, semantic role candidate competition, and deposition gates before external embedding adapters.
+The old mock chain through 18.x and the 19.x candidate-pressure chain are verified at candidate boundary. The 20.4-20.7 semantic trajectory adapter validation close has been verified:
+
+- 20.4a: occurrence/type identity chain and symbolic split boundary.
+- 20.4b: multi-step language carrier kernel run with stable-support and holder-switch trajectory samples.
+- 20.4c: WIR trajectory projection and DynamicEdgeEvidence (projection-layer evidence only).
+- 20.4d: semantic role-slot competition and deposition gate with wrong-role losers and unknown_or_defer.
+- 20.5: mature LLM library adapter boundary with fake provider only.
+- 20.6: controlled small semantic corpus validation with 42 samples and perturbation tests.
+- 20.7: semantic deposition audit and negative path audit.
+- 20.4-20.7 close-hardening: aggregate semantic trajectory adapter validation close.
+
+Runtime execution, output, stable semantic memory, semantic attractor, real provider, and decision merge remain closed. The next implementation area should be chosen after reviewing WEILAN_ROADMAP.md.
 
 Existing 10.x PerceptFrame remains the working-frame/read-boundary layer used by
 output and feedback; SensationFrame is the planned primitive frame layer for 18.x.

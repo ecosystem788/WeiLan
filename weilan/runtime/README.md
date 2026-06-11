@@ -158,17 +158,18 @@ seed of runtime scheduling. Runtime dispatch, operator execution, full queue
 ownership, real library observation adapters, memory writes, and self-modification
 remain closed.
 
-## Planned Mature LLM Library Adapter Boundary
+## Current 20.5 Adapter Boundary
 
-Runtime may eventually接入成熟 LLM 库 as semantic signal providers through planned adapters:
+Runtime has verified the mature LLM library adapter boundary with fake provider only:
 
-- `SemanticEmbeddingAdapter`: generate embedding vectors from text spans using sentence-transformers
-- `SemanticSimilarityAdapter`: compute cosine similarity between embedding vectors
-- `SemanticTopKRecallAdapter`: retrieve top-k similar candidates from corpus
+- `SemanticEmbeddingAdapter`: generate embedding vectors from text spans using sentence-transformers (fake provider in verification).
+- `SemanticSimilarityAdapter`: compute cosine similarity between embedding vectors.
+- `SemanticTopKRecallAdapter`: retrieve top-k similar candidates from corpus.
 
-20.5 real embedding/similarity/top-k adapters are planned only after 20.4a-d. Runtime adapters must attach external signals to real occurrence/type carriers and bounded field_match/pressure, not to structural slots or semantic binding.
+Fake provider boundary verified; real provider not loaded; external library remains adapter-only.
+No model file downloaded. No semantic binding created. No memory write. No runtime execution. No output.
 
-These adapters will provide bounded signals (embedding refs, similarity scores, candidate lists) to WeiLan kernel. External libraries must remain adapter-only; they cannot create semantic binding, write memory, or bypass kernel dynamics. WeiLan kernel retains full authority over semantic candidate creation, pressure generation, deposition proposals, source trace, competition, and decision boundaries.
+Verified by: `python -m weilan.receipts.mature_llm_library_adapter_boundary_20_5`
 
 First validation library: sentence-transformers
 First validation model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2

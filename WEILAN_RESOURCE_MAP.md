@@ -1,6 +1,6 @@
 # WEILAN_RESOURCE_MAP
 
-Current as of 2026-06-04.
+Current as of 2026-06-11.
 
 This file maps repository resources and configuration-like artifacts for agent
 work. It is not a readiness proof. Current truth still comes from
@@ -165,14 +165,15 @@ Current forward route:
 18.x Frame-Safe Language Observation to Kernel
 19.x Semantic Deposition Memory / Semantic Pressure Chain (verified)
 20.x Semantic Pressure Decision Merge Boundary (verified by named close receipt)
-20.4a Occurrence-Type Identity Chain / Type Split Boundary (planned)
-20.4b Multi-step Language Carrier Kernel Run (planned)
-20.4c WIR Trajectory Projection / DynamicEdgeEvidence (planned)
-20.4d Semantic Role Candidate Competition / Deposition Gate (planned)
-20.5 Mature LLM Library Adapter Boundary (planned)
-20.6 Small Semantic Corpus Validation (planned)
-20.7 Semantic Deposition Audit (planned)
-21.x Decision Merge Candidate (planned, after 20.4a-d and 20.5-20.7 verification)
+20.4a Occurrence-Type Identity Chain / Type Split Boundary (verified)
+20.4b Multi-step Language Carrier Kernel Run (verified)
+20.4c WIR Trajectory Projection / DynamicEdgeEvidence (verified)
+20.4d Semantic Role Candidate Competition / Deposition Gate (verified)
+20.5 Mature LLM Library Adapter Boundary (verified, fake provider boundary only)
+20.6 Small Semantic Corpus Validation (verified, controlled corpus 42 samples)
+20.7 Semantic Deposition Audit (verified)
+20.4-20.7 close-hardening (verified by aggregate named receipt)
+21.x Decision Merge Candidate (planned, after 20.4-20.7 verification)
 ```
 
 Memory:
@@ -223,50 +224,88 @@ weilan/receipts/semantic_pressure_decision_merge_close_20.py
 Verification:
 python -m weilan.receipts.semantic_pressure_decision_merge_close_20
 
-Planned pre-20.5 trajectory semantics foundation resources:
+Current semantic trajectory adapter validation resources:
 
-Language ingress planned modules:
+Language ingress:
 weilan/language_ingress/occurrence_carrier.py
 weilan/language_ingress/type_carrier.py
 weilan/language_ingress/symbolic_field_match.py
 weilan/language_ingress/multi_step_kernel_run.py
 
-WIR planned modules:
+WIR:
 weilan/wir/trajectory_projection.py
 weilan/wir/dynamic_edge_evidence.py
 
-Semantic deposition planned modules:
+Semantic deposition:
+weilan/semantic_deposition/role_candidate.py
+weilan/semantic_deposition/role_competition.py
+weilan/semantic_deposition/deposition_gate.py
+weilan/semantic_deposition/recall_signature.py
+weilan/semantic_deposition/small_corpus_validation.py
+weilan/semantic_deposition/deposition_audit.py
+
+Runtime adapters:
+weilan/runtime/semantic_embedding_adapter.py
+weilan/runtime/semantic_similarity_adapter.py
+weilan/runtime/semantic_topk_recall_adapter.py
+
+Corpus:
+corpus/controlled_small_semantic_corpus_20_6/
+
+Receipts:
+weilan/receipts/occurrence_type_identity_chain_20_4a.py
+weilan/receipts/multi_step_language_carrier_kernel_run_20_4b.py
+weilan/receipts/wir_trajectory_projection_dynamic_edge_evidence_20_4c.py
+weilan/receipts/semantic_role_candidate_competition_deposition_gate_20_4d.py
+weilan/receipts/mature_llm_library_adapter_boundary_20_5.py
+weilan/receipts/small_semantic_corpus_validation_20_6.py
+weilan/receipts/semantic_deposition_audit_20_7.py
+weilan/receipts/semantic_trajectory_adapter_validation_close_20_4_20_7.py
+
+Planned pre-20.5 trajectory semantics foundation resources (now verified):
+
+Language ingress modules (verified):
+weilan/language_ingress/occurrence_carrier.py
+weilan/language_ingress/type_carrier.py
+weilan/language_ingress/symbolic_field_match.py
+weilan/language_ingress/multi_step_kernel_run.py
+
+WIR modules (verified):
+weilan/wir/trajectory_projection.py
+weilan/wir/dynamic_edge_evidence.py
+
+Semantic deposition modules (verified):
 weilan/semantic_deposition/role_candidate.py
 weilan/semantic_deposition/role_competition.py
 weilan/semantic_deposition/deposition_gate.py
 weilan/semantic_deposition/recall_signature.py
 
-Planned 20.4 receipts:
+20.4 receipts (verified):
 weilan/receipts/occurrence_type_identity_chain_20_4a.py
 weilan/receipts/multi_step_language_carrier_kernel_run_20_4b.py
 weilan/receipts/wir_trajectory_projection_dynamic_edge_evidence_20_4c.py
 weilan/receipts/semantic_role_candidate_competition_deposition_gate_20_4d.py
 
-Note: 20.5 embedding/similarity/top-k adapters must attach to real occurrence/type carriers after 20.4d. They must not attach to the old structural carrier slots.
+Note: 20.5 embedding/similarity/top-k adapters attach to real occurrence/type carriers after 20.4d. They do not attach to the old structural carrier slots.
 
-Planned semantic validation branch resources:
+Current semantic validation branch resources (verified):
 
-Planned libraries:
+Libraries:
 sentence-transformers
 numpy cosine similarity
 FAISS later
 
-Planned adapters:
+Adapters (verified):
 weilan/runtime/semantic_embedding_adapter.py
 weilan/runtime/semantic_similarity_adapter.py
 weilan/runtime/semantic_topk_recall_adapter.py
 
-Planned receipts:
+Receipts (verified):
 weilan/receipts/mature_llm_library_adapter_boundary_20_5.py
 weilan/receipts/small_semantic_corpus_validation_20_6.py
 weilan/receipts/semantic_deposition_audit_20_7.py
 
-Planned corpus:
+Corpus (verified):
 30 到 100 条小文本语义验证集。
 
 ## Corpus Resources

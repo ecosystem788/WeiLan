@@ -1,6 +1,6 @@
 # WEILAN_STATE
 
-Current as of 2026-06-10.
+Current as of 2026-06-11.
 
 ## Verified Core
 
@@ -73,6 +73,14 @@ python -m weilan.receipts.semantic_pressure_decision_merge_close_20
 ```
 
 semantic_pressure_decision_merge_close_20_ready = True
+
+Named close verifier for 20.4-20.7:
+
+```bash
+python -m weilan.receipts.semantic_trajectory_adapter_validation_close_20_4_20_7
+```
+
+semantic_trajectory_adapter_validation_close_20_4_20_7_ready = True
 
 ## Current Hardening Status
 
@@ -265,6 +273,14 @@ semantic_pressure_decision_merge_close_20_ready = True
   candidate creation, decision merge start, runtime decision finalization,
   execution, output, semantic binding, semantic attractor, stable semantic
   memory write, corpus/vector connection, and self-modification remain closed.
+- 20.4a verifies occurrence/type identity chain and symbolic split boundary.
+- 20.4b verifies multi-step language carrier trajectory with stable-support and holder-switch samples.
+- 20.4c verifies WIR trajectory projection and DynamicEdgeEvidence without kernel-internal DynamicEdge.
+- 20.4d verifies semantic role-slot competition and deposition gate with wrong-role losers and unknown_or_defer.
+- 20.5 verifies mature LLM library adapter boundary with fake provider only; real provider is not loaded.
+- 20.6 verifies controlled small semantic corpus validation with 42 samples and perturbation tests.
+- 20.7 verifies semantic deposition audit and negative path audit.
+- 20.4-20.7 close-hardening verifies the aggregate semantic trajectory adapter validation close.
 
 ## Open Control Gaps
 
@@ -283,35 +299,24 @@ semantic_pressure_decision_merge_close_20_ready = True
   field. WIR still does not own full runtime execution, feedback controller
   authority, real corpus/vector/scale re-entry, or self-modification.
 - 18.0-18.6 and 18.close have verified the frame-safe language observation to
-  kernel path. Current text enters as primitive language sensation (18.0),
-  library outputs are recorded as observation evidence (18.1), admitted through
-  WIR (18.2), converted to language-derived carriers (18.3), run through kernel
-  dynamics producing transition evidence (18.4), produce a WIR-verified semantic
-  deposition proposal boundary (18.5), and runtime creates a side-effect-free
-  schedule proposal (18.6). The full mock chain is verified through 18.close.
+  kernel path. The full mock chain is verified through 18.close.
   Runtime execution, output, feedback controller, corpus/vector real adapter,
   and self-modification remain closed.
-- 19.x reaches runtime influence candidate only. 20.x now reaches audited
-  pressure-adjusted decision candidate only. Decision merge candidate creation,
-  runtime decision finalization, runtime execution, output, stable semantic
-  memory, semantic binding, semantic attractor creation, real corpus/vector
-  adapters, and self-modification remain closed.
+- 20.4-20.7 have verified the semantic trajectory adapter validation close.
+  Real provider is not loaded. Real sentence-transformers model is not
+  connected. Performance is not profiled. 21.x decision merge candidate has
+  not started. Runtime execution, output, stable semantic memory,
+  self-modification remain closed.
 
 ## Next Mainline
 
 The forward plan lives in `WEILAN_ROADMAP.md`.
 
 Current completed stage:
-20.x Semantic Pressure Decision Merge Boundary
+20.4-20.7 Semantic Trajectory Adapter Validation Close
 
 Next planning area:
-Semantic validation branch between 20.close and 21.x:
-- 20.5 Mature LLM Library Adapter Boundary, planned
-- 20.6 Small Semantic Corpus Validation, planned
-- 20.7 Semantic Deposition Audit, planned
-- 21.x Decision Merge Candidate, planned (after 20.5-20.7 verification)
-
-Do not start 21.x directly. Complete semantic validation branch first.
+Next planning area remains in WEILAN_ROADMAP.md and should be decided after reviewing the verified 20.4-20.7 close-hardening state.
 
 18.x has verified the legal entrance for semantic deposition. The current gap is
 not adding more external input providers, but verifying whether semantic
@@ -399,6 +404,15 @@ Planning note:
 19.x is now verified as Semantic Deposition Memory / Semantic Pressure Chain.
 20.x is now verified as Semantic Pressure Decision Merge Boundary by:
 python -m weilan.receipts.semantic_pressure_decision_merge_close_20
+20.4a is now verified as Occurrence-Type Identity Chain / Type Split Boundary.
+20.4b is now verified as Multi-step Language Carrier Kernel Run.
+20.4c is now verified as WIR Trajectory Projection / DynamicEdgeEvidence.
+20.4d is now verified as Semantic Role Candidate Competition / Deposition Gate.
+20.5 is now verified as Mature LLM Library Adapter Boundary (fake provider only).
+20.6 is now verified as Small Semantic Corpus Validation (42 samples).
+20.7 is now verified as Semantic Deposition Audit.
+20.4-20.7 close-hardening is now verified by:
+python -m weilan.receipts.semantic_trajectory_adapter_validation_close_20_4_20_7
 Future: WIR-guided Self-modification Proposal (deferred).
 ```
 

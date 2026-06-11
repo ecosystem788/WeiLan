@@ -1,6 +1,6 @@
 # WEILAN_AUDIT_LEDGER
 
-Current as of 2026-06-05.
+Current as of 2026-06-11.
 
 ## A1 VoidGuard Must Be Pre-Competition
 
@@ -463,64 +463,89 @@ These receipt names are audit targets, not implemented evidence. Do not add them
 to `WEILAN_STATE.md` or treat them as readiness until code, receipts, and a gate
 or named verifier exist.
 
-## A10 Semantic Pressure Must Not Bypass Decision Merge Boundary
+## A10 Semantic Trajectory Must Not Collapse Into Embedding Authority
 
-Status: fixed for 20.x candidate-layer path; still open for real decision merge and runtime finalization.
+Status: fixed for 20.4-20.7 close-hardening; remains a guard for real provider and later scale.
 
 Risk:
-Semantic pressure could become direct decision authority if it bypasses baseline comparison, cap, anti-monopoly guard, or decision boundary checks.
-
-Implementation response:
-20.x verifies decision merge boundary, baseline candidate, bounded pressure-adjusted candidate, merge diff / cap / anti-monopoly audit, and full close receipt.
+External similarity or final q could bypass trajectory evidence and become semantic authority.
 
 Evidence:
-python -m weilan.receipts.semantic_pressure_decision_merge_close_20
 
-Verified behavior:
-pressure_consumed_in_adjustment = True
-pressure_delta_within_cap = True
-anti_monopoly_guard_passed = True
-decision_merge_candidate_created = False
-decision_merge_started = False
-runtime_decision_finalized = False
-runtime_execution_started = False
-output_created = False
+```bash
+python -m weilan.receipts.semantic_trajectory_adapter_validation_close_20_4_20_7
+```
+
+Verified:
+- occurrence/type identity chain exists before embedding adapter
+- multi-step trajectory exists before DynamicEdgeEvidence
+- DynamicEdgeEvidence is projection-layer evidence, not kernel internal state
+- semantic role-slot competition exists before deposition gate
+- wrong-role candidates exist and lose
+- unknown_or_defer exists and loses
+- only-embedding path fails
+- missing DynamicEdgeEvidence fails
+- missing role competition outcome fails
+- insufficient winner margin fails
+- external similarity direct binding fails
+- stable semantic memory, semantic attractor, runtime decision, output, and decision merge remain closed
 
 Remaining risk:
-21.x may create a decision merge candidate, but must still keep runtime decision finalization, execution, output, memory writes, semantic binding/attractor, corpus/vector, and self-modification closed.
+Real provider is not loaded yet. Later real sentence-transformers integration must pass the same adapter-only and negative-path checks.
 
 ## A11 External Semantic Library Must Not Become WeiLan Kernel
 
-Status: planned audit target for 20.5-20.7 semantic validation branch.
+Status: fixed for 20.5-20.7 adapter boundary with fake provider; remains a guard for real provider integration.
 
 Risk:
 成熟 LLM 库可能绕过微澜自己的语义压力、沉淀、记忆和决策边界，直接成为语义权威。
 
-Plan:
-20.5 adapter boundary: external library provides only embedding/similarity/top-k signals
-20.6 small corpus validation: verify WeiLan converts signals to internal candidates/pressure
-20.7 semantic deposition audit: ensure all depositions originate from WeiLan kernel trace
+Implementation response:
+20.5 adapter boundary: external library provides only embedding/similarity/top-k signals, verified with fake provider.
+20.6 small corpus validation: verify WeiLan converts signals to internal candidates/pressure using 42 samples.
+20.7 semantic deposition audit: ensure all depositions originate from WeiLan kernel trace.
 
-Constraints:
-外部库只提供 embedding / similarity / top-k signal。
-微澜负责 semantic candidate、pressure、deposition、source trace、competition、decision boundary。
-External library must remain adapter-only; it cannot create semantic binding, write memory, or bypass kernel dynamics.
+Evidence:
+python -m weilan.receipts.mature_llm_library_adapter_boundary_20_5
+python -m weilan.receipts.small_semantic_corpus_validation_20_6
+python -m weilan.receipts.semantic_deposition_audit_20_7
+python -m weilan.receipts.semantic_trajectory_adapter_validation_close_20_4_20_7
+
+Verified:
+real_provider_loaded = False
+external_library_remains_adapter_only = True
+no_model_downloaded = True
+no_semantic_binding = True
+no_memory_write = True
+no_runtime_execution = True
+no_output_created = True
+
+Remaining risk:
+Real sentence-transformers provider is not loaded yet. Later integration must pass the same adapter-only and negative-path checks.
 
 ## A12 Semantic Relation Must Come From Trajectory, Not Coactivation
 
-Status: planned audit target for 20.4a-d and 20.7.
+Status: fixed for 20.4a-d and 20.7 close-hardening; remains a guard for later scale.
 
 Risk:
 Multi-center fields or embedding similarity may only show coactivation and importance. They cannot by themselves express role, direction, dominance, modification, predication, agent/patient reversal, or causal direction. If semantic deposition reads only final q, embedding similarity, parser labels, or static coactivation, WeiLan regresses into embedding-style semantic blur.
 
-Planning response:
+Implementation response:
 20.4a creates occurrence/type identity chain and provisional type split boundary.
 20.4b creates multi-step trajectory evidence.
 20.4c projects trajectory into WIR objects and DynamicEdgeEvidence.
 20.4d makes semantic role candidates compete and creates deposition gates.
-20.7 must audit that semantic deposition proposals originate from trajectory-derived role structure, not from final q, direct rules, embedding similarity, or parser authority.
+20.7 audits that semantic deposition proposals originate from trajectory-derived role structure.
 
-Required evidence:
+Evidence:
+python -m weilan.receipts.occurrence_type_identity_chain_20_4a
+python -m weilan.receipts.multi_step_language_carrier_kernel_run_20_4b
+python -m weilan.receipts.wir_trajectory_projection_dynamic_edge_evidence_20_4c
+python -m weilan.receipts.semantic_role_candidate_competition_deposition_gate_20_4d
+python -m weilan.receipts.semantic_deposition_audit_20_7
+python -m weilan.receipts.semantic_trajectory_adapter_validation_close_20_4_20_7
+
+Verified:
 semantic_relation_from_final_q_only = False
 semantic_relation_from_embedding_similarity_only = False
 semantic_relation_from_parser_claim_only = False
