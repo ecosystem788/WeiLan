@@ -46,6 +46,7 @@ corpus/
 ├── controlled_scale_dynamics_semantic_12_4/
 ├── controlled_scale_ingestion_12_2/
 ├── controlled_scale_stress_12_5/
+├── controlled_small_semantic_corpus_20_6/
 ├── weilan_growth_2_shards_9600/
 ├── CONTROLLED-CORPUS-AUDIT-12.1.1.py
 ├── CONTROLLED-CORPUS-GENERATOR-12.0.2.py
@@ -177,6 +178,7 @@ weilan/
 │   ├── language_carrier_builder_18_3.py
 │   ├── language_carrier_kernel_run_18_4.py
 │   ├── language_ingress_18_1.py
+│   ├── mature_llm_library_adapter_boundary_20_5.py
 │   ├── memory_5_close.py
 │   ├── memory_commit_gate_5_0.py
 │   ├── memory_index_5_2.py
@@ -224,6 +226,7 @@ weilan/
 │   ├── semantic_candidate_recall_probe_19_4.py
 │   ├── semantic_candidate_store_index_19_2.py
 │   ├── semantic_candidate_strengthening_19_3.py
+│   ├── semantic_deposition_audit_20_7.py
 │   ├── semantic_deposition_memory_admission_19_0.py
 │   ├── semantic_deposition_proposal_18_5.py
 │   ├── semantic_dynamics.py
@@ -244,6 +247,7 @@ weilan/
 │   ├── semantic_pressure_runtime_read_19_6.py
 │   ├── semantic_role_candidate_competition_deposition_gate_20_4d.py
 │   ├── sensation_frame_reposition_18_0.py
+│   ├── small_semantic_corpus_validation_20_6.py
 │   ├── wir_coverage_expansion_17_0.py
 │   ├── wir_coverage_expansion_17_1.py
 │   ├── wir_coverage_expansion_17_2.py
@@ -279,21 +283,26 @@ weilan/
 │   ├── memory_loop_influence.py
 │   ├── memory_trace_write.py
 │   ├── scheduler_seed.py
+│   ├── semantic_embedding_adapter.py
 │   ├── semantic_pressure_decision_adjustment.py
 │   ├── semantic_pressure_decision_baseline.py
 │   ├── semantic_pressure_decision_merge.py
 │   ├── semantic_pressure_decision_merge_diff.py
 │   ├── semantic_pressure_influence.py
-│   └── semantic_pressure_read.py
+│   ├── semantic_pressure_read.py
+│   ├── semantic_similarity_adapter.py
+│   └── semantic_topk_recall_adapter.py
 ├── semantic_deposition/
 │   ├── README.md
 │   ├── __init__.py
+│   ├── deposition_audit.py
 │   ├── deposition_gate.py
 │   ├── memory_admission.py
 │   ├── proposal.py
 │   ├── recall_signature.py
 │   ├── role_candidate.py
-│   └── role_competition.py
+│   ├── role_competition.py
+│   └── small_corpus_validation.py
 ├── semantic_dynamics/
 │   ├── README.md
 │   ├── __init__.py

@@ -1,0 +1,276 @@
+{
+  "corpus_id": "controlled_small_semantic_corpus_20_6",
+  "version": "SMALL-SEMANTIC-CORPUS-VALIDATION-20.6",
+  "items": [
+    {
+      "item_id": "attr_mod_001",
+      "text": "红苹果放在桌上",
+      "validation_group": "attribute_role_contrast",
+      "semantic_family": "red_apple_attribute",
+      "contrast_key": "modifies",
+      "expected_role": "modifies",
+      "type_anchor": "apple_fruit"
+    },
+    {
+      "item_id": "attr_mod_002",
+      "text": "桌上有一个红色苹果",
+      "validation_group": "attribute_role_contrast",
+      "semantic_family": "red_apple_attribute",
+      "contrast_key": "modifies",
+      "expected_role": "modifies",
+      "type_anchor": "apple_fruit"
+    },
+    {
+      "item_id": "attr_mod_003",
+      "text": "小孩拿起红苹果",
+      "validation_group": "attribute_role_contrast",
+      "semantic_family": "red_apple_attribute",
+      "contrast_key": "modifies",
+      "expected_role": "modifies",
+      "type_anchor": "apple_fruit"
+    },
+    {
+      "item_id": "attr_assert_001",
+      "text": "苹果很红",
+      "validation_group": "attribute_role_contrast",
+      "semantic_family": "red_apple_attribute",
+      "contrast_key": "asserts_property_of",
+      "expected_role": "asserts_property_of",
+      "type_anchor": "apple_fruit"
+    },
+    {
+      "item_id": "attr_assert_002",
+      "text": "这个苹果颜色发红",
+      "validation_group": "attribute_role_contrast",
+      "semantic_family": "red_apple_attribute",
+      "contrast_key": "asserts_property_of",
+      "expected_role": "asserts_property_of",
+      "type_anchor": "apple_fruit"
+    },
+    {
+      "item_id": "attr_assert_003",
+      "text": "苹果看起来是红的",
+      "validation_group": "attribute_role_contrast",
+      "semantic_family": "red_apple_attribute",
+      "contrast_key": "asserts_property_of",
+      "expected_role": "asserts_property_of",
+      "type_anchor": "apple_fruit"
+    },
+    {
+      "item_id": "role_dog_human_001",
+      "text": "狗咬人",
+      "validation_group": "agent_patient_reversal",
+      "semantic_family": "bite_event",
+      "contrast_key": "dog_agent_human_patient",
+      "expected_role": "agent_of:dog|patient_of:human",
+      "type_anchor": "bite_event"
+    },
+    {
+      "item_id": "role_dog_human_002",
+      "text": "一只狗咬了路人",
+      "validation_group": "agent_patient_reversal",
+      "semantic_family": "bite_event",
+      "contrast_key": "dog_agent_human_patient",
+      "expected_role": "agent_of:dog|patient_of:human",
+      "type_anchor": "bite_event"
+    },
+    {
+      "item_id": "role_dog_human_003",
+      "text": "狗把人咬伤",
+      "validation_group": "agent_patient_reversal",
+      "semantic_family": "bite_event",
+      "contrast_key": "dog_agent_human_patient",
+      "expected_role": "agent_of:dog|patient_of:human",
+      "type_anchor": "bite_event"
+    },
+    {
+      "item_id": "role_human_dog_001",
+      "text": "人咬狗",
+      "validation_group": "agent_patient_reversal",
+      "semantic_family": "bite_event",
+      "contrast_key": "human_agent_dog_patient",
+      "expected_role": "agent_of:human|patient_of:dog",
+      "type_anchor": "bite_event"
+    },
+    {
+      "item_id": "role_human_dog_002",
+      "text": "那个人反咬了狗",
+      "validation_group": "agent_patient_reversal",
+      "semantic_family": "bite_event",
+      "contrast_key": "human_agent_dog_patient",
+      "expected_role": "agent_of:human|patient_of:dog",
+      "type_anchor": "bite_event"
+    },
+    {
+      "item_id": "role_human_dog_003",
+      "text": "人把狗咬伤",
+      "validation_group": "agent_patient_reversal",
+      "semantic_family": "bite_event",
+      "contrast_key": "human_agent_dog_patient",
+      "expected_role": "agent_of:human|patient_of:dog",
+      "type_anchor": "bite_event"
+    },
+    {
+      "item_id": "poly_fruit_001",
+      "text": "苹果水果很好吃",
+      "validation_group": "polysemy_split",
+      "semantic_family": "apple_polysemy",
+      "contrast_key": "fruit",
+      "expected_role": "type_of:apple_fruit",
+      "type_anchor": "apple_fruit"
+    },
+    {
+      "item_id": "poly_fruit_002",
+      "text": "这种苹果汁水很多",
+      "validation_group": "polysemy_split",
+      "semantic_family": "apple_polysemy",
+      "contrast_key": "fruit",
+      "expected_role": "type_of:apple_fruit",
+      "type_anchor": "apple_fruit"
+    },
+    {
+      "item_id": "poly_fruit_003",
+      "text": "果园里的苹果成熟了",
+      "validation_group": "polysemy_split",
+      "semantic_family": "apple_polysemy",
+      "contrast_key": "fruit",
+      "expected_role": "type_of:apple_fruit",
+      "type_anchor": "apple_fruit"
+    },
+    {
+      "item_id": "poly_company_001",
+      "text": "苹果公司发布新手机",
+      "validation_group": "polysemy_split",
+      "semantic_family": "apple_polysemy",
+      "contrast_key": "company",
+      "expected_role": "type_of:apple_company",
+      "type_anchor": "apple_company"
+    },
+    {
+      "item_id": "poly_company_002",
+      "text": "苹果股价上涨",
+      "validation_group": "polysemy_split",
+      "semantic_family": "apple_polysemy",
+      "contrast_key": "company",
+      "expected_role": "type_of:apple_company",
+      "type_anchor": "apple_company"
+    },
+    {
+      "item_id": "poly_company_003",
+      "text": "苹果发布了新的芯片",
+      "validation_group": "polysemy_split",
+      "semantic_family": "apple_polysemy",
+      "contrast_key": "company",
+      "expected_role": "type_of:apple_company",
+      "type_anchor": "apple_company"
+    },
+    {
+      "item_id": "cause_rain_wet_001",
+      "text": "下雨导致地面湿",
+      "validation_group": "causal_direction",
+      "semantic_family": "rain_ground_wet",
+      "contrast_key": "rain_causes_wet",
+      "expected_role": "cause_of:rain->wet_ground",
+      "type_anchor": "causal_event"
+    },
+    {
+      "item_id": "cause_rain_wet_002",
+      "text": "雨水让地面变湿",
+      "validation_group": "causal_direction",
+      "semantic_family": "rain_ground_wet",
+      "contrast_key": "rain_causes_wet",
+      "expected_role": "cause_of:rain->wet_ground",
+      "type_anchor": "causal_event"
+    },
+    {
+      "item_id": "cause_rain_wet_003",
+      "text": "因为下雨路面潮湿",
+      "validation_group": "causal_direction",
+      "semantic_family": "rain_ground_wet",
+      "contrast_key": "rain_causes_wet",
+      "expected_role": "cause_of:rain->wet_ground",
+      "type_anchor": "causal_event"
+    },
+    {
+      "item_id": "cause_wet_rain_001",
+      "text": "地面湿说明可能下雨",
+      "validation_group": "causal_direction",
+      "semantic_family": "rain_ground_wet",
+      "contrast_key": "wet_evidence_for_rain",
+      "expected_role": "evidence_for:wet_ground->rain",
+      "type_anchor": "evidence_event"
+    },
+    {
+      "item_id": "cause_wet_rain_002",
+      "text": "路面潮湿让人推测刚下过雨",
+      "validation_group": "causal_direction",
+      "semantic_family": "rain_ground_wet",
+      "contrast_key": "wet_evidence_for_rain",
+      "expected_role": "evidence_for:wet_ground->rain",
+      "type_anchor": "evidence_event"
+    },
+    {
+      "item_id": "cause_wet_rain_003",
+      "text": "看到地面很湿他们判断有雨",
+      "validation_group": "causal_direction",
+      "semantic_family": "rain_ground_wet",
+      "contrast_key": "wet_evidence_for_rain",
+      "expected_role": "evidence_for:wet_ground->rain",
+      "type_anchor": "evidence_event"
+    },
+    {
+      "item_id": "distractor_001",
+      "text": "火车准点到站",
+      "validation_group": "unrelated_distractor",
+      "semantic_family": "transport_schedule",
+      "contrast_key": "distractor",
+      "expected_role": "unrelated",
+      "type_anchor": "distractor"
+    },
+    {
+      "item_id": "distractor_002",
+      "text": "音乐会今晚开始",
+      "validation_group": "unrelated_distractor",
+      "semantic_family": "music_event",
+      "contrast_key": "distractor",
+      "expected_role": "unrelated",
+      "type_anchor": "distractor"
+    },
+    {
+      "item_id": "distractor_003",
+      "text": "杯子放进柜子",
+      "validation_group": "unrelated_distractor",
+      "semantic_family": "household_action",
+      "contrast_key": "distractor",
+      "expected_role": "unrelated",
+      "type_anchor": "distractor"
+    },
+    {
+      "item_id": "distractor_004",
+      "text": "老师检查作业",
+      "validation_group": "unrelated_distractor",
+      "semantic_family": "school_action",
+      "contrast_key": "distractor",
+      "expected_role": "unrelated",
+      "type_anchor": "distractor"
+    },
+    {
+      "item_id": "distractor_005",
+      "text": "灯光照亮房间",
+      "validation_group": "unrelated_distractor",
+      "semantic_family": "lighting_action",
+      "contrast_key": "distractor",
+      "expected_role": "unrelated",
+      "type_anchor": "distractor"
+    },
+    {
+      "item_id": "distractor_006",
+      "text": "邮递员送来包裹",
+      "validation_group": "unrelated_distractor",
+      "semantic_family": "delivery_action",
+      "contrast_key": "distractor",
+      "expected_role": "unrelated",
+      "type_anchor": "distractor"
+    }
+  ]
+}
