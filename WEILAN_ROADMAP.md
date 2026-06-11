@@ -71,6 +71,10 @@ the plan once it is no longer just planning.
 18.x Frame-Safe Language Observation to Kernel
 19.x Semantic Deposition Memory / Semantic Pressure Chain
 20.x Semantic Pressure Decision Merge Boundary, verified by named close receipt
+20.4a Occurrence-Type Identity Chain / Type Split Boundary, planned
+20.4b Multi-step Language Carrier Kernel Run, planned
+20.4c WIR Trajectory Projection / DynamicEdgeEvidence, planned
+20.4d Semantic Role Candidate Competition / Deposition Gate, planned
 20.5 Mature LLM Library Adapter Boundary, planned
 20.6 Small Semantic Corpus Validation, planned
 20.7 Semantic Deposition Audit, planned
@@ -2568,6 +2572,372 @@ runtime files and receipt files listed in RESOURCE_MAP.
 Roadmap mutation note:
 20.x is closed at audited candidate layer only. It does not create final decision authority.
 
+## 20.4a Occurrence-Type Identity Chain / Type Split Boundary
+
+Status: planned.
+
+Goal:
+Build the first real token-level occurrence carrier and provisional type carrier
+layer. Replace the current 4-slot structural carrier set with carriers that
+represent individual word occurrences and accumulate trajectory signatures for
+type identity resolution. Implement symbolic split_candidate detection based on
+weighted Jaccard overlap of WIR context features. Do not use embedding — this
+stage uses WIR structural evidence only.
+
+Entry evidence:
+- semantic_pressure_decision_merge_close_20_ready = True
+- 18.3 language carrier builder verified.
+- 18.4 kernel run from language carriers verified.
+
+Allowed change:
+
+- Create LanguageOccurrenceCarrier with surface_form, sentence_context_refs,
+  provisional_type_ref, raw_trajectory_signature.
+- Create ProvisionalTypeCarrier with surface_form, accumulated
+  trajectory_signatures, split_candidate flag, split_closed flag,
+  child_type_refs.
+- Create instance_of WIR relation: occurrence -> provisional_type.
+- Implement symbolic field_match using weighted Jaccard over context_carrier_keys,
+  offset_pattern, adjacency_pattern, source_span_refs.
+- Implement split_candidate detection: signature_count >= 4, 2+2 grouping,
+  inner_match >= 0.45, cross_match <= 0.20, split_delta >= 0.25.
+- Implement forward cutoff: split_closed = True blocks new instance_of assignments
+  to parent; new occurrences must compete for child type assignment.
+- Create child type seed carriers after split_candidate triggered.
+- Mark all bimodal thresholds as CALIBRATION_PARAM.
+
+Forbidden change:
+
+- Do not use embedding or external similarity.
+- Do not perform retrospective re-labeling of old occurrences.
+- Do not create semantic role competition (that is 20.4d).
+- Do not create stable semantic memory.
+- Do not run multi-step kernel (that is 20.4b).
+
+Design notes:
+
+- TrajectorySignature structure must be defined with four layers:
+  raw_context_features (written here), raw_dynamic_refs (written in 20.4c),
+  role_outcome_refs (written in 20.4d), derived_extensions (append-only, 20.4d+).
+  Later stages append to derived layers; raw layers are immutable.
+- Bimodal detection covers only occurrences with explicit context anchors.
+  "苹果水果" vs "苹果公司" is detectable; "苹果很好吃" vs "苹果发布"
+  requires embedding (20.5). This is the declared stage boundary.
+
+Test corpus:
+  苹果水果很好吃 / 红苹果水果很甜 / 苹果公司发布新手机 / 苹果公司股价上涨
+  These four sentences provide explicit context anchors for symbolic split detection.
+
+Completion evidence:
+
+```text
+occurrence_type_identity_chain_20_4a_ready = True
+source_semantic_pressure_decision_merge_close_20_ready = True
+language_occurrence_carrier_created = True
+provisional_type_carrier_created = True
+instance_of_wir_relation_created = True
+raw_trajectory_signature_recorded = True
+symbolic_field_match_implemented = True
+split_candidate_detection_implemented = True
+split_candidate_triggered_on_test_corpus = True
+split_closed_forward_cutoff_implemented = True
+child_type_seed_created_after_split = True
+bimodal_thresholds_marked_calibration_param = True
+embedding_not_used = True
+retrospective_relabeling_not_performed = True
+stable_semantic_memory_not_created = True
+```
+
+Verification command:
+
+```bash
+python -m weilan.receipts.occurrence_type_identity_chain_20_4a
+python -m weilan.agent_gate
+```
+
+Implementation binding:
+
+- Module: weilan/language_ingress/occurrence_carrier.py
+- Module: weilan/language_ingress/type_carrier.py
+- Module: weilan/language_ingress/symbolic_field_match.py
+- Receipt: weilan/receipts/occurrence_type_identity_chain_20_4a.py
+- Main gate field: occurrence_type_identity_chain_20_4a_ready
+
+Roadmap mutation note:
+20.4a does not require embedding and does not create semantic roles. It only
+establishes the occurrence/type identity chain with symbolic trajectory
+accumulation. 20.4b must run multi-step kernel before trajectory bundles have
+meaningful dynamic content.
+
+## 20.4b Multi-step Language Carrier Kernel Run
+
+Status: planned.
+
+Goal:
+Run occurrence carriers through the kernel for at least 3 steps per sentence,
+recording holder_history, pressure snapshots, and transition events. This
+produces trajectory data that 20.4c can project into WIR structure. Without
+multi-step kernel runs, trajectory_signatures remain purely symbolic and cannot
+carry dynamic evidence.
+
+Entry evidence:
+- occurrence_type_identity_chain_20_4a_ready = True
+
+Allowed change:
+
+- Run occurrence carriers through kernel for trajectory_step_count >= 3 per
+  sentence input.
+- Record holder_history: sequence of (step, holder_key, holder_q,
+  persistence_steps) for each step.
+- Record pressure_snapshots: PressureState at each step for active carriers.
+- Record transition_events: KernelTransitionEvent sequence.
+- Allow collapse/regroup if triggered by kernel dynamics; record collapse_events
+  and regroup_events; collapse is NOT required for trajectory.
+- Write trajectory bundle refs into LanguageOccurrenceCarrier.
+- Verify q_conservation across all steps.
+- Show that two semantically different sentences (e.g., "红苹果" vs "苹果很红")
+  produce different holder_history sequences — this is the discrimination receipt.
+
+Forbidden change:
+
+- Do not require collapse as a precondition for trajectory.
+- Do not create WIR trajectory projection (that is 20.4c).
+- Do not create semantic role competition (that is 20.4d).
+- Do not write stable semantic memory.
+
+Completion evidence:
+
+```text
+multi_step_language_carrier_kernel_run_20_4b_ready = True
+source_occurrence_type_identity_chain_20_4a_ready = True
+trajectory_step_count_gte_3 = True
+holder_history_recorded = True
+pressure_snapshots_recorded = True
+transition_events_recorded = True
+q_conservation_verified_across_steps = True
+discrimination_receipt_created = True
+discrimination_sentence_pair_holder_history_differs = True
+stable_semantic_memory_not_created = True
+```
+
+Verification command:
+
+```bash
+python -m weilan.receipts.multi_step_language_carrier_kernel_run_20_4b
+python -m weilan.agent_gate
+```
+
+Implementation binding:
+
+- Module: weilan/language_ingress/multi_step_kernel_run.py
+- Receipt: weilan/receipts/multi_step_language_carrier_kernel_run_20_4b.py
+- Main gate field: multi_step_language_carrier_kernel_run_20_4b_ready
+
+Roadmap mutation note:
+20.4b produces raw dynamic data but does not project it into WIR structure.
+20.4c performs that projection. Without 20.4b, the trajectory_signatures in
+20.4a are purely symbolic; 20.4b is the first stage where dynamics distinguish
+between semantically different sentences.
+
+## 20.4c WIR Trajectory Projection / DynamicEdgeEvidence
+
+Status: planned.
+
+Goal:
+Project multi-step kernel trajectory data into WIR structure. Create
+TrajectoryBundle, HolderEvent, PressureStateSnapshot, SupportEvidence, and
+DynamicEdgeEvidence as WIR-verifiable objects. DynamicEdge is derived at the
+WIR projection layer from holder + pressure_state + structural_supports; it is
+NOT a kernel-internal structure. Write raw_dynamic_refs into TrajectorySignature.
+
+Entry evidence:
+- multi_step_language_carrier_kernel_run_20_4b_ready = True
+
+Allowed change:
+
+- Create TrajectoryBundle WIR object with holder_history_refs,
+  pressure_history_refs, collapse_event_refs, trace_state_refs,
+  regroup_event_refs, source_lineage_ref.
+- Create HolderEvent WIR objects: step_index, holder_key, holder_q,
+  persistence_steps, transition_type.
+- Create PressureStateSnapshot WIR objects: step_index, carrier_key,
+  pressure_score, fatigue_score, accumulated_steps.
+- Create SupportEvidence WIR objects: step_index, source_key, target_key,
+  support_type, support_score.
+- Create DynamicEdgeEvidence WIR objects: source_carrier_key,
+  target_carrier_key, edge_type (support_on / pressure_on / trace_on /
+  holder_succession), edge_score, step_range, source_trajectory_bundle_ref.
+  DynamicEdge edge_type values: support_on, pressure_on, trace_on,
+  holder_succession.
+- Write raw_dynamic_refs into TrajectorySignature (immutable after this stage).
+- Verify DynamicEdgeEvidence is derived from projection, not kernel-internal.
+
+Forbidden change:
+
+- Do not modify kernel internals to store DynamicEdge.
+- Do not add source_key / target_key to PressureState in kernel.
+- Do not create semantic role competition (that is 20.4d).
+- Do not write stable semantic memory.
+
+Completion evidence:
+
+```text
+wir_trajectory_projection_dynamic_edge_evidence_20_4c_ready = True
+source_multi_step_language_carrier_kernel_run_20_4b_ready = True
+trajectory_bundle_wir_object_created = True
+holder_event_wir_objects_created = True
+pressure_state_snapshot_wir_objects_created = True
+support_evidence_wir_objects_created = True
+dynamic_edge_evidence_wir_objects_created = True
+dynamic_edge_derived_at_projection_layer = True
+kernel_internals_not_modified = True
+raw_dynamic_refs_written_to_trajectory_signature = True
+trajectory_signature_raw_layers_immutable = True
+stable_semantic_memory_not_created = True
+```
+
+Verification command:
+
+```bash
+python -m weilan.receipts.wir_trajectory_projection_dynamic_edge_evidence_20_4c
+python -m weilan.agent_gate
+```
+
+Implementation binding:
+
+- Module: weilan/wir/trajectory_projection.py
+- Module: weilan/wir/dynamic_edge_evidence.py
+- Receipt: weilan/receipts/wir_trajectory_projection_dynamic_edge_evidence_20_4c.py
+- Main gate field: wir_trajectory_projection_dynamic_edge_evidence_20_4c_ready
+
+Roadmap mutation note:
+20.4c completes the WIR-verifiable trajectory structure. After this stage,
+ProvisionalTypeCarrier trajectory_signatures contain both raw_context_features
+and raw_dynamic_refs. 20.4d can then derive semantic role candidates from this
+richer trajectory evidence.
+
+## 20.4d Semantic Role Candidate Competition / Deposition Gate
+
+Status: planned.
+
+Goal:
+Build semantic role candidate competition: role candidates (modifies,
+asserts_property_of, agent_of, patient_of, type_of, unknown_or_defer) are
+initialized from dynamic + source + trajectory evidence, then compete via kernel
+dynamics. The winner enters the deposition proposal. Implement the three-layer
+deposition gate. Create RecallSignatureV1.
+
+Entry evidence:
+- wir_trajectory_projection_dynamic_edge_evidence_20_4c_ready = True
+
+Allowed change:
+
+- Create role candidate carriers: each semantic role relation candidate (e.g.,
+  modifies(红, 苹果)) is a carrier with initial q derived from evidence.
+- Initial q formula:
+    initial_q = normalized(
+        dynamic_score * 0.45
+        + source_order_score * 0.25
+        + trajectory_score * 0.20
+        + recurrence_score * 0.10
+    )
+  In 20.4d, trajectory_score and recurrence_score may be 0.0; this produces
+  coarse competition only. Mark this as COARSE_COMPETITION_NOTE.
+- Always include unknown_or_defer_relation candidate. candidate_count >= 2 is
+  enforced; single-candidate sets are blocked.
+- winner_margin = top1.q - top2.q (not vs field average).
+  winner_margin_avg = top1.q - mean.q is recorded as diagnostic only.
+- Implement proposal gate (layer A):
+    source_lineage_continuous = True
+    wir_ingress_ref_present = True
+    carrier_set_ref_present = True
+    trajectory_step_count >= 3
+    q_conservation_verified = True
+    dynamic_evidence_present = True
+    semantic_role_candidate_competition_completed = True
+    winner_margin_top2 >= 0.10
+    candidate_count >= 2
+    external_authority_direct_binding = False
+- Implement memory candidate admission gate (layer B):
+    proposal_gate_passed = True
+    source_trace_ref_present = True
+    dynamic_edge_evidence_ref_present = True
+    semantic_edge_candidate_ref_present = True
+    conflict_record_created_or_checked = True
+    recall_signature_created = True
+    stable_binding_created = False
+- Create RecallSignatureV1:
+    signature_version: "20.4d.v1"
+    surface_form: str
+    active_type_ref: str  (provisional or post-split child type)
+    winner_role_candidate_key: str
+    dynamic_edge_type: str  (support_on / pressure_on / trace_on / holder_succession)
+    context_feature_hash: str  (sorted context_carrier_keys hashed; no embedding)
+    trajectory_snapshot_ref: str
+    source_lineage_ref: str  (audit only, not used for matching)
+- Write role_outcome_refs into TrajectorySignature.derived_extensions (NOT into
+  raw layers). This allows type carrier split detection to optionally use role
+  outcomes without corrupting raw trajectory evidence.
+- Validate on test cases: "红苹果" should produce winner modifies(红, 苹果);
+  "苹果很红" should produce winner asserts_property_of(红, 苹果);
+  "狗咬人" / "人咬狗" should produce reversed agent_of / patient_of roles.
+
+Forbidden change:
+
+- Do not let rules directly decide semantic edges; rules generate candidates and
+  initial evidence only; competition decides winner.
+- Do not modify raw_context_features or raw_dynamic_refs in TrajectorySignature.
+- Do not create stable semantic binding (layer C, requires recurrence).
+- Do not write stable semantic memory.
+- Do not implement recurrence threshold (deferred to stable gate).
+
+Completion evidence:
+
+```text
+semantic_role_candidate_competition_deposition_gate_20_4d_ready = True
+source_wir_trajectory_projection_dynamic_edge_evidence_20_4c_ready = True
+role_candidate_carriers_created = True
+unknown_or_defer_candidate_always_present = True
+candidate_count_gte_2_enforced = True
+winner_margin_top2_used_as_gate = True
+winner_margin_avg_recorded_as_diagnostic = True
+proposal_gate_layer_a_implemented = True
+memory_candidate_gate_layer_b_implemented = True
+recall_signature_v1_created = True
+dynamic_edge_type_in_recall_signature = True
+context_feature_hash_in_recall_signature = True
+role_outcome_written_to_derived_extensions = True
+raw_trajectory_layers_not_modified = True
+red_apple_modifies_winner = True
+apple_is_red_asserts_property_winner = True
+dog_bite_human_agent_patient_correct = True
+human_bite_dog_agent_patient_reversed = True
+stable_semantic_memory_not_created = True
+coarse_competition_note_documented = True
+```
+
+Verification command:
+
+```bash
+python -m weilan.receipts.semantic_role_candidate_competition_deposition_gate_20_4d
+python -m weilan.agent_gate
+```
+
+Implementation binding:
+
+- Module: weilan/semantic_deposition/role_candidate.py
+- Module: weilan/semantic_deposition/role_competition.py
+- Module: weilan/semantic_deposition/deposition_gate.py
+- Module: weilan/semantic_deposition/recall_signature.py
+- Receipt: weilan/receipts/semantic_role_candidate_competition_deposition_gate_20_4d.py
+- Main gate field: semantic_role_candidate_competition_deposition_gate_20_4d_ready
+
+Roadmap mutation note:
+20.4d completes the pre-20.5 foundation. After this stage, WeiLan has real
+occurrence carriers, multi-step trajectory bundles, WIR-verifiable dynamic
+edges, and kernel-dynamics-driven semantic role competition. 20.5 embedding
+adapter will connect to real occurrence/type carriers, not structural slots.
+
 ## 20.5 Mature LLM Library Adapter Boundary
 
 Status: planned.
@@ -2576,7 +2946,10 @@ Goal:
 接入成熟 LLM 库 adapter boundary，让外部语义库只提供 embedding / similarity / top-k signal。
 
 Entry evidence:
-20.x Semantic Pressure Decision Merge Boundary close ready.
+semantic_role_candidate_competition_deposition_gate_20_4d_ready = True
+20.4a-20.4d pre-foundation verified: real occurrence carriers, trajectory bundles,
+WIR dynamic edges, and role candidate competition all present before embedding
+adapter connects.
 
 Allowed change:
 Create semantic embedding adapter, similarity adapter, and top-k recall adapter.
@@ -2616,14 +2989,22 @@ Status: planned.
 Goal:
 用 30 到 100 条小文本做语义验证，包含意思相近但字面不同的句子组，也包含无关干扰句。目标是验证微澜能否把相似信号转成自己的 semantic candidate / pressure。
 
+The test corpus must cover:
+- 属性修饰对比: 红苹果 / 苹果很红 (modifies vs asserts_property_of)
+- agent/patient 对比: 狗咬人 / 人咬狗 (reversed roles)
+- 多义词分裂: 苹果水果很好吃 / 苹果公司发布新手机 (type split)
+- 因果方向样本 (cause_of directionality)
+- 无关干扰句
+
 Entry evidence:
-20.5 Mature LLM Library Adapter Boundary ready.
+mature_llm_library_adapter_boundary_20_5_ready = True
 
 Allowed change:
 Create small controlled corpus (30-100 short texts) with similar-meaning groups and unrelated distractors.
 Use 20.5 adapters to generate embedding/similarity/top-k signals.
 Verify WeiLan can convert these signals into internal semantic candidates and pressure under kernel dynamics.
 Test overmerge control: similar sentences should not automatically become same semantic identity without kernel trace evidence.
+Verify that embedding signals feed into field_match for occurrence-to-type assignment.
 
 Forbidden change:
 Do not use large-scale corpus yet.
@@ -2636,6 +3017,10 @@ small_semantic_corpus_validation_20_6_ready = True
 corpus_size_between_30_and_100 = True
 similar_meaning_groups_present = True
 unrelated_distractors_present = True
+attribute_role_contrast_tested = True
+agent_patient_reversal_tested = True
+polysemy_split_tested = True
+causal_direction_tested = True
 embedding_signals_converted_to_candidates = True
 similarity_signals_converted_to_pressure = True
 kernel_trace_required_for_binding = True
@@ -2668,6 +3053,8 @@ Check source trace continuity from original text through WIR ingress, carrier, k
 Verify external embeddings are used only as bounded signals, not as semantic authority.
 Confirm semantic pressure is generated by WeiLan rules (competition, collapse, regroup), not by external similarity scores.
 Audit overmerge prevention: ensure similar-but-not-same texts do not merge without sufficient kernel evidence.
+Audit that semantic deposition proposals originate from trajectory-derived role structure (20.4d), not from direct rule assignment.
+Verify RecallSignatureV1 source_lineage_ref traces back to original occurrence carrier.
 
 Forbidden change:
 Do not allow semantic deposition without kernel trace evidence.
@@ -2682,6 +3069,8 @@ source_trace_continuity_verified = True
 external_embeddings_used_as_signals_only = True
 semantic_pressure_generated_by_weilan_rules = True
 overmerge_prevention_verified = True
+deposition_origin_is_trajectory_derived_role_structure = True
+recall_signature_lineage_traces_to_occurrence_carrier = True
 external_library_bypasses_kernel = False
 stable_semantic_memory_created = False
 decision_merge_started = False
