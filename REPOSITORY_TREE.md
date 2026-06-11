@@ -75,6 +75,7 @@ logs/
 ├── 20260602.md
 ├── 20260603.md
 ├── 20260610.md
+├── 20260611.md
 └── README.md
 weilan/
 ├── feedback/
@@ -105,10 +106,15 @@ weilan/
 │   ├── transition_observation.py
 │   └── verified_wir_handoff.py
 ├── language_ingress/
+│   ├── README.md
 │   ├── __init__.py
 │   ├── bundle.py
 │   ├── carrier_builder.py
 │   ├── kernel_run.py
+│   ├── multi_step_kernel_run.py
+│   ├── occurrence_carrier.py
+│   ├── symbolic_field_match.py
+│   ├── type_carrier.py
 │   └── wir_ingress.py
 ├── memory/
 │   ├── README.md
@@ -178,6 +184,8 @@ weilan/
 │   ├── memory_recall_link_5_3.py
 │   ├── memory_runtime_bias_handoff_5_5.py
 │   ├── memory_store_5_1.py
+│   ├── multi_step_language_carrier_kernel_run_20_4b.py
+│   ├── occurrence_type_identity_chain_20_4a.py
 │   ├── output_readout_shadow_11_close.py
 │   ├── percept_frame_10_0.py
 │   ├── percept_frame_10_close.py
@@ -234,6 +242,7 @@ weilan/
 │   ├── semantic_pressure_decision_merge_diff_20_3.py
 │   ├── semantic_pressure_runtime_influence_19_7.py
 │   ├── semantic_pressure_runtime_read_19_6.py
+│   ├── semantic_role_candidate_competition_deposition_gate_20_4d.py
 │   ├── sensation_frame_reposition_18_0.py
 │   ├── wir_coverage_expansion_17_0.py
 │   ├── wir_coverage_expansion_17_1.py
@@ -248,7 +257,8 @@ weilan/
 │   ├── wir_semantic_spine_2_1.py
 │   ├── wir_semantic_spine_2_2.py
 │   ├── wir_semantic_spine_2_3.py
-│   └── wir_semantic_spine_2_close.py
+│   ├── wir_semantic_spine_2_close.py
+│   └── wir_trajectory_projection_dynamic_edge_evidence_20_4c.py
 ├── runtime/
 │   ├── README.md
 │   ├── __init__.py
@@ -278,8 +288,12 @@ weilan/
 ├── semantic_deposition/
 │   ├── README.md
 │   ├── __init__.py
+│   ├── deposition_gate.py
 │   ├── memory_admission.py
-│   └── proposal.py
+│   ├── proposal.py
+│   ├── recall_signature.py
+│   ├── role_candidate.py
+│   └── role_competition.py
 ├── semantic_dynamics/
 │   ├── README.md
 │   ├── __init__.py
@@ -302,6 +316,7 @@ weilan/
 │   ├── __init__.py
 │   ├── coverage_expansion.py
 │   ├── dump.py
+│   ├── dynamic_edge_evidence.py
 │   ├── event.py
 │   ├── guard.py
 │   ├── incremental_operator_runtime.py
@@ -315,6 +330,7 @@ weilan/
 │   ├── semantic_spine_state.py
 │   ├── semantic_spine_verifier.py
 │   ├── state.py
+│   ├── trajectory_projection.py
 │   └── verifier.py
 ├── README.md
 ├── __init__.py
