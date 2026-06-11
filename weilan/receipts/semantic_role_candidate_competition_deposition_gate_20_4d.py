@@ -47,6 +47,12 @@ class SemanticRoleCandidateCompetitionDepositionGate20_4dReceipt:
     apple_is_red_asserts_property_winner: bool
     dog_bite_human_agent_patient_correct: bool
     human_bite_dog_agent_patient_reversed: bool
+    agent_slot_correct_agent_winner: bool
+    agent_slot_wrong_agent_candidate_exists_and_loses: bool
+    agent_slot_unknown_or_defer_exists_and_loses: bool
+    patient_slot_correct_patient_winner: bool
+    patient_slot_wrong_patient_candidate_exists_and_loses: bool
+    patient_slot_unknown_or_defer_exists_and_loses: bool
 
     stable_semantic_memory_not_created: bool
     coarse_competition_note_documented: bool
@@ -133,6 +139,65 @@ def _all_competitions(samples: Dict[str, Dict[str, object]]) -> Tuple[SemanticRo
     return tuple(sample["competition"] for sample in samples.values())
 
 
+def _candidate_loses(sample: Dict[str, object], candidate_key_part: str) -> bool:
+    competition = sample["competition"]
+    return any(
+        candidate_key_part in candidate.candidate_key
+        for candidate in sample["candidates"]
+    ) and candidate_key_part not in competition.winner_candidate_key
+
+
+def _role_slot_checks(samples: Dict[str, Dict[str, object]]) -> Dict[str, bool]:
+    agent_samples = (
+        samples["dog_bite_human_agent"],
+        samples["human_bite_dog_agent"],
+    )
+    patient_samples = (
+        samples["dog_bite_human_patient"],
+        samples["human_bite_dog_patient"],
+    )
+    agent_slot_correct_agent_winner = all(
+        sample["gate"].winner_role_type == "agent_of"
+        and ":candidate:agent:" in sample["competition"].winner_candidate_key
+        for sample in agent_samples
+    )
+    agent_slot_wrong_agent_candidate_exists_and_loses = all(
+        _candidate_loses(sample, ":candidate:agent_wrong:")
+        for sample in agent_samples
+    )
+    agent_slot_unknown_or_defer_exists_and_loses = all(
+        _candidate_loses(sample, ":candidate:unknown_or_defer")
+        for sample in agent_samples
+    )
+    patient_slot_correct_patient_winner = all(
+        sample["gate"].winner_role_type == "patient_of"
+        and ":candidate:patient:" in sample["competition"].winner_candidate_key
+        for sample in patient_samples
+    )
+    patient_slot_wrong_patient_candidate_exists_and_loses = all(
+        _candidate_loses(sample, ":candidate:patient_wrong:")
+        for sample in patient_samples
+    )
+    patient_slot_unknown_or_defer_exists_and_loses = all(
+        _candidate_loses(sample, ":candidate:unknown_or_defer")
+        for sample in patient_samples
+    )
+    role_slot_candidate_counts_valid = all(
+        len(sample["candidates"]) >= 3
+        and len({candidate.role_slot for candidate in sample["candidates"]}) == 1
+        for sample in agent_samples + patient_samples
+    )
+    return {
+        "agent_slot_correct_agent_winner": agent_slot_correct_agent_winner,
+        "agent_slot_wrong_agent_candidate_exists_and_loses": agent_slot_wrong_agent_candidate_exists_and_loses,
+        "agent_slot_unknown_or_defer_exists_and_loses": agent_slot_unknown_or_defer_exists_and_loses,
+        "patient_slot_correct_patient_winner": patient_slot_correct_patient_winner,
+        "patient_slot_wrong_patient_candidate_exists_and_loses": patient_slot_wrong_patient_candidate_exists_and_loses,
+        "patient_slot_unknown_or_defer_exists_and_loses": patient_slot_unknown_or_defer_exists_and_loses,
+        "role_slot_candidate_counts_valid": role_slot_candidate_counts_valid,
+    }
+
+
 def generate_semantic_role_candidate_competition_deposition_gate_20_4d_receipt() -> Dict[str, object]:
     sample = build_semantic_role_candidate_competition_deposition_gate_20_4d_sample()
     source_receipt = sample["source_20_4c_receipt"]
@@ -177,13 +242,18 @@ def generate_semantic_role_candidate_competition_deposition_gate_20_4d_receipt()
     )
 
     red_apple_modifies_winner = _winner_tuple(samples["red_apple"]) == ("modifies", "红", "苹果")
-    apple_is_red_asserts_property_winner = _winner_tuple(samples["apple_is_red"]) == ("asserts_property_of", "红", "苹果")
+    apple_is_red_asserts_property_winner = _winner_tuple(samples["apple_is_red"]) == (
+        "asserts_property_of",
+        "红",
+        "苹果",
+    )
     dog_agent = _winner_tuple(samples["dog_bite_human_agent"]) == ("agent_of", "狗", "咬")
     dog_patient = _winner_tuple(samples["dog_bite_human_patient"]) == ("patient_of", "人", "咬")
     human_agent = _winner_tuple(samples["human_bite_dog_agent"]) == ("agent_of", "人", "咬")
     human_patient = _winner_tuple(samples["human_bite_dog_patient"]) == ("patient_of", "狗", "咬")
     dog_bite_human_agent_patient_correct = dog_agent and dog_patient
     human_bite_dog_agent_patient_reversed = human_agent and human_patient
+    role_slot_checks = _role_slot_checks(samples)
 
     stable_semantic_memory_not_created = all(not gate.stable_semantic_memory_created for gate in gates)
     rules_directly_decide_semantic_edge = any(
@@ -216,6 +286,13 @@ def generate_semantic_role_candidate_competition_deposition_gate_20_4d_receipt()
         apple_is_red_asserts_property_winner,
         dog_bite_human_agent_patient_correct,
         human_bite_dog_agent_patient_reversed,
+        role_slot_checks["agent_slot_correct_agent_winner"],
+        role_slot_checks["agent_slot_wrong_agent_candidate_exists_and_loses"],
+        role_slot_checks["agent_slot_unknown_or_defer_exists_and_loses"],
+        role_slot_checks["patient_slot_correct_patient_winner"],
+        role_slot_checks["patient_slot_wrong_patient_candidate_exists_and_loses"],
+        role_slot_checks["patient_slot_unknown_or_defer_exists_and_loses"],
+        role_slot_checks["role_slot_candidate_counts_valid"],
         stable_semantic_memory_not_created,
         coarse_competition_note_documented,
         not rules_directly_decide_semantic_edge,
@@ -244,6 +321,12 @@ def generate_semantic_role_candidate_competition_deposition_gate_20_4d_receipt()
         apple_is_red_asserts_property_winner=apple_is_red_asserts_property_winner,
         dog_bite_human_agent_patient_correct=dog_bite_human_agent_patient_correct,
         human_bite_dog_agent_patient_reversed=human_bite_dog_agent_patient_reversed,
+        agent_slot_correct_agent_winner=role_slot_checks["agent_slot_correct_agent_winner"],
+        agent_slot_wrong_agent_candidate_exists_and_loses=role_slot_checks["agent_slot_wrong_agent_candidate_exists_and_loses"],
+        agent_slot_unknown_or_defer_exists_and_loses=role_slot_checks["agent_slot_unknown_or_defer_exists_and_loses"],
+        patient_slot_correct_patient_winner=role_slot_checks["patient_slot_correct_patient_winner"],
+        patient_slot_wrong_patient_candidate_exists_and_loses=role_slot_checks["patient_slot_wrong_patient_candidate_exists_and_loses"],
+        patient_slot_unknown_or_defer_exists_and_loses=role_slot_checks["patient_slot_unknown_or_defer_exists_and_loses"],
         stable_semantic_memory_not_created=stable_semantic_memory_not_created,
         coarse_competition_note_documented=coarse_competition_note_documented,
         rules_directly_decide_semantic_edge=rules_directly_decide_semantic_edge,

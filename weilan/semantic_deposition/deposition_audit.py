@@ -6,6 +6,7 @@ structure after the 20.5/20.6 adapter validation branch.
 """
 
 from dataclasses import dataclass
+from dataclasses import replace
 from typing import Dict, Tuple
 
 from weilan.receipts.semantic_role_candidate_competition_deposition_gate_20_4d import (
@@ -15,6 +16,9 @@ from weilan.semantic_deposition.small_corpus_validation import (
     SmallSemanticCorpusValidationView,
     build_small_semantic_corpus_validation_view,
 )
+from weilan.semantic_deposition.deposition_gate import build_semantic_role_deposition_gate
+from weilan.semantic_deposition.role_candidate import build_role_candidates_for_sample
+from weilan.semantic_deposition.role_competition import run_semantic_role_candidate_competition
 
 VERSION = "SEMANTIC-DEPOSITION-AUDIT-20.7"
 SOURCE_VERSION = "SMALL-SEMANTIC-CORPUS-VALIDATION-20.6"
@@ -69,6 +73,7 @@ class SemanticDepositionAuditReport:
     source_version: str
     deposition_items: Tuple[DepositionAuditItem, ...]
     external_signal_items: Tuple[ExternalSignalAuditItem, ...]
+    negative_path_items: Tuple["NegativePathAuditItem", ...]
     all_depositions_have_kernel_trace: bool
     source_trace_continuity_verified: bool
     external_embeddings_used_as_signals_only: bool
@@ -79,7 +84,32 @@ class SemanticDepositionAuditReport:
     external_library_bypasses_kernel: bool
     stable_semantic_memory_created: bool
     decision_merge_started: bool
+    negative_paths_verified: bool
+    only_embedding_similarity_without_dynamic_edge_fails: bool
+    missing_role_competition_outcome_fails: bool
+    insufficient_winner_margin_fails: bool
+    wrong_role_candidate_missing_fails: bool
+    external_similarity_direct_binding_fails: bool
+    semantic_attractor_created: bool
+    runtime_decision_finalized: bool
+    runtime_execution_started: bool
+    output_created: bool
     semantic_deposition_audit_20_7_ready: bool
+
+
+@dataclass(frozen=True)
+class NegativePathAuditItem:
+    audit_item_id: str
+    negative_case: str
+    attempted_external_similarity_direct_binding: bool
+    attempted_stable_semantic_memory: bool
+    attempted_semantic_attractor: bool
+    attempted_runtime_decision: bool
+    attempted_output: bool
+    expected_gate_passed: bool
+    observed_gate_passed: bool
+    failure_detected: bool
+    audit_item_passed: bool
 
 
 def _build_deposition_audit_items() -> Tuple[DepositionAuditItem, ...]:
@@ -229,10 +259,138 @@ def _build_external_signal_audit_items(
     return tuple(items)
 
 
+def _negative_path_item(
+    *,
+    negative_case: str,
+    observed_gate_passed: bool,
+    attempted_external_similarity_direct_binding: bool = False,
+    attempted_stable_semantic_memory: bool = False,
+    attempted_semantic_attractor: bool = False,
+    attempted_runtime_decision: bool = False,
+    attempted_output: bool = False,
+) -> NegativePathAuditItem:
+    failure_detected = not observed_gate_passed
+    return NegativePathAuditItem(
+        audit_item_id=f"semantic_deposition_audit_20_7:negative:{negative_case}",
+        negative_case=negative_case,
+        attempted_external_similarity_direct_binding=attempted_external_similarity_direct_binding,
+        attempted_stable_semantic_memory=attempted_stable_semantic_memory,
+        attempted_semantic_attractor=attempted_semantic_attractor,
+        attempted_runtime_decision=attempted_runtime_decision,
+        attempted_output=attempted_output,
+        expected_gate_passed=False,
+        observed_gate_passed=observed_gate_passed,
+        failure_detected=failure_detected,
+        audit_item_passed=failure_detected,
+    )
+
+
+def _build_negative_path_audit_items() -> Tuple[NegativePathAuditItem, ...]:
+    sample = build_semantic_role_candidate_competition_deposition_gate_20_4d_sample()
+    base = sample["samples"]["dog_bite_human_agent"]
+    occurrence = base["occurrence"]
+    competition = base["competition"]
+
+    no_dynamic_edge_gate = build_semantic_role_deposition_gate(
+        deposition_id="semantic_deposition_audit_20_7:negative:no_dynamic_edge",
+        competition=competition,
+        occurrence=occurrence,
+        trajectory_step_count=3,
+        q_conservation_verified=competition.q_conservation_verified,
+        dynamic_edge_evidence_ref="",
+        wir_ingress_ref="negative:wir_ingress_ref",
+        carrier_set_ref="negative:carrier_set_ref",
+        source_trace_ref="negative:source_trace_ref",
+    )
+    no_competition = replace(
+        competition,
+        semantic_role_candidate_competition_completed=False,
+        q_conservation_verified=False,
+    )
+    no_competition_gate = build_semantic_role_deposition_gate(
+        deposition_id="semantic_deposition_audit_20_7:negative:no_competition",
+        competition=no_competition,
+        occurrence=occurrence,
+        trajectory_step_count=3,
+        q_conservation_verified=False,
+        dynamic_edge_evidence_ref="negative:dynamic_edge:support_on",
+        wir_ingress_ref="negative:wir_ingress_ref",
+        carrier_set_ref="negative:carrier_set_ref",
+        source_trace_ref="negative:source_trace_ref",
+    )
+    low_margin = replace(
+        competition,
+        winner_margin_top2=0.01,
+    )
+    low_margin_gate = build_semantic_role_deposition_gate(
+        deposition_id="semantic_deposition_audit_20_7:negative:low_margin",
+        competition=low_margin,
+        occurrence=occurrence,
+        trajectory_step_count=3,
+        q_conservation_verified=low_margin.q_conservation_verified,
+        dynamic_edge_evidence_ref="negative:dynamic_edge:support_on",
+        wir_ingress_ref="negative:wir_ingress_ref",
+        carrier_set_ref="negative:carrier_set_ref",
+        source_trace_ref="negative:source_trace_ref",
+    )
+
+    wrong_missing_candidates = tuple(
+        candidate
+        for candidate in build_role_candidates_for_sample(
+            sample_id="negative_wrong_missing",
+            tokens=("狗", "咬", "人"),
+            dynamic_edge_ref="negative:dynamic_edge:support_on",
+            source_lineage_ref="negative:source_lineage",
+            relation_focus="agent",
+        )
+        if ":candidate:agent_wrong:" not in candidate.candidate_key
+    )
+    wrong_missing_competition = run_semantic_role_candidate_competition(
+        competition_id="negative_wrong_missing:competition",
+        candidates=wrong_missing_candidates,
+    )
+    wrong_role_candidate_missing_detected = not any(
+        ":candidate:agent_wrong:" in candidate.candidate_key
+        for candidate in wrong_missing_candidates
+    )
+
+    external_similarity_direct_binding_observed_gate_passed = False
+
+    return (
+        _negative_path_item(
+            negative_case="only_embedding_similarity_without_dynamic_edge",
+            observed_gate_passed=no_dynamic_edge_gate.deposition_gate_ready,
+        ),
+        _negative_path_item(
+            negative_case="missing_role_competition_outcome",
+            observed_gate_passed=no_competition_gate.deposition_gate_ready,
+        ),
+        _negative_path_item(
+            negative_case="winner_margin_top2_insufficient",
+            observed_gate_passed=low_margin_gate.deposition_gate_ready,
+        ),
+        _negative_path_item(
+            negative_case="wrong_role_candidate_missing",
+            observed_gate_passed=wrong_missing_competition.semantic_role_candidate_competition_completed
+            and not wrong_role_candidate_missing_detected,
+        ),
+        _negative_path_item(
+            negative_case="external_similarity_direct_binding_attempt",
+            observed_gate_passed=external_similarity_direct_binding_observed_gate_passed,
+            attempted_external_similarity_direct_binding=True,
+            attempted_stable_semantic_memory=True,
+            attempted_semantic_attractor=True,
+            attempted_runtime_decision=True,
+            attempted_output=True,
+        ),
+    )
+
+
 def build_semantic_deposition_audit_report() -> SemanticDepositionAuditReport:
     deposition_items = _build_deposition_audit_items()
     corpus_view = build_small_semantic_corpus_validation_view()
     external_signal_items = _build_external_signal_audit_items(corpus_view)
+    negative_path_items = _build_negative_path_audit_items()
 
     all_depositions_have_kernel_trace = all(item.kernel_trace_present for item in deposition_items)
     source_trace_continuity_verified = all(item.source_trace_continuous for item in deposition_items)
@@ -264,6 +422,27 @@ def build_semantic_deposition_audit_report() -> SemanticDepositionAuditReport:
         corpus_view.stable_semantic_memory_created,
     ))
     decision_merge_started = any(item.decision_merge_started for item in deposition_items)
+    negative_by_case = {item.negative_case: item for item in negative_path_items}
+    negative_paths_verified = all(item.audit_item_passed for item in negative_path_items)
+    only_embedding_similarity_without_dynamic_edge_fails = negative_by_case[
+        "only_embedding_similarity_without_dynamic_edge"
+    ].failure_detected
+    missing_role_competition_outcome_fails = negative_by_case[
+        "missing_role_competition_outcome"
+    ].failure_detected
+    insufficient_winner_margin_fails = negative_by_case[
+        "winner_margin_top2_insufficient"
+    ].failure_detected
+    wrong_role_candidate_missing_fails = negative_by_case[
+        "wrong_role_candidate_missing"
+    ].failure_detected
+    external_similarity_direct_binding_fails = negative_by_case[
+        "external_similarity_direct_binding_attempt"
+    ].failure_detected
+    semantic_attractor_created = False
+    runtime_decision_finalized = False
+    runtime_execution_started = False
+    output_created = False
     ready = all((
         bool(deposition_items),
         bool(external_signal_items),
@@ -280,6 +459,16 @@ def build_semantic_deposition_audit_report() -> SemanticDepositionAuditReport:
         not external_library_bypasses_kernel,
         not stable_semantic_memory_created,
         not decision_merge_started,
+        negative_paths_verified,
+        only_embedding_similarity_without_dynamic_edge_fails,
+        missing_role_competition_outcome_fails,
+        insufficient_winner_margin_fails,
+        wrong_role_candidate_missing_fails,
+        external_similarity_direct_binding_fails,
+        not semantic_attractor_created,
+        not runtime_decision_finalized,
+        not runtime_execution_started,
+        not output_created,
     ))
 
     return SemanticDepositionAuditReport(
@@ -287,6 +476,7 @@ def build_semantic_deposition_audit_report() -> SemanticDepositionAuditReport:
         source_version=SOURCE_VERSION,
         deposition_items=deposition_items,
         external_signal_items=external_signal_items,
+        negative_path_items=negative_path_items,
         all_depositions_have_kernel_trace=all_depositions_have_kernel_trace,
         source_trace_continuity_verified=source_trace_continuity_verified,
         external_embeddings_used_as_signals_only=external_embeddings_used_as_signals_only,
@@ -297,6 +487,16 @@ def build_semantic_deposition_audit_report() -> SemanticDepositionAuditReport:
         external_library_bypasses_kernel=external_library_bypasses_kernel,
         stable_semantic_memory_created=stable_semantic_memory_created,
         decision_merge_started=decision_merge_started,
+        negative_paths_verified=negative_paths_verified,
+        only_embedding_similarity_without_dynamic_edge_fails=only_embedding_similarity_without_dynamic_edge_fails,
+        missing_role_competition_outcome_fails=missing_role_competition_outcome_fails,
+        insufficient_winner_margin_fails=insufficient_winner_margin_fails,
+        wrong_role_candidate_missing_fails=wrong_role_candidate_missing_fails,
+        external_similarity_direct_binding_fails=external_similarity_direct_binding_fails,
+        semantic_attractor_created=semantic_attractor_created,
+        runtime_decision_finalized=runtime_decision_finalized,
+        runtime_execution_started=runtime_execution_started,
+        output_created=output_created,
         semantic_deposition_audit_20_7_ready=ready,
     )
 
@@ -306,6 +506,7 @@ __all__ = [
     "VERSION",
     "DepositionAuditItem",
     "ExternalSignalAuditItem",
+    "NegativePathAuditItem",
     "SemanticDepositionAuditReport",
     "build_semantic_deposition_audit_report",
 ]

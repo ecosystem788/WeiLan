@@ -28,6 +28,10 @@ class SmallSemanticCorpusValidation20_6Receipt:
     agent_patient_reversal_tested: bool
     polysemy_split_tested: bool
     causal_direction_tested: bool
+    role_reversal_perturbations_present: bool
+    passive_direction_perturbations_present: bool
+    negation_contrast_present: bool
+    type_split_perturbations_present: bool
     embedding_signals_created: bool
     topk_signals_created: bool
     embedding_signals_converted_to_candidates: bool
@@ -68,6 +72,10 @@ def generate_small_semantic_corpus_validation_20_6_receipt() -> Dict[str, object
         view.agent_patient_reversal_tested,
         view.polysemy_split_tested,
         view.causal_direction_tested,
+        view.role_reversal_perturbations_present,
+        view.passive_direction_perturbations_present,
+        view.negation_contrast_present,
+        view.type_split_perturbations_present,
         embedding_signals_created,
         topk_signals_created,
         view.embedding_signals_converted_to_candidates,
@@ -96,6 +104,10 @@ def generate_small_semantic_corpus_validation_20_6_receipt() -> Dict[str, object
         agent_patient_reversal_tested=view.agent_patient_reversal_tested,
         polysemy_split_tested=view.polysemy_split_tested,
         causal_direction_tested=view.causal_direction_tested,
+        role_reversal_perturbations_present=view.role_reversal_perturbations_present,
+        passive_direction_perturbations_present=view.passive_direction_perturbations_present,
+        negation_contrast_present=view.negation_contrast_present,
+        type_split_perturbations_present=view.type_split_perturbations_present,
         embedding_signals_created=embedding_signals_created,
         topk_signals_created=topk_signals_created,
         embedding_signals_converted_to_candidates=view.embedding_signals_converted_to_candidates,

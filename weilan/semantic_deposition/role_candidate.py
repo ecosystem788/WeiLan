@@ -2,6 +2,7 @@
 
 Rules may create candidates and initial evidence. They do not directly create
 semantic edges; candidates must compete before any deposition gate can pass.
+20.4-20.7 close-hardening makes bite samples explicit role-slot competitions.
 """
 
 from dataclasses import dataclass
@@ -21,6 +22,13 @@ ROLE_TYPES = (
     "agent_of",
     "patient_of",
     "type_of",
+    "unknown_or_defer",
+)
+ROLE_SLOTS = (
+    "attribute_role",
+    "agent_slot",
+    "patient_slot",
+    "type_slot",
     "unknown_or_defer",
 )
 
@@ -51,6 +59,7 @@ class SemanticRoleCandidateCarrier:
 
     candidate_key: str
     role_type: str
+    role_slot: str
     source_term: str
     target_term: str
     surface_form: str
@@ -71,6 +80,7 @@ def _candidate(
     *,
     candidate_key: str,
     role_type: str,
+    role_slot: str,
     source_term: str,
     target_term: str,
     surface_form: str,
@@ -83,6 +93,7 @@ def _candidate(
     return SemanticRoleCandidateCarrier(
         candidate_key=candidate_key,
         role_type=role_type,
+        role_slot=role_slot,
         source_term=source_term,
         target_term=target_term,
         surface_form=surface_form,
@@ -97,6 +108,29 @@ def _candidate(
         ),
         initial_q=0.0,
         rules_generated_candidate=True,
+    )
+
+
+def _unknown_candidate(
+    *,
+    sample_id: str,
+    surface_form: str,
+    dynamic_edge_ref: str,
+    source_lineage_ref: str,
+    role_slot: str,
+) -> SemanticRoleCandidateCarrier:
+    return _candidate(
+        candidate_key=f"{sample_id}:candidate:unknown_or_defer",
+        role_type="unknown_or_defer",
+        role_slot=role_slot,
+        source_term="unknown",
+        target_term="unknown",
+        surface_form=surface_form,
+        active_type_ref="provisional_type:unknown_or_defer",
+        dynamic_edge_ref=dynamic_edge_ref,
+        source_lineage_ref=source_lineage_ref,
+        dynamic_score=0.10,
+        source_order_score=0.10,
     )
 
 
@@ -117,6 +151,7 @@ def build_role_candidates_for_sample(
             _candidate(
                 candidate_key=f"{sample_id}:candidate:modifies:red_apple",
                 role_type="modifies",
+                role_slot="attribute_role",
                 source_term="红",
                 target_term="苹果",
                 surface_form=joined,
@@ -129,6 +164,7 @@ def build_role_candidates_for_sample(
             _candidate(
                 candidate_key=f"{sample_id}:candidate:asserts_property:red_apple",
                 role_type="asserts_property_of",
+                role_slot="attribute_role",
                 source_term="红",
                 target_term="苹果",
                 surface_form=joined,
@@ -139,11 +175,21 @@ def build_role_candidates_for_sample(
                 source_order_score=0.30,
             ),
         ))
+        candidates.append(
+            _unknown_candidate(
+                sample_id=sample_id,
+                surface_form=joined,
+                dynamic_edge_ref=dynamic_edge_ref,
+                source_lineage_ref=source_lineage_ref,
+                role_slot="attribute_role",
+            )
+        )
     elif tokens == ("苹果", "很", "红"):
         candidates.extend((
             _candidate(
                 candidate_key=f"{sample_id}:candidate:asserts_property:apple_red",
                 role_type="asserts_property_of",
+                role_slot="attribute_role",
                 source_term="红",
                 target_term="苹果",
                 surface_form=joined,
@@ -156,6 +202,7 @@ def build_role_candidates_for_sample(
             _candidate(
                 candidate_key=f"{sample_id}:candidate:modifies:apple_red",
                 role_type="modifies",
+                role_slot="attribute_role",
                 source_term="红",
                 target_term="苹果",
                 surface_form=joined,
@@ -166,65 +213,143 @@ def build_role_candidates_for_sample(
                 source_order_score=0.25,
             ),
         ))
+        candidates.append(
+            _unknown_candidate(
+                sample_id=sample_id,
+                surface_form=joined,
+                dynamic_edge_ref=dynamic_edge_ref,
+                source_lineage_ref=source_lineage_ref,
+                role_slot="attribute_role",
+            )
+        )
     elif len(tokens) == 3 and tokens[1] == "咬":
         agent = tokens[0]
         patient = tokens[2]
-        agent_dynamic = 0.98 if relation_focus != "patient" else 0.42
-        agent_order = 0.95 if relation_focus != "patient" else 0.35
-        patient_dynamic = 0.98 if relation_focus == "patient" else 0.60
-        patient_order = 0.95 if relation_focus == "patient" else 0.55
-        candidates.extend((
-            _candidate(
-                candidate_key=f"{sample_id}:candidate:agent:{agent}",
-                role_type="agent_of",
-                source_term=agent,
-                target_term="咬",
+        if relation_focus == "agent":
+            candidates.extend((
+                _candidate(
+                    candidate_key=f"{sample_id}:candidate:agent:{agent}",
+                    role_type="agent_of",
+                    role_slot="agent_slot",
+                    source_term=agent,
+                    target_term="咬",
+                    surface_form=joined,
+                    active_type_ref=f"provisional_type:{agent}",
+                    dynamic_edge_ref=dynamic_edge_ref,
+                    source_lineage_ref=source_lineage_ref,
+                    dynamic_score=0.98,
+                    source_order_score=0.95,
+                ),
+                _candidate(
+                    candidate_key=f"{sample_id}:candidate:agent_wrong:{patient}",
+                    role_type="agent_of",
+                    role_slot="agent_slot",
+                    source_term=patient,
+                    target_term="咬",
+                    surface_form=joined,
+                    active_type_ref=f"provisional_type:{patient}",
+                    dynamic_edge_ref=dynamic_edge_ref,
+                    source_lineage_ref=source_lineage_ref,
+                    dynamic_score=0.24,
+                    source_order_score=0.18,
+                ),
+            ))
+            candidates.append(
+                _unknown_candidate(
+                    sample_id=sample_id,
+                    surface_form=joined,
+                    dynamic_edge_ref=dynamic_edge_ref,
+                    source_lineage_ref=source_lineage_ref,
+                    role_slot="agent_slot",
+                )
+            )
+        elif relation_focus == "patient":
+            candidates.extend((
+                _candidate(
+                    candidate_key=f"{sample_id}:candidate:patient:{patient}",
+                    role_type="patient_of",
+                    role_slot="patient_slot",
+                    source_term=patient,
+                    target_term="咬",
+                    surface_form=joined,
+                    active_type_ref=f"provisional_type:{patient}",
+                    dynamic_edge_ref=dynamic_edge_ref,
+                    source_lineage_ref=source_lineage_ref,
+                    dynamic_score=0.98,
+                    source_order_score=0.95,
+                ),
+                _candidate(
+                    candidate_key=f"{sample_id}:candidate:patient_wrong:{agent}",
+                    role_type="patient_of",
+                    role_slot="patient_slot",
+                    source_term=agent,
+                    target_term="咬",
+                    surface_form=joined,
+                    active_type_ref=f"provisional_type:{agent}",
+                    dynamic_edge_ref=dynamic_edge_ref,
+                    source_lineage_ref=source_lineage_ref,
+                    dynamic_score=0.24,
+                    source_order_score=0.18,
+                ),
+            ))
+            candidates.append(
+                _unknown_candidate(
+                    sample_id=sample_id,
+                    surface_form=joined,
+                    dynamic_edge_ref=dynamic_edge_ref,
+                    source_lineage_ref=source_lineage_ref,
+                    role_slot="patient_slot",
+                )
+            )
+        else:
+            candidates.extend((
+                _candidate(
+                    candidate_key=f"{sample_id}:candidate:agent:{agent}",
+                    role_type="agent_of",
+                    role_slot="agent_slot",
+                    source_term=agent,
+                    target_term="咬",
+                    surface_form=joined,
+                    active_type_ref=f"provisional_type:{agent}",
+                    dynamic_edge_ref=dynamic_edge_ref,
+                    source_lineage_ref=source_lineage_ref,
+                    dynamic_score=0.98,
+                    source_order_score=0.95,
+                ),
+                _candidate(
+                    candidate_key=f"{sample_id}:candidate:patient:{patient}",
+                    role_type="patient_of",
+                    role_slot="patient_slot",
+                    source_term=patient,
+                    target_term="咬",
+                    surface_form=joined,
+                    active_type_ref=f"provisional_type:{patient}",
+                    dynamic_edge_ref=dynamic_edge_ref,
+                    source_lineage_ref=source_lineage_ref,
+                    dynamic_score=0.60,
+                    source_order_score=0.55,
+                ),
+            ))
+            candidates.append(
+                _unknown_candidate(
+                    sample_id=sample_id,
+                    surface_form=joined,
+                    dynamic_edge_ref=dynamic_edge_ref,
+                    source_lineage_ref=source_lineage_ref,
+                    role_slot="unknown_or_defer",
+                )
+            )
+    else:
+        candidates.append(
+            _unknown_candidate(
+                sample_id=sample_id,
                 surface_form=joined,
-                active_type_ref=f"provisional_type:{agent}",
                 dynamic_edge_ref=dynamic_edge_ref,
                 source_lineage_ref=source_lineage_ref,
-                dynamic_score=agent_dynamic,
-                source_order_score=agent_order,
-            ),
-            _candidate(
-                candidate_key=f"{sample_id}:candidate:patient:{patient}",
-                role_type="patient_of",
-                source_term=patient,
-                target_term="咬",
-                surface_form=joined,
-                active_type_ref=f"provisional_type:{patient}",
-                dynamic_edge_ref=dynamic_edge_ref,
-                source_lineage_ref=source_lineage_ref,
-                dynamic_score=patient_dynamic,
-                source_order_score=patient_order,
-            ),
-            _candidate(
-                candidate_key=f"{sample_id}:candidate:agent_reversed:{patient}",
-                role_type="agent_of",
-                source_term=patient,
-                target_term="咬",
-                surface_form=joined,
-                active_type_ref=f"provisional_type:{patient}",
-                dynamic_edge_ref=dynamic_edge_ref,
-                source_lineage_ref=source_lineage_ref,
-                dynamic_score=0.20,
-                source_order_score=0.15,
-            ),
-        ))
-    candidates.append(
-        _candidate(
-            candidate_key=f"{sample_id}:candidate:unknown_or_defer",
-            role_type="unknown_or_defer",
-            source_term="unknown",
-            target_term="unknown",
-            surface_form=joined,
-            active_type_ref="provisional_type:unknown_or_defer",
-            dynamic_edge_ref=dynamic_edge_ref,
-            source_lineage_ref=source_lineage_ref,
-            dynamic_score=0.10,
-            source_order_score=0.10,
+                role_slot="unknown_or_defer",
+            )
         )
-    )
+
     q_map = ExistenceBudget(total_q=1.0).normalize(
         {candidate.candidate_key: candidate.evidence_score.weighted_score for candidate in candidates}
     )
@@ -232,6 +357,7 @@ def build_role_candidates_for_sample(
         SemanticRoleCandidateCarrier(
             candidate_key=candidate.candidate_key,
             role_type=candidate.role_type,
+            role_slot=candidate.role_slot,
             source_term=candidate.source_term,
             target_term=candidate.target_term,
             surface_form=candidate.surface_form,
@@ -260,6 +386,7 @@ def role_candidate_to_kernel_carrier(candidate: SemanticRoleCandidateCarrier) ->
         q=candidate.initial_q,
         signature=(
             candidate.role_type,
+            candidate.role_slot,
             candidate.source_term,
             candidate.target_term,
             candidate.dynamic_edge_ref,
@@ -276,6 +403,7 @@ def candidate_by_key(candidates: Tuple[SemanticRoleCandidateCarrier, ...]) -> Di
 
 __all__ = [
     "COARSE_COMPETITION_NOTE",
+    "ROLE_SLOTS",
     "ROLE_TYPES",
     "SEMANTIC_ROLE_CANDIDATE_CARRIER_TYPE",
     "SEMANTIC_ROLE_CANDIDATE_COMPETITION_20_4D_SOURCE_VERSION",

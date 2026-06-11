@@ -22,6 +22,7 @@ class SemanticDepositionAudit20_7Receipt:
     semantic_deposition_audit_20_7_ready: bool
     deposition_audit_item_count: int
     external_signal_audit_item_count: int
+    negative_path_audit_item_count: int
     all_depositions_have_kernel_trace: bool
     source_trace_continuity_verified: bool
     external_embeddings_used_as_signals_only: bool
@@ -30,7 +31,14 @@ class SemanticDepositionAudit20_7Receipt:
     deposition_origin_is_trajectory_derived_role_structure: bool
     recall_signature_lineage_traces_to_occurrence_carrier: bool
     external_library_bypasses_kernel: bool
+    negative_paths_verified: bool
+    only_embedding_similarity_without_dynamic_edge_fails: bool
+    missing_role_competition_outcome_fails: bool
+    insufficient_winner_margin_fails: bool
+    wrong_role_candidate_missing_fails: bool
+    external_similarity_direct_binding_fails: bool
     stable_semantic_memory_created: bool
+    semantic_attractor_created: bool
     decision_merge_started: bool
     runtime_decision_finalized: bool
     runtime_execution_started: bool
@@ -57,7 +65,14 @@ def generate_semantic_deposition_audit_20_7_receipt() -> Dict[str, object]:
         report.deposition_origin_is_trajectory_derived_role_structure,
         report.recall_signature_lineage_traces_to_occurrence_carrier,
         not report.external_library_bypasses_kernel,
+        report.negative_paths_verified,
+        report.only_embedding_similarity_without_dynamic_edge_fails,
+        report.missing_role_competition_outcome_fails,
+        report.insufficient_winner_margin_fails,
+        report.wrong_role_candidate_missing_fails,
+        report.external_similarity_direct_binding_fails,
         not report.stable_semantic_memory_created,
+        not report.semantic_attractor_created,
         not report.decision_merge_started,
         not runtime_decision_finalized,
         not runtime_execution_started,
@@ -71,6 +86,7 @@ def generate_semantic_deposition_audit_20_7_receipt() -> Dict[str, object]:
         semantic_deposition_audit_20_7_ready=ready,
         deposition_audit_item_count=len(report.deposition_items),
         external_signal_audit_item_count=len(report.external_signal_items),
+        negative_path_audit_item_count=len(report.negative_path_items),
         all_depositions_have_kernel_trace=report.all_depositions_have_kernel_trace,
         source_trace_continuity_verified=report.source_trace_continuity_verified,
         external_embeddings_used_as_signals_only=report.external_embeddings_used_as_signals_only,
@@ -79,7 +95,14 @@ def generate_semantic_deposition_audit_20_7_receipt() -> Dict[str, object]:
         deposition_origin_is_trajectory_derived_role_structure=report.deposition_origin_is_trajectory_derived_role_structure,
         recall_signature_lineage_traces_to_occurrence_carrier=report.recall_signature_lineage_traces_to_occurrence_carrier,
         external_library_bypasses_kernel=report.external_library_bypasses_kernel,
+        negative_paths_verified=report.negative_paths_verified,
+        only_embedding_similarity_without_dynamic_edge_fails=report.only_embedding_similarity_without_dynamic_edge_fails,
+        missing_role_competition_outcome_fails=report.missing_role_competition_outcome_fails,
+        insufficient_winner_margin_fails=report.insufficient_winner_margin_fails,
+        wrong_role_candidate_missing_fails=report.wrong_role_candidate_missing_fails,
+        external_similarity_direct_binding_fails=report.external_similarity_direct_binding_fails,
         stable_semantic_memory_created=report.stable_semantic_memory_created,
+        semantic_attractor_created=report.semantic_attractor_created,
         decision_merge_started=report.decision_merge_started,
         runtime_decision_finalized=runtime_decision_finalized,
         runtime_execution_started=runtime_execution_started,

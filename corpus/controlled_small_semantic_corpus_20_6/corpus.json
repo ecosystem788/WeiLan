@@ -165,6 +165,114 @@
       "type_anchor": "apple_company"
     },
     {
+      "item_id": "perturb_role_active_dog_human",
+      "text": "狗咬人",
+      "validation_group": "agent_patient_reversal",
+      "semantic_family": "bite_event",
+      "contrast_key": "dog_agent_human_patient",
+      "expected_role": "agent_of:dog|patient_of:human",
+      "type_anchor": "bite_event"
+    },
+    {
+      "item_id": "perturb_role_active_human_dog",
+      "text": "人咬狗",
+      "validation_group": "agent_patient_reversal",
+      "semantic_family": "bite_event",
+      "contrast_key": "human_agent_dog_patient",
+      "expected_role": "agent_of:human|patient_of:dog",
+      "type_anchor": "bite_event"
+    },
+    {
+      "item_id": "perturb_passive_dog_bitten",
+      "text": "狗被人咬",
+      "validation_group": "agent_patient_reversal",
+      "semantic_family": "bite_event",
+      "contrast_key": "passive_human_agent_dog_patient",
+      "expected_role": "agent_of:human|patient_of:dog",
+      "type_anchor": "bite_event"
+    },
+    {
+      "item_id": "perturb_passive_human_bitten",
+      "text": "人被狗咬",
+      "validation_group": "agent_patient_reversal",
+      "semantic_family": "bite_event",
+      "contrast_key": "passive_dog_agent_human_patient",
+      "expected_role": "agent_of:dog|patient_of:human",
+      "type_anchor": "bite_event"
+    },
+    {
+      "item_id": "perturb_attr_red_apple",
+      "text": "红苹果",
+      "validation_group": "attribute_role_contrast",
+      "semantic_family": "red_apple_attribute",
+      "contrast_key": "modifies",
+      "expected_role": "modifies",
+      "type_anchor": "apple_fruit"
+    },
+    {
+      "item_id": "perturb_attr_apple_red",
+      "text": "苹果很红",
+      "validation_group": "attribute_role_contrast",
+      "semantic_family": "red_apple_attribute",
+      "contrast_key": "asserts_property_of",
+      "expected_role": "asserts_property_of",
+      "type_anchor": "apple_fruit"
+    },
+    {
+      "item_id": "perturb_attr_not_red_apple",
+      "text": "不是红苹果",
+      "validation_group": "attribute_role_contrast",
+      "semantic_family": "red_apple_attribute",
+      "contrast_key": "negated_modifies",
+      "expected_role": "negates:modifies",
+      "type_anchor": "apple_fruit"
+    },
+    {
+      "item_id": "perturb_attr_apple_not_red",
+      "text": "苹果不红",
+      "validation_group": "attribute_role_contrast",
+      "semantic_family": "red_apple_attribute",
+      "contrast_key": "negated_asserts_property",
+      "expected_role": "negates:asserts_property_of",
+      "type_anchor": "apple_fruit"
+    },
+    {
+      "item_id": "perturb_type_apple_fruit",
+      "text": "苹果水果",
+      "validation_group": "polysemy_split",
+      "semantic_family": "apple_polysemy",
+      "contrast_key": "fruit",
+      "expected_role": "type_of:apple_fruit",
+      "type_anchor": "apple_fruit"
+    },
+    {
+      "item_id": "perturb_type_apple_company",
+      "text": "苹果公司",
+      "validation_group": "polysemy_split",
+      "semantic_family": "apple_polysemy",
+      "contrast_key": "company",
+      "expected_role": "type_of:apple_company",
+      "type_anchor": "apple_company"
+    },
+    {
+      "item_id": "perturb_type_apple_phone",
+      "text": "苹果手机",
+      "validation_group": "polysemy_split",
+      "semantic_family": "apple_polysemy",
+      "contrast_key": "company_product",
+      "expected_role": "type_of:apple_company_product",
+      "type_anchor": "apple_company"
+    },
+    {
+      "item_id": "perturb_type_apple_sweet",
+      "text": "苹果很甜",
+      "validation_group": "polysemy_split",
+      "semantic_family": "apple_polysemy",
+      "contrast_key": "fruit_property",
+      "expected_role": "type_of:apple_fruit",
+      "type_anchor": "apple_fruit"
+    },
+    {
       "item_id": "cause_rain_wet_001",
       "text": "下雨导致地面湿",
       "validation_group": "causal_direction",

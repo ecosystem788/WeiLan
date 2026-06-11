@@ -24,8 +24,15 @@ class MultiStepLanguageCarrierKernelRun20_4bReceipt:
     holder_history_has_transition: bool
     holder_history_recorded: bool
     pressure_snapshots_recorded: bool
+    support_snapshots_recorded: bool
     transition_events_recorded: bool
     q_conservation_verified_across_steps: bool
+    stable_support_trajectory_ready: bool
+    holder_switch_trajectory_ready: bool
+    stable_support_support_pressure_changed: bool
+    holder_switch_holder_history_has_transition: bool
+    at_least_one_sample_support_pressure_changed: bool
+    at_least_one_sample_holder_history_switched: bool
     occurrence_trajectory_bundle_refs_attached: bool
     discrimination_receipt_created: bool
     discrimination_sentence_pair_holder_history_differs: bool
@@ -34,6 +41,7 @@ class MultiStepLanguageCarrierKernelRun20_4bReceipt:
     trajectory_step_count: int
     holder_history_keys: Tuple[str, ...]
     pressure_snapshot_count: int
+    support_snapshot_count: int
     transition_event_count: int
     collapse_event_count: int
     regroup_event_count: int
@@ -41,6 +49,8 @@ class MultiStepLanguageCarrierKernelRun20_4bReceipt:
 
     red_apple_holder_history_keys: Tuple[str, ...]
     apple_is_red_holder_history_keys: Tuple[str, ...]
+    stable_support_holder_history_keys: Tuple[str, ...]
+    holder_switch_holder_history_keys: Tuple[str, ...]
 
     wir_trajectory_projection_created: bool
     dynamic_edge_evidence_created: bool
@@ -68,6 +78,8 @@ def generate_multi_step_language_carrier_kernel_run_20_4b_receipt() -> Dict[str,
     attached_occurrences = sample["attached_source_occurrences"]
     red_apple_trajectory = sample["red_apple_trajectory"]
     apple_is_red_trajectory = sample["apple_is_red_trajectory"]
+    stable_support_trajectory = sample["stable_support_trajectory"]
+    holder_switch_trajectory = sample["holder_switch_trajectory"]
     view = sample["multi_step_view"]
 
     source_ready = bool(source_receipt["receipt_ready"])
@@ -84,7 +96,29 @@ def generate_multi_step_language_carrier_kernel_run_20_4b_receipt() -> Dict[str,
         not trajectory.embedding_used,
         not red_apple_trajectory.stable_semantic_memory_created,
         not apple_is_red_trajectory.stable_semantic_memory_created,
+        not stable_support_trajectory.stable_semantic_memory_created,
+        not holder_switch_trajectory.stable_semantic_memory_created,
     ))
+    at_least_one_sample_support_pressure_changed = any(
+        item.support_pressure_changed_across_steps
+        for item in (
+            trajectory,
+            red_apple_trajectory,
+            apple_is_red_trajectory,
+            stable_support_trajectory,
+            holder_switch_trajectory,
+        )
+    )
+    at_least_one_sample_holder_history_switched = any(
+        item.holder_history_has_transition
+        for item in (
+            trajectory,
+            red_apple_trajectory,
+            apple_is_red_trajectory,
+            stable_support_trajectory,
+            holder_switch_trajectory,
+        )
+    )
     receipt_ready = all((
         source_ready,
         view.multi_step_language_carrier_kernel_run_20_4b_ready,
@@ -92,8 +126,15 @@ def generate_multi_step_language_carrier_kernel_run_20_4b_receipt() -> Dict[str,
         view.holder_history_has_transition,
         view.holder_history_recorded,
         view.pressure_snapshots_recorded,
+        view.support_snapshots_recorded,
         view.transition_events_recorded,
         view.q_conservation_verified_across_steps,
+        view.stable_support_trajectory_ready,
+        view.holder_switch_trajectory_ready,
+        stable_support_trajectory.support_pressure_changed_across_steps,
+        holder_switch_trajectory.holder_history_has_transition,
+        at_least_one_sample_support_pressure_changed,
+        at_least_one_sample_holder_history_switched,
         occurrence_trajectory_bundle_refs_attached,
         view.discrimination_receipt_created,
         view.discrimination_sentence_pair_holder_history_differs,
@@ -109,8 +150,15 @@ def generate_multi_step_language_carrier_kernel_run_20_4b_receipt() -> Dict[str,
         holder_history_has_transition=view.holder_history_has_transition,
         holder_history_recorded=view.holder_history_recorded,
         pressure_snapshots_recorded=view.pressure_snapshots_recorded,
+        support_snapshots_recorded=view.support_snapshots_recorded,
         transition_events_recorded=view.transition_events_recorded,
         q_conservation_verified_across_steps=view.q_conservation_verified_across_steps,
+        stable_support_trajectory_ready=view.stable_support_trajectory_ready,
+        holder_switch_trajectory_ready=view.holder_switch_trajectory_ready,
+        stable_support_support_pressure_changed=stable_support_trajectory.support_pressure_changed_across_steps,
+        holder_switch_holder_history_has_transition=holder_switch_trajectory.holder_history_has_transition,
+        at_least_one_sample_support_pressure_changed=at_least_one_sample_support_pressure_changed,
+        at_least_one_sample_holder_history_switched=at_least_one_sample_holder_history_switched,
         occurrence_trajectory_bundle_refs_attached=occurrence_trajectory_bundle_refs_attached,
         discrimination_receipt_created=view.discrimination_receipt_created,
         discrimination_sentence_pair_holder_history_differs=view.discrimination_sentence_pair_holder_history_differs,
@@ -118,12 +166,15 @@ def generate_multi_step_language_carrier_kernel_run_20_4b_receipt() -> Dict[str,
         trajectory_step_count=trajectory.trajectory_step_count,
         holder_history_keys=tuple(item.holder_key for item in trajectory.holder_history),
         pressure_snapshot_count=len(trajectory.pressure_snapshots),
+        support_snapshot_count=len(trajectory.support_snapshots),
         transition_event_count=len(trajectory.transition_events),
         collapse_event_count=len(trajectory.collapse_event_refs),
         regroup_event_count=len(trajectory.regroup_event_refs),
         collapse_required_for_trajectory=trajectory.collapse_required_for_trajectory,
         red_apple_holder_history_keys=sample["red_apple_holder_history"],
         apple_is_red_holder_history_keys=sample["apple_is_red_holder_history"],
+        stable_support_holder_history_keys=tuple(item.holder_key for item in stable_support_trajectory.holder_history),
+        holder_switch_holder_history_keys=tuple(item.holder_key for item in holder_switch_trajectory.holder_history),
         wir_trajectory_projection_created=view.wir_trajectory_projection_created,
         dynamic_edge_evidence_created=dynamic_edge_evidence_created,
         semantic_role_competition_created=view.semantic_role_competition_created,

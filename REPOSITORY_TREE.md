@@ -246,6 +246,7 @@ weilan/
 │   ├── semantic_pressure_runtime_influence_19_7.py
 │   ├── semantic_pressure_runtime_read_19_6.py
 │   ├── semantic_role_candidate_competition_deposition_gate_20_4d.py
+│   ├── semantic_trajectory_adapter_validation_close_20_4_20_7.py
 │   ├── sensation_frame_reposition_18_0.py
 │   ├── small_semantic_corpus_validation_20_6.py
 │   ├── wir_coverage_expansion_17_0.py

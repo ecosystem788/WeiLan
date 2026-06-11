@@ -112,6 +112,10 @@ class SmallSemanticCorpusValidationView:
     agent_patient_reversal_tested: bool
     polysemy_split_tested: bool
     causal_direction_tested: bool
+    role_reversal_perturbations_present: bool
+    passive_direction_perturbations_present: bool
+    negation_contrast_present: bool
+    type_split_perturbations_present: bool
     embedding_signals_converted_to_candidates: bool
     similarity_signals_converted_to_pressure: bool
     kernel_trace_required_for_binding: bool
@@ -176,10 +180,16 @@ def _contrast_index(value: str) -> int:
         "asserts_property_of": 1,
         "dog_agent_human_patient": 2,
         "human_agent_dog_patient": 3,
+        "passive_dog_agent_human_patient": 2,
+        "passive_human_agent_dog_patient": 3,
         "fruit": 4,
         "company": 5,
+        "company_product": 5,
+        "fruit_property": 4,
         "rain_causes_wet": 6,
         "wet_evidence_for_rain": 7,
+        "negated_modifies": 6,
+        "negated_asserts_property": 7,
         "distractor": 7,
     }
     return contrast_order.get(value, _stable_index(value))
@@ -411,6 +421,15 @@ def build_small_semantic_corpus_validation_view(
     contrast_by_group = {}
     for item in corpus.items:
         contrast_by_group.setdefault(item.validation_group, set()).add(item.contrast_key)
+    corpus_texts = {item.text for item in corpus.items}
+    corpus_contrasts = {item.contrast_key for item in corpus.items}
+    role_reversal_perturbations_present = {"狗咬人", "人咬狗"}.issubset(corpus_texts)
+    passive_direction_perturbations_present = {"狗被人咬", "人被狗咬"}.issubset(corpus_texts)
+    negation_contrast_present = {"不是红苹果", "苹果不红"}.issubset(corpus_texts) and {
+        "negated_modifies",
+        "negated_asserts_property",
+    }.issubset(corpus_contrasts)
+    type_split_perturbations_present = {"苹果水果", "苹果公司", "苹果手机", "苹果很甜"}.issubset(corpus_texts)
 
     cross_contrast_candidates = tuple(
         candidate
@@ -453,6 +472,10 @@ def build_small_semantic_corpus_validation_view(
         len(contrast_by_group.get("agent_patient_reversal", set())) >= 2,
         len(contrast_by_group.get("polysemy_split", set())) >= 2,
         len(contrast_by_group.get("causal_direction", set())) >= 2,
+        role_reversal_perturbations_present,
+        passive_direction_perturbations_present,
+        negation_contrast_present,
+        type_split_perturbations_present,
         all(signal.signal_ready for signal in embedding_signals),
         all(signal.signal_ready for signal in topk_signals),
         embedding_signals_converted_to_candidates,
@@ -481,6 +504,10 @@ def build_small_semantic_corpus_validation_view(
         agent_patient_reversal_tested=len(contrast_by_group.get("agent_patient_reversal", set())) >= 2,
         polysemy_split_tested=len(contrast_by_group.get("polysemy_split", set())) >= 2,
         causal_direction_tested=len(contrast_by_group.get("causal_direction", set())) >= 2,
+        role_reversal_perturbations_present=role_reversal_perturbations_present,
+        passive_direction_perturbations_present=passive_direction_perturbations_present,
+        negation_contrast_present=negation_contrast_present,
+        type_split_perturbations_present=type_split_perturbations_present,
         embedding_signals_converted_to_candidates=embedding_signals_converted_to_candidates,
         similarity_signals_converted_to_pressure=similarity_signals_converted_to_pressure,
         kernel_trace_required_for_binding=kernel_trace_required_for_binding,
