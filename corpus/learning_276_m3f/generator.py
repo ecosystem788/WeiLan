@@ -43,7 +43,7 @@ FAMILY_A = (
     "老师拿起作业", "工人修窗", "医生洗锅", "小孩追狗", "马追羊",
     "司机关上了窗", "牛吃叶子", "灯光照亮柜子",
     # passive (28)
-    "鸟被猫咬了", "鱼被鸟吃了", "草被牛吃了", "水被羊喝了", "花被风刮倒了",
+    "鸟被猫咬了", "叶子被羊咬了", "草被货车压坏了", "水被小孩喝了", "花被风刮倒了",
     "房子被地震压坏了", "桥被雨水淹没了", "花被马吃了", "信被邮递员送来了", "锅被工人打翻了",
     "杯子被鸟打翻了", "门被风关上了", "窗被石头压坏了", "货车被工人修了", "船被农夫洗了",
     "绳子被马咬了", "包裹被司机搬了", "作业被老师检查了", "路人被狗追了", "路人被马撞伤了",
@@ -162,6 +162,54 @@ def family_f():
 
 DECLARED_COUNTS = {"A": 84, "B": 36, "C": 54, "D": 32, "E": 40, "F": 30}
 
+_VERBS = (
+    "撞伤|咬伤|检查|拿起|送来|刮倒|淹没|压坏|打翻|装满|关上|吹开|看到|照亮"
+    "|咬|吃|喝|追|推|修|洗|搬|种|抓"
+)
+
+
+def _proposition(text):
+    """Crude (agent, verb, patient) extraction for the uniqueness assert.
+
+    Quantifiers/aspect/attributes are stripped so that voice variants of the
+    same proposition collide. Family A declared every proposition unique;
+    this is the machine check that holds it to that (it caught three
+    voice-duplicates on first run)."""
+
+    import re
+
+    def clean(term):
+        for junk in ("一只", "一个", "一条", "新", "了"):
+            term = term.replace(junk, "")
+        return term
+
+    m = re.match(rf"^(.+?)被(.+?)({_VERBS})了?$", text)
+    if m:
+        return (clean(m.group(2)), m.group(3), clean(m.group(1)))
+    m = re.match(rf"^(.+?)把(.+?)({_VERBS})了$", text)
+    if m:
+        return (clean(m.group(1)), m.group(3), clean(m.group(2)))
+    m = re.match(rf"^(.+?)({_VERBS})了?(.+)$", text)
+    if m:
+        return (clean(m.group(1)), m.group(2), clean(m.group(3)))
+    return None
+
+
+def assert_family_a_propositions_unique():
+    seen = {}
+    for text in FAMILY_A:
+        prop = _proposition(text)
+        if prop is None:
+            continue
+        assert prop not in seen, (
+            f"family A proposition duplicated: {prop} in"
+            f" {seen[prop]!r} and {text!r}"
+        )
+        assert prop not in F_PROPOSITIONS, (
+            f"family A reuses a family-F recurrence proposition: {prop}"
+        )
+        seen[prop] = text
+
 
 def existing_texts():
     texts = set()
@@ -177,6 +225,7 @@ def existing_texts():
 
 
 def build():
+    assert_family_a_propositions_unique()
     families = {
         "A": FAMILY_A, "B": FAMILY_B, "C": FAMILY_C,
         "D": FAMILY_D, "E": FAMILY_E, "F": family_f(),

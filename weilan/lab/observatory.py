@@ -39,7 +39,7 @@ from weilan.lab.recall_m3d_check import (
     flatten_members,
 )
 from weilan.lab.type_clusters_m3c_check import (
-    AVG_LINK_THRESHOLD,
+    SPLIT_DELTA,
     MONOSEMY_CONTROLS,
     POLYSEMY_SURFACE,
     build_world,
@@ -298,7 +298,7 @@ def _collect_m3_data() -> M3ObservatoryData:
     )
     lineage_entries = lineage_record.lineage if lineage_record is not None else ()
 
-    _, type_records, _, by_surface, _ = build_world(AVG_LINK_THRESHOLD)
+    _, type_records, _, by_surface, _ = build_world(SPLIT_DELTA)
     occurrences = {
         occurrence.occurrence_ref: occurrence
         for members in by_surface.values()

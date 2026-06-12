@@ -18,8 +18,9 @@ What is verified, and how each check can fail:
    nothing) must reach >= 8/10. This is the declared M3 pass line; the
    anchor labels live only here in the lab.
 
-A threshold sensitivity sweep ({0.40, 0.46, 0.55}) is reported for
-transparency; the verdict is taken at the declared corrected threshold only.
+A SPLIT_DELTA sensitivity sweep ({0.05, 0.125, 0.25}) is reported for
+transparency (criterion v2: ceiling + cohesion gap, declared in the M3f
+spec); the verdict is taken at the declared delta only.
 
 Run:
 
@@ -43,13 +44,14 @@ from weilan.memory.store import (
 )
 from weilan.memory.type_clusters import (
     AVG_LINK_THRESHOLD,
+    SPLIT_DELTA,
     TypeClusterRecord,
     build_type_clusters,
 )
 from weilan.wir.object import WirObject
 from weilan.wir.verifier import WirVerifier
 
-SWEEP_THRESHOLDS = (0.40, AVG_LINK_THRESHOLD, 0.55)
+SWEEP_DELTAS = (0.05, SPLIT_DELTA, 0.25)
 MONOSEMY_CONTROLS = ("咬", "狗", "红")
 POLYSEMY_SURFACE = "苹果"
 PASS_LINE = 8
@@ -60,7 +62,7 @@ class CheckFailure(Exception):
     """Raised when a verified property does not hold."""
 
 
-def build_world(threshold: float):
+def build_world(split_delta: float):
     payload = json.loads(CORPUS_PATH.read_text(encoding="utf-8"))
     texts = tuple(row["text"] for row in payload["items"])
     anchors = {
@@ -68,7 +70,7 @@ def build_world(threshold: float):
         for index, row in enumerate(payload["items"])
     }
     records, relations, by_surface = build_type_clusters(
-        texts, default_provider(), threshold=threshold
+        texts, default_provider(), split_delta=split_delta
     )
     return payload, records, relations, by_surface, anchors
 
@@ -326,7 +328,7 @@ def main() -> int:
         return 1
 
     items = load_items()
-    payload, records, relations, by_surface, anchors = build_world(AVG_LINK_THRESHOLD)
+    payload, records, relations, by_surface, anchors = build_world(SPLIT_DELTA)
     apple = [r for r in records if r.surface == POLYSEMY_SURFACE]
     print(f"[clusters] surfaces={len(by_surface)} 苹果 clusters={len(apple)}")
     for record in apple:
@@ -340,15 +342,15 @@ def main() -> int:
     for item_id, flags in sorted(detail.items()):
         print(f"  {item_id}: {flags}")
     print()
-    print("[sweep] threshold sensitivity (report only)")
-    for threshold in SWEEP_THRESHOLDS:
-        if threshold == AVG_LINK_THRESHOLD:
+    print("[sweep] SPLIT_DELTA sensitivity (report only)")
+    for split_delta in SWEEP_DELTAS:
+        if split_delta == SPLIT_DELTA:
             sweep_score = score
         else:
-            p2, r2, rel2, _, a2 = build_world(threshold)
+            p2, r2, rel2, _, a2 = build_world(split_delta)
             sweep_score, _ = combined_polysemy_score(items, p2, r2, rel2, a2)
-        marker = " <- declared" if threshold == AVG_LINK_THRESHOLD else ""
-        print(f"  threshold {threshold}: {sweep_score}/10{marker}")
+        marker = " <- declared" if split_delta == SPLIT_DELTA else ""
+        print(f"  delta {split_delta}: {sweep_score}/10{marker}")
     print()
 
     failures: List[str] = []

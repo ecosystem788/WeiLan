@@ -34,10 +34,24 @@ TYPE_CLUSTERS_VERSION = "type_clusters_m3c.v1"
 # Corrected per the declared derivation: cosine midpoint 0.65 between
 # measured within-subtype (>=0.7) and cross-subtype (<=0.6), times
 # W_EMBEDDING: 0.65 * 0.7 = 0.455 -> 0.46.
+#
+# Criterion v2 (declared in specs/M3f_corpus_expansion_design.md before any
+# expansion-world run): the M3f exam measured that within-sense similarity
+# baselines differ by surface (median 咬 0.687 vs 鸟 0.318), so an absolute
+# cut cannot transfer. A merge now constitutes a split only if BOTH hold:
+# link < SPLIT_CEILING (the original 0.46, repositioned: merges above it
+# are unconditionally accepted) AND min(side cohesions) - link >=
+# SPLIT_DELTA, with both sides >= 2 members (the 20.4a 2+2 rule; a
+# singleton never forms a cluster — it is absorbed into its nearest part).
+# SPLIT_DELTA derives from old-world measurement: midpoint of 苹果's true
+# split gap (0.213) and its noise gap (0.038) -> 0.125.
 MIN_OCCURRENCES = 4
 W_EMBEDDING = 0.7
 W_SYMBOLIC = 0.3
 AVG_LINK_THRESHOLD = 0.46
+SPLIT_CEILING = AVG_LINK_THRESHOLD
+SPLIT_DELTA = 0.125
+MIN_SIDE = 2
 
 INSTANCE_OF_RELATION_TYPE = "instance_of"
 
@@ -125,12 +139,82 @@ def _average_link(
     return total / count if count else 0.0
 
 
+def _cohesion(members: Tuple[int, ...], sim: Dict[Tuple[int, int], float]) -> float:
+    if len(members) < 2:
+        return 1.0
+    values = [
+        sim[(min(i, j), max(i, j))]
+        for k, i in enumerate(members)
+        for j in members[k + 1:]
+    ]
+    return sum(values) / len(values)
+
+
+def _top_split(
+    members: Tuple[int, ...], sim: Dict[Tuple[int, int], float]
+) -> Tuple[Tuple[int, ...], Tuple[int, ...]]:
+    """Agglomerate fully (average linkage); return the final merge's sides."""
+
+    clusters: List[Tuple[int, ...]] = [(i,) for i in members]
+    while len(clusters) > 2:
+        best: Tuple[float, int, int] = (-1.0, -1, -1)
+        for a in range(len(clusters)):
+            for b in range(a + 1, len(clusters)):
+                link = _average_link(clusters[a], clusters[b], sim)
+                if link > best[0] + 1e-12:
+                    best = (link, a, b)
+        _, a, b = best
+        merged = tuple(sorted(clusters[a] + clusters[b]))
+        clusters = [c for k, c in enumerate(clusters) if k not in (a, b)]
+        clusters.append(merged)
+    return clusters[0], clusters[1]
+
+
+def _cut(
+    members: Tuple[int, ...],
+    sim: Dict[Tuple[int, int], float],
+    ceiling: float,
+    split_delta: float,
+) -> List[Tuple[int, ...]]:
+    """Top-down cut, criterion v2 (declared in M3f spec): a merge is a split
+    only if its link is below the ceiling AND the cohesion gap clears
+    SPLIT_DELTA AND both sides have >= MIN_SIDE members. A singleton side
+    never forms a cluster — it is absorbed into its nearest resulting part
+    while descent continues."""
+
+    members = tuple(sorted(members))
+    if len(members) < 2 * MIN_SIDE:
+        return [members]
+    side_a, side_b = _top_split(members, sim)
+    small, big = (
+        (side_a, side_b) if len(side_a) <= len(side_b) else (side_b, side_a)
+    )
+    if len(small) < MIN_SIDE:
+        parts = _cut(big, sim, ceiling, split_delta)
+        nearest = max(
+            range(len(parts)),
+            key=lambda k: _average_link(small, parts[k], sim),
+        )
+        parts[nearest] = tuple(sorted(parts[nearest] + small))
+        return parts
+    link = _average_link(side_a, side_b, sim)
+    gap = min(_cohesion(side_a, sim), _cohesion(side_b, sim)) - link
+    if link < ceiling and gap >= split_delta:
+        return (
+            _cut(side_a, sim, ceiling, split_delta)
+            + _cut(side_b, sim, ceiling, split_delta)
+        )
+    return [members]
+
+
 def cluster_surface(
     occurrences: Tuple[TypeOccurrence, ...],
     provider: SentenceEmbeddingProvider,
     threshold: float = AVG_LINK_THRESHOLD,
+    split_delta: float = SPLIT_DELTA,
 ) -> Tuple[Tuple[TypeClusterRecord, ...], Tuple[WirRelation, ...]]:
-    """Deterministic average-linkage clustering of one surface's occurrences."""
+    """Deterministic clustering of one surface's occurrences (criterion v2:
+    ``threshold`` is the split ceiling; splits also need a cohesion gap)."""
 
     n = len(occurrences)
     sim: Dict[Tuple[int, int], float] = {}
@@ -138,20 +222,7 @@ def cluster_surface(
         for j in range(i + 1, n):
             sim[(i, j)] = occurrence_similarity(occurrences[i], occurrences[j], provider)
 
-    clusters: List[Tuple[int, ...]] = [(i,) for i in range(n)]
-    while len(clusters) > 1:
-        best: Tuple[float, int, int] = (-1.0, -1, -1)
-        for a in range(len(clusters)):
-            for b in range(a + 1, len(clusters)):
-                link = _average_link(clusters[a], clusters[b], sim)
-                if link > best[0] + 1e-12:
-                    best = (link, a, b)
-        if best[0] < threshold:
-            break
-        _, a, b = best
-        merged = tuple(sorted(clusters[a] + clusters[b]))
-        clusters = [c for k, c in enumerate(clusters) if k not in (a, b)]
-        clusters.append(merged)
+    clusters = _cut(tuple(range(n)), sim, threshold, split_delta)
 
     surface = occurrences[0].surface
     ordered = sorted(clusters, key=lambda c: (-len(c), occurrences[c[0]].occurrence_ref))
@@ -200,6 +271,7 @@ def build_type_clusters(
     provider: SentenceEmbeddingProvider,
     threshold: float = AVG_LINK_THRESHOLD,
     min_occurrences: int = MIN_OCCURRENCES,
+    split_delta: float = SPLIT_DELTA,
 ) -> Tuple[
     Tuple[TypeClusterRecord, ...],
     Tuple[WirRelation, ...],
@@ -211,7 +283,9 @@ def build_type_clusters(
     all_records: List[TypeClusterRecord] = []
     all_relations: List[WirRelation] = []
     for surface in sorted(by_surface):
-        records, relations = cluster_surface(by_surface[surface], provider, threshold)
+        records, relations = cluster_surface(
+            by_surface[surface], provider, threshold, split_delta
+        )
         all_records.extend(records)
         all_relations.extend(relations)
     return tuple(all_records), tuple(all_relations), by_surface
@@ -221,6 +295,9 @@ __all__ = [
     "AVG_LINK_THRESHOLD",
     "INSTANCE_OF_RELATION_TYPE",
     "MIN_OCCURRENCES",
+    "MIN_SIDE",
+    "SPLIT_CEILING",
+    "SPLIT_DELTA",
     "TYPE_CLUSTERS_VERSION",
     "TypeClusterRecord",
     "TypeOccurrence",
