@@ -14,9 +14,21 @@ from __future__ import annotations
 from dataclasses import dataclass
 from html import escape
 from pathlib import Path
-from typing import Iterable, Tuple
+from typing import Dict, Iterable, Tuple
 
+from weilan.lab.arbitration_m2_check import (
+    CAP_GRID,
+    cap_star,
+    declared_verdict,
+    run_exam,
+)
 from weilan.lab.eval_20_8d import EvalRun, load_items, run_leave_one_out
+from weilan.lab.generalization_m1_check import (
+    decide_m1,
+    load_corpus_texts,
+    load_probe,
+    run_condition,
+)
 from weilan.lab.overmerge_audit_20_8f import (
     OvermergeAuditReport,
     run_overmerge_audit,
@@ -48,6 +60,43 @@ class ObservatoryData:
     tokens: Tuple[Tuple[str, ...], ...]
     profiles: Tuple[WordDistributionProfile, ...]
     recurrence_rows: Tuple[Tuple[ContentKey, int], ...]
+    m1: "M1ObservatoryData"
+    m2: "M2ObservatoryData"
+
+
+@dataclass(frozen=True)
+class M1ObservatoryData:
+    """M1 generalization exam data, sourced from the existing check module."""
+
+    strict: Dict[str, object]
+    few_shot: Dict[str, object]
+    verdict: str
+
+
+@dataclass(frozen=True)
+class M2ToxicVoteRow:
+    """One candidate's vote value in the selected toxic role slot."""
+
+    role_type: str
+    source_term: str
+    target_term: str
+    negated: bool
+    vote: float
+
+
+@dataclass(frozen=True)
+class M2ObservatoryData:
+    """M2 arbitration exam data, sourced from the existing check module."""
+
+    results: Dict[float, Dict[str, object]]
+    cap_b: float
+    cap_c: float
+    verdict: str
+    toxic_item_id: str
+    toxic_text: str
+    toxic_cap: float
+    toxic_slot_key: str
+    toxic_votes: Tuple[M2ToxicVoteRow, ...]
 
 
 def _fmt_float(value: float) -> str:
@@ -67,6 +116,15 @@ def _cell(value: object, class_name: str = "") -> str:
     return f"<td{attr}>{escape(str(value))}</td>"
 
 
+def _bool_class(value: bool) -> str:
+    return "ok" if value else "bad"
+
+
+def _winner_tuple_label(winner: Tuple[str, str, str, bool]) -> str:
+    role_type, source_term, target_term, negated = winner
+    return f"{role_type}: {source_term} -> {target_term} / negated={negated}"
+
+
 def _candidate_label(result: SlotCompetitionResult) -> str:
     winner = next(
         c for c in result.candidates if c.candidate_id == result.final_winner_id
@@ -74,6 +132,82 @@ def _candidate_label(result: SlotCompetitionResult) -> str:
     return (
         f"{winner.role_type}: {winner.source_term} -> {winner.target_term}"
         f" / negated={winner.negated}"
+    )
+
+
+def _collect_m1_data() -> M1ObservatoryData:
+    probe_items = load_probe()
+    corpus_texts = load_corpus_texts()
+    strict = run_condition("strict", probe_items, corpus_texts)
+    few_shot = run_condition("few_shot", probe_items, corpus_texts)
+    profile_total = few_shot["profile_total"]
+    profile_accuracy = (
+        few_shot["profile_correct"] / profile_total if profile_total else 0.0
+    )
+    verdict = decide_m1(strict["marker_accuracy"], profile_accuracy)
+    return M1ObservatoryData(strict=strict, few_shot=few_shot, verdict=verdict)
+
+
+def _toxic_vote_rows(
+    *,
+    items,
+    vote_records,
+    baseline: CorpusCompetitionRun,
+) -> Tuple[str, str, float, str, Tuple[M2ToxicVoteRow, ...]]:
+    target_index = next(
+        index
+        for index, item in enumerate(items)
+        if item.item_id == "role_human_dog_001"
+    )
+    positive_caps = tuple(cap for cap in CAP_GRID if cap > 0.0)
+    toxic_cap = positive_caps[0] if positive_caps else 0.0
+    votes = next(
+        record_votes
+        for cap, index, record_votes in vote_records
+        if cap == toxic_cap and index == target_index
+    )
+    slots: Dict[str, list] = {}
+    for candidate in baseline.sentences[target_index].candidates:
+        slots.setdefault(candidate.slot_key, []).append(candidate)
+    toxic_slot_key = next(
+        slot_key
+        for slot_key, members in sorted(slots.items())
+        if slot_key.startswith("agent:")
+        and any(candidate.source_term == "人" for candidate in members)
+    )
+    rows = tuple(
+        M2ToxicVoteRow(
+            role_type=candidate.role_type,
+            source_term=candidate.source_term,
+            target_term=candidate.target_term,
+            negated=candidate.negated,
+            vote=votes.get(candidate.candidate_id, 0.0),
+        )
+        for candidate in slots[toxic_slot_key]
+    )
+    item = items[target_index]
+    return item.item_id, item.text, toxic_cap, toxic_slot_key, rows
+
+
+def _collect_m2_data() -> M2ObservatoryData:
+    items, results, vote_records, baseline = run_exam()
+    cap_b = cap_star(results, "B")
+    cap_c = cap_star(results, "C")
+    toxic_item_id, toxic_text, toxic_cap, toxic_slot_key, toxic_votes = _toxic_vote_rows(
+        items=items,
+        vote_records=vote_records,
+        baseline=baseline,
+    )
+    return M2ObservatoryData(
+        results=results,
+        cap_b=cap_b,
+        cap_c=cap_c,
+        verdict=declared_verdict(cap_b, cap_c),
+        toxic_item_id=toxic_item_id,
+        toxic_text=toxic_text,
+        toxic_cap=toxic_cap,
+        toxic_slot_key=toxic_slot_key,
+        toxic_votes=toxic_votes,
     )
 
 
@@ -120,6 +254,8 @@ def collect_data() -> ObservatoryData:
         tokens=tokens,
         profiles=profiles,
         recurrence_rows=recurrence_rows,
+        m1=_collect_m1_data(),
+        m2=_collect_m2_data(),
     )
 
 
@@ -358,6 +494,134 @@ def render_eval_and_audit(data: ObservatoryData) -> str:
     )
 
 
+def _m1_verdict_map(result: Dict[str, object]) -> Dict[str, Tuple[bool, Tuple]]:
+    return {
+        item["item_id"]: (correct, winners)
+        for item, correct, winners in result["verdicts"]
+    }
+
+
+def render_m1_generalization(data: ObservatoryData) -> str:
+    strict = data.m1.strict
+    few_shot = data.m1.few_shot
+    strict_by_id = _m1_verdict_map(strict)
+    few_shot_by_id = _m1_verdict_map(few_shot)
+    rows = []
+    for item, _, _ in strict["verdicts"]:
+        strict_correct, strict_winners = strict_by_id[item["item_id"]]
+        few_correct, few_winners = few_shot_by_id[item["item_id"]]
+        strict_label = "; ".join(_winner_tuple_label(w) for w in strict_winners)
+        few_label = "; ".join(_winner_tuple_label(w) for w in few_winners)
+        rows.append(
+            "<tr>"
+            + _cell(item["item_id"])
+            + _cell(item["group"])
+            + _cell(item["text"])
+            + _cell(strict_label)
+            + _cell(str(strict_correct), _bool_class(strict_correct))
+            + _cell(few_label)
+            + _cell(str(few_correct), _bool_class(few_correct))
+            + "</tr>"
+        )
+
+    group_names = sorted(set(strict["groups"]) | set(few_shot["groups"]))
+    group_rows = []
+    for group in group_names:
+        strict_correct, strict_total = strict["groups"].get(group, (0, 0))
+        few_correct, few_total = few_shot["groups"].get(group, (0, 0))
+        group_rows.append(
+            "<tr>"
+            + _cell(group)
+            + _cell(f"{strict_correct}/{strict_total}", "num")
+            + _cell(f"{few_correct}/{few_total}", "num")
+            + "</tr>"
+        )
+    group_rows.append(
+        "<tr class=\"total\">"
+        + _cell("marker groups")
+        + _cell(f"{strict['marker_correct']}/{strict['marker_total']}", "num")
+        + _cell(f"{few_shot['marker_correct']}/{few_shot['marker_total']}", "num")
+        + "</tr>"
+    )
+    group_rows.append(
+        "<tr class=\"total\">"
+        + _cell("profile_prenominal")
+        + _cell(f"{strict['profile_correct']}/{strict['profile_total']}", "num")
+        + _cell(f"{few_shot['profile_correct']}/{few_shot['profile_total']}", "num")
+        + "</tr>"
+    )
+
+    return (
+        "<section>"
+        "<h2>5. M1 泛化考试</h2>"
+        f"<p>verdict=<span class=\"ok\">{escape(data.m1.verdict)}</span></p>"
+        "<div class=\"two-col\">"
+        "<div><h3>分组准确率</h3><table>"
+        "<thead><tr><th>组</th><th>zero-shot</th><th>few-shot</th>"
+        f"</tr></thead><tbody>{_html_join(group_rows)}</tbody></table></div>"
+        "<div><h3>条件</h3>"
+        f"<p>strict marker accuracy: {_fmt_float(strict['marker_accuracy'])}</p>"
+        "<p>few-shot profile exposure uses raw probe texts only, through the "
+        "existing M1 check data path.</p></div>"
+        "</div>"
+        "<table>"
+        "<thead><tr><th>id</th><th>组</th><th>句子</th>"
+        "<th>zero-shot 胜者</th><th>zero-shot 判分</th>"
+        "<th>few-shot 胜者</th><th>few-shot 判分</th></tr></thead>"
+        f"<tbody>{_html_join(rows)}</tbody></table>"
+        "</section>"
+    )
+
+
+def render_m2_arbitration(data: ObservatoryData) -> str:
+    dose_rows = []
+    for cap in CAP_GRID:
+        (bs, bt), (bo, bot), _ = data.m2.results[cap]["B"]
+        (cs, ct), (co, cot), _ = data.m2.results[cap]["C"]
+        dose_rows.append(
+            "<tr>"
+            + _cell(cap, "num")
+            + _cell(f"{bs}/{bt}", "num")
+            + _cell(f"{bo}/{bot}", "num")
+            + _cell(f"{cs}/{ct}", "num")
+            + _cell(f"{co}/{cot}", "num")
+            + "</tr>"
+        )
+
+    toxic_rows = []
+    for row in data.m2.toxic_votes:
+        toxic_rows.append(
+            "<tr>"
+            + _cell(row.role_type)
+            + _cell(row.source_term)
+            + _cell(row.target_term)
+            + _cell(str(row.negated))
+            + _cell(_fmt_float(row.vote), "num")
+            + "</tr>"
+        )
+
+    return (
+        "<section>"
+        "<h2>6. M2 仲裁战</h2>"
+        "<div class=\"two-col\">"
+        "<div><h3>剂量-响应</h3><table>"
+        "<thead><tr><th>cap</th><th>B syntax</th><th>B overall</th>"
+        "<th>C syntax</th><th>C overall</th></tr></thead>"
+        f"<tbody>{_html_join(dose_rows)}</tbody></table></div>"
+        "<div><h3>裁决</h3>"
+        f"<p>cap* B={data.m2.cap_b} / cap* C={data.m2.cap_c}</p>"
+        f"<p>verdict=<span class=\"ok\">{escape(data.m2.verdict)}</span></p>"
+        "<h3>毒票示例</h3>"
+        f"<p>{escape(data.m2.toxic_item_id)} / {escape(data.m2.toxic_text)} / "
+        f"cap={data.m2.toxic_cap} / slot={escape(data.m2.toxic_slot_key)}</p>"
+        "<table><thead><tr><th>role</th><th>source</th><th>target</th>"
+        "<th>negated</th><th>vote</th></tr></thead>"
+        f"<tbody>{_html_join(toxic_rows)}</tbody></table></div>"
+        "</div>"
+        "</section>"
+    )
+
+
 def render_html(data: ObservatoryData) -> str:
     css = """
 body { font-family: "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif;
@@ -388,15 +652,17 @@ ul { margin: 0; padding-left: 18px; }
         "<!doctype html>\n"
         "<html lang=\"zh-CN\"><head><meta charset=\"utf-8\">"
         "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
-        "<title>微澜观察舱 v0</title>"
+        "<title>微澜观察舱 v1</title>"
         f"<style>{css}</style></head><body>"
-        "<h1>微澜观察舱 v0</h1>"
+        "<h1>微澜观察舱 v1</h1>"
         "<p class=\"muted\">lab 侧静态 HTML。数据来自一次完整 42 句语料运行、"
-        "留一法评测、语义审计、分布画像与复现表。</p>"
+        "留一法评测、语义审计、分布画像、复现表、M1 泛化与 M2 仲裁。</p>"
         f"{render_overview(data)}"
         f"{render_competition_details(data)}"
         f"{render_profiles_and_recurrence(data)}"
         f"{render_eval_and_audit(data)}"
+        f"{render_m1_generalization(data)}"
+        f"{render_m2_arbitration(data)}"
         "</body></html>\n"
     )
 
