@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 observatory.html
 memory_store/
+corpus/external/

@@ -1,0 +1,27 @@
+{
+ "program": "specs/CORPUS-2_real_corpus_program.md",
+ "datasets": [
+  {
+   "name": "zho_news_2007-2009_1M",
+   "source": "Leipzig Corpora Collection, https://wortschatz.uni-leipzig.de",
+   "url": "https://downloads.wortschatz-leipzig.de/corpora/zho_news_2007-2009_1M.tar.gz",
+   "license_note": "Leipzig Corpora research license (CC BY for most packs); attribution required",
+   "archive_sha256": "a40b2e9350b63e54ab1338b72234d3a36774928dafdbccb264d23c11c006c05b",
+   "archive_bytes": 285295484,
+   "sentences": 1000000,
+   "format": "ID\tsentence, pre-segmented with spaces, simplified Chinese, news 2007-2009",
+   "char_len_median_first200k": 38.0,
+   "short_sentence_4_15_chars": 69023,
+   "role": "M6 规模主力;M4 切片按句长过滤自此包",
+   "audited": "2026-06-12"
+  }
+ ],
+ "declined": [
+  {
+   "name": "CHILDES Chinese (Zhou/Tardif/Beijing)",
+   "reason": "TalkBank 2026 起要求注册认证,匿名下载关闭;记为可选后续(用户注册后可补)",
+   "probed": "2026-06-12"
+  }
+ ],
+ "red_lines": "数据文件 gitignored;真实语料=学习语料,永不携带判分标注;首次摄入在 M4 带检查进"
+}
