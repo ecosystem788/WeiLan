@@ -15,9 +15,13 @@ specs/M3f_corpus_expansion_design.md before the corpus was generated):
    combined world, stay >= 30/36. Below the floor is the declared
    degradation line: accumulation harmed judgment (self-test: 29 rejected).
 5. new_polysemy_splits — at unchanged global parameters, 米 and 光 split
-   into >= 2 clusters each; the five new monosemous controls stay single;
-   苹果 keeps <= 5 clusters (self-tests: forged single-cluster 米 and forged
-   split control are both caught).
+   into >= 2 clusters each; the five new monosemous controls stay within
+   [1, 3] clusters with every cluster >= 2 members (line revised after the
+   criterion-v2 second exam, user-approved, recorded in the M3f spec:
+   certificate-bearing frame splits are legitimate type structure; the
+   uncertified v1-style shatter cannot pass this bound); 苹果 keeps <= 5
+   clusters (self-tests: forged single-cluster 米, forged over-split
+   control, and a forged singleton cluster are all caught).
 6. abstention_observed — unknown_or_defer share over learning-sentence
    slots is measured and reported (observation metric, no pass line by
    declaration; self-test: an empty measurement path is rejected).
@@ -50,6 +54,7 @@ EXAM_FLOOR = 30
 EXPECTED_LEARNING_COUNT = 276
 NEW_POLYSEMY = ("米", "光")
 NEW_CONTROLS = ("鱼", "鸟", "树", "桥", "船")
+CONTROL_MAX_CLUSTERS = 3
 APPLE_MAX_CLUSTERS = 5
 FORBIDDEN_FIELDS = (
     "type_anchor", "expected_role", "validation_group", "contrast_key",
@@ -148,14 +153,21 @@ def enforce_exam_floor(correct: int) -> None:
         )
 
 
-def cluster_counts(records) -> Dict[str, int]:
+def cluster_counts(records) -> Tuple[Dict[str, int], Dict[str, int]]:
     counts: Dict[str, int] = {}
+    min_sizes: Dict[str, int] = {}
     for record in records:
         counts[record.surface] = counts.get(record.surface, 0) + 1
-    return counts
+        min_sizes[record.surface] = min(
+            min_sizes.get(record.surface, record.member_count),
+            record.member_count,
+        )
+    return counts, min_sizes
 
 
-def check_new_polysemy_splits(counts: Dict[str, int]) -> None:
+def check_new_polysemy_splits(
+    counts: Dict[str, int], min_sizes: Dict[str, int]
+) -> None:
     for surface in NEW_POLYSEMY:
         if counts.get(surface, 0) < 2:
             raise CheckFailure(
@@ -163,10 +175,16 @@ def check_new_polysemy_splits(counts: Dict[str, int]) -> None:
                 f" {counts.get(surface, 0)} cluster(s); expected >= 2"
             )
     for surface in NEW_CONTROLS:
-        if counts.get(surface, 0) != 1:
+        count = counts.get(surface, 0)
+        if not 1 <= count <= CONTROL_MAX_CLUSTERS:
             raise CheckFailure(
-                f"monosemous control {surface} split into"
-                f" {counts.get(surface, 0)} clusters"
+                f"monosemous control {surface}: {count} clusters outside"
+                f" [1, {CONTROL_MAX_CLUSTERS}] (revised line, M3f spec)"
+            )
+        if min_sizes.get(surface, 0) < 2:
+            raise CheckFailure(
+                f"control {surface} has a singleton cluster"
+                f" (size {min_sizes.get(surface, 0)}) — 2+2 rule violated"
             )
     apple = counts.get("苹果", 0)
     if apple == 0 or apple > APPLE_MAX_CLUSTERS:
@@ -221,24 +239,34 @@ def selftest_floor_can_fail() -> None:
     raise CheckFailure("exam floor accepted 29/36")
 
 
-def selftest_forged_single_polysemy_detected(counts) -> None:
+def selftest_forged_single_polysemy_detected(counts, min_sizes) -> None:
     forged = dict(counts)
     forged["米"] = 1
     try:
-        check_new_polysemy_splits(forged)
+        check_new_polysemy_splits(forged, min_sizes)
     except CheckFailure:
         return
     raise CheckFailure("split check accepted a single-cluster 米")
 
 
-def selftest_forged_split_control_detected(counts) -> None:
+def selftest_forged_split_control_detected(counts, min_sizes) -> None:
     forged = dict(counts)
-    forged["桥"] = 3
+    forged["桥"] = CONTROL_MAX_CLUSTERS + 1
     try:
-        check_new_polysemy_splits(forged)
+        check_new_polysemy_splits(forged, min_sizes)
     except CheckFailure:
         return
     raise CheckFailure("split check accepted a fragmented control")
+
+
+def selftest_singleton_cluster_detected(counts, min_sizes) -> None:
+    forged = dict(min_sizes)
+    forged["桥"] = 1
+    try:
+        check_new_polysemy_splits(counts, forged)
+    except CheckFailure:
+        return
+    raise CheckFailure("split check accepted a singleton control cluster")
 
 
 def selftest_tamper_detected(records) -> None:
@@ -310,13 +338,16 @@ def main() -> int:
         print(f"  combined-world exam: {holder['exam'][0]}/{holder['exam'][1]}")
 
     type_records, _, by_surface = build_type_clusters(combined, provider)
-    counts = cluster_counts(type_records)
+    counts, min_sizes = cluster_counts(type_records)
     interesting = {
         s: counts.get(s, 0)
         for s in NEW_POLYSEMY + NEW_CONTROLS + ("苹果",)
     }
     print(f"  clusters: {interesting} (surfaces clustered: {len(by_surface)})")
-    run_check("new_polysemy_splits", lambda: check_new_polysemy_splits(counts))
+    run_check(
+        "new_polysemy_splits",
+        lambda: check_new_polysemy_splits(counts, min_sizes),
+    )
 
     deferred, total, share = measure_abstention(learning_rows, run)
     print(
@@ -329,8 +360,9 @@ def main() -> int:
         ("annotation_detected", selftest_annotation_detected),
         ("oov_detected", selftest_oov_detected),
         ("floor_can_fail", selftest_floor_can_fail),
-        ("forged_single_polysemy_detected", lambda: selftest_forged_single_polysemy_detected(counts)),
-        ("forged_split_control_detected", lambda: selftest_forged_split_control_detected(counts)),
+        ("forged_single_polysemy_detected", lambda: selftest_forged_single_polysemy_detected(counts, min_sizes)),
+        ("forged_split_control_detected", lambda: selftest_forged_split_control_detected(counts, min_sizes)),
+        ("singleton_cluster_detected", lambda: selftest_singleton_cluster_detected(counts, min_sizes)),
         ("tamper_detected", lambda: selftest_tamper_detected(holder["records"])),
         ("empty_abstention_rejected", selftest_empty_abstention_rejected),
     )

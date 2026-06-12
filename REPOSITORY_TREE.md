@@ -52,6 +52,7 @@ corpus/
 ├── controlled_scale_stress_12_5/
 ├── controlled_small_semantic_corpus_20_6/
 ├── generalization_probe_m1/
+├── learning_276_m3f/
 ├── weilan_growth_2_shards_9600/
 ├── CONTROLLED-CORPUS-AUDIT-12.1.1.py
 ├── CONTROLLED-CORPUS-GENERATOR-12.0.2.py
@@ -321,6 +322,7 @@ logs/
 ├── 20260611.md
 └── 20260612.md
 memory_store/
+├── selftest_m3f_store.json
 ├── selftest_recall_semantic_store.json
 ├── selftest_recall_type_store.json
 ├── selftest_reinforcement_store.json
@@ -331,6 +333,7 @@ memory_store/
 specs/
 ├── M2_arbitration_design.md
 ├── M3_deposition_design.md
+├── M3f_corpus_expansion_design.md
 ├── OBS-1_observatory.md
 ├── OBS-2_observatory_v1.md
 └── OBS-3_observatory_m3.md
@@ -367,6 +370,7 @@ weilan/
 │   ├── ablation_20_8e_check.py
 │   ├── arbitration_m2_check.py
 │   ├── competition_20_8c_check.py
+│   ├── corpus_expansion_m3f_check.py
 │   ├── deposition_m3a_check.py
 │   ├── doc_check.py
 │   ├── embedding_signal_m2a.py

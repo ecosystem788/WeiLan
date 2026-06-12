@@ -26,6 +26,7 @@ CHECKS = (
     "weilan.lab.type_clusters_m3c_check",
     "weilan.lab.recall_m3d_check",
     "weilan.lab.reinforcement_m3e_check",
+    "weilan.lab.corpus_expansion_m3f_check",
 )
 
 
