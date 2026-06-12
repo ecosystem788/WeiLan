@@ -29,6 +29,7 @@ weilan/                    本体(微澜的器官;禁止 import lab/legacy,机�
   lab/                     实验室:考卷+验证器+layout_check+doc_check+run_all
 legacy/                    阁楼:旧代码与旧文档,勿 import,勿引用为现状
 corpus/                    语料数据(42 句受控语料,见 corpus/README.md)
+specs/                     工单与考前申报:站点设计/通过线/执行边界
 theory/                    理论文献(参考)
 logs/                      编年日志,logs/YYYYMMDD.md,只增
 ```
@@ -53,6 +54,7 @@ logs/                      编年日志,logs/YYYYMMDD.md,只增
 | logs/ | 编年过程记录 | 只增,按日;不作真理来源 |
 | theory/ | 理论参考 | 非规范;取件须经工程验证 |
 | corpus/README.md | 数据出处与构成 | 随数据走 |
+| specs/ | 工单与考前申报:站点设计、通过/降级线、参数申报、执行边界 | 实现前写明;修订必须留痕并指向 DECISIONS;完成事实归 STATE,裁决归 DECISIONS,不替代 lab |
 | legacy/README.md | 阁楼门牌与回收候选 | 勿 import |
 | REPOSITORY_TREE.md | 目录树快照 | 由提交流程自动生成,不许手改,不作真理来源 |
 | kernel/KERNEL-PRINCIPLE-CONTRACT.md | 内核长期边界契约 | 命名例外;改动等同改理论核心 |
