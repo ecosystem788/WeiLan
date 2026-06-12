@@ -1,0 +1,26 @@
+{
+ "version": "learning_corpus_m3f.v1",
+ "declared_in": "specs/M3f_corpus_expansion_design.md",
+ "total_sentences": 276,
+ "families": {
+  "A_agent_patient_unique": 84,
+  "B_causal_evidential": 36,
+  "C_attribute_negation": 54,
+  "D_polysemy_mi_guang": 32,
+  "E_monosemy_controls": 40,
+  "F_designed_recurrence_triads": 30
+ },
+ "polysemy_surfaces": [
+  "米",
+  "光"
+ ],
+ "monosemy_controls": [
+  "鱼",
+  "鸟",
+  "树",
+  "桥",
+  "船"
+ ],
+ "known_limitation": "controlled recurrence and clusters are design artifacts; not evidence for M6 emergence",
+ "provenance": "curated by Claude (Fable 5), 2026-06-12, raw text only"
+}

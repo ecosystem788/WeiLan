@@ -1,0 +1,1110 @@
+{
+ "version": "learning_corpus_m3f.v1",
+ "purpose": "learning corpus, raw text only, no annotation fields",
+ "items": [
+  {
+   "sentence_id": "m3f_a_000",
+   "text": "猫追鸟"
+  },
+  {
+   "sentence_id": "m3f_a_001",
+   "text": "狗追猫"
+  },
+  {
+   "sentence_id": "m3f_a_002",
+   "text": "马吃草"
+  },
+  {
+   "sentence_id": "m3f_a_003",
+   "text": "牛喝水"
+  },
+  {
+   "sentence_id": "m3f_a_004",
+   "text": "羊吃草"
+  },
+  {
+   "sentence_id": "m3f_a_005",
+   "text": "农夫种树"
+  },
+  {
+   "sentence_id": "m3f_a_006",
+   "text": "工人修桥"
+  },
+  {
+   "sentence_id": "m3f_a_007",
+   "text": "司机推货车"
+  },
+  {
+   "sentence_id": "m3f_a_008",
+   "text": "医生检查小孩"
+  },
+  {
+   "sentence_id": "m3f_a_009",
+   "text": "邮递员送来新包裹"
+  },
+  {
+   "sentence_id": "m3f_a_010",
+   "text": "小孩拿起一个杯子"
+  },
+  {
+   "sentence_id": "m3f_a_011",
+   "text": "工人搬石头"
+  },
+  {
+   "sentence_id": "m3f_a_012",
+   "text": "农夫洗锅"
+  },
+  {
+   "sentence_id": "m3f_a_013",
+   "text": "风吹开了门"
+  },
+  {
+   "sentence_id": "m3f_a_014",
+   "text": "猫抓鱼"
+  },
+  {
+   "sentence_id": "m3f_a_015",
+   "text": "鸟吃鱼"
+  },
+  {
+   "sentence_id": "m3f_a_016",
+   "text": "雨水淹没地面"
+  },
+  {
+   "sentence_id": "m3f_a_017",
+   "text": "雨水淹没草"
+  },
+  {
+   "sentence_id": "m3f_a_018",
+   "text": "货车撞伤路人"
+  },
+  {
+   "sentence_id": "m3f_a_019",
+   "text": "火车撞伤了一只羊"
+  },
+  {
+   "sentence_id": "m3f_a_020",
+   "text": "老师拿起作业"
+  },
+  {
+   "sentence_id": "m3f_a_021",
+   "text": "工人修窗"
+  },
+  {
+   "sentence_id": "m3f_a_022",
+   "text": "医生洗锅"
+  },
+  {
+   "sentence_id": "m3f_a_023",
+   "text": "小孩追狗"
+  },
+  {
+   "sentence_id": "m3f_a_024",
+   "text": "马追羊"
+  },
+  {
+   "sentence_id": "m3f_a_025",
+   "text": "司机关上了窗"
+  },
+  {
+   "sentence_id": "m3f_a_026",
+   "text": "牛吃叶子"
+  },
+  {
+   "sentence_id": "m3f_a_027",
+   "text": "灯光照亮柜子"
+  },
+  {
+   "sentence_id": "m3f_a_028",
+   "text": "鸟被猫咬了"
+  },
+  {
+   "sentence_id": "m3f_a_029",
+   "text": "鱼被鸟吃了"
+  },
+  {
+   "sentence_id": "m3f_a_030",
+   "text": "草被牛吃了"
+  },
+  {
+   "sentence_id": "m3f_a_031",
+   "text": "水被羊喝了"
+  },
+  {
+   "sentence_id": "m3f_a_032",
+   "text": "花被风刮倒了"
+  },
+  {
+   "sentence_id": "m3f_a_033",
+   "text": "房子被地震压坏了"
+  },
+  {
+   "sentence_id": "m3f_a_034",
+   "text": "桥被雨水淹没了"
+  },
+  {
+   "sentence_id": "m3f_a_035",
+   "text": "花被马吃了"
+  },
+  {
+   "sentence_id": "m3f_a_036",
+   "text": "信被邮递员送来了"
+  },
+  {
+   "sentence_id": "m3f_a_037",
+   "text": "锅被工人打翻了"
+  },
+  {
+   "sentence_id": "m3f_a_038",
+   "text": "杯子被鸟打翻了"
+  },
+  {
+   "sentence_id": "m3f_a_039",
+   "text": "门被风关上了"
+  },
+  {
+   "sentence_id": "m3f_a_040",
+   "text": "窗被石头压坏了"
+  },
+  {
+   "sentence_id": "m3f_a_041",
+   "text": "货车被工人修了"
+  },
+  {
+   "sentence_id": "m3f_a_042",
+   "text": "船被农夫洗了"
+  },
+  {
+   "sentence_id": "m3f_a_043",
+   "text": "绳子被马咬了"
+  },
+  {
+   "sentence_id": "m3f_a_044",
+   "text": "包裹被司机搬了"
+  },
+  {
+   "sentence_id": "m3f_a_045",
+   "text": "作业被老师检查了"
+  },
+  {
+   "sentence_id": "m3f_a_046",
+   "text": "路人被狗追了"
+  },
+  {
+   "sentence_id": "m3f_a_047",
+   "text": "路人被马撞伤了"
+  },
+  {
+   "sentence_id": "m3f_a_048",
+   "text": "牛被货车撞伤了"
+  },
+  {
+   "sentence_id": "m3f_a_049",
+   "text": "鼠被猫抓了"
+  },
+  {
+   "sentence_id": "m3f_a_050",
+   "text": "信被老师看到了"
+  },
+  {
+   "sentence_id": "m3f_a_051",
+   "text": "船被雨水淹没了"
+  },
+  {
+   "sentence_id": "m3f_a_052",
+   "text": "锅被农夫装满了"
+  },
+  {
+   "sentence_id": "m3f_a_053",
+   "text": "杯子被小孩放进柜子"
+  },
+  {
+   "sentence_id": "m3f_a_054",
+   "text": "门被路人关上了"
+  },
+  {
+   "sentence_id": "m3f_a_055",
+   "text": "石头被农夫搬了"
+  },
+  {
+   "sentence_id": "m3f_a_056",
+   "text": "猫把杯子打翻了"
+  },
+  {
+   "sentence_id": "m3f_a_057",
+   "text": "小孩把门关上了"
+  },
+  {
+   "sentence_id": "m3f_a_058",
+   "text": "工人把货车洗了"
+  },
+  {
+   "sentence_id": "m3f_a_059",
+   "text": "农夫把绳子修了"
+  },
+  {
+   "sentence_id": "m3f_a_060",
+   "text": "医生把窗关上了"
+  },
+  {
+   "sentence_id": "m3f_a_061",
+   "text": "老师把包裹拿起了"
+  },
+  {
+   "sentence_id": "m3f_a_062",
+   "text": "司机把货车修了"
+  },
+  {
+   "sentence_id": "m3f_a_063",
+   "text": "马把叶子吃了"
+  },
+  {
+   "sentence_id": "m3f_a_064",
+   "text": "牛把草吃了"
+  },
+  {
+   "sentence_id": "m3f_a_065",
+   "text": "羊把水喝了"
+  },
+  {
+   "sentence_id": "m3f_a_066",
+   "text": "风把树刮倒了"
+  },
+  {
+   "sentence_id": "m3f_a_067",
+   "text": "雨水把路面淹没了"
+  },
+  {
+   "sentence_id": "m3f_a_068",
+   "text": "石头把锅打翻了"
+  },
+  {
+   "sentence_id": "m3f_a_069",
+   "text": "地震把桥压坏了"
+  },
+  {
+   "sentence_id": "m3f_a_070",
+   "text": "猫把鱼吃了"
+  },
+  {
+   "sentence_id": "m3f_a_071",
+   "text": "狗把包裹咬了"
+  },
+  {
+   "sentence_id": "m3f_a_072",
+   "text": "路人把石头搬了"
+  },
+  {
+   "sentence_id": "m3f_a_073",
+   "text": "老师把信拿起了"
+  },
+  {
+   "sentence_id": "m3f_a_074",
+   "text": "小孩把花拿起了"
+  },
+  {
+   "sentence_id": "m3f_a_075",
+   "text": "农夫把船修了"
+  },
+  {
+   "sentence_id": "m3f_a_076",
+   "text": "工人把树种了"
+  },
+  {
+   "sentence_id": "m3f_a_077",
+   "text": "医生把杯子洗了"
+  },
+  {
+   "sentence_id": "m3f_a_078",
+   "text": "司机把门关上了"
+  },
+  {
+   "sentence_id": "m3f_a_079",
+   "text": "狗把鸟追了"
+  },
+  {
+   "sentence_id": "m3f_a_080",
+   "text": "牛把锅打翻了"
+  },
+  {
+   "sentence_id": "m3f_a_081",
+   "text": "羊把花吃了"
+  },
+  {
+   "sentence_id": "m3f_a_082",
+   "text": "火车把路人撞伤了"
+  },
+  {
+   "sentence_id": "m3f_a_083",
+   "text": "工人把包裹送来了"
+  },
+  {
+   "sentence_id": "m3f_b_000",
+   "text": "因为下雨草很湿"
+  },
+  {
+   "sentence_id": "m3f_b_001",
+   "text": "因为下雪桥很白"
+  },
+  {
+   "sentence_id": "m3f_b_002",
+   "text": "因为地震房子倒了"
+  },
+  {
+   "sentence_id": "m3f_b_003",
+   "text": "因为下雨路人湿了"
+  },
+  {
+   "sentence_id": "m3f_b_004",
+   "text": "因为下雪树很白"
+  },
+  {
+   "sentence_id": "m3f_b_005",
+   "text": "因为地震桥倒了"
+  },
+  {
+   "sentence_id": "m3f_b_006",
+   "text": "因为下雨叶子湿了"
+  },
+  {
+   "sentence_id": "m3f_b_007",
+   "text": "因为下雪货车很白"
+  },
+  {
+   "sentence_id": "m3f_b_008",
+   "text": "因为地震柜子倒了"
+  },
+  {
+   "sentence_id": "m3f_b_009",
+   "text": "因为下雨窗很湿"
+  },
+  {
+   "sentence_id": "m3f_b_010",
+   "text": "因为下雪石头很白"
+  },
+  {
+   "sentence_id": "m3f_b_011",
+   "text": "因为地震杯子倒了"
+  },
+  {
+   "sentence_id": "m3f_b_012",
+   "text": "下雪导致路面白"
+  },
+  {
+   "sentence_id": "m3f_b_013",
+   "text": "地震导致树倒"
+  },
+  {
+   "sentence_id": "m3f_b_014",
+   "text": "下雨导致草湿"
+  },
+  {
+   "sentence_id": "m3f_b_015",
+   "text": "下雪导致船白"
+  },
+  {
+   "sentence_id": "m3f_b_016",
+   "text": "地震导致门倒"
+  },
+  {
+   "sentence_id": "m3f_b_017",
+   "text": "下雨导致绳子湿"
+  },
+  {
+   "sentence_id": "m3f_b_018",
+   "text": "下雪导致草白"
+  },
+  {
+   "sentence_id": "m3f_b_019",
+   "text": "地震导致锅倒了"
+  },
+  {
+   "sentence_id": "m3f_b_020",
+   "text": "下雨导致花湿"
+  },
+  {
+   "sentence_id": "m3f_b_021",
+   "text": "下雪导致地面白"
+  },
+  {
+   "sentence_id": "m3f_b_022",
+   "text": "地震导致窗倒了"
+  },
+  {
+   "sentence_id": "m3f_b_023",
+   "text": "下雨导致信湿了"
+  },
+  {
+   "sentence_id": "m3f_b_024",
+   "text": "草湿说明刚下过雨"
+  },
+  {
+   "sentence_id": "m3f_b_025",
+   "text": "路面白说明可能下雪"
+  },
+  {
+   "sentence_id": "m3f_b_026",
+   "text": "看到桥倒他们判断有地震"
+  },
+  {
+   "sentence_id": "m3f_b_027",
+   "text": "房子倒让人推测刚有地震"
+  },
+  {
+   "sentence_id": "m3f_b_028",
+   "text": "叶子湿说明可能下雨"
+  },
+  {
+   "sentence_id": "m3f_b_029",
+   "text": "树白说明刚下过雪"
+  },
+  {
+   "sentence_id": "m3f_b_030",
+   "text": "看到花湿他们判断下过雨"
+  },
+  {
+   "sentence_id": "m3f_b_031",
+   "text": "船白让人推测刚下过雪"
+  },
+  {
+   "sentence_id": "m3f_b_032",
+   "text": "窗湿说明可能刚下雨"
+  },
+  {
+   "sentence_id": "m3f_b_033",
+   "text": "地面白说明可能下过雪"
+  },
+  {
+   "sentence_id": "m3f_b_034",
+   "text": "看到锅倒他们推测有地震"
+  },
+  {
+   "sentence_id": "m3f_b_035",
+   "text": "石头湿说明刚下过雨"
+  },
+  {
+   "sentence_id": "m3f_c_000",
+   "text": "鱼很大"
+  },
+  {
+   "sentence_id": "m3f_c_001",
+   "text": "桥很高"
+  },
+  {
+   "sentence_id": "m3f_c_002",
+   "text": "绳子很长"
+  },
+  {
+   "sentence_id": "m3f_c_003",
+   "text": "草很干"
+  },
+  {
+   "sentence_id": "m3f_c_004",
+   "text": "锅很黑"
+  },
+  {
+   "sentence_id": "m3f_c_005",
+   "text": "这种水很苦"
+  },
+  {
+   "sentence_id": "m3f_c_006",
+   "text": "船很新"
+  },
+  {
+   "sentence_id": "m3f_c_007",
+   "text": "树很高"
+  },
+  {
+   "sentence_id": "m3f_c_008",
+   "text": "信很重"
+  },
+  {
+   "sentence_id": "m3f_c_009",
+   "text": "花很红"
+  },
+  {
+   "sentence_id": "m3f_c_010",
+   "text": "窗很亮"
+  },
+  {
+   "sentence_id": "m3f_c_011",
+   "text": "货车很重"
+  },
+  {
+   "sentence_id": "m3f_c_012",
+   "text": "船不大"
+  },
+  {
+   "sentence_id": "m3f_c_013",
+   "text": "树不绿"
+  },
+  {
+   "sentence_id": "m3f_c_014",
+   "text": "信不长"
+  },
+  {
+   "sentence_id": "m3f_c_015",
+   "text": "水不甜"
+  },
+  {
+   "sentence_id": "m3f_c_016",
+   "text": "房间不亮"
+  },
+  {
+   "sentence_id": "m3f_c_017",
+   "text": "窗不黑"
+  },
+  {
+   "sentence_id": "m3f_c_018",
+   "text": "桥不长"
+  },
+  {
+   "sentence_id": "m3f_c_019",
+   "text": "草不白"
+  },
+  {
+   "sentence_id": "m3f_c_020",
+   "text": "锅不新"
+  },
+  {
+   "sentence_id": "m3f_c_021",
+   "text": "鱼不重"
+  },
+  {
+   "sentence_id": "m3f_c_022",
+   "text": "花不大"
+  },
+  {
+   "sentence_id": "m3f_c_023",
+   "text": "绳子不干"
+  },
+  {
+   "sentence_id": "m3f_c_024",
+   "text": "花是红的"
+  },
+  {
+   "sentence_id": "m3f_c_025",
+   "text": "船是黑的"
+  },
+  {
+   "sentence_id": "m3f_c_026",
+   "text": "草是绿的"
+  },
+  {
+   "sentence_id": "m3f_c_027",
+   "text": "锅是新的"
+  },
+  {
+   "sentence_id": "m3f_c_028",
+   "text": "信是重的"
+  },
+  {
+   "sentence_id": "m3f_c_029",
+   "text": "水是苦的"
+  },
+  {
+   "sentence_id": "m3f_c_030",
+   "text": "树是高的"
+  },
+  {
+   "sentence_id": "m3f_c_031",
+   "text": "鱼是大的"
+  },
+  {
+   "sentence_id": "m3f_c_032",
+   "text": "桥看起来很新"
+  },
+  {
+   "sentence_id": "m3f_c_033",
+   "text": "鱼看起来很大"
+  },
+  {
+   "sentence_id": "m3f_c_034",
+   "text": "草看起来很干"
+  },
+  {
+   "sentence_id": "m3f_c_035",
+   "text": "船看起来很黑"
+  },
+  {
+   "sentence_id": "m3f_c_036",
+   "text": "窗看起来很亮"
+  },
+  {
+   "sentence_id": "m3f_c_037",
+   "text": "绳子看起来很长"
+  },
+  {
+   "sentence_id": "m3f_c_038",
+   "text": "花看起来很白"
+  },
+  {
+   "sentence_id": "m3f_c_039",
+   "text": "锅看起来很重"
+  },
+  {
+   "sentence_id": "m3f_c_040",
+   "text": "桌上有一个黑杯子"
+  },
+  {
+   "sentence_id": "m3f_c_041",
+   "text": "果园里有大树"
+  },
+  {
+   "sentence_id": "m3f_c_042",
+   "text": "房间里有一条长绳子"
+  },
+  {
+   "sentence_id": "m3f_c_043",
+   "text": "柜子里有信"
+  },
+  {
+   "sentence_id": "m3f_c_044",
+   "text": "锅里有水"
+  },
+  {
+   "sentence_id": "m3f_c_045",
+   "text": "桥下有船"
+  },
+  {
+   "sentence_id": "m3f_c_046",
+   "text": "树下有草"
+  },
+  {
+   "sentence_id": "m3f_c_047",
+   "text": "窗下有花"
+  },
+  {
+   "sentence_id": "m3f_c_048",
+   "text": "大鱼在锅里"
+  },
+  {
+   "sentence_id": "m3f_c_049",
+   "text": "绿叶子在树下"
+  },
+  {
+   "sentence_id": "m3f_c_050",
+   "text": "黑猫在房间里"
+  },
+  {
+   "sentence_id": "m3f_c_051",
+   "text": "长绳子在柜子里"
+  },
+  {
+   "sentence_id": "m3f_c_052",
+   "text": "白花在果园里"
+  },
+  {
+   "sentence_id": "m3f_c_053",
+   "text": "干草在货车里"
+  },
+  {
+   "sentence_id": "m3f_d_000",
+   "text": "锅里有米"
+  },
+  {
+   "sentence_id": "m3f_d_001",
+   "text": "小孩吃米"
+  },
+  {
+   "sentence_id": "m3f_d_002",
+   "text": "米很白"
+  },
+  {
+   "sentence_id": "m3f_d_003",
+   "text": "农夫洗米"
+  },
+  {
+   "sentence_id": "m3f_d_004",
+   "text": "鸟吃米"
+  },
+  {
+   "sentence_id": "m3f_d_005",
+   "text": "牛不吃米"
+  },
+  {
+   "sentence_id": "m3f_d_006",
+   "text": "米看起来很甜"
+  },
+  {
+   "sentence_id": "m3f_d_007",
+   "text": "米被小孩吃了"
+  },
+  {
+   "sentence_id": "m3f_d_008",
+   "text": "绳子长三米"
+  },
+  {
+   "sentence_id": "m3f_d_009",
+   "text": "桥长十米"
+  },
+  {
+   "sentence_id": "m3f_d_010",
+   "text": "树高三米"
+  },
+  {
+   "sentence_id": "m3f_d_011",
+   "text": "船长十米"
+  },
+  {
+   "sentence_id": "m3f_d_012",
+   "text": "货车长三米"
+  },
+  {
+   "sentence_id": "m3f_d_013",
+   "text": "房子高十米"
+  },
+  {
+   "sentence_id": "m3f_d_014",
+   "text": "那个门高三米"
+  },
+  {
+   "sentence_id": "m3f_d_015",
+   "text": "这个桥长三米"
+  },
+  {
+   "sentence_id": "m3f_d_016",
+   "text": "光照亮房间"
+  },
+  {
+   "sentence_id": "m3f_d_017",
+   "text": "光很亮"
+  },
+  {
+   "sentence_id": "m3f_d_018",
+   "text": "房间里有光"
+  },
+  {
+   "sentence_id": "m3f_d_019",
+   "text": "光照亮路面"
+  },
+  {
+   "sentence_id": "m3f_d_020",
+   "text": "光很白"
+  },
+  {
+   "sentence_id": "m3f_d_021",
+   "text": "光照亮柜子"
+  },
+  {
+   "sentence_id": "m3f_d_022",
+   "text": "看到光他们判断天亮了"
+  },
+  {
+   "sentence_id": "m3f_d_023",
+   "text": "柜子里有光"
+  },
+  {
+   "sentence_id": "m3f_d_024",
+   "text": "水被路人喝光了"
+  },
+  {
+   "sentence_id": "m3f_d_025",
+   "text": "草被鼠吃光了"
+  },
+  {
+   "sentence_id": "m3f_d_026",
+   "text": "汁水被小孩喝光了"
+  },
+  {
+   "sentence_id": "m3f_d_027",
+   "text": "马把水喝光了"
+  },
+  {
+   "sentence_id": "m3f_d_028",
+   "text": "羊把草吃光了"
+  },
+  {
+   "sentence_id": "m3f_d_029",
+   "text": "叶子被牛吃光了"
+  },
+  {
+   "sentence_id": "m3f_d_030",
+   "text": "工人把水喝光了"
+  },
+  {
+   "sentence_id": "m3f_d_031",
+   "text": "鸟把米吃光了"
+  },
+  {
+   "sentence_id": "m3f_e_000",
+   "text": "猫看到鱼"
+  },
+  {
+   "sentence_id": "m3f_e_001",
+   "text": "鱼在水里"
+  },
+  {
+   "sentence_id": "m3f_e_002",
+   "text": "一条鱼很重"
+  },
+  {
+   "sentence_id": "m3f_e_003",
+   "text": "农夫拿起鱼"
+  },
+  {
+   "sentence_id": "m3f_e_004",
+   "text": "锅里有鱼"
+  },
+  {
+   "sentence_id": "m3f_e_005",
+   "text": "鱼不大"
+  },
+  {
+   "sentence_id": "m3f_e_006",
+   "text": "医生吃鱼"
+  },
+  {
+   "sentence_id": "m3f_e_007",
+   "text": "一条大鱼在桥下"
+  },
+  {
+   "sentence_id": "m3f_e_008",
+   "text": "鸟在树里"
+  },
+  {
+   "sentence_id": "m3f_e_009",
+   "text": "一只鸟很小"
+  },
+  {
+   "sentence_id": "m3f_e_010",
+   "text": "小孩看到鸟"
+  },
+  {
+   "sentence_id": "m3f_e_011",
+   "text": "鸟吃草"
+  },
+  {
+   "sentence_id": "m3f_e_012",
+   "text": "树下有鸟"
+  },
+  {
+   "sentence_id": "m3f_e_013",
+   "text": "鸟不重"
+  },
+  {
+   "sentence_id": "m3f_e_014",
+   "text": "鸟被风吹开了"
+  },
+  {
+   "sentence_id": "m3f_e_015",
+   "text": "那个鸟看起来很新"
+  },
+  {
+   "sentence_id": "m3f_e_016",
+   "text": "树在果园里"
+  },
+  {
+   "sentence_id": "m3f_e_017",
+   "text": "一个树很高"
+  },
+  {
+   "sentence_id": "m3f_e_018",
+   "text": "农夫看到树"
+  },
+  {
+   "sentence_id": "m3f_e_019",
+   "text": "树下有石头"
+  },
+  {
+   "sentence_id": "m3f_e_020",
+   "text": "风吹开树"
+  },
+  {
+   "sentence_id": "m3f_e_021",
+   "text": "树不倒"
+  },
+  {
+   "sentence_id": "m3f_e_022",
+   "text": "工人洗树"
+  },
+  {
+   "sentence_id": "m3f_e_023",
+   "text": "果园里的树成熟了"
+  },
+  {
+   "sentence_id": "m3f_e_024",
+   "text": "桥在水里"
+  },
+  {
+   "sentence_id": "m3f_e_025",
+   "text": "这个桥很新"
+  },
+  {
+   "sentence_id": "m3f_e_026",
+   "text": "司机看到桥"
+  },
+  {
+   "sentence_id": "m3f_e_027",
+   "text": "桥下有水"
+  },
+  {
+   "sentence_id": "m3f_e_028",
+   "text": "工人种树在桥下"
+  },
+  {
+   "sentence_id": "m3f_e_029",
+   "text": "桥不倒"
+  },
+  {
+   "sentence_id": "m3f_e_030",
+   "text": "路人推桥"
+  },
+  {
+   "sentence_id": "m3f_e_031",
+   "text": "火车过桥了"
+  },
+  {
+   "sentence_id": "m3f_e_032",
+   "text": "船在水里"
+  },
+  {
+   "sentence_id": "m3f_e_033",
+   "text": "这个船很大"
+  },
+  {
+   "sentence_id": "m3f_e_034",
+   "text": "路人看到船"
+  },
+  {
+   "sentence_id": "m3f_e_035",
+   "text": "船下有鱼"
+  },
+  {
+   "sentence_id": "m3f_e_036",
+   "text": "农夫修船了"
+  },
+  {
+   "sentence_id": "m3f_e_037",
+   "text": "船不新"
+  },
+  {
+   "sentence_id": "m3f_e_038",
+   "text": "工人推船"
+  },
+  {
+   "sentence_id": "m3f_e_039",
+   "text": "马在船里"
+  },
+  {
+   "sentence_id": "m3f_f_000",
+   "text": "工人修船"
+  },
+  {
+   "sentence_id": "m3f_f_001",
+   "text": "船被工人修了"
+  },
+  {
+   "sentence_id": "m3f_f_002",
+   "text": "工人把船修了"
+  },
+  {
+   "sentence_id": "m3f_f_003",
+   "text": "农夫搬锅"
+  },
+  {
+   "sentence_id": "m3f_f_004",
+   "text": "锅被农夫搬了"
+  },
+  {
+   "sentence_id": "m3f_f_005",
+   "text": "农夫把锅搬了"
+  },
+  {
+   "sentence_id": "m3f_f_006",
+   "text": "司机洗货车"
+  },
+  {
+   "sentence_id": "m3f_f_007",
+   "text": "货车被司机洗了"
+  },
+  {
+   "sentence_id": "m3f_f_008",
+   "text": "司机把货车洗了"
+  },
+  {
+   "sentence_id": "m3f_f_009",
+   "text": "马喝水"
+  },
+  {
+   "sentence_id": "m3f_f_010",
+   "text": "水被马喝了"
+  },
+  {
+   "sentence_id": "m3f_f_011",
+   "text": "马把水喝了"
+  },
+  {
+   "sentence_id": "m3f_f_012",
+   "text": "羊吃叶子"
+  },
+  {
+   "sentence_id": "m3f_f_013",
+   "text": "叶子被羊吃了"
+  },
+  {
+   "sentence_id": "m3f_f_014",
+   "text": "羊把叶子吃了"
+  },
+  {
+   "sentence_id": "m3f_f_015",
+   "text": "医生拿起信"
+  },
+  {
+   "sentence_id": "m3f_f_016",
+   "text": "信被医生拿起了"
+  },
+  {
+   "sentence_id": "m3f_f_017",
+   "text": "医生把信拿起了"
+  },
+  {
+   "sentence_id": "m3f_f_018",
+   "text": "风吹开窗"
+  },
+  {
+   "sentence_id": "m3f_f_019",
+   "text": "窗被风吹开了"
+  },
+  {
+   "sentence_id": "m3f_f_020",
+   "text": "风把窗吹开了"
+  },
+  {
+   "sentence_id": "m3f_f_021",
+   "text": "石头压坏花"
+  },
+  {
+   "sentence_id": "m3f_f_022",
+   "text": "花被石头压坏了"
+  },
+  {
+   "sentence_id": "m3f_f_023",
+   "text": "石头把花压坏了"
+  },
+  {
+   "sentence_id": "m3f_f_024",
+   "text": "猫追鼠"
+  },
+  {
+   "sentence_id": "m3f_f_025",
+   "text": "鼠被猫追了"
+  },
+  {
+   "sentence_id": "m3f_f_026",
+   "text": "猫把鼠追了"
+  },
+  {
+   "sentence_id": "m3f_f_027",
+   "text": "老师检查信"
+  },
+  {
+   "sentence_id": "m3f_f_028",
+   "text": "信被老师检查了"
+  },
+  {
+   "sentence_id": "m3f_f_029",
+   "text": "老师把信检查了"
+  }
+ ]
+}
