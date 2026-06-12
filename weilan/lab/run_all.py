@@ -22,6 +22,8 @@ CHECKS = (
     "weilan.lab.overmerge_audit_20_8f_check",
     "weilan.lab.generalization_m1_check",
     "weilan.lab.arbitration_m2_check",
+    "weilan.lab.deposition_m3a_check",
+    "weilan.lab.type_clusters_m3c_check",
 )
 
 
