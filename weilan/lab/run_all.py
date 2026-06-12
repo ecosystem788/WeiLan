@@ -24,6 +24,7 @@ CHECKS = (
     "weilan.lab.arbitration_m2_check",
     "weilan.lab.deposition_m3a_check",
     "weilan.lab.type_clusters_m3c_check",
+    "weilan.lab.recall_m3d_check",
 )
 
 
