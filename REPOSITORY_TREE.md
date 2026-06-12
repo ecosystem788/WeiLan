@@ -11,6 +11,7 @@ checkpoints/
 corpus/
 legacy/
 logs/
+memory_store/
 specs/
 theory/
 weilan/
@@ -319,9 +320,18 @@ logs/
 ├── 20260610.md
 ├── 20260611.md
 └── 20260612.md
+memory_store/
+├── selftest_recall_semantic_store.json
+├── selftest_recall_type_store.json
+├── selftest_store.json
+├── selftest_type_store.json
+├── semantic_store.json
+└── type_store.json
 specs/
 ├── M2_arbitration_design.md
-└── OBS-1_observatory.md
+├── M3_deposition_design.md
+├── OBS-1_observatory.md
+└── OBS-2_observatory_v1.md
 theory/
 ├── LLM成熟库利用.md
 ├── WIR.md
@@ -355,6 +365,7 @@ weilan/
 │   ├── ablation_20_8e_check.py
 │   ├── arbitration_m2_check.py
 │   ├── competition_20_8c_check.py
+│   ├── deposition_m3a_check.py
 │   ├── doc_check.py
 │   ├── embedding_signal_m2a.py
 │   ├── eval_20_8d.py
@@ -365,8 +376,10 @@ weilan/
 │   ├── observatory.py
 │   ├── overmerge_audit_20_8f.py
 │   ├── overmerge_audit_20_8f_check.py
+│   ├── recall_m3d_check.py
 │   ├── rules_20_8b_check.py
-│   └── run_all.py
+│   ├── run_all.py
+│   └── type_clusters_m3c_check.py
 ├── language_ingress/
 │   ├── __init__.py
 │   ├── distribution_profile.py
@@ -379,6 +392,12 @@ weilan/
 │   ├── symbolic_field_match.py
 │   ├── tokenizer.py
 │   └── type_carrier.py
+├── memory/
+│   ├── __init__.py
+│   ├── deposition.py
+│   ├── store.py
+│   ├── type_clusters.py
+│   └── working_frame.py
 ├── semantic_competition/
 │   ├── __init__.py
 │   ├── neighbor_voting.py
