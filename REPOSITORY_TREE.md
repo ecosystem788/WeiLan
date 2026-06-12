@@ -51,6 +51,7 @@ corpus/
 ├── controlled_scale_ingestion_12_2/
 ├── controlled_scale_stress_12_5/
 ├── controlled_small_semantic_corpus_20_6/
+├── external/
 ├── generalization_probe_m1/
 ├── learning_276_m3f/
 ├── weilan_growth_2_shards_9600/
@@ -61,6 +62,7 @@ corpus/
 ├── CONTROLLED-SCALE-INGESTION-12.2.py
 ├── CONTROLLED-SCALE-STRESS-12.5.py
 ├── README.md
+├── external_manifest.json
 ├── large_corpus_input.jsonl
 ├── weilan_core_principle_shard_1_220.jsonl
 ├── weilan_corpus_growth_1_1200.jsonl
@@ -331,9 +333,11 @@ memory_store/
 ├── semantic_store.json
 └── type_store.json
 specs/
+├── CORPUS-2_real_corpus_program.md
 ├── M2_arbitration_design.md
 ├── M3_deposition_design.md
 ├── M3f_corpus_expansion_design.md
+├── M4_frame_stream_design.md
 ├── OBS-1_observatory.md
 ├── OBS-2_observatory_v1.md
 └── OBS-3_observatory_m3.md
@@ -376,6 +380,7 @@ weilan/
 │   ├── embedding_signal_m2a.py
 │   ├── eval_20_8d.py
 │   ├── eval_20_8d_check.py
+│   ├── frame_stream_m4a_check.py
 │   ├── generalization_m1_check.py
 │   ├── ingress_20_8a_check.py
 │   ├── layout_check.py
@@ -405,6 +410,9 @@ weilan/
 │   ├── store.py
 │   ├── type_clusters.py
 │   └── working_frame.py
+├── runtime/
+│   ├── __init__.py
+│   └── scheduler.py
 ├── semantic_competition/
 │   ├── __init__.py
 │   ├── neighbor_voting.py

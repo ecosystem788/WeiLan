@@ -37,6 +37,11 @@ ORGANISM_PACKAGES = (
     "weilan.language_ingress",
     "weilan.semantic_competition",
     "weilan.wir",
+    # reborn organs (M3 memory, M4 runtime): scanned like any organism
+    # package; their old namesakes lived in legacy and were once listed in
+    # MOVED_MODULE_PREFIXES — removed there when the new organs were built.
+    "weilan.memory",
+    "weilan.runtime",
 )
 LAB_PACKAGE = "weilan.lab"
 
@@ -47,8 +52,6 @@ MOVED_MODULE_PREFIXES = (
     "weilan.output",
     "weilan.feedback",
     "weilan.semantic_dynamics",
-    "weilan.memory",
-    "weilan.runtime",
     "weilan.semantic_deposition",
     "weilan.agent_gate",
     "weilan.language_ingress.bundle",
@@ -141,7 +144,7 @@ def selftest_lab_import_flagged() -> None:
 
 
 def selftest_legacy_import_flagged() -> None:
-    planted = "from weilan.memory.semantic_candidate_store import anything"
+    planted = "from weilan.semantic_deposition.candidate_store import anything"
     try:
         check_no_forbidden_imports(planted, "selftest:planted")
     except CheckFailure:

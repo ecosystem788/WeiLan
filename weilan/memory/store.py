@@ -10,6 +10,7 @@ corpus and never sees annotations.
 """
 
 import json
+import time
 from hashlib import sha256
 from pathlib import Path
 from typing import Dict, Tuple
@@ -28,6 +29,21 @@ DEFAULT_STORE_PATH = REPO_ROOT / "memory_store" / "semantic_store.json"
 
 class StoreIntegrityError(Exception):
     """Raised when the on-disk store fails checksum or shape verification."""
+
+
+def _replace_with_retry(tmp_path: Path, path: Path, attempts: int = 10) -> None:
+    """Atomic replace with Windows-reality retries: antivirus/indexers
+    briefly hold freshly written files, and a frame stream rewrites the
+    same store hundreds of times in a tight loop."""
+
+    for attempt in range(attempts):
+        try:
+            tmp_path.replace(path)
+            return
+        except PermissionError:
+            if attempt == attempts - 1:
+                raise
+            time.sleep(0.05 * (attempt + 1))
 
 
 def _records_payload(records: Dict[ContentKey, DepositionRecord]) -> list:
@@ -70,7 +86,7 @@ def save_store(
     tmp_path.write_text(
         json.dumps(document, ensure_ascii=False, indent=1), encoding="utf-8"
     )
-    tmp_path.replace(path)
+    _replace_with_retry(tmp_path, path)
     return path
 
 
@@ -161,7 +177,7 @@ def save_type_store(
     tmp_path.write_text(
         json.dumps(document, ensure_ascii=False, indent=1), encoding="utf-8"
     )
-    tmp_path.replace(path)
+    _replace_with_retry(tmp_path, path)
     return path
 
 
@@ -223,14 +239,87 @@ def load_type_store(path: Path = DEFAULT_TYPE_STORE_PATH):
     return records, wir_relations, occurrences_by_ref
 
 
+STREAM_STATE_VERSION = "stream_state.v1"
+
+
+def save_stream_state(
+    cursor: int,
+    texts,
+    token_layers,
+    recurrence_refs,
+    path: Path,
+) -> Path:
+    """Persist the frame stream's whole sensation-side state (M4a).
+
+    Resumability demands that nothing live only in memory: cursor, raw
+    texts (observations), token layers and the recurrence sentence-sets
+    all go to disk under one checksum."""
+
+    payload = {
+        "cursor": cursor,
+        "items": [
+            {"text": text, "tokens": list(tokens)}
+            for text, tokens in zip(texts, token_layers)
+        ],
+        "recurrence": [
+            {
+                "key": list(key[:3]) + [bool(key[3])],
+                "refs": sorted(refs),
+            }
+            for key, refs in sorted(recurrence_refs.items())
+        ],
+    }
+    document = {
+        "version": STREAM_STATE_VERSION,
+        "checksum": _checksum(payload["items"] + payload["recurrence"]),
+        **payload,
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = path.with_suffix(".tmp")
+    tmp_path.write_text(
+        json.dumps(document, ensure_ascii=False, indent=1), encoding="utf-8"
+    )
+    _replace_with_retry(tmp_path, path)
+    return path
+
+
+def load_stream_state(path: Path):
+    """Load (cursor, texts, token_layers, recurrence_refs); verify checksum."""
+
+    if not path.exists():
+        return 0, [], [], {}
+    document = json.loads(path.read_text(encoding="utf-8"))
+    if document.get("version") != STREAM_STATE_VERSION:
+        raise StoreIntegrityError(
+            f"unknown stream state version: {document.get('version')!r}"
+        )
+    items = document.get("items", None)
+    recurrence = document.get("recurrence", None)
+    if not isinstance(items, list) or not isinstance(recurrence, list):
+        raise StoreIntegrityError("stream state sections are not lists")
+    if document.get("checksum") != _checksum(items + recurrence):
+        raise StoreIntegrityError("stream state checksum mismatch")
+    texts = [row["text"] for row in items]
+    token_layers = [tuple(row["tokens"]) for row in items]
+    refs = {
+        (row["key"][0], row["key"][1], row["key"][2], bool(row["key"][3])):
+            set(row["refs"])
+        for row in recurrence
+    }
+    return int(document["cursor"]), texts, token_layers, refs
+
+
 __all__ = [
     "DEFAULT_STORE_PATH",
     "DEFAULT_TYPE_STORE_PATH",
     "STORE_VERSION",
+    "STREAM_STATE_VERSION",
     "TYPE_STORE_VERSION",
     "StoreIntegrityError",
     "load_store",
+    "load_stream_state",
     "load_type_store",
     "save_store",
+    "save_stream_state",
     "save_type_store",
 ]
