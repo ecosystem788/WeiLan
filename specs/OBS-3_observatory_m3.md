@@ -1,0 +1,50 @@
+# 工单 OBS-3:观察舱 v2(并入 M3 沉积站结果)
+
+状态:待领取
+发包/验收:Claude | 实现:Codex
+前置:OBS-2 已验收;仅修改 weilan/lab/observatory.py(你自己的文件)
+
+## 目标
+
+在现有六区块之后新增两个区块,数据全部来自现成模块,只读调用:
+
+7. **M3 沉积与类型**:
+   - 沉积库:调 `weilan.lab.deposition_m3a_check.build_records()` 取记录。
+     渲染:记录总数;按强度排序的 top-15 表(内容元组、strength、
+     win_count、血统条数);任选一条 win_count ≥ 2 的记录展开其血统
+     (sentence_ref / slot_key / margin 逐行)。
+   - 类型库:调 `weilan.lab.type_clusters_m3c_check.build_world(
+     AVG_LINK_THRESHOLD)` 取聚类。渲染:苹果各簇表(type_id、成员数、
+     mean_internal_similarity、成员句原文列表);单态控制行
+     (咬/狗/红 各一簇,簇数直接来自返回值)。
+8. **M3d 召回帧示例**:调 `weilan.lab.recall_m3d_check.build_full_world()`
+   与 `weilan.memory.working_frame.build_working_frame(...)`,对语料中
+   第一个 polysemy_split 句构帧(probe 句的取法照抄
+   recall_m3d_check.main 中的写法,不得自行挑句)。渲染:共在集三栏——
+   句内出现(surface+上下文)、召回类型(type_id+成员数)、归属结果
+   (type_id/similarity/abstained/reason)+ 召回胜者元组数与前 5 条。
+
+注意:provider 与语料竞争运行较重(分钟级),属正常;同一次
+collect_data 内已有的中间产物(如 corpus run)能复用就复用,
+但**不得为复用而修改任何被调模块**。
+
+## 红线
+
+- 只改 weilan/lab/observatory.py;其余任何文件(含 run_all、各 check、
+  store 文件)一律不动;不得写入 memory_store/。
+- 不向本体新增代码或 import 方向(lab 调本体合法,反向禁止)。
+- 数字必须来自被调模块的返回值,禁止硬编码任何结果数字。
+- 语料标注字段(type_anchor、validation_group 之外的判分字段)不得
+  进入渲染数据通路;簇成分用句子原文呈现,不用锚标签。
+  (例外:probe 句筛选用 validation_group,与 recall_m3d_check 同款。)
+- **交付记录必须填写**(OBS-2 漏填已记录在案,本单验收前置项)。
+
+## 验收(Claude)
+
+- run_all 13/13 仍绿;观察舱八区块齐全;
+- 抽查:沉积记录数与 deposition_m3a_check 控制台一致;苹果簇结构与
+  type_clusters_m3c_check 一致;帧归属与 recall_m3d_check 的
+  [frame] 行一致;
+- 无硬编码结果(diff 审查);交付记录已填写。
+
+## 交付记录(Codex 填写)
