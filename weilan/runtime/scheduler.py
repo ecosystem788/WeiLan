@@ -31,16 +31,23 @@ from weilan.language_ingress.embedding_provider import (
 )
 from weilan.language_ingress.role_rules import generate_role_candidates
 from weilan.language_ingress.tokenizer import tokenize
-from weilan.memory.deposition import deposit_winners
+from weilan.memory.deposition import (
+    deposit_winners,
+    distinct_source_count,
+    recall_eligible,
+)
 from weilan.memory.store import (
     load_store,
     load_stream_state,
+    load_type_store,
     save_store,
     save_stream_state,
     save_type_store,
 )
 from weilan.memory.type_clusters import build_type_clusters
+from weilan.memory.working_frame import RecallAssignment, build_working_frame
 from weilan.semantic_competition.recurrence import (
+    SATURATION_COUNT,
     STRONG_EVIDENCE_FLOOR,
     candidate_content_key,
 )
@@ -49,12 +56,17 @@ from weilan.semantic_competition.slot_competition import (
     run_slot_competition,
 )
 
-SCHEDULER_VERSION = "frame_stream_m4a.v1"
+SCHEDULER_VERSION = "frame_stream_m4b.v1"
 
 # CALIBRATION_PARAM (declared in specs/M4_frame_stream_design.md): types
 # are reclustered when the absolute frame number is a multiple of this,
 # and always at finalize. Engineering cadence, never tuned per corpus.
 RECLUSTER_INTERVAL = 50
+
+# CALIBRATION_PARAM (M4b declaration): bounded support a recall-eligible
+# deposition record may inject into the recurrence stage — aligned with
+# RECURRENCE_CAP (no new magnitude). Memory is evidence, never authority.
+RECALL_SUPPORT_CAP = 0.15
 
 SEMANTIC_STORE_NAME = "semantic_store.json"
 TYPE_STORE_NAME = "type_store.json"
@@ -69,6 +81,8 @@ class FrameResult:
     slot_results: Tuple[SlotCompetitionResult, ...]
     deposited_records: int
     reclustered: bool
+    assignments: Tuple[RecallAssignment, ...] = ()
+    recall_supports: Tuple[Tuple[str, float], ...] = ()
 
 
 class FrameStreamScheduler:
@@ -78,9 +92,14 @@ class FrameStreamScheduler:
         self,
         store_dir: Path,
         provider: Optional[SentenceEmbeddingProvider] = None,
+        recall_supports_enabled: bool = True,
     ) -> None:
+        # ``recall_supports_enabled`` is an exam/mutation seam (like the
+        # recurrence_cap override in run_slot_competition): real streams
+        # always run with recall on.
         self.store_dir = Path(store_dir)
         self._provider = provider
+        self.recall_supports_enabled = recall_supports_enabled
         cursor, texts, token_layers, recurrence_refs = load_stream_state(
             self.store_dir / STREAM_STATE_NAME
         )
@@ -89,6 +108,9 @@ class FrameStreamScheduler:
         self.token_layers: List[Tuple[str, ...]] = token_layers
         self.recurrence_refs: Dict = recurrence_refs
         self.records = load_store(self.store_dir / SEMANTIC_STORE_NAME)
+        self.type_records, _, self.member_occurrences = load_type_store(
+            self.store_dir / TYPE_STORE_NAME
+        )
 
     def provider(self) -> SentenceEmbeddingProvider:
         if self._provider is None:
@@ -101,6 +123,50 @@ class FrameStreamScheduler:
         # produced its tuple — corroboration by the past, never by itself.
         return {key: len(refs) + 1 for key, refs in self.recurrence_refs.items()}
 
+    def _recall_supports(self, candidates) -> Dict[str, float]:
+        """Winner-tuple recall channel (M4b): a candidate whose content
+        tuple matches a recall-eligible deposition record gets bounded
+        support — persistent memory speaking into the recurrence stage."""
+
+        if not self.recall_supports_enabled:
+            return {}
+        supports: Dict[str, float] = {}
+        for candidate in candidates:
+            if candidate.role_type == "unknown_or_defer":
+                continue
+            record = self.records.get(candidate_content_key(candidate))
+            if record is None or not recall_eligible(record):
+                continue
+            scale = min(
+                1.0,
+                (distinct_source_count(record) - 1) / (SATURATION_COUNT - 1),
+            )
+            if scale > 0.0:
+                supports[candidate.candidate_id] = round(
+                    RECALL_SUPPORT_CAP * scale, 6
+                )
+        return supports
+
+    def _recall_assignments(
+        self, text: str, frame_ref: str
+    ) -> Tuple[RecallAssignment, ...]:
+        """Type-recall channel (M4b): the working frame's view of this
+        sentence under the CURRENT type store — same sentence, different
+        history, different assignment. Skipped while the type store is
+        empty (no embeddings needed before the first recluster)."""
+
+        if not self.type_records:
+            return ()
+        frame = build_working_frame(
+            text,
+            frame_ref,
+            self.type_records,
+            self.member_occurrences,
+            self.records,
+            self.provider(),
+        )
+        return frame.assignments
+
     def step(self, text: str) -> FrameResult:
         index = self.cursor
         tokens = tuple(token.text for token in tokenize(text))
@@ -111,6 +177,8 @@ class FrameStreamScheduler:
             sentence_index=index, text=text, profiles=profiles
         )
         table = self._recurrence_table()
+        assignments = self._recall_assignments(text, f"f{index:02d}")
+        supports = self._recall_supports(candidates)
 
         slots: Dict[str, list] = {}
         for candidate in candidates:
@@ -121,6 +189,7 @@ class FrameStreamScheduler:
                 sentence_ref=slot_candidates[0].sentence_ref,
                 candidates=tuple(slot_candidates),
                 recurrence_table=table,
+                extra_stage3_supports=supports or None,
             )
             for slot_key, slot_candidates in sorted(slots.items())
             if len(slot_candidates) >= 2
@@ -151,6 +220,8 @@ class FrameStreamScheduler:
             slot_results=slot_results,
             deposited_records=len(self.records) - before,
             reclustered=reclustered,
+            assignments=assignments,
+            recall_supports=tuple(sorted(supports.items())),
         )
 
     def recluster(self) -> None:
@@ -160,6 +231,12 @@ class FrameStreamScheduler:
         save_type_store(
             records, relations, by_surface, self.store_dir / TYPE_STORE_NAME
         )
+        self.type_records = records
+        self.member_occurrences = {
+            occurrence.occurrence_ref: occurrence
+            for members in by_surface.values()
+            for occurrence in members
+        }
 
     def finalize(self) -> None:
         self.recluster()
@@ -181,6 +258,7 @@ class FrameStreamScheduler:
 
 
 __all__ = [
+    "RECALL_SUPPORT_CAP",
     "RECLUSTER_INTERVAL",
     "SCHEDULER_VERSION",
     "FrameResult",

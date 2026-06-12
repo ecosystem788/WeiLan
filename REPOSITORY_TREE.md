@@ -322,7 +322,8 @@ logs/
 ├── 20260603.md
 ├── 20260610.md
 ├── 20260611.md
-└── 20260612.md
+├── 20260612.md
+└── 20260613.md
 memory_store/
 ├── selftest_m3f_store.json
 ├── selftest_recall_semantic_store.json
@@ -387,6 +388,7 @@ weilan/
 │   ├── observatory.py
 │   ├── overmerge_audit_20_8f.py
 │   ├── overmerge_audit_20_8f_check.py
+│   ├── recall_loop_m4b_check.py
 │   ├── recall_m3d_check.py
 │   ├── reinforcement_m3e_check.py
 │   ├── rules_20_8b_check.py
