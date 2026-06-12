@@ -22,7 +22,7 @@ from typing import Dict, Optional, Sequence, Tuple
 from weilan.language_ingress.embedding_provider import SentenceEmbeddingProvider
 from weilan.language_ingress.marker_lexicon import is_marker
 from weilan.language_ingress.tokenizer import tokenize
-from weilan.memory.deposition import DepositionRecord
+from weilan.memory.deposition import DepositionRecord, recall_eligible
 from weilan.memory.type_clusters import (
     AVG_LINK_THRESHOLD,
     INSTANCE_OF_RELATION_TYPE,
@@ -170,13 +170,17 @@ def recall_winner_records(
     occurrences: Tuple[TypeOccurrence, ...],
     deposition_records: Dict,
 ) -> Tuple[DepositionRecord, ...]:
-    """Winner tuples sharing a source/target term with the sentence."""
+    """Winner tuples sharing a source/target term with the sentence.
+
+    Gated by the M3e recurrence floor: single-source records stay in the
+    store but are not recalled into the co-presence set.
+    """
 
     terms = {occurrence.surface for occurrence in occurrences}
     recalled = [
         record
         for key, record in deposition_records.items()
-        if key[1] in terms or key[2] in terms
+        if (key[1] in terms or key[2] in terms) and recall_eligible(record)
     ]
     return tuple(sorted(recalled, key=lambda record: record.record_id))
 

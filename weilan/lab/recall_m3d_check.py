@@ -293,10 +293,22 @@ def validate_winner_relevance(
             )
 
 
-def check_winners_relevance(frame: WorkingFrame) -> None:
-    if not frame.recalled_winners:
-        raise CheckFailure("no winner tuples recalled for a corpus sentence")
-    validate_winner_relevance(frame, frame.recalled_winners)
+def check_winners_relevance(
+    payload, records, members, deposition, provider
+) -> None:
+    """Relevance holds for every recalled winner; recall is non-vacuous
+    somewhere in the corpus (the M3e recurrence gate may empty any single
+    sentence's recall — amendment declared in the M3e section of the spec)."""
+
+    total_recalled = 0
+    for row in payload["items"]:
+        frame = build_working_frame(
+            row["text"], "relevance_scan", records, members, deposition, provider
+        )
+        validate_winner_relevance(frame, frame.recalled_winners)
+        total_recalled += len(frame.recalled_winners)
+    if total_recalled == 0:
+        raise CheckFailure("no winner tuples recalled anywhere in the corpus")
 
 
 # ---------------------------------------------------------------------------
@@ -443,7 +455,10 @@ def main() -> int:
         "abstain_honesty",
         lambda: check_abstain_honesty(payload, records, members, provider, probe_text),
     )
-    run_check("winners_recall_relevance", lambda: check_winners_relevance(probe_frame))
+    run_check(
+        "winners_recall_relevance",
+        lambda: check_winners_relevance(payload, records, members, deposition, provider),
+    )
 
     print()
     selftests = (

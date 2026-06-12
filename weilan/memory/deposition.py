@@ -4,6 +4,13 @@ A record's identity is its content tuple (role, source, target, negated) —
 the 20.8f principle: ids never collide, content does. Strength is the sum of
 winning margins; lineage keeps every win auditable. Deferred slots and
 unknown winners deposit nothing: abstention leaves no sediment.
+
+Recall admission (M3e): a record may enter recall only once its lineage
+spans RECALL_MIN_SOURCES distinct sentences. The gate counts distinct
+sources, never win_count or strength — replaying the same sentence grows
+both, and a memory that promotes itself on replay is confirming itself.
+Weak records stay in the store and keep accumulating; they just don't get
+a seat in the co-presence set until a genuinely different sentence agrees.
 """
 
 from dataclasses import dataclass, replace
@@ -13,6 +20,11 @@ from weilan.semantic_competition.recurrence import ContentKey
 from weilan.semantic_competition.slot_competition import SlotCompetitionResult
 
 DEPOSITION_VERSION = "deposition_m3a.v1"
+
+# CALIBRATION_PARAM (declared in specs/M3_deposition_design.md M3e section
+# before any run): recall admission requires this many distinct source
+# sentences in a record's lineage.
+RECALL_MIN_SOURCES = 2
 
 
 @dataclass(frozen=True)
@@ -34,6 +46,18 @@ class DepositionRecord:
 def record_id_for(key: ContentKey) -> str:
     role, source, target, negated = key
     return f"rec:{role}:{source}:{target}:{'neg' if negated else 'pos'}"
+
+
+def distinct_source_count(record: DepositionRecord) -> int:
+    """How many different sentences this record's lineage spans."""
+
+    return len({entry.sentence_ref for entry in record.lineage})
+
+
+def recall_eligible(record: DepositionRecord) -> bool:
+    """Recurrence gate: recall admits only multi-source records."""
+
+    return distinct_source_count(record) >= RECALL_MIN_SOURCES
 
 
 def deposit_winners(
@@ -86,6 +110,9 @@ __all__ = [
     "DEPOSITION_VERSION",
     "DepositionRecord",
     "LineageEntry",
+    "RECALL_MIN_SOURCES",
     "deposit_winners",
+    "distinct_source_count",
+    "recall_eligible",
     "record_id_for",
 ]

@@ -323,6 +323,7 @@ logs/
 memory_store/
 ├── selftest_recall_semantic_store.json
 ├── selftest_recall_type_store.json
+├── selftest_reinforcement_store.json
 ├── selftest_store.json
 ├── selftest_type_store.json
 ├── semantic_store.json
@@ -331,7 +332,8 @@ specs/
 ├── M2_arbitration_design.md
 ├── M3_deposition_design.md
 ├── OBS-1_observatory.md
-└── OBS-2_observatory_v1.md
+├── OBS-2_observatory_v1.md
+└── OBS-3_observatory_m3.md
 theory/
 ├── LLM成熟库利用.md
 ├── WIR.md
@@ -377,6 +379,7 @@ weilan/
 │   ├── overmerge_audit_20_8f.py
 │   ├── overmerge_audit_20_8f_check.py
 │   ├── recall_m3d_check.py
+│   ├── reinforcement_m3e_check.py
 │   ├── rules_20_8b_check.py
 │   ├── run_all.py
 │   └── type_clusters_m3c_check.py
