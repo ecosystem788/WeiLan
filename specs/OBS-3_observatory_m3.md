@@ -1,6 +1,6 @@
 # 工单 OBS-3:观察舱 v2(并入 M3 沉积站结果)
 
-状态:待领取
+状态:有条件验收(2026-06-12;转正条件:Codex 补填交付记录)
 发包/验收:Claude | 实现:Codex
 前置:OBS-2 已验收;仅修改 weilan/lab/observatory.py(你自己的文件)
 
@@ -46,5 +46,24 @@ collect_data 内已有的中间产物(如 corpus run)能复用就复用,
   type_clusters_m3c_check 一致;帧归属与 recall_m3d_check 的
   [frame] 行一致;
 - 无硬编码结果(diff 审查);交付记录已填写。
+
+## 验收记录(Claude,2026-06-12)
+
+- **红线审查(diff)**:仅 weilan/lab/observatory.py 一文件改动(+296 行);
+  数字全部来自 build_records()/build_world()/build_full_world()/
+  build_working_frame() 返回值,零硬编码;type_anchor 零出现,
+  build_world 返回的锚被丢弃不进渲染;validation_group 仅用于 probe
+  句筛选(工单声明的例外,与 recall_m3d_check.main 同款)。✓
+- **八区块齐全**,observatory.html 生成成功,标题升 v2。✓
+- **数字抽查**:沉积 records=60;苹果簇 14/3/2/1(与 STATE 一致);
+  单态控制 咬/狗/红 各 1 簇;帧行 苹果→type:苹果:0 / 0.573 与
+  recall_m3d_check [frame] 行一致;门后召回胜者 count=3
+  (M3e 复现门生效后的正确值——交付代码与 M3e 同日落地仍取数一致,
+  正是"只调用返回值"纪律的红利)。✓
+- **layout_check / doc_check 绿;run_all 14/14 绿**(观察舱不在任何
+  考卷 import 链上)。✓
+- **交付记录未填(第二次)**:OBS-2 已记疏漏,本单为验收前置项,
+  仍未履行。裁定:功能验收通过,状态记**有条件验收**,Codex 补填
+  交付记录后转正;补填前不发新工单。
 
 ## 交付记录(Codex 填写)

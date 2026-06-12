@@ -14,7 +14,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from html import escape
 from pathlib import Path
-from typing import Dict, Iterable, Tuple
+from typing import Dict, Iterable, Optional, Tuple
 
 from weilan.lab.arbitration_m2_check import (
     CAP_GRID,
@@ -22,6 +22,7 @@ from weilan.lab.arbitration_m2_check import (
     declared_verdict,
     run_exam,
 )
+from weilan.lab.deposition_m3a_check import build_records
 from weilan.lab.eval_20_8d import EvalRun, load_items, run_leave_one_out
 from weilan.lab.generalization_m1_check import (
     decide_m1,
@@ -33,11 +34,25 @@ from weilan.lab.overmerge_audit_20_8f import (
     OvermergeAuditReport,
     run_overmerge_audit,
 )
+from weilan.lab.recall_m3d_check import (
+    build_full_world,
+    flatten_members,
+)
+from weilan.lab.type_clusters_m3c_check import (
+    AVG_LINK_THRESHOLD,
+    MONOSEMY_CONTROLS,
+    POLYSEMY_SURFACE,
+    build_world,
+)
 from weilan.language_ingress.distribution_profile import (
     WordDistributionProfile,
     build_profiles,
 )
+from weilan.language_ingress.embedding_provider import default_provider
 from weilan.language_ingress.tokenizer import tokenize
+from weilan.memory.deposition import DepositionRecord, LineageEntry
+from weilan.memory.type_clusters import TypeClusterRecord
+from weilan.memory.working_frame import RecallAssignment, WorkingFrame, build_working_frame
 from weilan.semantic_competition.recurrence import ContentKey
 from weilan.semantic_competition.slot_competition import (
     CorpusCompetitionRun,
@@ -62,6 +77,8 @@ class ObservatoryData:
     recurrence_rows: Tuple[Tuple[ContentKey, int], ...]
     m1: "M1ObservatoryData"
     m2: "M2ObservatoryData"
+    m3: "M3ObservatoryData"
+    m3d: "M3dObservatoryData"
 
 
 @dataclass(frozen=True)
@@ -97,6 +114,46 @@ class M2ObservatoryData:
     toxic_cap: float
     toxic_slot_key: str
     toxic_votes: Tuple[M2ToxicVoteRow, ...]
+
+
+@dataclass(frozen=True)
+class M3TypeClusterView:
+    """Rendered view of one type cluster without annotation labels."""
+
+    record: TypeClusterRecord
+    member_texts: Tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class M3ObservatoryData:
+    """M3 deposition and type data, sourced from existing M3 check modules."""
+
+    record_count: int
+    top_records: Tuple[DepositionRecord, ...]
+    lineage_record: Optional[DepositionRecord]
+    lineage_entries: Tuple[LineageEntry, ...]
+    apple_clusters: Tuple[M3TypeClusterView, ...]
+    monosemy_counts: Dict[str, int]
+
+
+@dataclass(frozen=True)
+class M3dFrameRow:
+    """One co-presence row in the M3d working frame example."""
+
+    surface: str
+    context: str
+    type_id: str
+    member_count: str
+    assignment: RecallAssignment
+
+
+@dataclass(frozen=True)
+class M3dObservatoryData:
+    """M3d recall frame example, sourced from the existing verifier path."""
+
+    probe_text: str
+    frame: WorkingFrame
+    rows: Tuple[M3dFrameRow, ...]
 
 
 def _fmt_float(value: float) -> str:
@@ -211,6 +268,108 @@ def _collect_m2_data() -> M2ObservatoryData:
     )
 
 
+def _collect_m3_data() -> M3ObservatoryData:
+    _, _, records = build_records()
+    top_records = tuple(
+        sorted(
+            records.values(),
+            key=lambda record: (record.strength, record.win_count, record.record_id),
+            reverse=True,
+        )[:15]
+    )
+    lineage_record = next(
+        (
+            record
+            for record in top_records
+            if record.win_count >= 2
+        ),
+        next(
+            (
+                record
+                for record in sorted(
+                    records.values(),
+                    key=lambda r: (r.win_count, r.strength, r.record_id),
+                    reverse=True,
+                )
+                if record.win_count >= 2
+            ),
+            None,
+        ),
+    )
+    lineage_entries = lineage_record.lineage if lineage_record is not None else ()
+
+    _, type_records, _, by_surface, _ = build_world(AVG_LINK_THRESHOLD)
+    occurrences = {
+        occurrence.occurrence_ref: occurrence
+        for members in by_surface.values()
+        for occurrence in members
+    }
+    apple_clusters = tuple(
+        M3TypeClusterView(
+            record=record,
+            member_texts=tuple(
+                occurrences[ref].sentence_text
+                for ref in record.member_refs
+                if ref in occurrences
+            ),
+        )
+        for record in type_records
+        if record.surface == POLYSEMY_SURFACE
+    )
+    monosemy_counts = {
+        surface: sum(1 for record in type_records if record.surface == surface)
+        for surface in MONOSEMY_CONTROLS
+    }
+    return M3ObservatoryData(
+        record_count=len(records),
+        top_records=top_records,
+        lineage_record=lineage_record,
+        lineage_entries=lineage_entries,
+        apple_clusters=apple_clusters,
+        monosemy_counts=monosemy_counts,
+    )
+
+
+def _collect_m3d_data() -> M3dObservatoryData:
+    provider = default_provider()
+    payload, records, _, by_surface, deposition = build_full_world(provider)
+    members = flatten_members(by_surface)
+    probe_text = next(
+        row["text"]
+        for row in payload["items"]
+        if row["validation_group"] == "polysemy_split"
+    )
+    frame = build_working_frame(
+        probe_text, "probe", records, members, deposition, provider
+    )
+    types_by_id = {record.type_id: record for record in frame.recalled_types}
+    assignments_by_ref = {
+        assignment.occurrence_ref: assignment for assignment in frame.assignments
+    }
+    rows = []
+    for occurrence in frame.occurrences:
+        assignment = assignments_by_ref[occurrence.occurrence_ref]
+        type_record = types_by_id.get(assignment.type_id or "")
+        rows.append(
+            M3dFrameRow(
+                surface=occurrence.surface,
+                context=" / ".join(occurrence.context_tokens),
+                type_id=type_record.type_id if type_record is not None else "",
+                member_count=(
+                    str(type_record.member_count)
+                    if type_record is not None
+                    else ""
+                ),
+                assignment=assignment,
+            )
+        )
+    return M3dObservatoryData(
+        probe_text=probe_text,
+        frame=frame,
+        rows=tuple(rows),
+    )
+
+
 def collect_data() -> ObservatoryData:
     """Run the existing corpus, evaluation, audit, profile and recurrence paths."""
 
@@ -256,6 +415,8 @@ def collect_data() -> ObservatoryData:
         recurrence_rows=recurrence_rows,
         m1=_collect_m1_data(),
         m2=_collect_m2_data(),
+        m3=_collect_m3_data(),
+        m3d=_collect_m3d_data(),
     )
 
 
@@ -622,6 +783,135 @@ def render_m2_arbitration(data: ObservatoryData) -> str:
     )
 
 
+def _record_key_label(record: DepositionRecord) -> str:
+    role_type, source_term, target_term, negated = record.content_key
+    return f"{role_type}: {source_term} -> {target_term} / negated={negated}"
+
+
+def render_m3_deposition_and_types(data: ObservatoryData) -> str:
+    deposit_rows = []
+    for record in data.m3.top_records:
+        deposit_rows.append(
+            "<tr>"
+            + _cell(_record_key_label(record))
+            + _cell(_fmt_float(record.strength), "num")
+            + _cell(record.win_count, "num")
+            + _cell(len(record.lineage), "num")
+            + "</tr>"
+        )
+
+    if data.m3.lineage_record is None:
+        lineage_block = '<p class="muted">no record with win_count >= 2</p>'
+    else:
+        lineage_rows = []
+        for entry in data.m3.lineage_entries:
+            lineage_rows.append(
+                "<tr>"
+                + _cell(entry.sentence_ref)
+                + _cell(entry.slot_key)
+                + _cell(_fmt_float(entry.margin), "num")
+                + "</tr>"
+            )
+        lineage_block = (
+            f"<p>{escape(_record_key_label(data.m3.lineage_record))}</p>"
+            "<table><thead><tr><th>sentence_ref</th><th>slot_key</th>"
+            "<th>margin</th></tr></thead>"
+            f"<tbody>{_html_join(lineage_rows)}</tbody></table>"
+        )
+
+    apple_rows = []
+    for view in data.m3.apple_clusters:
+        member_list = "<ul>" + _html_join(
+            f"<li>{escape(text)}</li>" for text in view.member_texts
+        ) + "</ul>"
+        apple_rows.append(
+            "<tr>"
+            + _cell(view.record.type_id)
+            + _cell(view.record.member_count, "num")
+            + _cell(_fmt_float(view.record.mean_internal_similarity), "num")
+            + f"<td>{member_list}</td>"
+            + "</tr>"
+        )
+
+    control_rows = []
+    for surface in MONOSEMY_CONTROLS:
+        control_rows.append(
+            "<tr>"
+            + _cell(surface)
+            + _cell(data.m3.monosemy_counts.get(surface, 0), "num")
+            + "</tr>"
+        )
+
+    return (
+        "<section>"
+        "<h2>7. M3 沉积与类型</h2>"
+        "<div class=\"two-col\">"
+        "<div><h3>沉积库</h3>"
+        f"<p>records={data.m3.record_count}</p>"
+        "<table><thead><tr><th>内容元组</th><th>strength</th>"
+        "<th>win_count</th><th>血统条数</th></tr></thead>"
+        f"<tbody>{_html_join(deposit_rows)}</tbody></table></div>"
+        "<div><h3>血统展开</h3>"
+        f"{lineage_block}</div>"
+        "</div>"
+        "<div class=\"two-col\">"
+        "<div><h3>苹果类型簇</h3><table>"
+        "<thead><tr><th>type_id</th><th>成员数</th>"
+        "<th>mean_internal_similarity</th><th>成员句原文</th>"
+        f"</tr></thead><tbody>{_html_join(apple_rows)}</tbody></table></div>"
+        "<div><h3>单态控制</h3><table>"
+        "<thead><tr><th>surface</th><th>簇数</th></tr></thead>"
+        f"<tbody>{_html_join(control_rows)}</tbody></table></div>"
+        "</div>"
+        "</section>"
+    )
+
+
+def render_m3d_recall_frame(data: ObservatoryData) -> str:
+    frame_rows = []
+    for row in data.m3d.rows:
+        assignment = row.assignment
+        frame_rows.append(
+            "<tr>"
+            + _cell(row.surface)
+            + _cell(row.context)
+            + _cell(row.type_id)
+            + _cell(row.member_count, "num")
+            + _cell(assignment.type_id or "")
+            + _cell(_fmt_float(assignment.similarity), "num")
+            + _cell(str(assignment.abstained), _bool_class(not assignment.abstained))
+            + _cell(assignment.reason)
+            + "</tr>"
+        )
+
+    winner_rows = []
+    for record in data.m3d.frame.recalled_winners[:5]:
+        winner_rows.append(
+            "<tr>"
+            + _cell(_record_key_label(record))
+            + _cell(_fmt_float(record.strength), "num")
+            + _cell(record.win_count, "num")
+            + "</tr>"
+        )
+
+    return (
+        "<section>"
+        "<h2>8. M3d 召回帧示例</h2>"
+        f"<p>probe={escape(data.m3d.probe_text)}</p>"
+        "<table><thead><tr><th>句内 surface</th><th>上下文</th>"
+        "<th>召回类型 type_id</th><th>成员数</th>"
+        "<th>归属 type_id</th><th>similarity</th>"
+        "<th>abstained</th><th>reason</th></tr></thead>"
+        f"<tbody>{_html_join(frame_rows)}</tbody></table>"
+        "<h3>召回胜者元组</h3>"
+        f"<p>count={len(data.m3d.frame.recalled_winners)} / first 5</p>"
+        "<table><thead><tr><th>内容元组</th><th>strength</th>"
+        "<th>win_count</th></tr></thead>"
+        f"<tbody>{_html_join(winner_rows)}</tbody></table>"
+        "</section>"
+    )
+
+
 def render_html(data: ObservatoryData) -> str:
     css = """
 body { font-family: "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif;
@@ -652,17 +942,19 @@ ul { margin: 0; padding-left: 18px; }
         "<!doctype html>\n"
         "<html lang=\"zh-CN\"><head><meta charset=\"utf-8\">"
         "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"
-        "<title>微澜观察舱 v1</title>"
+        "<title>微澜观察舱 v2</title>"
         f"<style>{css}</style></head><body>"
-        "<h1>微澜观察舱 v1</h1>"
+        "<h1>微澜观察舱 v2</h1>"
         "<p class=\"muted\">lab 侧静态 HTML。数据来自一次完整 42 句语料运行、"
-        "留一法评测、语义审计、分布画像、复现表、M1 泛化与 M2 仲裁。</p>"
+        "留一法评测、语义审计、分布画像、复现表、M1 泛化、M2 仲裁与 M3 沉积。</p>"
         f"{render_overview(data)}"
         f"{render_competition_details(data)}"
         f"{render_profiles_and_recurrence(data)}"
         f"{render_eval_and_audit(data)}"
         f"{render_m1_generalization(data)}"
         f"{render_m2_arbitration(data)}"
+        f"{render_m3_deposition_and_types(data)}"
+        f"{render_m3d_recall_frame(data)}"
         "</body></html>\n"
     )
 
