@@ -32,6 +32,9 @@ WORDS: FrozenSet[str] = frozenset({
     "红", "放", "在", "有", "很", "发", "是", "的", "狗", "咬", "人",
     "了", "把", "多", "里", "新", "被", "不", "甜", "湿", "让", "变",
     "刚", "下", "过", "雨",
+    # M1 generalization probe vocabulary (segmentation only, no labels)
+    "猫", "抓", "鼠", "牛", "羊", "撞伤", "叶子", "绿", "天", "蓝",
+    "石头", "重", "地震", "房子", "倒", "下雪", "白", "风", "门", "吹开",
 })
 
 MAX_WORD_LENGTH: int = max(len(word) for word in WORDS)

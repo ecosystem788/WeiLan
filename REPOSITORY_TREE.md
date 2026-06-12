@@ -20,10 +20,12 @@ weilan/
 AGENTS.md
 CLAUDE.md
 DECISIONS.md
+REPOSITORY_TREE.md
 ROADMAP.md
 STATE.md
 convert_docx.py
 generate_repo_tree.py
+observatory.html
 关于微澜内核的讨论.txt
 ```
 
@@ -48,6 +50,7 @@ corpus/
 ├── controlled_scale_ingestion_12_2/
 ├── controlled_scale_stress_12_5/
 ├── controlled_small_semantic_corpus_20_6/
+├── generalization_probe_m1/
 ├── weilan_growth_2_shards_9600/
 ├── CONTROLLED-CORPUS-AUDIT-12.1.1.py
 ├── CONTROLLED-CORPUS-GENERATOR-12.0.2.py
@@ -317,6 +320,7 @@ logs/
 ├── 20260611.md
 └── 20260612.md
 specs/
+├── M2_arbitration_design.md
 └── OBS-1_observatory.md
 theory/
 ├── LLM成熟库利用.md
@@ -349,12 +353,16 @@ weilan/
 │   ├── __init__.py
 │   ├── ablation_20_8e.py
 │   ├── ablation_20_8e_check.py
+│   ├── arbitration_m2_check.py
 │   ├── competition_20_8c_check.py
 │   ├── doc_check.py
+│   ├── embedding_signal_m2a.py
 │   ├── eval_20_8d.py
 │   ├── eval_20_8d_check.py
+│   ├── generalization_m1_check.py
 │   ├── ingress_20_8a_check.py
 │   ├── layout_check.py
+│   ├── observatory.py
 │   ├── overmerge_audit_20_8f.py
 │   ├── overmerge_audit_20_8f_check.py
 │   ├── rules_20_8b_check.py
@@ -362,6 +370,7 @@ weilan/
 ├── language_ingress/
 │   ├── __init__.py
 │   ├── distribution_profile.py
+│   ├── embedding_provider.py
 │   ├── lexicon_zh.py
 │   ├── marker_lexicon.py
 │   ├── occurrence_carrier.py
@@ -372,6 +381,7 @@ weilan/
 │   └── type_carrier.py
 ├── semantic_competition/
 │   ├── __init__.py
+│   ├── neighbor_voting.py
 │   ├── recurrence.py
 │   └── slot_competition.py
 ├── wir/
@@ -416,9 +426,11 @@ weilan/
 AGENTS.md
 CLAUDE.md
 DECISIONS.md
+REPOSITORY_TREE.md
 ROADMAP.md
 STATE.md
 convert_docx.py
 generate_repo_tree.py
+observatory.html
 关于微澜内核的讨论.txt
 ```

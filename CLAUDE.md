@@ -54,6 +54,7 @@ logs/                      编年日志,logs/YYYYMMDD.md,只增
 | theory/ | 理论参考 | 非规范;取件须经工程验证 |
 | corpus/README.md | 数据出处与构成 | 随数据走 |
 | legacy/README.md | 阁楼门牌与回收候选 | 勿 import |
+| REPOSITORY_TREE.md | 目录树快照 | 由提交流程自动生成,不许手改,不作真理来源 |
 | kernel/KERNEL-PRINCIPLE-CONTRACT.md | 内核长期边界契约 | 命名例外;改动等同改理论核心 |
 
 ## README 政策

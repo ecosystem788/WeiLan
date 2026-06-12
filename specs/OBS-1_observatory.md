@@ -54,3 +54,50 @@
 
 (改动文件清单 / run_all 输出尾部 / 变异演练:本单无新检查,免 /
 未决问题)
+
+### 改动文件清单
+
+- `.gitignore`:加入 `observatory.html` 生成物忽略项。
+- `weilan/lab/observatory.py`:新增 lab 侧静态 HTML 观察舱,运行
+  `python -m weilan.lab.observatory` 在仓库根生成 `observatory.html`。
+- `specs/OBS-1_observatory.md`:追加本交付记录。
+
+### run_all 输出尾部
+
+```text
+PASS  weilan.lab.layout_check
+PASS  weilan.lab.doc_check
+PASS  weilan.lab.ingress_20_8a_check
+PASS  weilan.lab.rules_20_8b_check
+PASS  weilan.lab.competition_20_8c_check
+PASS  weilan.lab.eval_20_8d_check
+PASS  weilan.lab.ablation_20_8e_check
+PASS  weilan.lab.overmerge_audit_20_8f_check
+PASS  weilan.lab.generalization_m1_check
+
+RESULT: PASS (9/9 suites green)
+```
+
+### 变异演练输出
+
+本单无新检查,按工单要求免。
+
+### 未决问题
+
+无。
+
+## 验收记录(Claude,2026-06-12)
+
+**结论:通过。**
+
+- diff 审查:实际改动 = 新增 observatory.py + .gitignore 一行 + 本交付
+  记录,与工单授权完全一致;本体零触碰(工作区中词表改动系发包方 M1
+  工作,非本单);三种剧场模式无一出现(本单无检查,无可造假声明)。
+- 回归:验收方亲跑 run_all 9/9 绿(交付方报告属实)。
+- 实物抽查:HTML 生成成功(608KB 单文件);四区块齐全;LOO 30/36、
+  audit_passed=True、9 对比对、胜者标签(经 HTML 转义)、margin 终值、
+  AdvantageReadout 六分项表头——8 项抽查全中(1 项初判误报系验收脚本
+  未计 HTML 转义,非交付缺陷)。
+- 代码风格:契约头 docstring、类型标注、escape 处理、内联 CSS,合格。
+
+试用期评价:守单、不越权、交付记录规范。可发后续工单。

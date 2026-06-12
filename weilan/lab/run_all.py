@@ -20,6 +20,8 @@ CHECKS = (
     "weilan.lab.eval_20_8d_check",
     "weilan.lab.ablation_20_8e_check",
     "weilan.lab.overmerge_audit_20_8f_check",
+    "weilan.lab.generalization_m1_check",
+    "weilan.lab.arbitration_m2_check",
 )
 
 

@@ -153,11 +153,14 @@ def run_slot_competition(
     recurrence_cap: float = RECURRENCE_CAP,
     config: KernelStepConfig = GLOBAL_STEP_CONFIG,
     total_steps: int = TOTAL_STEPS,
+    extra_stage3_supports: Optional[Dict[str, float]] = None,
 ) -> SlotCompetitionResult:
     """Run one slot's candidates through staged multi-step kernel competition.
 
     ``recurrence_cap`` and ``config`` are overridable only for capability
     probes and mutation self-tests; corpus runs use the global defaults.
+    ``extra_stage3_supports`` admits additional bounded evidence (e.g. M2
+    neighbor votes) into the recurrence stage; callers own its cap.
     """
 
     initial_q = ExistenceBudget(total_q=1.0).normalize(
@@ -177,8 +180,12 @@ def run_slot_competition(
         c.candidate_id: W_PATTERN * c.pattern_evidence for c in candidates
     }
     field = {c.candidate_id: W_FIELD * c.profile_fit for c in candidates}
+    extra = extra_stage3_supports or {}
     recurrence = {
-        c.candidate_id: recurrence_support(recurrence_table, c, cap=recurrence_cap)
+        c.candidate_id: (
+            recurrence_support(recurrence_table, c, cap=recurrence_cap)
+            + extra.get(c.candidate_id, 0.0)
+        )
         for c in candidates
     }
 
