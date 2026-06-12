@@ -5,32 +5,33 @@
 ## Current Root
 
 ```
+.claude/
 _archive_unused/
 checkpoints/
 corpus/
+legacy/
 logs/
+specs/
+theory/
 weilan/
 微澜过程代码文件备份/
 .gitattributes
 .gitignore
-LLM成熟库利用.md
-REPOSITORY_TREE.md
-WEILAN_AGENT_CONTEXT.md
-WEILAN_AUDIT_LEDGER.md
-WEILAN_RESOURCE_MAP.md
-WEILAN_ROADMAP.md
-WEILAN_STATE.md
-WIR.md
+AGENTS.md
+CLAUDE.md
+DECISIONS.md
+ROADMAP.md
+STATE.md
 convert_docx.py
 generate_repo_tree.py
-元寂计划.md
 关于微澜内核的讨论.txt
-感知层和感知帧的相关讨论.md
 ```
 
 ## Tree
 
 ```
+.claude/
+└── settings.local.json
 _archive_unused/
 ├── core_spine_integration_steps/
 ├── root_text_outputs/
@@ -68,54 +69,29 @@ corpus/
 ├── weilan_growth_2_self_correction_1200.jsonl
 ├── weilan_growth_2_world_structure_1200.jsonl
 └── weilan_literary_prose_shard_1_6.jsonl
-logs/
-├── 20260529.md
-├── 20260530.md
-├── 20260531.md
-├── 20260601.md
-├── 20260602.md
-├── 20260603.md
-├── 20260610.md
-├── 20260611.md
-└── README.md
-weilan/
+legacy/
+├── docs/
+│   ├── REPOSITORY_TREE.md
+│   ├── WEILAN_AGENT_CONTEXT.md
+│   ├── WEILAN_AUDIT_LEDGER.md
+│   ├── WEILAN_RESOURCE_MAP.md
+│   ├── WEILAN_ROADMAP.md
+│   ├── WEILAN_STATE.md
+│   ├── kernel_README.md
+│   ├── language_ingress_README.md
+│   ├── logs_README.md
+│   ├── weilan_README.md
+│   └── wir_README.md
 ├── feedback/
 │   ├── README.md
 │   ├── __init__.py
 │   ├── closed_loop_effect.py
 │   └── shadow.py
-├── kernel/
-│   ├── KERNEL-PRINCIPLE-CONTRACT.md
-│   ├── README.md
-│   ├── __init__.py
-│   ├── carrier.py
-│   ├── collapse.py
-│   ├── collapse_regroup_path.py
-│   ├── cycle.py
-│   ├── dry_run.py
-│   ├── dynamics.py
-│   ├── existence.py
-│   ├── guards.py
-│   ├── kernel_smoke.py
-│   ├── observation_wir_projection.py
-│   ├── observation_wir_verifier.py
-│   ├── operators.py
-│   ├── regroup.py
-│   ├── regroup_run.py
-│   ├── state.py
-│   ├── step.py
-│   ├── transition_observation.py
-│   └── verified_wir_handoff.py
-├── language_ingress/
-│   ├── README.md
-│   ├── __init__.py
+├── language_ingress_18x/
 │   ├── bundle.py
 │   ├── carrier_builder.py
 │   ├── kernel_run.py
 │   ├── multi_step_kernel_run.py
-│   ├── occurrence_carrier.py
-│   ├── symbolic_field_match.py
-│   ├── type_carrier.py
 │   └── wir_ingress.py
 ├── memory/
 │   ├── README.md
@@ -321,16 +297,88 @@ weilan/
 │   ├── projection.py
 │   ├── readout.py
 │   └── regroup_candidate.py
-├── wir/
-│   ├── README.md
-│   ├── __init__.py
+├── wir_overbuild/
 │   ├── coverage_expansion.py
-│   ├── dump.py
 │   ├── dynamic_edge_evidence.py
-│   ├── event.py
-│   ├── guard.py
 │   ├── incremental_operator_runtime.py
 │   ├── kernel_dynamics_projection.py
+│   └── trajectory_projection.py
+├── README.md
+├── agent_gate.py
+└── agent_gate_latest.py
+logs/
+├── 20260529.md
+├── 20260530.md
+├── 20260531.md
+├── 20260601.md
+├── 20260602.md
+├── 20260603.md
+├── 20260610.md
+├── 20260611.md
+└── 20260612.md
+specs/
+└── OBS-1_observatory.md
+theory/
+├── LLM成熟库利用.md
+├── WIR.md
+├── 元寂计划.md
+└── 感知层和感知帧的相关讨论.md
+weilan/
+├── kernel/
+│   ├── KERNEL-PRINCIPLE-CONTRACT.md
+│   ├── __init__.py
+│   ├── carrier.py
+│   ├── collapse.py
+│   ├── collapse_regroup_path.py
+│   ├── cycle.py
+│   ├── dry_run.py
+│   ├── dynamics.py
+│   ├── existence.py
+│   ├── guards.py
+│   ├── kernel_smoke.py
+│   ├── observation_wir_projection.py
+│   ├── observation_wir_verifier.py
+│   ├── operators.py
+│   ├── regroup.py
+│   ├── regroup_run.py
+│   ├── state.py
+│   ├── step.py
+│   ├── transition_observation.py
+│   └── verified_wir_handoff.py
+├── lab/
+│   ├── __init__.py
+│   ├── ablation_20_8e.py
+│   ├── ablation_20_8e_check.py
+│   ├── competition_20_8c_check.py
+│   ├── doc_check.py
+│   ├── eval_20_8d.py
+│   ├── eval_20_8d_check.py
+│   ├── ingress_20_8a_check.py
+│   ├── layout_check.py
+│   ├── overmerge_audit_20_8f.py
+│   ├── overmerge_audit_20_8f_check.py
+│   ├── rules_20_8b_check.py
+│   └── run_all.py
+├── language_ingress/
+│   ├── __init__.py
+│   ├── distribution_profile.py
+│   ├── lexicon_zh.py
+│   ├── marker_lexicon.py
+│   ├── occurrence_carrier.py
+│   ├── role_rules.py
+│   ├── sentence_occurrences.py
+│   ├── symbolic_field_match.py
+│   ├── tokenizer.py
+│   └── type_carrier.py
+├── semantic_competition/
+│   ├── __init__.py
+│   ├── recurrence.py
+│   └── slot_competition.py
+├── wir/
+│   ├── __init__.py
+│   ├── dump.py
+│   ├── event.py
+│   ├── guard.py
 │   ├── kernel_projection.py
 │   ├── object.py
 │   ├── operator.py
@@ -340,12 +388,8 @@ weilan/
 │   ├── semantic_spine_state.py
 │   ├── semantic_spine_verifier.py
 │   ├── state.py
-│   ├── trajectory_projection.py
 │   └── verifier.py
-├── README.md
-├── __init__.py
-├── agent_gate.py
-└── agent_gate_latest.py
+└── __init__.py
 微澜过程代码文件备份/
 ├── AI.N13b.8b-a.py
 ├── CARE6.48.py
@@ -369,17 +413,12 @@ weilan/
 └── 说明.txt
 .gitattributes
 .gitignore
-LLM成熟库利用.md
-REPOSITORY_TREE.md
-WEILAN_AGENT_CONTEXT.md
-WEILAN_AUDIT_LEDGER.md
-WEILAN_RESOURCE_MAP.md
-WEILAN_ROADMAP.md
-WEILAN_STATE.md
-WIR.md
+AGENTS.md
+CLAUDE.md
+DECISIONS.md
+ROADMAP.md
+STATE.md
 convert_docx.py
 generate_repo_tree.py
-元寂计划.md
 关于微澜内核的讨论.txt
-感知层和感知帧的相关讨论.md
 ```

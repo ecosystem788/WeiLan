@@ -1,0 +1,385 @@
+# Repository Tree
+
+本文件由 generate_repo_tree.py 自动生成。
+
+## Current Root
+
+```
+_archive_unused/
+checkpoints/
+corpus/
+logs/
+weilan/
+微澜过程代码文件备份/
+.gitattributes
+.gitignore
+LLM成熟库利用.md
+REPOSITORY_TREE.md
+WEILAN_AGENT_CONTEXT.md
+WEILAN_AUDIT_LEDGER.md
+WEILAN_RESOURCE_MAP.md
+WEILAN_ROADMAP.md
+WEILAN_STATE.md
+WIR.md
+convert_docx.py
+generate_repo_tree.py
+元寂计划.md
+关于微澜内核的讨论.txt
+感知层和感知帧的相关讨论.md
+```
+
+## Tree
+
+```
+_archive_unused/
+├── core_spine_integration_steps/
+├── root_text_outputs/
+├── CONTINUOUS-LEARNING-CYCLE-11.close.1.py
+├── CONTROLLED-SCALE-COMPACT-RECALL-12.3.1.py
+└── CONTROLLED-SCALE-COMPACT-RECALL-12.3.py
+checkpoints/
+└── multi_shard_growth_1/
+corpus/
+├── controlled_corpus_12_0/
+├── controlled_corpus_audit_12_1/
+├── controlled_scale_compact_recall_12_3/
+├── controlled_scale_dynamics_semantic_12_4/
+├── controlled_scale_ingestion_12_2/
+├── controlled_scale_stress_12_5/
+├── controlled_small_semantic_corpus_20_6/
+├── weilan_growth_2_shards_9600/
+├── CONTROLLED-CORPUS-AUDIT-12.1.1.py
+├── CONTROLLED-CORPUS-GENERATOR-12.0.2.py
+├── CONTROLLED-SCALE-COMPACT-RECALL-12.3.2.py
+├── CONTROLLED-SCALE-DYNAMICS-SEMANTIC-12.4.py
+├── CONTROLLED-SCALE-INGESTION-12.2.py
+├── CONTROLLED-SCALE-STRESS-12.5.py
+├── README.md
+├── large_corpus_input.jsonl
+├── weilan_core_principle_shard_1_220.jsonl
+├── weilan_corpus_growth_1_1200.jsonl
+├── weilan_growth_2_economics_risk_1200.jsonl
+├── weilan_growth_2_engineering_runtime_1200.jsonl
+├── weilan_growth_2_health_observation_1200.jsonl
+├── weilan_growth_2_language_semantic_1200.jsonl
+├── weilan_growth_2_manifest.json
+├── weilan_growth_2_robot_embodiment_1200.jsonl
+├── weilan_growth_2_rule_conflict_1200.jsonl
+├── weilan_growth_2_self_correction_1200.jsonl
+├── weilan_growth_2_world_structure_1200.jsonl
+└── weilan_literary_prose_shard_1_6.jsonl
+logs/
+├── 20260529.md
+├── 20260530.md
+├── 20260531.md
+├── 20260601.md
+├── 20260602.md
+├── 20260603.md
+├── 20260610.md
+├── 20260611.md
+└── README.md
+weilan/
+├── feedback/
+│   ├── README.md
+│   ├── __init__.py
+│   ├── closed_loop_effect.py
+│   └── shadow.py
+├── kernel/
+│   ├── KERNEL-PRINCIPLE-CONTRACT.md
+│   ├── README.md
+│   ├── __init__.py
+│   ├── carrier.py
+│   ├── collapse.py
+│   ├── collapse_regroup_path.py
+│   ├── cycle.py
+│   ├── dry_run.py
+│   ├── dynamics.py
+│   ├── existence.py
+│   ├── guards.py
+│   ├── kernel_smoke.py
+│   ├── observation_wir_projection.py
+│   ├── observation_wir_verifier.py
+│   ├── operators.py
+│   ├── regroup.py
+│   ├── regroup_run.py
+│   ├── state.py
+│   ├── step.py
+│   ├── transition_observation.py
+│   └── verified_wir_handoff.py
+├── language_ingress/
+│   ├── README.md
+│   ├── __init__.py
+│   ├── bundle.py
+│   ├── carrier_builder.py
+│   ├── kernel_run.py
+│   ├── multi_step_kernel_run.py
+│   ├── occurrence_carrier.py
+│   ├── symbolic_field_match.py
+│   ├── type_carrier.py
+│   └── wir_ingress.py
+├── memory/
+│   ├── README.md
+│   ├── __init__.py
+│   ├── commit.py
+│   ├── handoff.py
+│   ├── incremental_update.py
+│   ├── recall.py
+│   ├── semantic.py
+│   ├── semantic_candidate.py
+│   ├── semantic_candidate_recall.py
+│   ├── semantic_candidate_store.py
+│   ├── semantic_candidate_strengthening.py
+│   ├── semantic_pressure_candidate.py
+│   ├── structure.py
+│   ├── trace_bias_handoff.py
+│   ├── trace_recall.py
+│   └── trace_write.py
+├── output/
+│   ├── README.md
+│   ├── __init__.py
+│   ├── intent_gate.py
+│   ├── readout_shadow.py
+│   └── real_output_gate.py
+├── percept_frame/
+│   ├── README.md
+│   ├── __init__.py
+│   ├── frame.py
+│   └── sensation.py
+├── receipts/
+│   ├── README.md
+│   ├── __init__.py
+│   ├── architecture.py
+│   ├── closed_loop_effect_15_close.py
+│   ├── feedback_shadow_12_close.py
+│   ├── frame_safe_language_observation_to_kernel_18_close.py
+│   ├── kernel_authority_1_1.py
+│   ├── kernel_authority_1_1_close.py
+│   ├── kernel_collapse_regroup_path_1_3.py
+│   ├── kernel_collapse_regroup_path_1_3_close.py
+│   ├── kernel_dynamics_core_3_0.py
+│   ├── kernel_dynamics_core_3_1.py
+│   ├── kernel_dynamics_core_3_2.py
+│   ├── kernel_dynamics_core_3_3.py
+│   ├── kernel_dynamics_core_3_4.py
+│   ├── kernel_dynamics_core_3_5.py
+│   ├── kernel_dynamics_core_3_6.py
+│   ├── kernel_dynamics_core_3_close.py
+│   ├── kernel_observation_wir_projection_1_5.py
+│   ├── kernel_observation_wir_projection_1_5_close.py
+│   ├── kernel_observation_wir_verifier_1_6.py
+│   ├── kernel_observation_wir_verifier_1_6_close.py
+│   ├── kernel_spine_readiness_1_8_close.py
+│   ├── kernel_state_machine_1_2.py
+│   ├── kernel_state_machine_1_2_close.py
+│   ├── kernel_transition_observation_1_4.py
+│   ├── kernel_transition_observation_1_4_close.py
+│   ├── kernel_verified_wir_handoff_1_7.py
+│   ├── kernel_verified_wir_handoff_1_7_close.py
+│   ├── language_carrier_builder_18_3.py
+│   ├── language_carrier_kernel_run_18_4.py
+│   ├── language_ingress_18_1.py
+│   ├── mature_llm_library_adapter_boundary_20_5.py
+│   ├── memory_5_close.py
+│   ├── memory_commit_gate_5_0.py
+│   ├── memory_index_5_2.py
+│   ├── memory_recall_consumption_5_4.py
+│   ├── memory_recall_link_5_3.py
+│   ├── memory_runtime_bias_handoff_5_5.py
+│   ├── memory_store_5_1.py
+│   ├── multi_step_language_carrier_kernel_run_20_4b.py
+│   ├── occurrence_type_identity_chain_20_4a.py
+│   ├── output_readout_shadow_11_close.py
+│   ├── percept_frame_10_0.py
+│   ├── percept_frame_10_close.py
+│   ├── percept_frame_language_input_10_1.py
+│   ├── percept_frame_memory_activation_10_2.py
+│   ├── percept_frame_output_residue_10_5.py
+│   ├── percept_frame_runtime_state_10_4.py
+│   ├── percept_frame_semantic_state_10_3.py
+│   ├── real_output_gate_14_close.py
+│   ├── runtime_bias_6_close.py
+│   ├── runtime_bias_7_close.py
+│   ├── runtime_bias_adoption_trace_7_2.py
+│   ├── runtime_bias_anti_monopoly_guard_7_3.py
+│   ├── runtime_bias_consume_6_1.py
+│   ├── runtime_bias_handoff_continuity_7_0.py
+│   ├── runtime_bias_multi_cycle_dry_run_7_5.py
+│   ├── runtime_bias_next_decision_influence_8_0.py
+│   ├── runtime_bias_pressure_candidate_7_4.py
+│   ├── runtime_bias_priority_6_3.py
+│   ├── runtime_bias_ranking_6_4.py
+│   ├── runtime_bias_read_6_0.py
+│   ├── runtime_bias_selector_preview_6_5.py
+│   ├── runtime_bias_selector_weak_adoption_7_1.py
+│   ├── runtime_bias_trace_6_2.py
+│   ├── runtime_control_4_0.py
+│   ├── runtime_control_4_1.py
+│   ├── runtime_control_4_2.py
+│   ├── runtime_control_4_close.py
+│   ├── runtime_decision_output_intent_gate_13_close.py
+│   ├── runtime_memory_9_close.py
+│   ├── runtime_memory_derived_bias_handoff_9_2.py
+│   ├── runtime_memory_loop_influence_9_3.py
+│   ├── runtime_memory_same_trace_recall_9_1.py
+│   ├── runtime_memory_trace_write_9_0.py
+│   ├── runtime_scheduler_seed_18_6.py
+│   ├── semantic_candidate_recall_probe_19_4.py
+│   ├── semantic_candidate_store_index_19_2.py
+│   ├── semantic_candidate_strengthening_19_3.py
+│   ├── semantic_deposition_audit_20_7.py
+│   ├── semantic_deposition_memory_admission_19_0.py
+│   ├── semantic_deposition_proposal_18_5.py
+│   ├── semantic_dynamics.py
+│   ├── semantic_dynamics_1_10.py
+│   ├── semantic_dynamics_1_11.py
+│   ├── semantic_dynamics_1_12.py
+│   ├── semantic_dynamics_1_9.py
+│   ├── semantic_dynamics_1_close.py
+│   ├── semantic_memory_candidate_record_19_1.py
+│   ├── semantic_pressure_candidate_19_5.py
+│   ├── semantic_pressure_chain_audit_close_19.py
+│   ├── semantic_pressure_decision_adjustment_20_2.py
+│   ├── semantic_pressure_decision_baseline_20_1.py
+│   ├── semantic_pressure_decision_merge_boundary_20_0.py
+│   ├── semantic_pressure_decision_merge_close_20.py
+│   ├── semantic_pressure_decision_merge_diff_20_3.py
+│   ├── semantic_pressure_runtime_influence_19_7.py
+│   ├── semantic_pressure_runtime_read_19_6.py
+│   ├── semantic_role_candidate_competition_deposition_gate_20_4d.py
+│   ├── semantic_trajectory_adapter_validation_close_20_4_20_7.py
+│   ├── sensation_frame_reposition_18_0.py
+│   ├── small_semantic_corpus_validation_20_6.py
+│   ├── wir_coverage_expansion_17_0.py
+│   ├── wir_coverage_expansion_17_1.py
+│   ├── wir_coverage_expansion_17_2.py
+│   ├── wir_coverage_expansion_17_3.py
+│   ├── wir_coverage_expansion_17_4.py
+│   ├── wir_coverage_expansion_17_close.py
+│   ├── wir_incremental_operator_runtime_16_close.py
+│   ├── wir_kernel.py
+│   ├── wir_language_ingress_18_2.py
+│   ├── wir_semantic_spine_2_0.py
+│   ├── wir_semantic_spine_2_1.py
+│   ├── wir_semantic_spine_2_2.py
+│   ├── wir_semantic_spine_2_3.py
+│   ├── wir_semantic_spine_2_close.py
+│   └── wir_trajectory_projection_dynamic_edge_evidence_20_4c.py
+├── runtime/
+│   ├── README.md
+│   ├── __init__.py
+│   ├── bias_adoption_trace.py
+│   ├── bias_anti_monopoly.py
+│   ├── bias_consume.py
+│   ├── bias_handoff_continuity.py
+│   ├── bias_multi_cycle_dry_run.py
+│   ├── bias_next_decision_influence.py
+│   ├── bias_pressure_candidate.py
+│   ├── bias_priority.py
+│   ├── bias_ranking.py
+│   ├── bias_read.py
+│   ├── bias_selector_adoption.py
+│   ├── bias_selector_preview.py
+│   ├── bias_trace.py
+│   ├── control.py
+│   ├── memory_loop_influence.py
+│   ├── memory_trace_write.py
+│   ├── scheduler_seed.py
+│   ├── semantic_embedding_adapter.py
+│   ├── semantic_pressure_decision_adjustment.py
+│   ├── semantic_pressure_decision_baseline.py
+│   ├── semantic_pressure_decision_merge.py
+│   ├── semantic_pressure_decision_merge_diff.py
+│   ├── semantic_pressure_influence.py
+│   ├── semantic_pressure_read.py
+│   ├── semantic_similarity_adapter.py
+│   └── semantic_topk_recall_adapter.py
+├── semantic_deposition/
+│   ├── README.md
+│   ├── __init__.py
+│   ├── deposition_audit.py
+│   ├── deposition_gate.py
+│   ├── memory_admission.py
+│   ├── proposal.py
+│   ├── recall_signature.py
+│   ├── role_candidate.py
+│   ├── role_competition.py
+│   └── small_corpus_validation.py
+├── semantic_dynamics/
+│   ├── README.md
+│   ├── __init__.py
+│   ├── carrier.py
+│   ├── collapse_apply.py
+│   ├── collapse_candidate.py
+│   ├── collapse_readout.py
+│   ├── collapse_shadow.py
+│   ├── cycle_closure.py
+│   ├── cycle_control.py
+│   ├── kernel_adapter.py
+│   ├── multi_cycle.py
+│   ├── next_competition.py
+│   ├── perturbation.py
+│   ├── projection.py
+│   ├── readout.py
+│   └── regroup_candidate.py
+├── wir/
+│   ├── README.md
+│   ├── __init__.py
+│   ├── coverage_expansion.py
+│   ├── dump.py
+│   ├── dynamic_edge_evidence.py
+│   ├── event.py
+│   ├── guard.py
+│   ├── incremental_operator_runtime.py
+│   ├── kernel_dynamics_projection.py
+│   ├── kernel_projection.py
+│   ├── object.py
+│   ├── operator.py
+│   ├── relation.py
+│   ├── semantic_spine_dump.py
+│   ├── semantic_spine_plan.py
+│   ├── semantic_spine_state.py
+│   ├── semantic_spine_verifier.py
+│   ├── state.py
+│   ├── trajectory_projection.py
+│   └── verifier.py
+├── README.md
+├── __init__.py
+├── agent_gate.py
+└── agent_gate_latest.py
+微澜过程代码文件备份/
+├── AI.N13b.8b-a.py
+├── CARE6.48.py
+├── COMPACT-ARCHIVE-RECALL-close.py
+├── CONTINUOUS-LEARNING-CYCLE-10.close.py
+├── CONTINUOUS-LEARNING-CYCLE-11.close.py
+├── DYNAMICS-SEMANTIC-CONSUMPTION-6.close.py
+├── GENERAL-STORAGE-CHECKPOINT-close.py
+├── INCREMENTAL-RUNTIME-DIRECT-8.py
+├── INCREMENTAL-RUNTIME-DIRECT-close-2.py
+├── LARGE-CORPUS-GENERALIZATION-7.close.py
+├── OUTPUT-FEEDBACK-RUNTIME-9.1.2.py
+├── OUTPUT-FEEDBACK-RUNTIME-9.close.py
+├── OUTPUT-FEEDBACK-SHADOW-8.close.py
+├── RUNTIME-DIRECT-DEEPENING-0.py
+├── SCALE-EXPANSION-1.1.2.py
+├── VECTOR-DEFAULT-RECALL-1.py
+├── WIR-PERF-R2b-3.py
+├── WIR-RUNTIME-SPINE-close.py
+├── 开发历史.md
+└── 说明.txt
+.gitattributes
+.gitignore
+LLM成熟库利用.md
+REPOSITORY_TREE.md
+WEILAN_AGENT_CONTEXT.md
+WEILAN_AUDIT_LEDGER.md
+WEILAN_RESOURCE_MAP.md
+WEILAN_ROADMAP.md
+WEILAN_STATE.md
+WIR.md
+convert_docx.py
+generate_repo_tree.py
+元寂计划.md
+关于微澜内核的讨论.txt
+感知层和感知帧的相关讨论.md
+```

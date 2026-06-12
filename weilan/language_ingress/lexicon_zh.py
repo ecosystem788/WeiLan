@@ -1,0 +1,39 @@
+"""Segmentation lexicon for the 20.8a honest tokenizer.
+
+Honesty contract:
+
+This lexicon carries word boundaries only. It must never contain corpus
+annotation fields, role assignments, part-of-speech labels, or any
+per-corpus-item knowledge. Adding a word here is dictionary curation; adding
+a label here is answer injection and invalidates every result downstream of
+20.8a. The isolation is machine-checked by the 20.8a verifier, which scans
+this module's source for annotation field names.
+
+The lexicon is intentionally small and covers the current working vocabulary.
+Out-of-lexicon characters fall back to single-character tokens in the
+tokenizer; they do not fail the pipeline.
+"""
+
+from typing import FrozenSet
+
+LEXICON_VERSION = "zh_lexicon_20_8a.v1"
+
+WORDS: FrozenSet[str] = frozenset({
+    # multi-character words
+    "苹果", "桌上", "一个", "红色", "小孩", "拿起", "这个", "颜色",
+    "看起来", "一只", "路人", "咬伤", "那个", "反咬", "水果", "好吃",
+    "这种", "汁水", "果园", "成熟", "公司", "发布", "手机", "股价",
+    "上涨", "芯片", "下雨", "导致", "地面", "雨水", "因为", "路面",
+    "潮湿", "说明", "可能", "推测", "看到", "他们", "判断", "火车",
+    "准点", "到站", "音乐会", "今晚", "开始", "杯子", "放进", "柜子",
+    "老师", "检查", "作业", "灯光", "照亮", "房间", "邮递员", "送来",
+    "包裹",
+    # single-character words
+    "红", "放", "在", "有", "很", "发", "是", "的", "狗", "咬", "人",
+    "了", "把", "多", "里", "新", "被", "不", "甜", "湿", "让", "变",
+    "刚", "下", "过", "雨",
+})
+
+MAX_WORD_LENGTH: int = max(len(word) for word in WORDS)
+
+__all__ = ["LEXICON_VERSION", "MAX_WORD_LENGTH", "WORDS"]
