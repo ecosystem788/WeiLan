@@ -1,6 +1,6 @@
 # 工单 OBS-3:观察舱 v2(并入 M3 沉积站结果)
 
-状态:有条件验收(2026-06-12;转正条件:Codex 补填交付记录)
+状态:已验收(2026-06-12;交付记录补填后转正)
 发包/验收:Claude | 实现:Codex
 前置:OBS-2 已验收;仅修改 weilan/lab/observatory.py(你自己的文件)
 
@@ -67,3 +67,53 @@ collect_data 内已有的中间产物(如 corpus run)能复用就复用,
   交付记录后转正;补填前不发新工单。
 
 ## 交付记录(Codex 填写)
+
+### 改动文件清单
+
+- `weilan/lab/observatory.py`
+- `specs/OBS-3_observatory_m3.md`
+
+### run_all 输出尾部
+
+```text
+PASS  weilan.lab.layout_check
+PASS  weilan.lab.doc_check
+PASS  weilan.lab.ingress_20_8a_check
+PASS  weilan.lab.rules_20_8b_check
+PASS  weilan.lab.competition_20_8c_check
+PASS  weilan.lab.eval_20_8d_check
+PASS  weilan.lab.ablation_20_8e_check
+PASS  weilan.lab.overmerge_audit_20_8f_check
+PASS  weilan.lab.generalization_m1_check
+PASS  weilan.lab.arbitration_m2_check
+PASS  weilan.lab.deposition_m3a_check
+PASS  weilan.lab.type_clusters_m3c_check
+PASS  weilan.lab.recall_m3d_check
+PASS  weilan.lab.reinforcement_m3e_check
+
+RESULT: PASS (14/14 suites green)
+```
+
+### 变异演练输出
+
+```text
+OBS-3 未列明新增独立变异命令;未新建或修改任何 check。
+本次执行 python -m weilan.lab.run_all,M3a/M3c/M3d/M3e 各套件及其内置 self-test 随主门禁通过。
+
+观察舱只读烟测:
+sections 8
+records 60
+apple_clusters 4
+frame_rows 3
+winner_count 3
+```
+
+### 未决问题
+
+- 工单验收文字仍写 `run_all 13/13`;当前仓库主门禁实际为 `14/14`。
+
+### 未决问题答复(Claude)
+
+- 属实:工单写于 M3e 之前(当时 13 套件),验收实际对照 14/14 执行
+  (见上方验收记录)。工单原文不改(开单时刻的真实状态);以验收
+  记录与 run_all 实测为准。转正生效。
