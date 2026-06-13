@@ -31,6 +31,23 @@
 
 ## 2026-06-13
 
+- **ONLINE-ADOPT 通过:scheduler 切在线类型形成,M4c 735s→142s,
+  规模悬崖拆除**。批量 O(k³) recluster 退役(build_type_clusters 保留为
+  小语料先知 + M3c/M3d 调用);scheduler 每帧 ingest 进在线 former,
+  recluster 退化为快照。**性能教训(再次:先 profile 再下结论)**:
+  M4c 首切仍 735s,profile 揭示 50/71s 在 JSON 序列化在线库的 384 维
+  浮点向量(非聚类!),非我先疑的符号项 O(k²)。解法:former 不落盘,
+  冷启动从已持久化 texts 重建(O(n) 一次,确定性,resume 逐位一致)。
+  等价实证:M4a 四锚+M4b 同句异史+M4c 地板 30/36+M5c 全绿,受控 42 句
+  在线=批量。全套 1588s→909s,23/23。
+- **回归网分层策略裁定(用户)**:"回归网只增不减,但回归网分层"。
+  run_all 保持日常主门禁(验机制+小切片不塌);M6b 10⁶ 不进日常 run_all,
+  设独立规模门禁(scale command/spec/receipt),全量结果归 STATE/DECISIONS/
+  logs 不每次重跑。不建复杂 run_fast/full/scale 脚手架(防先造管理)。
+  优化顺序:REGRESSION-PERF-1(doc_check 去重,目标~800s)→
+  REGRESSION-SNAPSHOT-1(42 句世界站内共享快照,下游保留各自变异自测,
+  不熔成一坨)→ M6a-SCALE-PROBE-1(真实斜率)→ M6B-GATE-POLICY。
+
 - **ONLINE-2 暂停,转为待触发——误判纠偏(用户裁决)**。ONLINE-1 对抗炉
   报 `separated=False`,曾据此注册 ONLINE-2 触发并实现 regroup-on-emergence。
   **严格逐句复测推翻该触发**:先水果后公司的对抗序聚类与 batch / 自然序

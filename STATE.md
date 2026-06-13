@@ -227,8 +227,19 @@ e 复现门 / f 语料扩量,全绿)。通过线兑现:多义 5/10 → 9/10(批�
   batch=自然序=对抗序(先水果后公司)苹果聚类逐句一致。8 seed 乱序归因:
   歧义换边 4 / 清晰错放 watch 2 / 清晰孤簇 watch 3(清晰类 ~3%,多数 seed
   零分歧)。watch 不判死,M6a 千级观察其是否随语料收敛。
-- 待做:ONLINE-ADOPT(验证后切 scheduler 主链,M4c 停批量重聚);
-  ONLINE-2 仅在 watch 随规模不收敛时按改准触发条件启动。
+- **ONLINE-ADOPT:scheduler 切在线类型形成,M4c 拆墙 735s→142s**。
+  每帧 occurrence ingest 进在线 former(近线性,取代批量 O(k³) recluster);
+  recluster 退化为快照落 type_store;former 不序列化(384维向量重编码曾
+  占 50/71s),像 profiles 一样冷启动从已持久化 texts 重建(确定性,
+  resume 逐位一致)。M4a 四锚 + M4b 同句异史 + M4c 地板 30/36 + M5c 全绿。
+  受控 42 句在线=批量(苹果 [17,3])。**规模悬崖已拆**:在线近线性,
+  千级/百万级不爆炸。全套 run_all 1588s→909s。
+  残留(常数因子,非悬崖):doc_check 冗余 ablation 112s;42 句世界多套件
+  重演(B 类);符号项 O(k²)(M6a 实测再定)。
+- 待做(用户裁定顺序):REGRESSION-PERF-1(doc_check 去重)→
+  REGRESSION-SNAPSHOT-1(42 句世界共享快照试点)→ M6a-SCALE-PROBE-1
+  (2k/5k/10k 真实斜率)→ M6B-GATE-POLICY(10⁶ 不进日常 run_all,
+  独立规模门禁;"回归网只增不减但分层")。ONLINE-2 仍待触发。
 
 ## 开放缺口
 

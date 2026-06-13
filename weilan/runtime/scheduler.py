@@ -52,7 +52,10 @@ from weilan.memory.store import (
     save_stream_state,
     save_type_store,
 )
+from weilan.memory.online_type import OnlineTypeFormer
+from weilan.memory.type_clusters import INSTANCE_OF_RELATION_TYPE, TypeOccurrence
 from weilan.memory.working_frame import RecallAssignment, build_working_frame
+from weilan.wir.relation import WirRelation
 from weilan.semantic_competition.recurrence import (
     SATURATION_COUNT,
     STRONG_EVIDENCE_FLOOR,
@@ -136,12 +139,17 @@ class FrameStreamScheduler:
         self._profiles: Dict[str, WordDistributionProfile] = {}
         for layer in self.token_layers:
             self._advance_profiles(layer)
-        # M4d incremental recluster: per-surface cache (occurrence count,
-        # records, relations); texts are append-only, so an unchanged
-        # count means an identical occurrence set and an identical
-        # clustering result. Cache is in-memory only — a cold start just
-        # recomputes once.
-        self._surface_cache: Dict = {}
+        # TYPE-FORMATION-ONLINE-ADOPT: type formation is now online — each
+        # frame's occurrences are ingested into a streaming former (near
+        # linear), replacing the O(k^2-k^3) batch recluster. The former is
+        # NOT serialized (its float centroids are huge and re-encoding them
+        # each checkpoint dominated runtime); like the profiles above, it is
+        # rebuilt deterministically from the persisted texts on cold start,
+        # so resume stays bit-for-bit. recluster() degrades to a snapshot of
+        # records into the type_store the recall path reads.
+        self._online = OnlineTypeFormer(self.provider())
+        for layer_index, layer in enumerate(self.token_layers):
+            self._ingest_online(layer_index, self.texts[layer_index], layer)
 
     def _advance_profiles(self, tokens) -> None:
         touched = set()
@@ -262,6 +270,8 @@ class FrameStreamScheduler:
                 candidate_content_key(candidate), set()
             ).add(candidate.sentence_ref)
 
+        self._ingest_online(index, text, tokens)
+
         self.cursor += 1
         if self.cursor % PERSIST_INTERVAL == 0:
             self._persist()
@@ -280,39 +290,65 @@ class FrameStreamScheduler:
             recall_supports=tuple(sorted(supports.items())),
         )
 
-    def recluster(self) -> None:
-        # M4d incremental recluster: texts are append-only, so a surface
-        # whose occurrence count is unchanged has an identical occurrence
-        # set and reuses its cached clustering — the assembled store is
-        # bit-identical to a full rebuild.
-        from weilan.memory.type_clusters import (
-            cluster_surface,
-            collect_surface_occurrences,
-        )
+    def _ingest_online(self, index: int, text: str, tokens: Tuple[str, ...]) -> None:
+        """ONLINE-ADOPT: feed this frame's occurrences into the online former.
+        Refs/context mirror collect_surface_occurrences exactly so the online
+        store stays comparable to the batch oracle."""
 
-        by_surface = collect_surface_occurrences(tuple(self.texts))
-        all_records = []
-        all_relations = []
-        for surface in sorted(by_surface):
-            occurrences = by_surface[surface]
-            cached = self._surface_cache.get(surface)
-            if cached is not None and cached[0] == len(occurrences):
-                records, relations = cached[1], cached[2]
-            else:
-                records, relations = cluster_surface(
-                    occurrences, self.provider()
+        for surface in sorted(set(tokens)):
+            if is_marker(surface):
+                continue
+            context = tuple(t for t in tokens if t != surface and not is_marker(t))
+            self._online.ingest(
+                TypeOccurrence(
+                    occurrence_ref=f"occ:s{index:02d}:{surface}",
+                    surface=surface,
+                    sentence_index=index,
+                    sentence_text=text,
+                    context_tokens=context,
                 )
-                self._surface_cache[surface] = (
-                    len(occurrences), records, relations
-                )
-            all_records.extend(records)
-            all_relations.extend(relations)
-        records_tuple = tuple(all_records)
+            )
+
+    def recluster(self) -> None:
+        # ONLINE-ADOPT: no batch recompute — snapshot the online former's
+        # records to the type_store the recall path reads. Member
+        # occurrences (text + context) and instance_of relations are
+        # rebuilt from the former's clusters (linear), not re-clustered.
+        records = self._online.records()
+        by_surface: Dict[str, list] = {}
+        relations = []
+        mean_by_id = {r.type_id: r.mean_internal_similarity for r in records}
+        index_by_first_ref = {r.member_refs[0]: r.type_id for r in records}
+        for surface in sorted(self._online.clusters):
+            for cluster in self._online.clusters[surface]:
+                type_id = index_by_first_ref.get(cluster.member_refs[0])
+                strength = mean_by_id.get(type_id, 1.0)
+                for ref, ctx in zip(cluster.member_refs, cluster.member_contexts):
+                    i = int(ref.split(":")[1][1:])
+                    by_surface.setdefault(surface, []).append(
+                        TypeOccurrence(
+                            occurrence_ref=ref,
+                            surface=surface,
+                            sentence_index=i,
+                            sentence_text=self.texts[i],
+                            context_tokens=ctx,
+                        )
+                    )
+                    relations.append(
+                        WirRelation(
+                            relation_id=f"rel:instance_of:{ref}:{type_id}",
+                            relation_type=INSTANCE_OF_RELATION_TYPE,
+                            source_object_id=ref,
+                            target_object_id=type_id,
+                            strength=strength,
+                            evidence=(f"online_member_of={type_id}", "provisional"),
+                        )
+                    )
         save_type_store(
-            records_tuple, tuple(all_relations), by_surface,
+            records, tuple(relations), by_surface,
             self.store_dir / TYPE_STORE_NAME,
         )
-        self.type_records = records_tuple
+        self.type_records = records
         self.member_occurrences = {
             occurrence.occurrence_ref: occurrence
             for members in by_surface.values()
