@@ -42,6 +42,7 @@ ORGANISM_PACKAGES = (
     # MOVED_MODULE_PREFIXES — removed there when the new organs were built.
     "weilan.memory",
     "weilan.runtime",
+    "weilan.speech",
 )
 LAB_PACKAGE = "weilan.lab"
 

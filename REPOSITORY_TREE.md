@@ -326,10 +326,6 @@ logs/
 ├── 20260612.md
 └── 20260613.md
 memory_store/
-├── selftest_m4c_real_stream/
-│   ├── semantic_store.json
-│   ├── stream_state.json
-│   └── type_store.json
 ├── selftest_m3f_store.json
 ├── selftest_recall_semantic_store.json
 ├── selftest_recall_type_store.json
@@ -347,7 +343,8 @@ specs/
 ├── M5_speech_design.md
 ├── OBS-1_observatory.md
 ├── OBS-2_observatory_v1.md
-└── OBS-3_observatory_m3.md
+├── OBS-3_observatory_m3.md
+└── QA-1_answer_cabin.md
 theory/
 ├── LLM成熟库利用.md
 ├── WIR.md
