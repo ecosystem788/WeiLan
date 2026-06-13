@@ -333,9 +333,6 @@ memory_store/
 │   ├── semantic_store.json
 │   ├── stream_state.json
 │   └── type_store.json
-├── selftest_m5a_readout/
-│   ├── semantic_store.json
-│   └── stream_state.json
 ├── answer_cabin.err.txt
 ├── answer_cabin.out.txt
 ├── embedding_cache.json
