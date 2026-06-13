@@ -75,18 +75,52 @@ scheduler 主链。batch cluster_surface 永久保留为**小语料先知**
 而建,不是全面压力系统。**第一目标唯一**:让对抗炉 separated=True,
 同时 ONLINE-1 五硬检查 + M3c/M3d/M4a/M4c/M5c 不破;仍 candidate 不切主链。
 
-#### ONLINE-2 考前申报(2026-06-13,写于器官前;零新旋钮,全复用已测几何)
+#### ONLINE-2 考前申报(2026-06-13 改向版,写于器官前;零新旋钮)
 
-**机制(最小三四层)**:
-- **层 3 压力(`type_pressure_observed`)**:向一个 **stable 簇**归入新成员后,
-  算该成员对质心相似度 `s`;若 `s < 簇当前平均成员凝聚 − SPLIT_DELTA`
-  (即明显的错配,不是噪声),压力 +1,发 `type_pressure_observed`。
-  **复用 SPLIT_DELTA=0.125**(苹果真分裂间隙与噪声间隙中点),不新发明。
-- **层 4 分裂(`type_split_required`→`type_regroup_event`)**:压力达
-  **STABLE_MIN_SOURCES=2**(复用复现门:两次错配=真第二中心,非偶然)→
-  对该簇成员跑**批量既有切割判据 `_cut`**(天花板 0.46+间隙 0.125+2+2,
-  全复用)。若切出 ≥2 部分 → 发 `type_split_required`,再 `type_regroup_event`:
-  用两部分替换原簇,压力清零。
+**改向裁决(用户,2026-06-13,实测后)**:对抗炉数据改变了病因判断。
+批量基线自己就把"苹果股价上涨""苹果公司"(M2a 硬币局/歧义词)留在
+水果簇;对抗序真正多吞的只是**一个早到的清晰产品句**(苹果公司发布
+新手机),它在产品簇 c1 诞生前到达,被吞成孤点。`_cut` 切分污染簇治
+不了(孤点 MIN_SIDE=2 拦住,歧义句批量也不分)。故:
+- **红路径不是完美分离,是顺序不变性**;
+- **机制不是污染簇切分,是义项涌现后的有界回收(regroup-on-emergence)**。
+纲领:**微澜不是发现错误就把旧簇切开,而是在新义项长出来后,把早期
+没有归处的孤点召回**——记忆里的"重新理解",非数据库的"重新分类"。
+
+**机制(regroup-first)**:
+- **孤点标记(`type_pressure_observed`,语义细化)**:成员被吸入 stable 簇
+  且对质心 `emb < 加入前均值 − SPLIT_DELTA`(明显错配但因无更好归处暂并)
+  → 标为该簇 orphan,发 `type_pressure_observed`。
+- **涌现回收(`type_regroup_event`,本次主角)**:当某簇**首次转为 stable**
+  (达 STABLE_MIN_SOURCES 个不同来源句),回看**其他簇的 orphan**(只回看
+  orphan,不全量回扫——守住在线性,不复活 batch ghost):若 orphan 对
+  新 stable 簇质心相似度 **优于**对原簇 **≥ SPLIT_DELTA**(优势 gap 复用
+  已测几何),则迁移,发 `type_regroup_event`(parent=原簇、target=新簇、
+  member=被迁移 ref、frame、reason)。歧义句 margin 不够则不迁移,保持
+  硬币局(批量也留水果)。
+- **`type_split_required` 本次保留不用**,留给未来真正双中心切分。
+
+**三条硬边界(用户钉死)**:
+1. **不静默改历史**:迁移只追加 `type_regroup_event`;旧 lineage 不删,
+   迁移作为可审计事件发生。读出用最新 active 归属,审计链能看到
+   "曾误入水果、后因产品义成形而召回";
+2. **不全量回扫**:涌现时只回看记录过的 orphan(当初低相似暂并者),
+   不把整簇拿出来重审;
+3. **不新增旋钮**:回收用已测几何——优势 gap 复用 SPLIT_DELTA;
+   目标簇必须 stable(孤点不能拽孤点私奔);歧义句 margin 不够不迁移。
+
+**确定性/持久化**:迁移按 (簇 id, orphan ref) 定序,单遍不级联;orphan
+集与事件日志随 online_type_store 持久化(已 v2)。
+
+**验收口径(改向)**:
+1. **adversarial_order_invariance(转硬)**:对抗序 苹果 聚类 = 自然序/
+   批量基线(清晰产品句回收到产品簇;歧义句留水果,不强洗);
+   自测:关闭回收则对抗序 ≠ 批量,必红;
+2. **regroup_audit**:每个迁移有 `type_regroup_event` 带 trace,旧 lineage
+   可查未删;自测:伪造无 trace 静默迁移必被抓;
+3. **no_spurious_regroup**:自然序受控 42 句不触发任何迁移(本就归对);
+   自测:把优势 gap 降到 0 则误迁移现;
+4. **回归不破**:ONLINE-1 五硬检查 + M3c/M3d/M4a/M4c/M5c 全绿;仍 candidate。
 
 **性能不破近线性**:压力是 O(1)/成员;切割仅在压力达标时对**单个**受压簇
 跑 O(m²)(m=该簇成员,有界且分裂后更小),罕见触发,摊还仍近线性。
