@@ -326,6 +326,10 @@ logs/
 ├── 20260612.md
 └── 20260613.md
 memory_store/
+├── selftest_m4c_real_stream/
+│   ├── semantic_store.json
+│   ├── stream_state.json
+│   └── type_store.json
 ├── selftest_m3f_store.json
 ├── selftest_recall_semantic_store.json
 ├── selftest_recall_type_store.json
@@ -340,6 +344,7 @@ specs/
 ├── M3_deposition_design.md
 ├── M3f_corpus_expansion_design.md
 ├── M4_frame_stream_design.md
+├── M5_speech_design.md
 ├── OBS-1_observatory.md
 ├── OBS-2_observatory_v1.md
 └── OBS-3_observatory_m3.md
@@ -389,6 +394,7 @@ weilan/
 │   ├── observatory.py
 │   ├── overmerge_audit_20_8f.py
 │   ├── overmerge_audit_20_8f_check.py
+│   ├── readout_m5a_check.py
 │   ├── real_stream_m4c_check.py
 │   ├── recall_loop_m4b_check.py
 │   ├── recall_m3d_check.py
@@ -422,6 +428,9 @@ weilan/
 │   ├── neighbor_voting.py
 │   ├── recurrence.py
 │   └── slot_competition.py
+├── speech/
+│   ├── __init__.py
+│   └── readout.py
 ├── wir/
 │   ├── __init__.py
 │   ├── dump.py
