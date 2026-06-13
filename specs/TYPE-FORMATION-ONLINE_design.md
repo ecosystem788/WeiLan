@@ -69,10 +69,44 @@ scheduler 主链。batch cluster_surface 永久保留为**小语料先知**
   三四层只留 spec 的 future trigger,不实现;
 - **若错并入水果簇且受控先知失败** → 红测试成立 → 注册触发,进 ONLINE-2。
 
-### TYPE-FORMATION-ONLINE-2(未来,触发门控:三四层)
+### TYPE-FORMATION-ONLINE-2(对抗炉已红,启动:三四层最小版)
 
-**不预防性建**。仅当对抗炉红了才建 pressure + split/regroup,目标明确:
-让那个红测试变绿,同时不破坏 M3c/M3d/M4a/M4c/M5c。
+**触发已正式发生**(2026-06-13,对抗炉 separated=False)。仅为红路径
+而建,不是全面压力系统。**第一目标唯一**:让对抗炉 separated=True,
+同时 ONLINE-1 五硬检查 + M3c/M3d/M4a/M4c/M5c 不破;仍 candidate 不切主链。
+
+#### ONLINE-2 考前申报(2026-06-13,写于器官前;零新旋钮,全复用已测几何)
+
+**机制(最小三四层)**:
+- **层 3 压力(`type_pressure_observed`)**:向一个 **stable 簇**归入新成员后,
+  算该成员对质心相似度 `s`;若 `s < 簇当前平均成员凝聚 − SPLIT_DELTA`
+  (即明显的错配,不是噪声),压力 +1,发 `type_pressure_observed`。
+  **复用 SPLIT_DELTA=0.125**(苹果真分裂间隙与噪声间隙中点),不新发明。
+- **层 4 分裂(`type_split_required`→`type_regroup_event`)**:压力达
+  **STABLE_MIN_SOURCES=2**(复用复现门:两次错配=真第二中心,非偶然)→
+  对该簇成员跑**批量既有切割判据 `_cut`**(天花板 0.46+间隙 0.125+2+2,
+  全复用)。若切出 ≥2 部分 → 发 `type_split_required`,再 `type_regroup_event`:
+  用两部分替换原簇,压力清零。
+
+**性能不破近线性**:压力是 O(1)/成员;切割仅在压力达标时对**单个**受压簇
+跑 O(m²)(m=该簇成员,有界且分裂后更小),罕见触发,摊还仍近线性。
+
+**魂——不静默重判过去(硬约束)**:`type_regroup_event` 必须带 trace
+记录(parent 簇 id、children 簇 id、触发帧、原因);旧 occurrence 的
+lineage **不删**;归属变更只经此事件发生并被记录,绝不偷改。事件日志
+随在线状态持久化(online_type_store 升 v2)。
+
+**新增检查(ONLINE-2,各带变异自测)**:
+1. **adversarial_forge 转硬**:对抗序 separated=True(公司义被分裂救回);
+   自测:关闭分裂则必红(证明是分裂救的,非别的);
+2. **regroup_audit**:每个 regroup 事件带完整 trace,旧 lineage 可查、
+   未被删改;自测:伪造一个无 trace 的静默改写必被抓;
+3. **no_spurious_split**:自然顺序受控 42 句**不**触发任何分裂
+   (在线本就分对,不该有压力);自测:把压力线降到 0 则误分裂必现;
+4. **回归不破**:ONLINE-1 五硬检查 + M3c/M3d/M4a/M4c/M5c 全绿。
+
+**部署纪律**:仍 candidate vs batch;ONLINE-2 绿后 online 才有资格在
+后续线切 scheduler 主链(替代批量重聚)。
 
 ## 三样预写(spec 先定,器官后补)
 
