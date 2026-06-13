@@ -10,7 +10,7 @@ from html import escape
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, urlencode, urlparse
 
 from weilan.memory.store import load_store
 from weilan.speech.readout import ask
@@ -26,6 +26,39 @@ ROLES = (
     "evidence_for",
 )
 STORE_FILENAME = "semantic_store.json"
+PRESETS = (
+    (
+        "谁咬了人",
+        {
+            "role_type": "agent_of",
+            "target": "咬",
+            "join_enabled": "on",
+            "join_role": "patient_of",
+            "join_source": "人",
+            "join_target": "咬",
+        },
+    ),
+    ("谁咬了狗", {
+        "role_type": "agent_of",
+        "target": "咬",
+        "join_enabled": "on",
+        "join_role": "patient_of",
+        "join_source": "狗",
+        "join_target": "咬",
+    }),
+    ("谁飞", {"role_type": "agent_of", "target": "飞"}),
+    ("什么很红", {"role_type": "asserts_property_of", "source": "红"}),
+    ("苹果是什么", {"role_type": "type_of", "source": "苹果"}),
+    (
+        "苹果不红吗",
+        {
+            "role_type": "asserts_property_of",
+            "source": "红",
+            "target": "苹果",
+            "negated": "on",
+        },
+    ),
+)
 
 
 def _first(params, name, default=""):
@@ -64,6 +97,23 @@ def _render_role_options(current):
         f'<option value="{escape(role)}"{_selected(current, role)}>{escape(role)}</option>'
         for role in ROLES
     )
+
+
+def _preset_href(params):
+    return "/?" + urlencode(params)
+
+
+def _render_presets():
+    links = "\n".join(
+        f'<a class="preset" href="{escape(_preset_href(params))}">{escape(label)}</a>'
+        for label, params in PRESETS
+    )
+    return f"""
+    <nav class="presets" aria-label="quick questions">
+      <div class="section-title">快捷问题</div>
+      <div class="preset-row">{links}</div>
+    </nav>
+    """
 
 
 def _render_form(params):
@@ -119,6 +169,41 @@ def _render_form(params):
     """
 
 
+def _query_value(value):
+    return "wh" if value is None else value
+
+
+def _render_query_summary(query):
+    if query is None:
+        return """
+        <section class="empty-state">
+          <div class="section-title">当前查询</div>
+          <p>选择快捷问题或填写结构查询。</p>
+        </section>
+        """
+    join = query["same_sentence_as"]
+    join_text = "none"
+    if join is not None:
+        join_role, join_source, join_target, join_negated = join
+        join_text = (
+            f"{join_role}("
+            f"{escape(join_source)}, {escape(join_target)}, "
+            f"negated={str(join_negated).lower()})"
+        )
+    return f"""
+    <section class="query-summary">
+      <div class="section-title">当前查询</div>
+      <div class="query-grid">
+        <div><span>role</span><strong>{escape(query["role_type"])}</strong></div>
+        <div><span>source</span><strong>{escape(_query_value(query["source_term"]))}</strong></div>
+        <div><span>target</span><strong>{escape(_query_value(query["target_term"]))}</strong></div>
+        <div><span>negated</span><strong>{str(query["negated"]).lower()}</strong></div>
+      </div>
+      <div class="join-summary"><span>same_sentence_as</span><strong>{join_text}</strong></div>
+    </section>
+    """
+
+
 def _render_answer(answer, index):
     gate_class = "gate-pass" if answer.gate_passed else "gate-stop"
     gate_text = "PASS" if answer.gate_passed else "NO"
@@ -138,6 +223,10 @@ def _render_answer(answer, index):
         <div>
           <div class="answer-index">answer {index}</div>
           <div class="answered-term">{escape(answer.answered_term)}</div>
+          <div class="tuple-line">
+            {escape(answer.role_type)}({escape(answer.source_term)}, {escape(answer.target_term)})
+            · negated={str(answer.negated).lower()}
+          </div>
         </div>
         <div class="gate {gate_class}">gate {gate_text}</div>
       </div>
@@ -146,7 +235,7 @@ def _render_answer(answer, index):
         <div><dt>source_count</dt><dd>{answer.source_count}</dd></div>
         <div><dt>win_count</dt><dd>{answer.win_count}</dd></div>
       </dl>
-      <details>
+      <details class="lineage-detail">
         <summary>lineage rows: {len(answer.sources)}</summary>
         <table>
           <thead>
@@ -169,10 +258,18 @@ def _render_readout(readout):
             f"<p>reason: {escape(readout.reason)}</p>"
             "</section>"
         )
-    return "\n".join(
+    cards = "\n".join(
         _render_answer(answer, index)
         for index, answer in enumerate(readout.answers, start=1)
     )
+    return f"""
+    <div class="answer-toolbar">
+      <span>{len(readout.answers)} answer(s)</span>
+      <button type="button" data-lineage="open">展开血统</button>
+      <button type="button" data-lineage="close">收起血统</button>
+    </div>
+    {cards}
+    """
 
 
 def _build_query(params):
@@ -205,7 +302,7 @@ def _build_query(params):
     }, None
 
 
-def _page(params, store_dir, records, readout, error):
+def _page(params, store_dir, records, readout, query, error):
     store_path = store_dir / STORE_FILENAME
     banner = ""
     if error is not None:
@@ -275,6 +372,35 @@ def _page(params, store_dir, records, readout, error):
       border: 1px solid var(--line);
       border-radius: 8px;
     }}
+    .presets {{
+      margin: 18px 0 0;
+      padding-bottom: 2px;
+    }}
+    .section-title {{
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }}
+    .preset-row {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }}
+    .preset {{
+      display: inline-flex;
+      align-items: center;
+      min-height: 32px;
+      padding: 5px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fff;
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: none;
+    }}
+    .preset:hover {{ border-color: var(--accent); }}
     .field {{
       display: grid;
       gap: 4px;
@@ -301,6 +427,42 @@ def _page(params, store_dir, records, readout, error):
       color: #fff;
       font-weight: 700;
       cursor: pointer;
+    }}
+    .query-summary, .empty-state {{
+      margin: 0 0 16px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }}
+    .empty-state p {{
+      margin: 0;
+      color: var(--muted);
+    }}
+    .query-grid {{
+      display: grid;
+      grid-template-columns: repeat(4, minmax(120px, 1fr));
+      gap: 8px;
+    }}
+    .query-grid div, .join-summary {{
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--panel);
+    }}
+    .query-summary span {{
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }}
+    .query-summary strong {{
+      display: block;
+      margin-top: 2px;
+      overflow-wrap: anywhere;
+    }}
+    .join-summary {{
+      margin-top: 8px;
     }}
     .check {{
       display: inline-flex;
@@ -348,6 +510,22 @@ def _page(params, store_dir, records, readout, error):
       border-radius: 8px;
       background: #fff;
     }}
+    .answer-toolbar {{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin: 14px 0 8px;
+      color: var(--muted);
+      font-weight: 700;
+    }}
+    .answer-toolbar button {{
+      height: 30px;
+      padding: 0 10px;
+      background: #fff;
+      border-color: var(--line);
+      color: var(--accent);
+    }}
     .answer-head {{
       display: flex;
       justify-content: space-between;
@@ -365,6 +543,12 @@ def _page(params, store_dir, records, readout, error):
       font-weight: 800;
       line-height: 1.1;
       margin-top: 2px;
+      overflow-wrap: anywhere;
+    }}
+    .tuple-line {{
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 13px;
       overflow-wrap: anywhere;
     }}
     .gate {{
@@ -428,7 +612,12 @@ def _page(params, store_dir, records, readout, error):
     @media (max-width: 760px) {{
       header, .answer-head {{ display: block; }}
       .count {{ margin-top: 10px; text-align: left; }}
-      .query-form, .join-grid, .metrics {{ grid-template-columns: 1fr; }}
+      .query-form, .join-grid, .metrics, .query-grid {{ grid-template-columns: 1fr; }}
+      .answer-toolbar {{
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }}
+      .answer-toolbar span {{ grid-column: 1 / -1; }}
       .answered-term {{ font-size: 30px; }}
       .gate {{ margin-top: 12px; width: fit-content; }}
     }}
@@ -443,12 +632,24 @@ def _page(params, store_dir, records, readout, error):
       </div>
       <div class="count">{len(records)} records</div>
     </header>
+    {_render_presets()}
     {_render_form(params)}
     {banner}
+    {_render_query_summary(query)}
     <section class="answers">
       {_render_readout(readout)}
     </section>
   </main>
+  <script>
+    for (const button of document.querySelectorAll("[data-lineage]")) {{
+      button.addEventListener("click", () => {{
+        const open = button.dataset.lineage === "open";
+        for (const item of document.querySelectorAll(".lineage-detail")) {{
+          item.open = open;
+        }}
+      }});
+    }}
+  </script>
 </body>
 </html>"""
 
@@ -463,6 +664,7 @@ class AnswerCabinHandler(BaseHTTPRequestHandler):
         params = parse_qs(parsed.query, keep_blank_values=True)
         store_dir = self.server.store_dir
         error = None
+        query = None
         try:
             records = load_store(store_dir / STORE_FILENAME)
         except Exception as exc:
@@ -474,10 +676,11 @@ class AnswerCabinHandler(BaseHTTPRequestHandler):
             query, query_error = _build_query(params)
             if query_error is not None:
                 error = query_error
+                query = None
             else:
                 readout = ask(records, **query)
 
-        body = _page(params, store_dir, records, readout, error).encode("utf-8")
+        body = _page(params, store_dir, records, readout, query, error).encode("utf-8")
         self.send_response(HTTPStatus.OK)
         self.send_header("Content-Type", "text/html; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))

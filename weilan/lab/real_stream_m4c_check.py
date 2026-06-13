@@ -3,13 +3,16 @@
 1,000 pre-segmented Leipzig news sentences (deterministic slice, committed
 with attribution) stream through the scheduler with recall on; then the 42
 controlled exam sentences continue as frames 1000..1041 in the SAME life.
+That cold-pass state is copied as M5c's read-only noise snapshot. M4c then
+streams the 42 exam sentences once more as a raw replay to set verdict-1's
+floor.
 
 What is verified, and how each check can fail:
 
-1. stream_completes_intact — the full 1042-frame stream finishes and all
-   three stores reload under checksum with a closed lineage (strength
-   recomputable) and a working recurrence gate (self-test: a tampered
-   store copy is refused).
+1. stream_completes_intact — the full replayed life finishes and all three
+   stores reload under checksum with a closed lineage (strength recomputable)
+   and a working recurrence gate; the 1042-frame cold snapshot for M5c is
+   also present (self-test: a tampered store copy is refused).
 2. replay_floor — verdict-1 wording (user ruling, recorded in the M4
    spec): the exam frames stream twice. The FIRST pass is the
    prefix-honest cold pass — an observation, not a failure mode: the
@@ -59,10 +62,11 @@ from weilan.runtime.scheduler import (
 )
 
 SLICE_PATH = Path("corpus") / "leipzig_slice_1k_m4c" / "corpus.json"
-# The lived real-corpus store is PERSISTED here as a snapshot, not deleted:
-# M5c (noise_probe_m5c) reads it read-only, so the 1000-sentence life is
-# streamed exactly once across the regression net.
+# The final replayed life is persisted here for M4c's own audit.
 WORK_DIR = DEFAULT_STORE_PATH.parent / "m4c_real_snapshot"
+# M5c reads this stricter cold-pass snapshot: 1000 news + first 42 exam
+# frames, before the exam replay strengthens controlled facts.
+COLD_SNAPSHOT_DIR = DEFAULT_STORE_PATH.parent / "m4c_real_cold_snapshot"
 EXPOSURE_FLOOR = 30
 RECLUSTER_TRIPWIRE_SECONDS = 120.0
 
@@ -78,6 +82,7 @@ def slice_texts() -> Tuple[str, ...]:
 
 def run_life(provider) -> Tuple[Path, Dict, List]:
     shutil.rmtree(WORK_DIR, ignore_errors=True)
+    shutil.rmtree(COLD_SNAPSHOT_DIR, ignore_errors=True)
     WORK_DIR.mkdir(parents=True, exist_ok=True)
     scheduler = FrameStreamScheduler(WORK_DIR, provider=provider)
 
@@ -115,12 +120,20 @@ def run_life(provider) -> Tuple[Path, Dict, List]:
     for item in exam_items:
         result = scheduler.step(item.text)
         cold_frames.append((item, result))
+    scheduler.flush()
+    persist_cold_snapshot()
     replay_frames = []
     for item in exam_items:
         result = scheduler.step(item.text)
         replay_frames.append((item, result))
     scheduler.finalize()
     return WORK_DIR, stats, [recluster_seconds, cold_frames, replay_frames]
+
+
+def persist_cold_snapshot() -> None:
+    COLD_SNAPSHOT_DIR.mkdir(parents=True, exist_ok=True)
+    for name in (SEMANTIC_STORE_NAME, STREAM_STATE_NAME):
+        shutil.copy2(WORK_DIR / name, COLD_SNAPSHOT_DIR / name)
 
 
 # ---------------------------------------------------------------------------
@@ -141,7 +154,21 @@ def check_stream_intact(directory: Path) -> Tuple[int, int, int]:
     if cursor != len(texts):
         raise CheckFailure(f"cursor {cursor} != stored texts {len(texts)}")
     surfaces = len({r.surface for r in type_records})
+    check_cold_snapshot()
     return len(records), eligible, surfaces
+
+
+def check_cold_snapshot() -> None:
+    records = load_store(COLD_SNAPSHOT_DIR / SEMANTIC_STORE_NAME)
+    cursor, texts, _, _ = load_stream_state(COLD_SNAPSHOT_DIR / STREAM_STATE_NAME)
+    expected = len(slice_texts()) + len(load_items())
+    if cursor != expected or len(texts) != expected:
+        raise CheckFailure(
+            f"M5c cold snapshot is {cursor}/{len(texts)} frames,"
+            f" expected {expected}"
+        )
+    if not records:
+        raise CheckFailure("M5c cold snapshot has no records")
 
 
 def score_frames(exam_frames) -> Tuple[int, int]:
@@ -309,8 +336,8 @@ def main() -> int:
     if failures:
         print(f"RESULT: FAIL ({len(failures)} problems)")
         return 1
-    # Snapshot is left on disk on purpose: M5c reads it read-only.
-    print(f"[snapshot] real-corpus store persisted at {WORK_DIR}")
+    print(f"[snapshot] M5c cold-pass store persisted at {COLD_SNAPSHOT_DIR}")
+    print(f"[snapshot] M4c replay store persisted at {WORK_DIR}")
     print(
         "RESULT: PASS — reality streamed, stores intact, judgment"
         " uncorrupted, the M6 baseline is on record"

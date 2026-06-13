@@ -10,6 +10,7 @@ Run:
 
 import subprocess
 import sys
+import time
 
 CHECKS = (
     "weilan.lab.layout_check",
@@ -30,9 +31,9 @@ CHECKS = (
     "weilan.lab.frame_stream_m4a_check",
     "weilan.lab.recall_loop_m4b_check",
     "weilan.lab.real_stream_m4c_check",
-    "weilan.lab.noise_probe_m5c_check",
     "weilan.lab.readout_m5a_check",
     "weilan.lab.question_m5b_check",
+    "weilan.lab.noise_probe_m5c_check",
 )
 
 
@@ -41,27 +42,31 @@ def main() -> int:
         sys.stdout.reconfigure(encoding="utf-8")
 
     results = []
+    started = time.time()
     for module in CHECKS:
+        module_started = time.time()
         completed = subprocess.run(
             [sys.executable, "-m", module],
             capture_output=True,
             text=True,
             encoding="utf-8",
         )
+        elapsed = time.time() - module_started
         passed = completed.returncode == 0
-        results.append((module, passed))
-        print(f"{'PASS' if passed else 'FAIL'}  {module}")
+        results.append((module, passed, elapsed))
+        print(f"{'PASS' if passed else 'FAIL'}  {elapsed:6.1f}s  {module}")
         if not passed:
             tail = (completed.stdout or "").splitlines()[-12:]
             for line in tail:
                 print(f"      {line}")
 
-    failed = [module for module, passed in results if not passed]
+    failed = [module for module, passed, _ in results if not passed]
     print()
     if failed:
         print(f"RESULT: FAIL ({len(failed)}/{len(results)} suites failed)")
         return 1
-    print(f"RESULT: PASS ({len(results)}/{len(results)} suites green)")
+    total = time.time() - started
+    print(f"RESULT: PASS ({len(results)}/{len(results)} suites green, {total:.1f}s)")
     return 0
 
 
