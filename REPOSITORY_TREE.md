@@ -54,6 +54,7 @@ corpus/
 ├── external/
 ├── generalization_probe_m1/
 ├── learning_276_m3f/
+├── leipzig_slice_1k_m4c/
 ├── weilan_growth_2_shards_9600/
 ├── CONTROLLED-CORPUS-AUDIT-12.1.1.py
 ├── CONTROLLED-CORPUS-GENERATOR-12.0.2.py
@@ -388,6 +389,7 @@ weilan/
 │   ├── observatory.py
 │   ├── overmerge_audit_20_8f.py
 │   ├── overmerge_audit_20_8f_check.py
+│   ├── real_stream_m4c_check.py
 │   ├── recall_loop_m4b_check.py
 │   ├── recall_m3d_check.py
 │   ├── reinforcement_m3e_check.py
