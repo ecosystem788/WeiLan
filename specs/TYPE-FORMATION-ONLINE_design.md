@@ -120,6 +120,51 @@ ambiguous)。
 **判分边界**:仅"三者逐句一致"与"归因正确"为硬;watch 计数只记录。
 M6a 千级若 clear watch 率随语料不降,才回 ONLINE-2 触发位。
 
+### TYPE-FORMATION-ONLINE-ADOPT(切主链:M4c 停批量重聚)
+
+ONLINE-1 + ORDER-AUDIT-1 已证候选与批量在受控 42 句逐句一致、同序确定、
+顺序不变性基线成立 ⇒ 满足部署纪律"对照通过后才切主链"。本站把
+scheduler 的批量 recluster 换成在线类型形成,拆 M4c 那道 ~700s 墙。
+
+**考前申报(2026-06-13,写于器官前)**:
+
+**机制**:scheduler 持有一个 OnlineTypeFormer(随 online_type_store 持久化)。
+- 每帧:把该句的 TypeOccurrence(occ:s{cursor}:{surface},含 text+context)
+  ingest 进 former(增量 O(簇数)/出现,非全量重扫);
+- `recluster()` 退化为**快照**:把 former.records() 落 type_store,不再
+  重算;成员 occurrence(text+context,M3d 召回要读)由 scheduler 的
+  逐帧 occurrence 登记重建(ref 编码句号,可回查 texts[i]);
+- `_recall_assignments` / type_records / member_occurrences 接口不变。
+
+**等价依据(为何安全)**:
+- M4a 锚要的是**同序逐位确定**——ONLINE-1 determinism 已证在线同序逐位
+  一致 ⇒ 重放/恢复锚不破(在线 ≠ 批量是另一根轴,早作观测落档);
+- M3c/M3d 直接调 batch build_type_clusters,**不经 scheduler**,不受影响
+  (batch 永久保留为小语料先知);
+- 受切换影响的是 M4a/M4b/M4c/M5c(都过 scheduler)——必须逐一重验通过。
+
+**type_id 变更**:在线簇 id 为 `online:{surface}:{k}`(批量是
+`type:{surface}:{k}`);M3d 召回/M4b 用的是成员相似度与 ref,非 type_id
+字面,应不受影响——但作为风险点,验收必查 M4b 同句异史与 M5c 仍绿。
+
+**性能目标(观测,非判分线)**:M4c 单卷 ~700s → 目标 < 200s;全套
+run_all 显著下降。撞不到则如实记录。
+
+**红线**:仍单一全局配置;在线状态持久化,resume/replay 逐位对上;
+batch 不删(小语料先知 + M3c/M3d 调用);标注零进通路。
+
+**检查(各带变异自测)**:
+1. **scheduler_online_parity**:42 句流式建的 type_store,苹果聚类
+   (文本集)= 批量;自测:伪造分歧必红;
+2. **M4a/M4b/M4c/M5c 全绿**:回归网内自动覆盖(切换后这些套件跑在线);
+3. **type_store_recall_intact**:在线 type_store 经 load_type_store 读出,
+   M3d 召回工作帧正常(成员 occurrence text+context 齐全);自测:缺成员
+   上下文必红;
+4. **性能落档**:M4c 前后吞吐对比写入 logs(观测)。
+
+**部署纪律**:切换后 batch recluster 代码路径退役但 build_type_clusters
+保留;若任一 M4 套件破,回退不切,记录原因。
+
 ## 三样预写(spec 先定,器官后补)
 
 **1. 事件词表预留**(先定名 + 语义边界,先不产生正式事件):
