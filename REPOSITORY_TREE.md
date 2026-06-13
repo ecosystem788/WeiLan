@@ -326,11 +326,21 @@ logs/
 ├── 20260612.md
 └── 20260613.md
 memory_store/
+├── m4c_real_cold_snapshot/
+│   ├── semantic_store.json
+│   └── stream_state.json
 ├── m4c_real_snapshot/
 │   ├── semantic_store.json
 │   ├── stream_state.json
 │   └── type_store.json
+├── selftest_m5a_readout/
+│   ├── semantic_store.json
+│   └── stream_state.json
+├── answer_cabin.err.txt
+├── answer_cabin.out.txt
 ├── embedding_cache.json
+├── run_all_perf2.err.txt
+├── run_all_perf2.out.txt
 ├── selftest_m3f_store.json
 ├── selftest_recall_semantic_store.json
 ├── selftest_recall_type_store.json
