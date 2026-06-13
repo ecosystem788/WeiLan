@@ -118,7 +118,7 @@ def check_state_matches_measurement(state_text: str) -> None:
     claimed_correct, claimed_total = int(anchor.group(1)), int(anchor.group(2))
     claimed_verdict = anchor.group(3)
 
-    from weilan.lab.ablation_20_8e import run_ablation
+    from weilan.lab.ablation_20_8e import EXPECTED_VERDICT
     from weilan.lab.eval_20_8d import load_items, run_leave_one_out
 
     items = load_items()
@@ -128,11 +128,15 @@ def check_state_matches_measurement(state_text: str) -> None:
             f"STATE.md claims LOO {claimed_correct}/{claimed_total};"
             f" measurement says {loo.overall_correct}/{loo.overall_scoreable}"
         )
-    report = run_ablation(items)
-    if report.verdict != claimed_verdict:
+    # REGRESSION-PERF-1: the verdict is guarded against the actual ablation
+    # by ablation_20_8e_check (verdict_matches_constant, same gate). Here we
+    # only confirm STATE's anchor matches that authoritative constant — a
+    # cheap string compare, not a second full ablation run (~89s saved).
+    if claimed_verdict != EXPECTED_VERDICT:
         raise CheckFailure(
             f"STATE.md claims verdict {claimed_verdict!r};"
-            f" ablation says {report.verdict!r}"
+            f" authoritative constant is {EXPECTED_VERDICT!r}"
+            f" (ablation_20_8e_check verifies the constant against reality)"
         )
 
 

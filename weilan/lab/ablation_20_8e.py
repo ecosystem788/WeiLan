@@ -402,6 +402,14 @@ def _structured_result(
     )
 
 
+# The verdict run_ablation currently yields on the controlled corpus. It is
+# the single authoritative copy: ablation_20_8e_check verifies it equals the
+# full ablation's computed verdict (the expensive proof, run in that suite's
+# own gate), so doc_check can check STATE's anchor against it with a cheap
+# string compare instead of re-running the whole ablation (REGRESSION-PERF-1).
+EXPECTED_VERDICT = "kernel_weak_edge"
+
+
 def decide_verdict(
     b_accuracy: float, c_accuracy: float, b_separation: float, c_separation: float
 ) -> str:

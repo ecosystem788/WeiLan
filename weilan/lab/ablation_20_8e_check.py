@@ -31,6 +31,7 @@ from weilan.lab.ablation_20_8e import (
     CharBagProvider,
     CharUnigramProvider,
     CorpusItem,
+    EXPECTED_VERDICT,
     cosine,
     run_ablation,
     run_arm_a,
@@ -132,6 +133,19 @@ def check_verdict_rule(report: AblationReport) -> None:
         raise CheckFailure(
             f"reported verdict {report.verdict!r} contradicts the declared"
             f" decision table ({expected!r})"
+        )
+
+
+def check_verdict_constant(report: AblationReport) -> None:
+    """The full ablation's computed verdict must equal the authoritative
+    EXPECTED_VERDICT constant. This pins the verdict in one place so
+    doc_check can check STATE against the constant cheaply, without
+    re-running the ablation (REGRESSION-PERF-1)."""
+
+    if report.verdict != EXPECTED_VERDICT:
+        raise CheckFailure(
+            f"ablation verdict {report.verdict!r} != EXPECTED_VERDICT"
+            f" {EXPECTED_VERDICT!r}; update the constant and STATE together"
         )
 
 
@@ -269,6 +283,7 @@ def main() -> int:
         lambda: check_order_blindness(CharUnigramProvider()),
     )
     run_check("verdict_rule_applied", lambda: check_verdict_rule(report))
+    run_check("verdict_matches_constant", lambda: check_verdict_constant(report))
     run_check("accuracy_floors_c", lambda: check_accuracy_floors_c(report))
 
     print()
