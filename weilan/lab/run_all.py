@@ -34,6 +34,7 @@ CHECKS = (
     "weilan.lab.readout_m5a_check",
     "weilan.lab.question_m5b_check",
     "weilan.lab.noise_probe_m5c_check",
+    "weilan.lab.online_type_t1_check",
 )
 
 

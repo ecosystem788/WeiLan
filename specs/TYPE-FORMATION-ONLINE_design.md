@@ -86,6 +86,13 @@ scheduler 主链。batch cluster_surface 永久保留为**小语料先知**
 - 控制组(咬/狗/红/鱼/鸟/树/桥/船)碎裂超 3 簇;
 - 42 句地板动(复位 < 30/36)。
 
+**触发实况(2026-06-13,ONLINE-1 对抗炉)**:第一条**已触发**。
+纯在线在"先灌 5 句水果苹果、再灌公司苹果"下,公司义被部分吸入
+早期水果簇(company 落 {苹果:0, 苹果:1},苹果:0 即水果簇)。
+自然顺序 oracle 通过、对抗顺序 lock-in——正是四层模型要破的琥珀。
+**ONLINE-2 由此获得红测试,目标:让对抗炉 separated=True 且不破
+M3c/M3d/M4a/M4c/M5c。**
+
 **3. 禁止 silent history rewrite**(在线化的魂):即使未来实现 split/
 regroup,也不改旧 occurrence 归属;只追加 lineage / relation / split
 event。旧历史保留,新解释追加。**batch ghost 不许从后门钻回。**

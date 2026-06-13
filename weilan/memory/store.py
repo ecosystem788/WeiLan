@@ -309,16 +309,121 @@ def load_stream_state(path: Path):
     return int(document["cursor"]), texts, token_layers, refs
 
 
+ONLINE_TYPE_STORE_VERSION = "online_type_store.v1"
+
+
+def save_online_type_store(clusters, pending, seen, path: Path) -> Path:
+    """Persist the online type former's whole state (TYPE-FORMATION-ONLINE-1):
+    clusters (sum/count centroids + members), pending pools and seen counts —
+    so a cold restart continues assigning bit-for-bit."""
+
+    cluster_rows = []
+    for surface in sorted(clusters):
+        for cluster in clusters[surface]:
+            cluster_rows.append(
+                {
+                    "surface": surface,
+                    "cluster_id": cluster.cluster_id,
+                    "vector_sum": list(cluster.vector_sum),
+                    "count": cluster.count,
+                    "member_refs": list(cluster.member_refs),
+                    "member_contexts": [list(c) for c in cluster.member_contexts],
+                    "source_sentences": list(cluster.source_sentences),
+                }
+            )
+    pending_rows = []
+    for surface in sorted(pending):
+        for occ in pending[surface]:
+            pending_rows.append(
+                {
+                    "occurrence_ref": occ.occurrence_ref,
+                    "surface": occ.surface,
+                    "sentence_index": occ.sentence_index,
+                    "sentence_text": occ.sentence_text,
+                    "context_tokens": list(occ.context_tokens),
+                }
+            )
+    seen_rows = [[s, seen[s]] for s in sorted(seen)]
+    payload = {"clusters": cluster_rows, "pending": pending_rows, "seen": seen_rows}
+    document = {
+        "version": ONLINE_TYPE_STORE_VERSION,
+        "checksum": _checksum(cluster_rows + pending_rows + seen_rows),
+        **payload,
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = path.with_suffix(".tmp")
+    tmp_path.write_text(
+        json.dumps(document, ensure_ascii=False, indent=1), encoding="utf-8"
+    )
+    _replace_with_retry(tmp_path, path)
+    return path
+
+
+def load_online_type_store(path: Path):
+    """Load (clusters, pending, seen); verify checksum."""
+
+    from weilan.memory.online_type import OnlineCluster
+    from weilan.memory.type_clusters import TypeOccurrence
+
+    if not path.exists():
+        return {}, {}, {}
+    document = json.loads(path.read_text(encoding="utf-8"))
+    if document.get("version") != ONLINE_TYPE_STORE_VERSION:
+        raise StoreIntegrityError(
+            f"unknown online type store version: {document.get('version')!r}"
+        )
+    cluster_rows = document.get("clusters", None)
+    pending_rows = document.get("pending", None)
+    seen_rows = document.get("seen", None)
+    if (
+        not isinstance(cluster_rows, list)
+        or not isinstance(pending_rows, list)
+        or not isinstance(seen_rows, list)
+    ):
+        raise StoreIntegrityError("online type store sections are not lists")
+    if document.get("checksum") != _checksum(cluster_rows + pending_rows + seen_rows):
+        raise StoreIntegrityError("online type store checksum mismatch")
+    clusters: Dict = {}
+    for row in cluster_rows:
+        clusters.setdefault(row["surface"], []).append(
+            OnlineCluster(
+                cluster_id=row["cluster_id"],
+                surface=row["surface"],
+                vector_sum=tuple(row["vector_sum"]),
+                count=int(row["count"]),
+                member_refs=list(row["member_refs"]),
+                member_contexts=[tuple(c) for c in row["member_contexts"]],
+                source_sentences=list(row["source_sentences"]),
+            )
+        )
+    pending: Dict = {}
+    for row in pending_rows:
+        pending.setdefault(row["surface"], []).append(
+            TypeOccurrence(
+                occurrence_ref=row["occurrence_ref"],
+                surface=row["surface"],
+                sentence_index=int(row["sentence_index"]),
+                sentence_text=row["sentence_text"],
+                context_tokens=tuple(row["context_tokens"]),
+            )
+        )
+    seen = {row[0]: int(row[1]) for row in seen_rows}
+    return clusters, pending, seen
+
+
 __all__ = [
     "DEFAULT_STORE_PATH",
     "DEFAULT_TYPE_STORE_PATH",
+    "ONLINE_TYPE_STORE_VERSION",
     "STORE_VERSION",
     "STREAM_STATE_VERSION",
     "TYPE_STORE_VERSION",
     "StoreIntegrityError",
+    "load_online_type_store",
     "load_store",
     "load_stream_state",
     "load_type_store",
+    "save_online_type_store",
     "save_store",
     "save_stream_state",
     "save_type_store",
