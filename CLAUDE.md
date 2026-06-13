@@ -12,9 +12,13 @@ LLM/嵌入可作感觉器官,永不替它思考。
 ## 启动协议
 
 1. 读本文件(新会话自动加载)。
-2. `python -m weilan.lab.run_all` —— 全套回归,当前唯一主门禁。
+2. `python -m weilan.lab.run_all` —— 全套回归,当前唯一主门禁
+   (21 套件,热缓存约 10 分钟、冷启约 13 分钟,网络无关)。
 3. 读 STATE.md;动工前对照 ROADMAP.md 与 DECISIONS.md。
 4. 不要从 legacy/ 或 logs/ 启动,除非任务就是考古。
+
+每站工作法(全程):考前申报入 specs/(先于运行)→ 写器官 → 写考卷
+(带变异自测)→ 入 run_all → STATE/DECISIONS/logs 同站同提交。
 
 ## 三区地图
 
@@ -22,14 +26,18 @@ LLM/嵌入可作感觉器官,永不替它思考。
 weilan/                    本体(微澜的器官;禁止 import lab/legacy,机器强制)
   kernel/                  动力学权威(守恒竞争/压力/崩溃/重组);
                            其长期边界见 kernel/KERNEL-PRINCIPLE-CONTRACT.md
-  language_ingress/        语言入口:词表/分词/occurrence/标记词表/分布画像/角色规则
+  language_ingress/        语言入口:分词/词表/标记词表(含标点·疑问闭类)/
+                           分布画像/角色规则/嵌入 provider(+持久缓存)
   semantic_competition/    竞争层:跨句复现 + 多步槽竞争
-  wir/                     结构核心(object/relation/event/guard/state/dump),
-                           沉积站(M3)审计后启用为记忆 schema
+  memory/                  记忆(M3):沉积记录/持久库/类型聚类/召回工作帧/复现门
+  runtime/                 帧流(M4):调度器——观察→竞争→沉积→召回影响下一帧
+  speech/                  言语(M5):从沉积结构读出答案(结构化 + 自然语言问句)
+  wir/                     结构核心(object/relation/verifier/state/dump);
+                           M3b 审计采用为记忆 schema(spine 系暂置)
   lab/                     实验室:考卷+验证器+layout_check+doc_check+run_all
 legacy/                    阁楼:旧代码与旧文档,勿 import,勿引用为现状
-corpus/                    语料数据(42 句受控语料,见 corpus/README.md)
-specs/                     工单与考前申报:站点设计/通过线/执行边界
+corpus/                    语料数据(受控考试+学习+真实切片,见 corpus/README.md)
+specs/                     工单与考前申报:站点设计/通过线/执行边界(ls 见清单)
 theory/                    理论文献(参考)
 logs/                      编年日志,logs/YYYYMMDD.md,只增
 ```
@@ -67,7 +75,11 @@ logs/                      编年日志,logs/YYYYMMDD.md,只增
 
 ## 资源
 
-- 语料:`corpus/controlled_small_semantic_corpus_20_6/corpus.json`(42 句,五组对比)
-- 嵌入选型(M2 接入用):`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`(未安装,
-  适配器一行可换,见 lab/ablation_20_8e.py 的 provider 接缝)
-- 环境:Python 3.9 / Windows;本体零外部依赖
+- 考试语料:`corpus/controlled_small_semantic_corpus_20_6/corpus.json`(42 句,
+  五组对比);学习语料/真实切片/旧料门牌见 corpus/README.md
+- 嵌入器官:`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`
+  **已安装,M2 起在用**;provider 接缝在 weilan/language_ingress/embedding_provider.py;
+  向量持久缓存 memory_store/embedding_cache.json(gitignored,可重建,跨考卷共享)
+- 记忆/帧流落盘:memory_store/(gitignored 生成物,可由语料重放重建)
+- 环境:Python 3.9 / Windows;本体零强制外部依赖
+  (嵌入缺失则降级 hash_fallback,管道仍可导入;前端为 lab 侧可选)
