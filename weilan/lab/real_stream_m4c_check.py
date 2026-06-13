@@ -59,7 +59,10 @@ from weilan.runtime.scheduler import (
 )
 
 SLICE_PATH = Path("corpus") / "leipzig_slice_1k_m4c" / "corpus.json"
-WORK_DIR = DEFAULT_STORE_PATH.parent / "selftest_m4c_real_stream"
+# The lived real-corpus store is PERSISTED here as a snapshot, not deleted:
+# M5c (noise_probe_m5c) reads it read-only, so the 1000-sentence life is
+# streamed exactly once across the regression net.
+WORK_DIR = DEFAULT_STORE_PATH.parent / "m4c_real_snapshot"
 EXPOSURE_FLOOR = 30
 RECLUSTER_TRIPWIRE_SECONDS = 120.0
 
@@ -306,7 +309,8 @@ def main() -> int:
     if failures:
         print(f"RESULT: FAIL ({len(failures)} problems)")
         return 1
-    shutil.rmtree(WORK_DIR, ignore_errors=True)
+    # Snapshot is left on disk on purpose: M5c reads it read-only.
+    print(f"[snapshot] real-corpus store persisted at {WORK_DIR}")
     print(
         "RESULT: PASS — reality streamed, stores intact, judgment"
         " uncorrupted, the M6 baseline is on record"

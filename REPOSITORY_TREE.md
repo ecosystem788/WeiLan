@@ -326,6 +326,11 @@ logs/
 ├── 20260612.md
 └── 20260613.md
 memory_store/
+├── m4c_real_snapshot/
+│   ├── semantic_store.json
+│   ├── stream_state.json
+│   └── type_store.json
+├── embedding_cache.json
 ├── selftest_m3f_store.json
 ├── selftest_recall_semantic_store.json
 ├── selftest_recall_type_store.json
@@ -389,6 +394,8 @@ weilan/
 │   ├── generalization_m1_check.py
 │   ├── ingress_20_8a_check.py
 │   ├── layout_check.py
+│   ├── noise_probe_m5c.py
+│   ├── noise_probe_m5c_check.py
 │   ├── observatory.py
 │   ├── overmerge_audit_20_8f.py
 │   ├── overmerge_audit_20_8f_check.py
