@@ -31,6 +31,23 @@
 
 ## 2026-06-13
 
+- **ONLINE-2 暂停,转为待触发——误判纠偏(用户裁决)**。ONLINE-1 对抗炉
+  报 `separated=False`,曾据此注册 ONLINE-2 触发并实现 regroup-on-emergence。
+  **严格逐句复测推翻该触发**:先水果后公司的对抗序聚类与 batch / 自然序
+  **逐句一致**(水果簇含全部水果 + 苹果公司 + 苹果股价上涨 两个 M2a 硬币局
+  歧义词;产品簇含三个清晰产品句)。`separated=False` 仅因两歧义词留水果
+  ——batch 自身亦然,**不构成 lock-in**。既然红测试不红,**不为不存在的
+  病建器官**(宪法第 2 条);regroup 实现代码未提交、已回退,ONLINE-1
+  (973655c)保留。这不是"ONLINE-2 失败",是流程自纠:红测试被复查、
+  错误触发被撤销、器官未乱建。真实发现(多 shuffle 下顺序敏感性:歧义换边
+  可接受 / 清晰义项错放·孤簇为 watch,n=42 罕见)转入 order-sensitivity
+  审计。**ONLINE-2 触发位保留**,触发条件改准为"清晰义项在多顺序/真实流
+  稳定错放且非歧义硬币局且不随语料收敛"。下一步 ORDER-AUDIT-1(薄,只升级
+  测试归因不建器官)+ ONLINE-ADOPT(让 M4c 停 batch recluster)。
+  详见 specs/TYPE-FORMATION-ONLINE_design.md。
+- **(已撤销)ONLINE-2 改向申报 / 考前申报**(commit 69a82ac, d63f309):
+  内容保留作过程记录,但器官不实现;以上"暂停"裁决为最终口径。
+
 - **TYPE-FORMATION-ONLINE-1 交付 + 对抗炉触发 ONLINE-2**。在线类型
   形成 candidate 5/5 硬检查 + 6/6 自测绿:受控 42 句与批量逐项相同
   (苹果 [17,3] 分对、控制单簇);确定性(质心存和+计数,非迭代均值)、

@@ -69,78 +69,56 @@ scheduler 主链。batch cluster_surface 永久保留为**小语料先知**
   三四层只留 spec 的 future trigger,不实现;
 - **若错并入水果簇且受控先知失败** → 红测试成立 → 注册触发,进 ONLINE-2。
 
-### TYPE-FORMATION-ONLINE-2(对抗炉已红,启动:三四层最小版)
+### TYPE-FORMATION-ONLINE-2(暂停,转为待触发——误判纠偏 2026-06-13)
 
-**触发已正式发生**(2026-06-13,对抗炉 separated=False)。仅为红路径
-而建,不是全面压力系统。**第一目标唯一**:让对抗炉 separated=True,
-同时 ONLINE-1 五硬检查 + M3c/M3d/M4a/M4c/M5c 不破;仍 candidate 不切主链。
+**状态:暂停,不建器官。** 触发前提经复查推翻,科学纠偏留档。
 
-#### ONLINE-2 考前申报(2026-06-13 改向版,写于器官前;零新旋钮)
+**纠偏(用户裁决,2026-06-13,实测后)**:原 adversarial_forge 的
+`separated=False` 被重新解释为**过严判据造成的误读**。严格逐句复测:
+先水果后公司的对抗序聚类与 batch / 自然序**逐句一致**(水果簇含全部
+水果 + 苹果公司 + 苹果股价上涨 两个 M2a 硬币局歧义词;产品簇含三个清晰
+产品句)。`separated=False` 只是因为两个歧义词留在水果簇——而 batch
+**自己也这样**。**不构成 lock-in,红测试不红。** 既然病不存在,就不为
+不存在的病建 pressure / split / regroup 器官(宪法第 2 条:不为概念建造)。
 
-**改向裁决(用户,2026-06-13,实测后)**:对抗炉数据改变了病因判断。
-批量基线自己就把"苹果股价上涨""苹果公司"(M2a 硬币局/歧义词)留在
-水果簇;对抗序真正多吞的只是**一个早到的清晰产品句**(苹果公司发布
-新手机),它在产品簇 c1 诞生前到达,被吞成孤点。`_cut` 切分污染簇治
-不了(孤点 MIN_SIDE=2 拦住,歧义句批量也不分)。故:
-- **红路径不是完美分离,是顺序不变性**;
-- **机制不是污染簇切分,是义项涌现后的有界回收(regroup-on-emergence)**。
-纲领:**微澜不是发现错误就把旧簇切开,而是在新义项长出来后,把早期
-没有归处的孤点召回**——记忆里的"重新理解",非数据库的"重新分类"。
+regroup-on-emergence 实现代码(member_texts/orphan_refs/迁移逻辑/事件)
+**未提交,已回退**,ONLINE-1(commit 973655c)保留。
 
-**机制(regroup-first)**:
-- **孤点标记(`type_pressure_observed`,语义细化)**:成员被吸入 stable 簇
-  且对质心 `emb < 加入前均值 − SPLIT_DELTA`(明显错配但因无更好归处暂并)
-  → 标为该簇 orphan,发 `type_pressure_observed`。
-- **涌现回收(`type_regroup_event`,本次主角)**:当某簇**首次转为 stable**
-  (达 STABLE_MIN_SOURCES 个不同来源句),回看**其他簇的 orphan**(只回看
-  orphan,不全量回扫——守住在线性,不复活 batch ghost):若 orphan 对
-  新 stable 簇质心相似度 **优于**对原簇 **≥ SPLIT_DELTA**(优势 gap 复用
-  已测几何),则迁移,发 `type_regroup_event`(parent=原簇、target=新簇、
-  member=被迁移 ref、frame、reason)。歧义句 margin 不够则不迁移,保持
-  硬币局(批量也留水果)。
-- **`type_split_required` 本次保留不用**,留给未来真正双中心切分。
+**真实发现转入 order-sensitivity(顺序扰动边界)**:多 shuffle 下分歧
+分三类——① 歧义词换边(允许,生命性);② 清晰义项错放(警报,如
+"桌上有一个红色苹果"进产品簇);③ 清晰义项孤簇(警报,如"这种苹果
+汁水很多"被甩单簇)。②③ 在 n=42 罕见(各 ~1/20),非已定位机制病灶。
+下一步是薄的 **TYPE-FORMATION-ORDER-AUDIT-1**(只升级测试归因,不建器官),
+非 ONLINE-2。
 
-**三条硬边界(用户钉死)**:
-1. **不静默改历史**:迁移只追加 `type_regroup_event`;旧 lineage 不删,
-   迁移作为可审计事件发生。读出用最新 active 归属,审计链能看到
-   "曾误入水果、后因产品义成形而召回";
-2. **不全量回扫**:涌现时只回看记录过的 orphan(当初低相似暂并者),
-   不把整簇拿出来重审;
-3. **不新增旋钮**:回收用已测几何——优势 gap 复用 SPLIT_DELTA;
-   目标簇必须 stable(孤点不能拽孤点私奔);歧义句 margin 不够不迁移。
+**ONLINE-2 触发位保留,触发条件改准**(取代旧"先水果后公司 separated=False"):
+> 明确清晰义项在多顺序或真实流中**稳定**错放,且非歧义硬币局,
+> 且不能随语料增长自然收敛(M6a 千级观察 watch 率是否下降)。
+只有满足此条件,才配建三四层(pressure/split/regroup)。事件名
+type_pressure_observed / type_split_required / type_regroup_event 继续
+预留(见下"三样预写"),不发射。
 
-**确定性/持久化**:迁移按 (簇 id, orphan ref) 定序,单遍不级联;orphan
-集与事件日志随 online_type_store 持久化(已 v2)。
+### TYPE-FORMATION-ORDER-AUDIT-1(薄,只升级测试归因,不建器官)
 
-**验收口径(改向)**:
-1. **adversarial_order_invariance(转硬)**:对抗序 苹果 聚类 = 自然序/
-   批量基线(清晰产品句回收到产品簇;歧义句留水果,不强洗);
-   自测:关闭回收则对抗序 ≠ 批量,必红;
-2. **regroup_audit**:每个迁移有 `type_regroup_event` 带 trace,旧 lineage
-   可查未删;自测:伪造无 trace 静默迁移必被抓;
-3. **no_spurious_regroup**:自然序受控 42 句不触发任何迁移(本就归对);
-   自测:把优势 gap 降到 0 则误迁移现;
-4. **回归不破**:ONLINE-1 五硬检查 + M3c/M3d/M4a/M4c/M5c 全绿;仍 candidate。
+替代 ONLINE-2 成为下一步。**不造器官**,只把"顺序扰动"从"类型数容差"
+升级成"分歧类型归因"。考前申报(2026-06-13,写于检查前):
 
-**性能不破近线性**:压力是 O(1)/成员;切割仅在压力达标时对**单个**受压簇
-跑 O(m²)(m=该簇成员,有界且分裂后更小),罕见触发,摊还仍近线性。
+**已证基础事实(硬检查)**:batch / 自然序 / 对抗序(先水果后公司)三者
+苹果聚类**逐句一致**(文本集相等)。自测:伪造一处分歧必被抓。
 
-**魂——不静默重判过去(硬约束)**:`type_regroup_event` 必须带 trace
-记录(parent 簇 id、children 簇 id、触发帧、原因);旧 occurrence 的
-lineage **不删**;归属变更只经此事件发生并被记录,绝不偷改。事件日志
-随在线状态持久化(online_type_store 升 v2)。
+**多 shuffle 分歧归因(观测,不判死)**:对 N 个固定 seed 的乱序,逐
+苹果出现项与 batch 对比所属簇的多数锚:
+- **歧义换边 ambiguous_switch**:该项在 batch 中所属簇多数锚 ≠ 自身锚
+  (即 batch 自己就放它到对面,硬币局),换边记录不判死;
+- **清晰错放 clear_sense_displacement_watch**:清晰项(batch 中归本锚簇)
+  在乱序里落入异锚多数簇;
+- **清晰孤簇 clear_sense_isolation_watch**:清晰项在乱序里成单簇。
+三类计数落档为 M6a 观测基线;**watch 在 n=42 不阻塞 ONLINE-ADOPT**。
+归因器非空且分类正确(自测:构造一例清晰错放,必归 displacement 非
+ambiguous)。
 
-**新增检查(ONLINE-2,各带变异自测)**:
-1. **adversarial_forge 转硬**:对抗序 separated=True(公司义被分裂救回);
-   自测:关闭分裂则必红(证明是分裂救的,非别的);
-2. **regroup_audit**:每个 regroup 事件带完整 trace,旧 lineage 可查、
-   未被删改;自测:伪造一个无 trace 的静默改写必被抓;
-3. **no_spurious_split**:自然顺序受控 42 句**不**触发任何分裂
-   (在线本就分对,不该有压力);自测:把压力线降到 0 则误分裂必现;
-4. **回归不破**:ONLINE-1 五硬检查 + M3c/M3d/M4a/M4c/M5c 全绿。
-
-**部署纪律**:仍 candidate vs batch;ONLINE-2 绿后 online 才有资格在
-后续线切 scheduler 主链(替代批量重聚)。
+**判分边界**:仅"三者逐句一致"与"归因正确"为硬;watch 计数只记录。
+M6a 千级若 clear watch 率随语料不降,才回 ONLINE-2 触发位。
 
 ## 三样预写(spec 先定,器官后补)
 
@@ -154,12 +132,11 @@ lineage **不删**;归属变更只经此事件发生并被记录,绝不偷改。
 - 控制组(咬/狗/红/鱼/鸟/树/桥/船)碎裂超 3 簇;
 - 42 句地板动(复位 < 30/36)。
 
-**触发实况(2026-06-13,ONLINE-1 对抗炉)**:第一条**已触发**。
-纯在线在"先灌 5 句水果苹果、再灌公司苹果"下,公司义被部分吸入
-早期水果簇(company 落 {苹果:0, 苹果:1},苹果:0 即水果簇)。
-自然顺序 oracle 通过、对抗顺序 lock-in——正是四层模型要破的琥珀。
-**ONLINE-2 由此获得红测试,目标:让对抗炉 separated=True 且不破
-M3c/M3d/M4a/M4c/M5c。**
+**触发实况(2026-06-13,纠偏后)**:第一条**曾被误判为触发,经复查撤销**。
+严格逐句复测显示先水果后公司对抗序 = batch / 自然序;`separated=False`
+是过严判据误读(歧义词留水果,batch 亦然),非 lock-in。**触发位空置**,
+触发条件改为"清晰义项在多顺序/真实流中稳定错放且不随语料收敛"
+(见上 ONLINE-2 暂停节)。真实顺序敏感性转 ORDER-AUDIT-1 归因观察。
 
 **3. 禁止 silent history rewrite**(在线化的魂):即使未来实现 split/
 regroup,也不改旧 occurrence 归属;只追加 lineage / relation / split
