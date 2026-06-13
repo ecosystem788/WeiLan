@@ -3,6 +3,12 @@
 Input is raw sentence text only. The tokenizer never sees corpus annotations.
 Out-of-lexicon characters become single-character tokens marked
 ``in_lexicon=False`` so coverage gaps are observable instead of silent.
+
+Whitespace rule (M4c, declared in the M4 spec): text containing whitespace
+is a pre-segmented observation — split on it and flag each token against
+the lexicon (mostly False on real corpora: the coverage gap stays visible).
+Segmentation is observation, not annotation. Text without whitespace goes
+through maximum match as before.
 """
 
 from dataclasses import dataclass
@@ -29,6 +35,21 @@ def tokenize(
     """Segment ``text`` by forward greedy maximum match over the lexicon."""
 
     lexicon = WORDS if words is None else words
+    if any(ch.isspace() for ch in text):
+        segmented = []
+        position = 0
+        for segment in text.split():
+            start = text.index(segment, position)
+            segmented.append(
+                Token(
+                    text=segment,
+                    start=start,
+                    end=start + len(segment),
+                    in_lexicon=segment in lexicon,
+                )
+            )
+            position = start + len(segment)
+        return tuple(segmented)
     longest = MAX_WORD_LENGTH if max_word_length is None else max_word_length
     tokens = []
     position = 0

@@ -130,10 +130,16 @@ def check_literal_isolation_source(source: str, origin: str) -> None:
 
 
 def check_marker_table_closed(source: str) -> None:
+    # The literal scan sees CJK strings only, so the closure is compared
+    # over CJK-bearing markers; the punctuation category (M4c) carries no
+    # CJK and cannot smuggle content words past this check.
     literals = set(cjk_string_literals(source))
-    if literals != set(ALL_MARKER_WORDS):
-        extra = literals - set(ALL_MARKER_WORDS)
-        missing = set(ALL_MARKER_WORDS) - literals
+    expected = {
+        word for word in ALL_MARKER_WORDS if any(_is_cjk(ch) for ch in word)
+    }
+    if literals != expected:
+        extra = literals - expected
+        missing = expected - literals
         raise CheckFailure(
             f"marker file literals diverge from declared table:"
             f" extra={sorted(extra)} missing={sorted(missing)}"

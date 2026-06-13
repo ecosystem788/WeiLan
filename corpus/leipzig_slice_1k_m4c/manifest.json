@@ -1,0 +1,7 @@
+{
+ "source": "Leipzig Corpora Collection, zho_news_2007-2009_1M (CC BY, attribution: Universitaet Leipzig, wortschatz.uni-leipzig.de)",
+ "rule": "original order, first 1000 sentences whose non-PUNCTUATION char count is in [4,15]",
+ "scanned_lines": 11411,
+ "taken": 1000,
+ "declared_in": "specs/M4_frame_stream_design.md M4c"
+}

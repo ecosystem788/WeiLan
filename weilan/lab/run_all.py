@@ -29,6 +29,7 @@ CHECKS = (
     "weilan.lab.corpus_expansion_m3f_check",
     "weilan.lab.frame_stream_m4a_check",
     "weilan.lab.recall_loop_m4b_check",
+    "weilan.lab.real_stream_m4c_check",
 )
 
 

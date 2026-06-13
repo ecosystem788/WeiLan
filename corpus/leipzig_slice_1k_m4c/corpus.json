@@ -1,0 +1,4006 @@
+{
+ "version": "leipzig_slice_1k_m4c.v1",
+ "purpose": "learning corpus slice, raw pre-segmented text, no annotation fields",
+ "items": [
+  {
+   "sentence_id": "lz_0000",
+   "text": "“ 大巴 的 门 能 将 人 夹 死 ？"
+  },
+  {
+   "sentence_id": "lz_0001",
+   "text": "句子 形式 是 ： “ 没有 … …"
+  },
+  {
+   "sentence_id": "lz_0002",
+   "text": "Terry  Barber 表示 。"
+  },
+  {
+   "sentence_id": "lz_0003",
+   "text": "蓦然 回首 ， 我们 已经 走 了 这么 远 。"
+  },
+  {
+   "sentence_id": "lz_0004",
+   "text": "另 一个 班 ， 气氛 更 活跃 。"
+  },
+  {
+   "sentence_id": "lz_0005",
+   "text": "记 ： 你 觉得 农村 创业 最 需要 什么 ？"
+  },
+  {
+   "sentence_id": "lz_0006",
+   "text": "头发 长 得 也 很 慢 ， 这 是 怎么 回 事 ？"
+  },
+  {
+   "sentence_id": "lz_0007",
+   "text": "为什么 带 了 3000 多 元 现金 ？"
+  },
+  {
+   "sentence_id": "lz_0008",
+   "text": "“ 我 很 不 想 再 继续 合作 了 。 ”"
+  },
+  {
+   "sentence_id": "lz_0009",
+   "text": "同时 也 有 迁居 的 、 迁徙 的 因素 在 里边 。"
+  },
+  {
+   "sentence_id": "lz_0010",
+   "text": "所以 ， 治安 工作 还 要 加大 力度 。"
+  },
+  {
+   "sentence_id": "lz_0011",
+   "text": "杜欣 的 倒台 落马 实 是 必然 。"
+  },
+  {
+   "sentence_id": "lz_0012",
+   "text": "英特尔 投资 领 投 对 51."
+  },
+  {
+   "sentence_id": "lz_0013",
+   "text": "而且 来 一 次 ， 吃惊 一 次 ！"
+  },
+  {
+   "sentence_id": "lz_0014",
+   "text": "紧接着 ， 李楠 再度 命中 三分 球 。"
+  },
+  {
+   "sentence_id": "lz_0015",
+   "text": "主持人 ： 之前 有 这种 先例 吗 ？"
+  },
+  {
+   "sentence_id": "lz_0016",
+   "text": "事件 中 , 晕倒 的 女士 在 接受 治疗 。"
+  },
+  {
+   "sentence_id": "lz_0017",
+   "text": "粮食 生产 出现 重大 转机 。"
+  },
+  {
+   "sentence_id": "lz_0018",
+   "text": "一 次 令 人 错 愕 的 惨败 ？"
+  },
+  {
+   "sentence_id": "lz_0019",
+   "text": "SZ ) 、 深振业 A ( 000006."
+  },
+  {
+   "sentence_id": "lz_0020",
+   "text": "他 抱 着 我 说 ： “ 我 是 无辜 的 。"
+  },
+  {
+   "sentence_id": "lz_0021",
+   "text": "因此 “ 淘金 女伴 满 江 隈 ” 。"
+  },
+  {
+   "sentence_id": "lz_0022",
+   "text": "管理层 维 稳 的 心情 也 非常 迫切 。"
+  },
+  {
+   "sentence_id": "lz_0023",
+   "text": "“ 这样 的 情景 , 我 希望 能够 重现 。"
+  },
+  {
+   "sentence_id": "lz_0024",
+   "text": "我 不 喜欢 忽略 美好 的 感情 。"
+  },
+  {
+   "sentence_id": "lz_0025",
+   "text": "男人 冷 哼 了 一 声 说道 。"
+  },
+  {
+   "sentence_id": "lz_0026",
+   "text": "比如 水泥 、 化肥 行情 持续 看好 。"
+  },
+  {
+   "sentence_id": "lz_0027",
+   "text": "吴克群 ： 会 讲 ， 但 不 是 很 准 。"
+  },
+  {
+   "sentence_id": "lz_0028",
+   "text": "对 Ben 来说 ， 这 就 是 成功 。"
+  },
+  {
+   "sentence_id": "lz_0029",
+   "text": "另外 ， 公司 的 成长 性 也 极为 良好 。"
+  },
+  {
+   "sentence_id": "lz_0030",
+   "text": "没有 武艺 傍 身 ， 就 不要 行 走江湖 。"
+  },
+  {
+   "sentence_id": "lz_0031",
+   "text": "在 河边 ， 一丝丝 凉风 拂 面 而 过 。"
+  },
+  {
+   "sentence_id": "lz_0032",
+   "text": "他 就 是 个 * * ， 拉 着 不 走 打 着 倒退 。"
+  },
+  {
+   "sentence_id": "lz_0033",
+   "text": "象 个 大 肚 佛 ， 就 坐 吃 等 死 吧 ！"
+  },
+  {
+   "sentence_id": "lz_0034",
+   "text": "这个 联盟 里 没有 所谓 的 “ 非卖品 ” 。"
+  },
+  {
+   "sentence_id": "lz_0035",
+   "text": "我 身边 有 很多 朋友 用 了 它 也 管用 。 ”"
+  },
+  {
+   "sentence_id": "lz_0036",
+   "text": "还有 什么 克服 不 了 的 的 困难 ?"
+  },
+  {
+   "sentence_id": "lz_0037",
+   "text": "玩 着 游戏 就 把 钱 赚 了 。"
+  },
+  {
+   "sentence_id": "lz_0038",
+   "text": "片刻 之后 ， 她 重 拾 回 凶悍 与 戒备 。"
+  },
+  {
+   "sentence_id": "lz_0039",
+   "text": "1998年 ， 张凯 顺利 进入 湖北队 。"
+  },
+  {
+   "sentence_id": "lz_0040",
+   "text": "不 太 了解 ， 关注 不 多 。"
+  },
+  {
+   "sentence_id": "lz_0041",
+   "text": "再 粗 一些 绳子 比较 少 用 。"
+  },
+  {
+   "sentence_id": "lz_0042",
+   "text": "1944年 10月 生 ， 湖北 大 悟 人 。"
+  },
+  {
+   "sentence_id": "lz_0043",
+   "text": "充分 满足 用户 不同 显示 环境 的 需要 。"
+  },
+  {
+   "sentence_id": "lz_0044",
+   "text": "荒唐 案例 ： 父母 患 癌 女儿 染 肝炎 ？"
+  },
+  {
+   "sentence_id": "lz_0045",
+   "text": "前述 大 行 上海 分行 人士 称 。"
+  },
+  {
+   "sentence_id": "lz_0046",
+   "text": "但 生活 还 在 继续 ， 理财 也 得 继续 。"
+  },
+  {
+   "sentence_id": "lz_0047",
+   "text": "1月 29日 ， 汇价 震荡 整理 、 略 升 。"
+  },
+  {
+   "sentence_id": "lz_0048",
+   "text": "我 不 停 地 问 ， 为什么 要 暗杀 元首 ？"
+  },
+  {
+   "sentence_id": "lz_0049",
+   "text": "可是 对 指数 的 热情 却 没有 改变 。"
+  },
+  {
+   "sentence_id": "lz_0050",
+   "text": "本月 初 ， 科帕奇 登陆 中国 。"
+  },
+  {
+   "sentence_id": "lz_0051",
+   "text": "截至 2007年 9月 ， 我国 ."
+  },
+  {
+   "sentence_id": "lz_0052",
+   "text": "危害 ： 引起 腹泻 、 肠胃 感染 。"
+  },
+  {
+   "sentence_id": "lz_0053",
+   "text": "那天 ， 我们 相处 得 非常 愉快 。"
+  },
+  {
+   "sentence_id": "lz_0054",
+   "text": "我 说 ， 大 隐隐 于 电视 啊 。"
+  },
+  {
+   "sentence_id": "lz_0055",
+   "text": "来 看看 马 和 太 B 线 的 成绩 。"
+  },
+  {
+   "sentence_id": "lz_0056",
+   "text": "他 的 肩 伤 究竟 有 多 严重 ？"
+  },
+  {
+   "sentence_id": "lz_0057",
+   "text": "我们 只能 走着瞧 了 。 ”"
+  },
+  {
+   "sentence_id": "lz_0058",
+   "text": "她 正 期待 着 孩子 新 学年 的 到来 。"
+  },
+  {
+   "sentence_id": "lz_0059",
+   "text": "两 人 的 一 发 得分 率 也 相同 为 63% 。"
+  },
+  {
+   "sentence_id": "lz_0060",
+   "text": "侯 老师 ， 你 读 一 下 文章 的 第一 段 。 ”"
+  },
+  {
+   "sentence_id": "lz_0061",
+   "text": "这个 大 等腰 三角形 你 能 算 出 面积 来 。"
+  },
+  {
+   "sentence_id": "lz_0062",
+   "text": "（ 我 是 个 迟钝 的 摩 羯 ！ ！ ！"
+  },
+  {
+   "sentence_id": "lz_0063",
+   "text": "形成 的 思维 定 式 中 解放 出来 。"
+  },
+  {
+   "sentence_id": "lz_0064",
+   "text": "帮助 申请人 提升 核心 竞争力 。"
+  },
+  {
+   "sentence_id": "lz_0065",
+   "text": "相邻 的 甘肃省 亦 有 多 人 遇难 。"
+  },
+  {
+   "sentence_id": "lz_0066",
+   "text": "“ 中国 应该 有 这样 的 溢 价 。 ”"
+  },
+  {
+   "sentence_id": "lz_0067",
+   "text": "旗 云 ， 奇瑞 的 另 一 支柱 产品 。"
+  },
+  {
+   "sentence_id": "lz_0068",
+   "text": "我们 可 不 打算 扼杀 你 的 休闲 时间 。"
+  },
+  {
+   "sentence_id": "lz_0069",
+   "text": "第一 次 见到 辉 ， 我 刚 大学 毕业 。"
+  },
+  {
+   "sentence_id": "lz_0070",
+   "text": "病情 呈 反复 发作 与 缓解 交替 过程 。"
+  },
+  {
+   "sentence_id": "lz_0071",
+   "text": "罗 爵 擅 于 且 乐于 培养 年轻人 。"
+  },
+  {
+   "sentence_id": "lz_0072",
+   "text": "小伙子 们 都 撤 到 省城 里 。"
+  },
+  {
+   "sentence_id": "lz_0073",
+   "text": "老公 说 ， 你 别 扯 横 皮 ！"
+  },
+  {
+   "sentence_id": "lz_0074",
+   "text": "静 ， 太 安静 了 ， 可怕 的 安静 ！"
+  },
+  {
+   "sentence_id": "lz_0075",
+   "text": "“ 怎么 你 那么 疼 我 ？ ”"
+  },
+  {
+   "sentence_id": "lz_0076",
+   "text": "cn ) 投票 或 发表 意见 建议 。"
+  },
+  {
+   "sentence_id": "lz_0077",
+   "text": "对峙 5 个 多 小时 后 ， 房子 终 被 强 拆 。"
+  },
+  {
+   "sentence_id": "lz_0078",
+   "text": "哪怕 你 眼里 只有 怪 和 队友 。"
+  },
+  {
+   "sentence_id": "lz_0079",
+   "text": "其中 ， 尤 以 北川 死伤 者 为 甚 。"
+  },
+  {
+   "sentence_id": "lz_0080",
+   "text": "（ 《 赤壁 之 战 》 ）  3． “ 蚤 ” 通 “ 早 ” 。"
+  },
+  {
+   "sentence_id": "lz_0081",
+   "text": "欧盟 渔业 与 海事 委员会 发言人 米莱 ."
+  },
+  {
+   "sentence_id": "lz_0082",
+   "text": "无线 宽带 同样 也 在 加紧 建设 。"
+  },
+  {
+   "sentence_id": "lz_0083",
+   "text": "清末 海外 华侨 会 党组织 。"
+  },
+  {
+   "sentence_id": "lz_0084",
+   "text": "现在 似乎 成为 了 一 场 悬案 。"
+  },
+  {
+   "sentence_id": "lz_0085",
+   "text": "皇 马队 中 却 没有 人 能 出 其 右 。"
+  },
+  {
+   "sentence_id": "lz_0086",
+   "text": "周五 这 一 夜 终于 没有 大 乱 。"
+  },
+  {
+   "sentence_id": "lz_0087",
+   "text": "目前 ， 全镇 课题 调研 已 基本 结束 。"
+  },
+  {
+   "sentence_id": "lz_0088",
+   "text": "他们 的 热情 跟 台上 的 表演 一样 高涨 。"
+  },
+  {
+   "sentence_id": "lz_0089",
+   "text": "小丑 ： 明星 夫妻 啊 ！ ！ ！"
+  },
+  {
+   "sentence_id": "lz_0090",
+   "text": "\" 刘 主任 的 点评 得到 了 胡卫东 的 赞同 。"
+  },
+  {
+   "sentence_id": "lz_0091",
+   "text": "直到 5月 中旬 才 返 台 。"
+  },
+  {
+   "sentence_id": "lz_0092",
+   "text": "我 能 胜任 自己 的 工作 吗 ？ ”"
+  },
+  {
+   "sentence_id": "lz_0093",
+   "text": "4月 19日 ， 朱氏 兄弟 抵 济 。"
+  },
+  {
+   "sentence_id": "lz_0094",
+   "text": "你 可以 基于 以上 两 点 进行 判断 。"
+  },
+  {
+   "sentence_id": "lz_0095",
+   "text": "“ 贝 者 ” 究竟 何方 神圣 ？"
+  },
+  {
+   "sentence_id": "lz_0096",
+   "text": "此后 ， 贝卢奇 的 抽 射 又 打 在 门柱 上 。"
+  },
+  {
+   "sentence_id": "lz_0097",
+   "text": "开展 残疾 孤儿 医疗 康复 。"
+  },
+  {
+   "sentence_id": "lz_0098",
+   "text": "东方 摩尔 的 人士 认为 。"
+  },
+  {
+   "sentence_id": "lz_0099",
+   "text": "在 本 赛 中 将 努力 打 好 比赛 。 ”"
+  },
+  {
+   "sentence_id": "lz_0100",
+   "text": "龙宫 的 3 龙 女 和 她 有 过 交情 。 。"
+  },
+  {
+   "sentence_id": "lz_0101",
+   "text": "去 他 爷爷 的 破 评 教 ！ ！ ！ ！"
+  },
+  {
+   "sentence_id": "lz_0102",
+   "text": "我 相信 这种 风格 是 没有 变 的 。"
+  },
+  {
+   "sentence_id": "lz_0103",
+   "text": "不 遵守 规定 的 将 给予 重罚 … … ”"
+  },
+  {
+   "sentence_id": "lz_0104",
+   "text": "全球化 软 肋 在于 制度 ？"
+  },
+  {
+   "sentence_id": "lz_0105",
+   "text": "1014  的 设计 性能 与  P."
+  },
+  {
+   "sentence_id": "lz_0106",
+   "text": "在 抢购 热潮 中 ， 也 不乏 惊 天 之 举 。"
+  },
+  {
+   "sentence_id": "lz_0107",
+   "text": "喜 风华正茂 ， 豪气 千 叠 。"
+  },
+  {
+   "sentence_id": "lz_0108",
+   "text": "强 地震 大部分 都 是 构造 地震 。"
+  },
+  {
+   "sentence_id": "lz_0109",
+   "text": "现在 ， 通胀 压力 仍然 非常 大 。"
+  },
+  {
+   "sentence_id": "lz_0110",
+   "text": "而 我 是 个 喜欢 感悟 的 人 。 ”"
+  },
+  {
+   "sentence_id": "lz_0111",
+   "text": "通过 手语 翻译 ， 邰丽华 如此 说 。"
+  },
+  {
+   "sentence_id": "lz_0112",
+   "text": "第一 ， 这话 本身 对 不 对 ？"
+  },
+  {
+   "sentence_id": "lz_0113",
+   "text": "如此 先进 的 技术 是 如何 实现 的 呢 ？"
+  },
+  {
+   "sentence_id": "lz_0114",
+   "text": "“ 你 像 变 了 一个 人 。 ”"
+  },
+  {
+   "sentence_id": "lz_0115",
+   "text": "网络 是 未来 家电 的 生命线 。"
+  },
+  {
+   "sentence_id": "lz_0116",
+   "text": "赫内斯 周六 的 时候 强调 。"
+  },
+  {
+   "sentence_id": "lz_0117",
+   "text": "儒教 治 世 ， 佛教 治 心 。"
+  },
+  {
+   "sentence_id": "lz_0118",
+   "text": "男 ： 那 一定 是 你 哥哥 ？"
+  },
+  {
+   "sentence_id": "lz_0119",
+   "text": "怎么 让 后卫 和 中场 适应 他们 ？"
+  },
+  {
+   "sentence_id": "lz_0120",
+   "text": "吴宗宪 就是 被 包装 出来 的 一个 泡沫 。"
+  },
+  {
+   "sentence_id": "lz_0121",
+   "text": "于是 又 一 次 乘兴 而 入 败兴 而 出 。"
+  },
+  {
+   "sentence_id": "lz_0122",
+   "text": "借此机会 ， 我 简单 讲 三点 意见 。"
+  },
+  {
+   "sentence_id": "lz_0123",
+   "text": "4月 15日 , 此次 疫情 向 社会 公开 。"
+  },
+  {
+   "sentence_id": "lz_0124",
+   "text": "最终 本案 没有 当庭 宣判 。"
+  },
+  {
+   "sentence_id": "lz_0125",
+   "text": "“ 鸡蛋 不 能 都 放 在 一个 篮子 里 面 。"
+  },
+  {
+   "sentence_id": "lz_0126",
+   "text": "这时 ， 沈康 才 醉醺醺 地 回到 家 。"
+  },
+  {
+   "sentence_id": "lz_0127",
+   "text": "难道 是 在 考验 我 的 坚强 吗 ？"
+  },
+  {
+   "sentence_id": "lz_0128",
+   "text": "但是 他们 又 是 买房 困难 的 一 群 人 。"
+  },
+  {
+   "sentence_id": "lz_0129",
+   "text": "这 位 后来 离开 万杰 的 医生 说 。"
+  },
+  {
+   "sentence_id": "lz_0130",
+   "text": "要 不 要 喝 杯 茶 暖 暖 身子 啊 ？ ”"
+  },
+  {
+   "sentence_id": "lz_0131",
+   "text": "那 一刻 ， 杨威 抱 着 杨云 哭 了 。"
+  },
+  {
+   "sentence_id": "lz_0132",
+   "text": "“ 农民 最 怕 的 是 得 大 病 。 ”"
+  },
+  {
+   "sentence_id": "lz_0133",
+   "text": "健力宝 代理 律师 表示 。"
+  },
+  {
+   "sentence_id": "lz_0134",
+   "text": "这个 赛季 他们 一直 很 出色 。 ”"
+  },
+  {
+   "sentence_id": "lz_0135",
+   "text": "他们 有 了 新 的 庄稼 和 更 好 的 种子 。"
+  },
+  {
+   "sentence_id": "lz_0136",
+   "text": "主持人 宋娜 ： 谢谢 孟晓苏 先生 。"
+  },
+  {
+   "sentence_id": "lz_0137",
+   "text": "离婚 了 ， 孩子 判 给 了 男方 。"
+  },
+  {
+   "sentence_id": "lz_0138",
+   "text": "记者 ： 提前 还贷 手续 怎么办 ？"
+  },
+  {
+   "sentence_id": "lz_0139",
+   "text": "于是 ， 他 匆匆 坐 上 了 北上 的 火车 。"
+  },
+  {
+   "sentence_id": "lz_0140",
+   "text": "见到 记者 ， 就 像 见到 了 救星 。"
+  },
+  {
+   "sentence_id": "lz_0141",
+   "text": "漫画 书 ， 招数 花样 繁多 。 ”"
+  },
+  {
+   "sentence_id": "lz_0142",
+   "text": "com 和 道 琼斯 有线 新闻 。"
+  },
+  {
+   "sentence_id": "lz_0143",
+   "text": "他 要求 警察 通报 名字 和 徽章 号码 。"
+  },
+  {
+   "sentence_id": "lz_0144",
+   "text": "人家 是 帮 你们 “ 打击 侵略者 ” 呢 。"
+  },
+  {
+   "sentence_id": "lz_0145",
+   "text": "第一 ， 把 眼球 卖 给 广告 商 （ 即 B ） 。"
+  },
+  {
+   "sentence_id": "lz_0146",
+   "text": "现在 市场 整体 偏 弱 ， 都 很 难 做 起来 。"
+  },
+  {
+   "sentence_id": "lz_0147",
+   "text": "但是 我 还 要 着眼 于 未来 。 ”"
+  },
+  {
+   "sentence_id": "lz_0148",
+   "text": "以前 学 的 是 广告 专业 吗 ？"
+  },
+  {
+   "sentence_id": "lz_0149",
+   "text": "记者 ： 你们 公司 在 哪儿 啊 ？"
+  },
+  {
+   "sentence_id": "lz_0150",
+   "text": "缘 份 ， 真的 是 很 奇妙 的 … …"
+  },
+  {
+   "sentence_id": "lz_0151",
+   "text": "呵呵 那 时候 是 马桶 哦 。"
+  },
+  {
+   "sentence_id": "lz_0152",
+   "text": "为什么 没 有 求 胜 欲望 ？"
+  },
+  {
+   "sentence_id": "lz_0153",
+   "text": "3 精通 3DS  MAX 。"
+  },
+  {
+   "sentence_id": "lz_0154",
+   "text": "事物 正是 这样 被 不断 推向 前进 的 。"
+  },
+  {
+   "sentence_id": "lz_0155",
+   "text": "此 种 社会 公民 扯淡 心态 昭然若揭 。"
+  },
+  {
+   "sentence_id": "lz_0156",
+   "text": "是否 公开 商品房 成本 ？"
+  },
+  {
+   "sentence_id": "lz_0157",
+   "text": "面试 采用 结构 化 方式 ， 实行 百分制 。"
+  },
+  {
+   "sentence_id": "lz_0158",
+   "text": "1 、 请问 个别 媒体 ， 我 的 家 有 多 大 ？"
+  },
+  {
+   "sentence_id": "lz_0159",
+   "text": "所以 短期 来 看 不 如 先 谨慎 一下 再说 。"
+  },
+  {
+   "sentence_id": "lz_0160",
+   "text": "反之 ， 将 再度 考验 年 线 的 支撑 。"
+  },
+  {
+   "sentence_id": "lz_0161",
+   "text": "难道 家长 不 心疼 孩子 ？"
+  },
+  {
+   "sentence_id": "lz_0162",
+   "text": "尤其 对 失眠 患者 疗效 显著 。"
+  },
+  {
+   "sentence_id": "lz_0163",
+   "text": "出版社 编辑 石 映照 常常 感觉 到 幸福 。"
+  },
+  {
+   "sentence_id": "lz_0164",
+   "text": "平庸 讲述 还是 个性 主持 ？"
+  },
+  {
+   "sentence_id": "lz_0165",
+   "text": "是 三千 多 万 还是 七千 多 万 ？"
+  },
+  {
+   "sentence_id": "lz_0166",
+   "text": "短短 一 天 ， 跟 帖 已 达 数百 。"
+  },
+  {
+   "sentence_id": "lz_0167",
+   "text": "2006年 是 一个 很 大 转折点 。"
+  },
+  {
+   "sentence_id": "lz_0168",
+   "text": "其实 ， 公司 会派 车 送 我 的 。"
+  },
+  {
+   "sentence_id": "lz_0169",
+   "text": "2月 4日 ， 皇 马 输给 了 莱万特 。"
+  },
+  {
+   "sentence_id": "lz_0170",
+   "text": "“ 这 是 学术 讨论 文章 。"
+  },
+  {
+   "sentence_id": "lz_0171",
+   "text": "此外 ， 也 可 适当 关注 超 跌 权 重 股 。"
+  },
+  {
+   "sentence_id": "lz_0172",
+   "text": "我们 要 有 耐心 ， 也 要 理解 。"
+  },
+  {
+   "sentence_id": "lz_0173",
+   "text": "究竟 是 什么 令 她 那么 与众不同 ？"
+  },
+  {
+   "sentence_id": "lz_0174",
+   "text": "大家 都 跟 着 束海泉 的 调侃 笑 了 起来 。"
+  },
+  {
+   "sentence_id": "lz_0175",
+   "text": "这个 感慨 来自 于 一 张 图表 。"
+  },
+  {
+   "sentence_id": "lz_0176",
+   "text": "孙军 ： 别提 这个 亚锦赛 了 （ 笑 ） 。"
+  },
+  {
+   "sentence_id": "lz_0177",
+   "text": "关于 改革 没有 下岗 ， 哪 有 效益 ？"
+  },
+  {
+   "sentence_id": "lz_0178",
+   "text": "然后 它 让 这些 人 的 真实 关系 。"
+  },
+  {
+   "sentence_id": "lz_0179",
+   "text": "好 在 我 和 他 都 不 是 喜欢 吵架 的 人 。"
+  },
+  {
+   "sentence_id": "lz_0180",
+   "text": "当然 ， 这 还 要 看 实际 报考 人数 。"
+  },
+  {
+   "sentence_id": "lz_0181",
+   "text": "这 将 是 一 种 非常 直接 的 影响 。"
+  },
+  {
+   "sentence_id": "lz_0182",
+   "text": "新 模式 的 企业 会 是 他 搜寻 的 焦点 。"
+  },
+  {
+   "sentence_id": "lz_0183",
+   "text": "三星 的 考试 难度 有所 增加 。"
+  },
+  {
+   "sentence_id": "lz_0184",
+   "text": "他 已经 完全 不 能 胜任 。"
+  },
+  {
+   "sentence_id": "lz_0185",
+   "text": "他 是 和 他 一个 大学 同学 一起 来 的 。"
+  },
+  {
+   "sentence_id": "lz_0186",
+   "text": "刚才 说 到 为什么 做 古典 音乐 呢 ？"
+  },
+  {
+   "sentence_id": "lz_0187",
+   "text": "记者 随后 暗访 了 一 家 茶 商 。"
+  },
+  {
+   "sentence_id": "lz_0188",
+   "text": "我们 篮板 其 本身 就 是 弱 。"
+  },
+  {
+   "sentence_id": "lz_0189",
+   "text": "公 测 更 有 3888 元 好 礼 相 送 ！"
+  },
+  {
+   "sentence_id": "lz_0190",
+   "text": "然后 就 感觉 整个 房子 一直 在 垮 。"
+  },
+  {
+   "sentence_id": "lz_0191",
+   "text": "贺伟 ： 我 昨天 在 看 魏 译 东 直播 。"
+  },
+  {
+   "sentence_id": "lz_0192",
+   "text": "这 特殊 待遇 让 我 和 弟弟 羡慕 不已 。"
+  },
+  {
+   "sentence_id": "lz_0193",
+   "text": "免费 网 游 的 前 路 又 在 哪里 ？"
+  },
+  {
+   "sentence_id": "lz_0194",
+   "text": "对待 错误 一定 要 “ 善 待 ” 、 “ 严 逮 ” 。"
+  },
+  {
+   "sentence_id": "lz_0195",
+   "text": "这 其实 就是 定义 的 版本 ? ?"
+  },
+  {
+   "sentence_id": "lz_0196",
+   "text": "这 是 悲怆 的 诘问 ， 也 是 悲 情 的 控诉 。"
+  },
+  {
+   "sentence_id": "lz_0197",
+   "text": "http: / / mobile."
+  },
+  {
+   "sentence_id": "lz_0198",
+   "text": "鄙视 卖国贼 和 政治 骗子 ！"
+  },
+  {
+   "sentence_id": "lz_0199",
+   "text": "不久 ， “ 文化大革命 ” 开始 。"
+  },
+  {
+   "sentence_id": "lz_0200",
+   "text": "在 摄影 爱好者 中 有 很 高 的 威望 。"
+  },
+  {
+   "sentence_id": "lz_0201",
+   "text": "“ 你们 才 是 幸运儿 ！ ”"
+  },
+  {
+   "sentence_id": "lz_0202",
+   "text": "目前 警方 已经 对 此 事 展开 调查 。"
+  },
+  {
+   "sentence_id": "lz_0203",
+   "text": "二类 试卷 ( 89 ～ 80分 ) 。"
+  },
+  {
+   "sentence_id": "lz_0204",
+   "text": "污染 环境 的 后果 是 什么 ？"
+  },
+  {
+   "sentence_id": "lz_0205",
+   "text": "赤小豆 、 绿豆 适量 熬汤 服用 。"
+  },
+  {
+   "sentence_id": "lz_0206",
+   "text": "孙鼐 最近 很 少 给 她 打电话 。"
+  },
+  {
+   "sentence_id": "lz_0207",
+   "text": "被 外国 称之为 “ 康熙 百科全书 ” 。"
+  },
+  {
+   "sentence_id": "lz_0208",
+   "text": "把 全队 的 进攻 节奏 掌握 在 自己 脚下 。"
+  },
+  {
+   "sentence_id": "lz_0209",
+   "text": "从 哪 找 的 这些 人 和 公司 ？"
+  },
+  {
+   "sentence_id": "lz_0210",
+   "text": "降价 到底 能 不 能 回避 呢 ？"
+  },
+  {
+   "sentence_id": "lz_0211",
+   "text": "每个 人 都 是 抗灾 最 前线 ！ ”"
+  },
+  {
+   "sentence_id": "lz_0212",
+   "text": "” 某 业内人士 如是说 。"
+  },
+  {
+   "sentence_id": "lz_0213",
+   "text": "猎人 是 始终 与 召唤 兽 为 伴 职业 。"
+  },
+  {
+   "sentence_id": "lz_0214",
+   "text": "房价 高低 是 一个 相对 的 概念 。"
+  },
+  {
+   "sentence_id": "lz_0215",
+   "text": "基本 上 ， 他们 的 目的 已经 达到 了 。"
+  },
+  {
+   "sentence_id": "lz_0216",
+   "text": "一 组委会 工作 人员 告诉 记者 。"
+  },
+  {
+   "sentence_id": "lz_0217",
+   "text": "更 多 数 的 观点 比 李艳 更加 悲观 。"
+  },
+  {
+   "sentence_id": "lz_0218",
+   "text": "但 我 很 现实 ， 留 队 你 就 得 签 合同 。"
+  },
+  {
+   "sentence_id": "lz_0219",
+   "text": "对 此 有 同样 担心 的 股民 不在少数 。"
+  },
+  {
+   "sentence_id": "lz_0220",
+   "text": "SH ) 、 民生 银行 ( 600016."
+  },
+  {
+   "sentence_id": "lz_0221",
+   "text": "成立 后 的 碳 交易 中心 由 北 交 所 控股 。"
+  },
+  {
+   "sentence_id": "lz_0222",
+   "text": "第一 ， 蝎 血 很 不好 掉 。"
+  },
+  {
+   "sentence_id": "lz_0223",
+   "text": "为什么 说 要 顺 其 自然 呢 ？"
+  },
+  {
+   "sentence_id": "lz_0224",
+   "text": "来自 合肥 经济 技术 开发区 的 报道 ?"
+  },
+  {
+   "sentence_id": "lz_0225",
+   "text": "这 是 困扰 全世界 企业家 的 一个 难题 。"
+  },
+  {
+   "sentence_id": "lz_0226",
+   "text": "时间 有限 ， 谢谢 大家 ！"
+  },
+  {
+   "sentence_id": "lz_0227",
+   "text": "健康 是 养生 的 核心 内容 ！"
+  },
+  {
+   "sentence_id": "lz_0228",
+   "text": "不知 到 各级 地方 政府 听到 了 吗 ？ ！"
+  },
+  {
+   "sentence_id": "lz_0229",
+   "text": "印尼 队 请求 第二 次 暂停 。"
+  },
+  {
+   "sentence_id": "lz_0230",
+   "text": "医院 不 愿 使用 ， 最后 退出 市场 。"
+  },
+  {
+   "sentence_id": "lz_0231",
+   "text": "这 不能不 让 我们 深思 。"
+  },
+  {
+   "sentence_id": "lz_0232",
+   "text": "后来 妻子 又 为 他 生 了 几 个 孩子 。"
+  },
+  {
+   "sentence_id": "lz_0233",
+   "text": "再次 ， 探索 建立 新 的 学校 治理 结构 。"
+  },
+  {
+   "sentence_id": "lz_0234",
+   "text": "“ 工资 是 没有 的 ， 垫 钱 是 经常 的 。 ”"
+  },
+  {
+   "sentence_id": "lz_0235",
+   "text": "2 、 关注 遗漏 9 期 的 小 大小 。"
+  },
+  {
+   "sentence_id": "lz_0236",
+   "text": "上述 银 监 会 有关 负责人 表示 。"
+  },
+  {
+   "sentence_id": "lz_0237",
+   "text": "一 名 北 理 工 球员 告诉 记者 。"
+  },
+  {
+   "sentence_id": "lz_0238",
+   "text": "女性 玩 家 在 里面 是 很 受 欢迎 的 。"
+  },
+  {
+   "sentence_id": "lz_0239",
+   "text": "目前 ， 小 萍 离子 紊乱 基本 恢复 正常 。"
+  },
+  {
+   "sentence_id": "lz_0240",
+   "text": "夫妻 间 的 猜忌 由此 产生 。"
+  },
+  {
+   "sentence_id": "lz_0241",
+   "text": "记者 ： 当时 她 的 意见 是 什么 ？"
+  },
+  {
+   "sentence_id": "lz_0242",
+   "text": "答案 就 是 ： 当然 吃 不 饱 ！"
+  },
+  {
+   "sentence_id": "lz_0243",
+   "text": "2 ) 提高 雅 虎 的 盈利 水平 。"
+  },
+  {
+   "sentence_id": "lz_0244",
+   "text": "选择 多 了 ， 困惑 也 多 。"
+  },
+  {
+   "sentence_id": "lz_0245",
+   "text": "记忆 的 前提 是 理解 到位 。"
+  },
+  {
+   "sentence_id": "lz_0246",
+   "text": "因为 我 是 喜欢 自由 的 天 蝎 女子 。"
+  },
+  {
+   "sentence_id": "lz_0247",
+   "text": "这些 规律 是 如何 得到 的 ？"
+  },
+  {
+   "sentence_id": "lz_0248",
+   "text": "\" 一 位 基金 业 人士 表示 道 。"
+  },
+  {
+   "sentence_id": "lz_0249",
+   "text": "二 是 “ 善于 借鉴 ” 对于 成功 的 意义 。"
+  },
+  {
+   "sentence_id": "lz_0250",
+   "text": "就 可以 了 ， 不必 再 重复 提醒 。"
+  },
+  {
+   "sentence_id": "lz_0251",
+   "text": "他们 说 ， 真 的 很 累 ， 但 也 乐 在 其中 。"
+  },
+  {
+   "sentence_id": "lz_0252",
+   "text": "可 妈妈 以 泪 相 逼 ， 我 只好 去 了 。"
+  },
+  {
+   "sentence_id": "lz_0253",
+   "text": "一个 水 杯 ， 真 的 那么 神奇 吗 ?"
+  },
+  {
+   "sentence_id": "lz_0254",
+   "text": "主持人 ： 我们 现在 怎么 注意 ？"
+  },
+  {
+   "sentence_id": "lz_0255",
+   "text": "第一 盘 比赛 耗时 长 达 54 分钟 。"
+  },
+  {
+   "sentence_id": "lz_0256",
+   "text": "前 苏联 的 心理学 家 做 过 一 项 实验 。"
+  },
+  {
+   "sentence_id": "lz_0257",
+   "text": "白天 是 工作 的 ， 夜晚 是 爱情 的 。"
+  },
+  {
+   "sentence_id": "lz_0258",
+   "text": "为此 她 取消 了 自己 的 所有 工作 。"
+  },
+  {
+   "sentence_id": "lz_0259",
+   "text": "姚明 这 点 ， 教练 不好 处理 。"
+  },
+  {
+   "sentence_id": "lz_0260",
+   "text": "\" 上述 大 行 信贷 人士 直言 。"
+  },
+  {
+   "sentence_id": "lz_0261",
+   "text": "至此 ， 所有 科目 已 全部 解决 完毕 。"
+  },
+  {
+   "sentence_id": "lz_0262",
+   "text": "“ 浦 发 银行 ( 600000."
+  },
+  {
+   "sentence_id": "lz_0263",
+   "text": "SZ ） 、 攀 渝 钛 业 （ 000515."
+  },
+  {
+   "sentence_id": "lz_0264",
+   "text": "而且 ， 最好 不要 频繁 短 线 操作 。"
+  },
+  {
+   "sentence_id": "lz_0265",
+   "text": "复赛 第一 轮 过后 ， 积 4分 垫底 。"
+  },
+  {
+   "sentence_id": "lz_0266",
+   "text": "越 神秘 ， 越 能 引起 关注 。"
+  },
+  {
+   "sentence_id": "lz_0267",
+   "text": "“ 她 爸 ( 杨勤 冀 ) 走 了 是 解脱 了 。 ”"
+  },
+  {
+   "sentence_id": "lz_0268",
+   "text": "怎么 这么 像 年轻 时 的 关羽 ！"
+  },
+  {
+   "sentence_id": "lz_0269",
+   "text": "记者 ： 你 会 去 ， 不 是 吗 ？"
+  },
+  {
+   "sentence_id": "lz_0270",
+   "text": "我 和 前任 女友 是 在 大学 里 认识 的 。"
+  },
+  {
+   "sentence_id": "lz_0271",
+   "text": "但 廉 租 房 该 如何 定价 ？"
+  },
+  {
+   "sentence_id": "lz_0272",
+   "text": "点评 ： 1：40 秒 是 个 什么 概念 ？"
+  },
+  {
+   "sentence_id": "lz_0273",
+   "text": "2008 将 是 MID 的 元 年 。"
+  },
+  {
+   "sentence_id": "lz_0274",
+   "text": "拍摄 的 视频 更 逼真 还原 真实 场景 。"
+  },
+  {
+   "sentence_id": "lz_0275",
+   "text": "竹叶 半 荣 枯 ， 桔 柑 渐 落叶 。"
+  },
+  {
+   "sentence_id": "lz_0276",
+   "text": "但 在 外界 看来 ， 这种 估算 显得 保守 。"
+  },
+  {
+   "sentence_id": "lz_0277",
+   "text": "不 吃 早饭 的 人 ， 容易 发胖 。"
+  },
+  {
+   "sentence_id": "lz_0278",
+   "text": "但 目前 来 看 ， 都 未 得到 验证 。 ”"
+  },
+  {
+   "sentence_id": "lz_0279",
+   "text": "第六 个 是 安全 ( Safety ) 。"
+  },
+  {
+   "sentence_id": "lz_0280",
+   "text": "但 不同 的 治污 结果 却 发人深思 。"
+  },
+  {
+   "sentence_id": "lz_0281",
+   "text": "江宁人 ，  进士 出身 。"
+  },
+  {
+   "sentence_id": "lz_0282",
+   "text": "世 薪 酬 增长 达到 数 倍 。"
+  },
+  {
+   "sentence_id": "lz_0283",
+   "text": "那 ， 诗 、 文学 、 思想 … …"
+  },
+  {
+   "sentence_id": "lz_0284",
+   "text": "金沙江 的 两岸 都 有 沿 江 的 游览 道路 。"
+  },
+  {
+   "sentence_id": "lz_0285",
+   "text": "对于 即将 到来 的 大战 。"
+  },
+  {
+   "sentence_id": "lz_0286",
+   "text": "二 是 过 窄 的 “ 门路 ” 。"
+  },
+  {
+   "sentence_id": "lz_0287",
+   "text": "动作 很 标准 ， 受 过 专业 训练 。"
+  },
+  {
+   "sentence_id": "lz_0288",
+   "text": "这个 现象 不 说明 问题 吗 ？ ”"
+  },
+  {
+   "sentence_id": "lz_0289",
+   "text": "但 人间 到底 有 无 这种 珍宝 呢 ？"
+  },
+  {
+   "sentence_id": "lz_0290",
+   "text": "连 汤 食 之 ， 每日 1 次 。"
+  },
+  {
+   "sentence_id": "lz_0291",
+   "text": "“ 调控 力度 可能 进一步 加大 。 ”"
+  },
+  {
+   "sentence_id": "lz_0292",
+   "text": "知道 了 这 一点 ， 小心 建筑 工人 ！"
+  },
+  {
+   "sentence_id": "lz_0293",
+   "text": "记者 ： 谈谈 世界 足球 先生 吧 ？"
+  },
+  {
+   "sentence_id": "lz_0294",
+   "text": "结婚 了 ， 时间 长 了 都 阳痿 了 。 ”"
+  },
+  {
+   "sentence_id": "lz_0295",
+   "text": "主队 主场 5 胜 2 平 5 负 。"
+  },
+  {
+   "sentence_id": "lz_0296",
+   "text": "可惜 流 年 ， 忧愁 风雨 ， 树 犹如 此 。"
+  },
+  {
+   "sentence_id": "lz_0297",
+   "text": "最近 ， 她 又 说 要 炒 港股 。"
+  },
+  {
+   "sentence_id": "lz_0298",
+   "text": "我们 明显 比 汉堡 队 踢 得 好 。"
+  },
+  {
+   "sentence_id": "lz_0299",
+   "text": "闪现 在 脑子 里 的 只 有 “ 女王 ” 二 字 。"
+  },
+  {
+   "sentence_id": "lz_0300",
+   "text": "这样 ， 会 让 自己 更加 自信 地 上 考场 。"
+  },
+  {
+   "sentence_id": "lz_0301",
+   "text": "他 一定 以为 这样 我 会 很 感动 吧 。"
+  },
+  {
+   "sentence_id": "lz_0302",
+   "text": "但 今年 4月 ， 情形 大 变 。"
+  },
+  {
+   "sentence_id": "lz_0303",
+   "text": "这 方面 , 经济 适用 房 是 明证 。"
+  },
+  {
+   "sentence_id": "lz_0304",
+   "text": "net  和 Now  Smell 的 读者 。"
+  },
+  {
+   "sentence_id": "lz_0305",
+   "text": "以 其 终 不  自 为 大 ， 故 能 成 其 大 。"
+  },
+  {
+   "sentence_id": "lz_0306",
+   "text": "当时 ， 他 以 13秒 19 夺得 冠军 。"
+  },
+  {
+   "sentence_id": "lz_0307",
+   "text": "记 ： 与 娱乐 圈 靠近 有 很多 方法 。"
+  },
+  {
+   "sentence_id": "lz_0308",
+   "text": "彩电 能够 成为 家庭 娱乐 核心 终端 。"
+  },
+  {
+   "sentence_id": "lz_0309",
+   "text": "胡耀宇 ： 还 不 知道 ， 现在 我 还 在 想 。"
+  },
+  {
+   "sentence_id": "lz_0310",
+   "text": "那时 ， 家中 连 一日 三 餐 也 成 了 问题 。"
+  },
+  {
+   "sentence_id": "lz_0311",
+   "text": "这样 的 事 ， 在 每个 方队 都 不 鲜见 。"
+  },
+  {
+   "sentence_id": "lz_0312",
+   "text": "我们 的 交手 都 各 有 胜负 。 ”"
+  },
+  {
+   "sentence_id": "lz_0313",
+   "text": "可见 迈 凯 轮 赛车 仍 有 提高 空间 。"
+  },
+  {
+   "sentence_id": "lz_0314",
+   "text": "医生 的 价值 就 是 体现 在 患者 身上 的 。"
+  },
+  {
+   "sentence_id": "lz_0315",
+   "text": "煤炭 板块 周一 上午 涨势 强劲 。"
+  },
+  {
+   "sentence_id": "lz_0316",
+   "text": "阚凯力 ： 不 是 互联网 结算 问题 。"
+  },
+  {
+   "sentence_id": "lz_0317",
+   "text": "帮 汤唯 找 老师 的 朋友 说 。"
+  },
+  {
+   "sentence_id": "lz_0318",
+   "text": "面试 内容 ： 综合 素质 考察 。"
+  },
+  {
+   "sentence_id": "lz_0319",
+   "text": "欧盟 委员会 司法 委员 弗兰克 ."
+  },
+  {
+   "sentence_id": "lz_0320",
+   "text": "蔚 少 辉 劈头盖脸 的 一番 质问 。"
+  },
+  {
+   "sentence_id": "lz_0321",
+   "text": "我 要 保护 我 自己 ， 谢谢 ！"
+  },
+  {
+   "sentence_id": "lz_0322",
+   "text": "主持人 ： 我 想 问 下 三 块 业务 的 关系 。"
+  },
+  {
+   "sentence_id": "lz_0323",
+   "text": "我 非常 不 理解 的 就是 这个 。"
+  },
+  {
+   "sentence_id": "lz_0324",
+   "text": "我 不 懂 ， 他 怎么 不 想 想 我 啊 ？"
+  },
+  {
+   "sentence_id": "lz_0325",
+   "text": "找 不到 钥匙 的 事 也许 会 成为 历史 。"
+  },
+  {
+   "sentence_id": "lz_0326",
+   "text": "没有 孩子 ， 我 就 无法 活 下去 。 ”"
+  },
+  {
+   "sentence_id": "lz_0327",
+   "text": "“ 昌福 变 得 好 洋气 哟 。 ”"
+  },
+  {
+   "sentence_id": "lz_0328",
+   "text": "我 现在 给 出 我 的 定义 。"
+  },
+  {
+   "sentence_id": "lz_0329",
+   "text": "这 里面 还 不 包括 许多 收费 项目 。"
+  },
+  {
+   "sentence_id": "lz_0330",
+   "text": "体力 上 男人 是 七 ， 女人 是 三 。"
+  },
+  {
+   "sentence_id": "lz_0331",
+   "text": "“ 老实 说 ， 我 不 怎么 看 基本 面 了 。"
+  },
+  {
+   "sentence_id": "lz_0332",
+   "text": "但 只有 拼劲 是 无法 取得 比赛 胜利 的 。"
+  },
+  {
+   "sentence_id": "lz_0333",
+   "text": "下 一 步 搜狐 打算 把 重点 放 在 哪里 ？"
+  },
+  {
+   "sentence_id": "lz_0334",
+   "text": "俗话说 ， 多 个 朋友 多 条 路 。"
+  },
+  {
+   "sentence_id": "lz_0335",
+   "text": "第一 ， 在 意 股票 的 过去 。"
+  },
+  {
+   "sentence_id": "lz_0336",
+   "text": "媒体 一度 给 他 点燃 了 希望 。"
+  },
+  {
+   "sentence_id": "lz_0337",
+   "text": "之后 记者 被 两 大汉 推出 了 售票点 。"
+  },
+  {
+   "sentence_id": "lz_0338",
+   "text": "天上 飘 着 毛 绒 绒 的 雪花 。"
+  },
+  {
+   "sentence_id": "lz_0339",
+   "text": "“ 我们 想 要 踢 出 3 场 精彩 的 比赛 。"
+  },
+  {
+   "sentence_id": "lz_0340",
+   "text": "黑 无常 奇 道 ： “ 他 是 谁 呀 ？ ”"
+  },
+  {
+   "sentence_id": "lz_0341",
+   "text": "财政部 更 是 消息 频出 。"
+  },
+  {
+   "sentence_id": "lz_0342",
+   "text": "可能 是 实际 经济 活动 非常 活跃 。"
+  },
+  {
+   "sentence_id": "lz_0343",
+   "text": "旅馆 监督 ， 严格 审查 。"
+  },
+  {
+   "sentence_id": "lz_0344",
+   "text": "因此 ， 我们 提升 的 空间 很 大 。"
+  },
+  {
+   "sentence_id": "lz_0345",
+   "text": "北京 的 投资者 朱益文 称 。"
+  },
+  {
+   "sentence_id": "lz_0346",
+   "text": "王 某 辗转 一 夜 难以 入睡 。"
+  },
+  {
+   "sentence_id": "lz_0347",
+   "text": "二 是 ， 城市 中 普通 居民 的 利益 。"
+  },
+  {
+   "sentence_id": "lz_0348",
+   "text": "我 一定 会 选择 那个 长相 一般 的 。"
+  },
+  {
+   "sentence_id": "lz_0349",
+   "text": "等 车 时 也 不 和 她 说话 。"
+  },
+  {
+   "sentence_id": "lz_0350",
+   "text": "第三 是 强化 源头 监管 。"
+  },
+  {
+   "sentence_id": "lz_0351",
+   "text": "不动产 信托 主要 包括 哪 几 种 形式 ？"
+  },
+  {
+   "sentence_id": "lz_0352",
+   "text": "我 愿意 借 此 锻炼 一下 。 ”"
+  },
+  {
+   "sentence_id": "lz_0353",
+   "text": "“ 我 了解 他 的 性格 ， 他 不 会 杀人 。 ”"
+  },
+  {
+   "sentence_id": "lz_0354",
+   "text": "他们 很快 就 找到 工作 并 安顿 下来 。"
+  },
+  {
+   "sentence_id": "lz_0355",
+   "text": "远处 传来 教堂 的 钟声 。"
+  },
+  {
+   "sentence_id": "lz_0356",
+   "text": "记 ： 您 第三 部 的 最 大 看 点 是 什么 ？"
+  },
+  {
+   "sentence_id": "lz_0357",
+   "text": "这 是 陆小 凤 大人 的 命令 ！ ”"
+  },
+  {
+   "sentence_id": "lz_0358",
+   "text": "四 、 2007年 虹口 供应量 有限 。"
+  },
+  {
+   "sentence_id": "lz_0359",
+   "text": "黛 玉 做 《 十 独 吟 》 ， 整日 忧郁 感叹 。"
+  },
+  {
+   "sentence_id": "lz_0360",
+   "text": "我 希望 他 能够 成为 最佳 射手 。"
+  },
+  {
+   "sentence_id": "lz_0361",
+   "text": "他们 现在 在 打牌 ， 有 机会 了 。 ”"
+  },
+  {
+   "sentence_id": "lz_0362",
+   "text": "有的 学校 自己 组织 “ 海 选 ” 。"
+  },
+  {
+   "sentence_id": "lz_0363",
+   "text": "● 处罚 力度 是否 太 轻 ？"
+  },
+  {
+   "sentence_id": "lz_0364",
+   "text": "首先 想 说 一 下 3700 高 不 高 ？"
+  },
+  {
+   "sentence_id": "lz_0365",
+   "text": "第八 、 中小 板块 、 创业 板 。"
+  },
+  {
+   "sentence_id": "lz_0366",
+   "text": "你 是 从 官 网 看到 这个 活动 的 吧 ？"
+  },
+  {
+   "sentence_id": "lz_0367",
+   "text": "Q5： 为什么 我们 总是 遇 不 对 人 ？"
+  },
+  {
+   "sentence_id": "lz_0368",
+   "text": "问 之 ， 肚 痛 得 很 厉害 。"
+  },
+  {
+   "sentence_id": "lz_0369",
+   "text": "英超 夺冠 ， 由此 分 岭 。"
+  },
+  {
+   "sentence_id": "lz_0370",
+   "text": "首 场 比赛 ， 爵士 主场 获胜 ！"
+  },
+  {
+   "sentence_id": "lz_0371",
+   "text": "因此 业 内 也 称之为 “ 日 侵 种 ” 。"
+  },
+  {
+   "sentence_id": "lz_0372",
+   "text": "“ 我 的 天 哪 ， 我们 吃官司 了 ！ ”"
+  },
+  {
+   "sentence_id": "lz_0373",
+   "text": "副 市长 王拴虎 向 《 中国 经济 周刊 》 介绍 。"
+  },
+  {
+   "sentence_id": "lz_0374",
+   "text": "“ 我们 \" 选 商 \" 而 非 招商 。"
+  },
+  {
+   "sentence_id": "lz_0375",
+   "text": "凶手 吴金槐 在 指 认 现场 。"
+  },
+  {
+   "sentence_id": "lz_0376",
+   "text": "“ 那 别人 不 会 怀疑 吗 ？ ”"
+  },
+  {
+   "sentence_id": "lz_0377",
+   "text": "“ 开 啥 个 玩笑 ， 浓 当 是 石头 呀 ？"
+  },
+  {
+   "sentence_id": "lz_0378",
+   "text": "同时 ， 中国 建筑 H 股 ( 03311."
+  },
+  {
+   "sentence_id": "lz_0379",
+   "text": "电动 汽车 发展 潜力 巨大 ， 市场 巨大 。"
+  },
+  {
+   "sentence_id": "lz_0380",
+   "text": "萧山 、 太仓 、 江阴 、 龙岩 … …"
+  },
+  {
+   "sentence_id": "lz_0381",
+   "text": "关于 阿薇 的 谈论 并 没有 结束 。"
+  },
+  {
+   "sentence_id": "lz_0382",
+   "text": "红 酒 很 甜 ， 剁 椒 鱼 头 也 够 味 。"
+  },
+  {
+   "sentence_id": "lz_0383",
+   "text": "全能 傻 B ， 唱 出 来 没 人 听 。"
+  },
+  {
+   "sentence_id": "lz_0384",
+   "text": "坐 等 也 解决 不 了 问题 。"
+  },
+  {
+   "sentence_id": "lz_0385",
+   "text": "记 ： 那 你 可 是 要 跑 远 了 。"
+  },
+  {
+   "sentence_id": "lz_0386",
+   "text": "伤 了 元气 但 没有 失去 信心 和 斗志 。"
+  },
+  {
+   "sentence_id": "lz_0387",
+   "text": "此外 ， 中性 化 设计 也 会 继续 流行 。"
+  },
+  {
+   "sentence_id": "lz_0388",
+   "text": "如何 抉择 ， 让 爱情 变 得 更加 现实 。"
+  },
+  {
+   "sentence_id": "lz_0389",
+   "text": "目前 案情 正在 调查 中 。"
+  },
+  {
+   "sentence_id": "lz_0390",
+   "text": "这 才 给 了 我们 获胜 的 机会 。"
+  },
+  {
+   "sentence_id": "lz_0391",
+   "text": "私人 银行 可 是 奢侈 品牌 啊 ？"
+  },
+  {
+   "sentence_id": "lz_0392",
+   "text": "（ 洪湖 ） 眼色 通 黄 ， 不是 忠良 。"
+  },
+  {
+   "sentence_id": "lz_0393",
+   "text": "如今 ， 琳琳 快 到 上学 的 年龄 了 。"
+  },
+  {
+   "sentence_id": "lz_0394",
+   "text": "安吉县 组织部长 李晓良 介绍 说 。"
+  },
+  {
+   "sentence_id": "lz_0395",
+   "text": "将来 的 事情 留给 将来 再 去 想 吧 ！ ”"
+  },
+  {
+   "sentence_id": "lz_0396",
+   "text": "他 将 迎来 个人 生涯 的 第二 次 奥运会 。"
+  },
+  {
+   "sentence_id": "lz_0397",
+   "text": "“ 房子 塌 了 ， 钱 也 找 不 到 了 。 ”"
+  },
+  {
+   "sentence_id": "lz_0398",
+   "text": "专业 的 空气 净化器 有 哪些 优势 ？"
+  },
+  {
+   "sentence_id": "lz_0399",
+   "text": "“ 邓某 是 个 老 贼 ， 拒 不 交代 。 ”"
+  },
+  {
+   "sentence_id": "lz_0400",
+   "text": "调查 人员 问 她 ： “ 这 是 何苦 呢 ？ ”"
+  },
+  {
+   "sentence_id": "lz_0401",
+   "text": "“ 那 我们 去 救 她 回来 ！ ”"
+  },
+  {
+   "sentence_id": "lz_0402",
+   "text": "我 是 一对 母乳 双胞胎 的 妈妈 。"
+  },
+  {
+   "sentence_id": "lz_0403",
+   "text": "那天 ， 他 又 一 次 提 起 了 我 的 婚事 。"
+  },
+  {
+   "sentence_id": "lz_0404",
+   "text": "传说 中 的 钟馗 到底 是 谁 ？"
+  },
+  {
+   "sentence_id": "lz_0405",
+   "text": "随后 还 用 铁丝 将 他 的 手脚 捆 住 。"
+  },
+  {
+   "sentence_id": "lz_0406",
+   "text": "农村 人 ， 能 有 气质 么 ？"
+  },
+  {
+   "sentence_id": "lz_0407",
+   "text": "这 是 一个 有力 的 佐证 。"
+  },
+  {
+   "sentence_id": "lz_0408",
+   "text": "健全 食品 安全 事故 应急 体系 。"
+  },
+  {
+   "sentence_id": "lz_0409",
+   "text": "“ 难关 其实 已经 熬 过去 了 … … ”"
+  },
+  {
+   "sentence_id": "lz_0410",
+   "text": "比赛 中 双方 都 错失 了 很 多 机会 。 ”"
+  },
+  {
+   "sentence_id": "lz_0411",
+   "text": "中医药 防病 治病 能力 不断 增强 。"
+  },
+  {
+   "sentence_id": "lz_0412",
+   "text": "这个 名称 好 , 非常 好 !"
+  },
+  {
+   "sentence_id": "lz_0413",
+   "text": "弱 缕 柔 丝 伤 零落 ， 拂 面 飘 肩 还 坠 。"
+  },
+  {
+   "sentence_id": "lz_0414",
+   "text": "并 将 本泽马 排 进 主力 。"
+  },
+  {
+   "sentence_id": "lz_0415",
+   "text": "并 将 一些 技术 型 球员 纷纷 招 入队 中 。"
+  },
+  {
+   "sentence_id": "lz_0416",
+   "text": "我 爹 就 解 下 皮带 ， 抽 我 。"
+  },
+  {
+   "sentence_id": "lz_0417",
+   "text": "遇 雷暴 天气 出门 ， 最 好 穿 胶鞋 。"
+  },
+  {
+   "sentence_id": "lz_0418",
+   "text": "驻 在 部门 党组 及 班子 成员 的 监督 。"
+  },
+  {
+   "sentence_id": "lz_0419",
+   "text": "这 就 需要 热身赛 来 检验 。"
+  },
+  {
+   "sentence_id": "lz_0420",
+   "text": "时光 易 老 ， 歌声 远 逝 。"
+  },
+  {
+   "sentence_id": "lz_0421",
+   "text": "另外 一 组 对比 同样 让 人 震惊 。"
+  },
+  {
+   "sentence_id": "lz_0422",
+   "text": "目前 来 看 还 难以 得出 这样 的 结论 。"
+  },
+  {
+   "sentence_id": "lz_0423",
+   "text": "所以 , 当时 形势 ,  杯 弓 蛇 影 , 人人自危 。"
+  },
+  {
+   "sentence_id": "lz_0424",
+   "text": "我 认为 这种 说法 非常 荒谬 。 ”"
+  },
+  {
+   "sentence_id": "lz_0425",
+   "text": "“ 湖 广 熟 ， 天下 足 ” 。"
+  },
+  {
+   "sentence_id": "lz_0426",
+   "text": "会 有 多少 鸟儿 无法 出世 呀 ！"
+  },
+  {
+   "sentence_id": "lz_0427",
+   "text": "， 让 人 蓦地 陷入 离愁别绪 。"
+  },
+  {
+   "sentence_id": "lz_0428",
+   "text": "节奏 不好 ， 也 会 影响 到 射击 精度 。"
+  },
+  {
+   "sentence_id": "lz_0429",
+   "text": "他 很 兴奋 的 对 我 说 很 好 。"
+  },
+  {
+   "sentence_id": "lz_0430",
+   "text": "李强 对 中国 青年报 记者 说 。"
+  },
+  {
+   "sentence_id": "lz_0431",
+   "text": "14.9 元 ， 第二 次 … …"
+  },
+  {
+   "sentence_id": "lz_0432",
+   "text": "但 杨宗纬 显然 不 认同 侯 的 说法 。"
+  },
+  {
+   "sentence_id": "lz_0433",
+   "text": "“ 我 帮 他们 ， 他们 很 高兴 。 ”"
+  },
+  {
+   "sentence_id": "lz_0434",
+   "text": "至于 演出 效果 ， 可谓 十分 明显 。"
+  },
+  {
+   "sentence_id": "lz_0435",
+   "text": "坂 本  那么 斑马 也 行 么  ( 笑 ) 。"
+  },
+  {
+   "sentence_id": "lz_0436",
+   "text": "留下 一 张 条子 ， 就 悄悄 走 了 。"
+  },
+  {
+   "sentence_id": "lz_0437",
+   "text": "其间 ， 詹某 进入 房间 多次 观看 。"
+  },
+  {
+   "sentence_id": "lz_0438",
+   "text": "另外 是 慎 用 衍生 产品 。"
+  },
+  {
+   "sentence_id": "lz_0439",
+   "text": "也就是说 ， 要 再 探 一 次 3400 点 。"
+  },
+  {
+   "sentence_id": "lz_0440",
+   "text": "很快 ， 他 向 监狱 提出 了 结婚 的 申请 。"
+  },
+  {
+   "sentence_id": "lz_0441",
+   "text": "可是 明天 一定 要 说 了 吧 。"
+  },
+  {
+   "sentence_id": "lz_0442",
+   "text": "我 知道 我 将 返回 拉齐奥 。"
+  },
+  {
+   "sentence_id": "lz_0443",
+   "text": "最后 一 关 就 是 审查 你 是 真 还是 假 。"
+  },
+  {
+   "sentence_id": "lz_0444",
+   "text": "他 不 想 连累 婧 ， 所以 提出 分手 。"
+  },
+  {
+   "sentence_id": "lz_0445",
+   "text": "看到 吐血 的 故事 ， 有点 感触 。"
+  },
+  {
+   "sentence_id": "lz_0446",
+   "text": "董事 梁国坚 先生 ， 大学 本科 学历 。"
+  },
+  {
+   "sentence_id": "lz_0447",
+   "text": "主持人 ： 两 位 也 开 车 吧 ？"
+  },
+  {
+   "sentence_id": "lz_0448",
+   "text": "3 、 制定 完美 行程 ， 见 机 行事 。"
+  },
+  {
+   "sentence_id": "lz_0449",
+   "text": "即便 为 了 长长的 未来 日子 里 ."
+  },
+  {
+   "sentence_id": "lz_0450",
+   "text": "这 是 件 多么 奇妙 的 事情 啊 。"
+  },
+  {
+   "sentence_id": "lz_0451",
+   "text": "―― 那 就 是 音乐 舞蹈 游戏 ！"
+  },
+  {
+   "sentence_id": "lz_0452",
+   "text": "肉 甜 汁 美 又 抗癌 的 草莓 排 在 第四 位 。"
+  },
+  {
+   "sentence_id": "lz_0453",
+   "text": "在 这时候 ， 意外 的 情况 出现 了 。"
+  },
+  {
+   "sentence_id": "lz_0454",
+   "text": "我 有 过 好 机会 ， 但 没有 把握 住 。"
+  },
+  {
+   "sentence_id": "lz_0455",
+   "text": "尔后 仍 以 进来 时 的 八字步 迈 了 出去 。"
+  },
+  {
+   "sentence_id": "lz_0456",
+   "text": "一般 人 也 不 会 在 这里 造 房子 。"
+  },
+  {
+   "sentence_id": "lz_0457",
+   "text": "这 就是 对 死者 最 大 的 慰藉 。"
+  },
+  {
+   "sentence_id": "lz_0458",
+   "text": "宝宝 、 葱头 、 黑 妞 、 皮蛋 、 小 乖 。"
+  },
+  {
+   "sentence_id": "lz_0459",
+   "text": "总体 而言 ， 此 业务 发展 较 为 顺利 。"
+  },
+  {
+   "sentence_id": "lz_0460",
+   "text": "带头 大哥 开始 代 人 操 盘 。"
+  },
+  {
+   "sentence_id": "lz_0461",
+   "text": "是的 ， 用 性能 留住 爱情 吗 ？"
+  },
+  {
+   "sentence_id": "lz_0462",
+   "text": "我 走 神 了 ， 剑 看 着 我 ： “ 没 事 吧 ？"
+  },
+  {
+   "sentence_id": "lz_0463",
+   "text": "距离 两 年 内 峰值 仅 差 300 元 。"
+  },
+  {
+   "sentence_id": "lz_0464",
+   "text": "当然 你 也 可以 让 它 一动不动 地 呆 着 。"
+  },
+  {
+   "sentence_id": "lz_0465",
+   "text": "记者 ： “ 这 鱼 能 卖 多少 钱 ？ ”"
+  },
+  {
+   "sentence_id": "lz_0466",
+   "text": "所以 说 ， 女人 啊 女人 ！ ”"
+  },
+  {
+   "sentence_id": "lz_0467",
+   "text": "所有 人 都 在 对 荷兰 的 比赛 中 失败 了 。"
+  },
+  {
+   "sentence_id": "lz_0468",
+   "text": "今年 ， 柏林 将 举行 欧非 峰会 。"
+  },
+  {
+   "sentence_id": "lz_0469",
+   "text": "但 他 并 没有 透露 这 四 个 人 的 名字 。"
+  },
+  {
+   "sentence_id": "lz_0470",
+   "text": "第一 次 出轨 是 在 6 年 前 。"
+  },
+  {
+   "sentence_id": "lz_0471",
+   "text": "最 多 人 讨论 的 ， 还 是 教练 。"
+  },
+  {
+   "sentence_id": "lz_0472",
+   "text": "这 是 美国 学术界 的 不幸 ” 。"
+  },
+  {
+   "sentence_id": "lz_0473",
+   "text": "赛后 C 罗 这样 形容 自己 的 心情 。"
+  },
+  {
+   "sentence_id": "lz_0474",
+   "text": "“ 我 觉得 虚拟 世界 更 值得 期待 。 ”"
+  },
+  {
+   "sentence_id": "lz_0475",
+   "text": "这 是 很 可耻 的 ， 非常 虚伪 。"
+  },
+  {
+   "sentence_id": "lz_0476",
+   "text": "诺基亚 负责 广告 业务 的 副 总裁 迈克 ?"
+  },
+  {
+   "sentence_id": "lz_0477",
+   "text": "他 却 恨 恨 地 说 ： “ 谁 在乎 你 了 ？"
+  },
+  {
+   "sentence_id": "lz_0478",
+   "text": "不 解决 药品 生产 、 流通 中 的 问题 … …"
+  },
+  {
+   "sentence_id": "lz_0479",
+   "text": "民国 十九 年 ， 即 为 1930年 。"
+  },
+  {
+   "sentence_id": "lz_0480",
+   "text": "背后 文字 的 意思 是 义务 人员 。 ”"
+  },
+  {
+   "sentence_id": "lz_0481",
+   "text": "小牛 ( 28-13 ) 胜 得 并 不 轻松 。"
+  },
+  {
+   "sentence_id": "lz_0482",
+   "text": "在 乡镇 他 是 游戏 规则 的 制定 者 。 ”"
+  },
+  {
+   "sentence_id": "lz_0483",
+   "text": "金 无 足 赤 ， 人 无 完 人 。"
+  },
+  {
+   "sentence_id": "lz_0484",
+   "text": "刘 ? 宏 ： 人 要 去 面对 这个 。"
+  },
+  {
+   "sentence_id": "lz_0485",
+   "text": "那 没 事 我 回 屋 了 啊 。 ”"
+  },
+  {
+   "sentence_id": "lz_0486",
+   "text": "犹豫 了 这么 几 年 了 ， 已经 耽误 了 。"
+  },
+  {
+   "sentence_id": "lz_0487",
+   "text": "05:00  起床 ， 吃 早餐 。"
+  },
+  {
+   "sentence_id": "lz_0488",
+   "text": "街上 行人 很 少 ， 有 几 位 定 定 地 站 着 。"
+  },
+  {
+   "sentence_id": "lz_0489",
+   "text": "这 是 团结 、 民主 、 务实 、 鼓劲 的 大会 。"
+  },
+  {
+   "sentence_id": "lz_0490",
+   "text": "他 带 孩子 ， 她 也 带 孩子 。"
+  },
+  {
+   "sentence_id": "lz_0491",
+   "text": "银河 证券 的 田书华 认为 。"
+  },
+  {
+   "sentence_id": "lz_0492",
+   "text": "经天亮 ： 煤焦 化 是 煤化工 的 一 种 。"
+  },
+  {
+   "sentence_id": "lz_0493",
+   "text": "CN 的 普及 通道 ， 为 中文 ."
+  },
+  {
+   "sentence_id": "lz_0494",
+   "text": "他 可能 是 教练 的 第一 人选 。"
+  },
+  {
+   "sentence_id": "lz_0495",
+   "text": "因此 A 股 市场 的 投资 环境 仍然 明朗 。"
+  },
+  {
+   "sentence_id": "lz_0496",
+   "text": "被 成功 抢救 的 红 领 绿 鹦鹉 （ 成 鸟 ） 。"
+  },
+  {
+   "sentence_id": "lz_0497",
+   "text": "张国强 至今 还 对 那 段 时光 怀念 着 。"
+  },
+  {
+   "sentence_id": "lz_0498",
+   "text": "姚明 的 发挥 中 规 中 矩 ， 略 显 低迷 。"
+  },
+  {
+   "sentence_id": "lz_0499",
+   "text": "而且 一切 都 得 从头 开始 。"
+  },
+  {
+   "sentence_id": "lz_0500",
+   "text": "蔡可新 告诉 《 财经 时报 》 。"
+  },
+  {
+   "sentence_id": "lz_0501",
+   "text": "他 认为 ， 机构 有 理由 继续 等待 。"
+  },
+  {
+   "sentence_id": "lz_0502",
+   "text": "韩尚勋 初 段 对阵 尹灿熙 初 段 。"
+  },
+  {
+   "sentence_id": "lz_0503",
+   "text": "当然 太 长 也 是 难以 预测 。"
+  },
+  {
+   "sentence_id": "lz_0504",
+   "text": "这时 门 店 的 前门 已经 响起 了 拍 门 声 。"
+  },
+  {
+   "sentence_id": "lz_0505",
+   "text": "“ 斯诺克 必须 要 打 他 脑子 里 的 记忆 。"
+  },
+  {
+   "sentence_id": "lz_0506",
+   "text": "3 年 前 ， 她 8 岁 的 表妹 也 被 贱卖 。"
+  },
+  {
+   "sentence_id": "lz_0507",
+   "text": "2 、 房价 下降 ， 老百姓 受益 。"
+  },
+  {
+   "sentence_id": "lz_0508",
+   "text": "邓 永发 坦言 ， 他 舍不得 多 花 一分 钱 。"
+  },
+  {
+   "sentence_id": "lz_0509",
+   "text": "第五 集 《 佛光 道影 》 。"
+  },
+  {
+   "sentence_id": "lz_0510",
+   "text": "邓亚萍 ： 不 一样 ， 完全 不同 的 经历 。"
+  },
+  {
+   "sentence_id": "lz_0511",
+   "text": "学校 也 不 可能 轻易 查询 到 考生 信息 。"
+  },
+  {
+   "sentence_id": "lz_0512",
+   "text": "记者 看到 文章 刊载 的 报纸 原样 。"
+  },
+  {
+   "sentence_id": "lz_0513",
+   "text": "需要 生 后 特别 注意 关照 。"
+  },
+  {
+   "sentence_id": "lz_0514",
+   "text": "“ 以上 五 项 合计 ， 只有 518亿 元 。"
+  },
+  {
+   "sentence_id": "lz_0515",
+   "text": "第三 ， 企业 的 创新 能力 。"
+  },
+  {
+   "sentence_id": "lz_0516",
+   "text": "我 也 不 想 参与 这个 事情 了 。"
+  },
+  {
+   "sentence_id": "lz_0517",
+   "text": "叶 起立 回答 ： “ 卑职 在 。 ”"
+  },
+  {
+   "sentence_id": "lz_0518",
+   "text": "痛快 点 ， 来 ， 这些 肉 ， 都 是 你 的 ！"
+  },
+  {
+   "sentence_id": "lz_0519",
+   "text": "为什么 隔 了 这么 久 才 出 专辑 ？"
+  },
+  {
+   "sentence_id": "lz_0520",
+   "text": "醋 的 滋养 ， 使女 生成 精 。"
+  },
+  {
+   "sentence_id": "lz_0521",
+   "text": "浦家三 姐妹 ， 受 她 的 感染 尤为 深刻 。"
+  },
+  {
+   "sentence_id": "lz_0522",
+   "text": "第二 ， 逐渐 养成 良好 的 运动 习惯 。"
+  },
+  {
+   "sentence_id": "lz_0523",
+   "text": "我 没有 那么 多 时间 去 跟 着 他们 转 。"
+  },
+  {
+   "sentence_id": "lz_0524",
+   "text": "张帆 , 占 座 网 ( www."
+  },
+  {
+   "sentence_id": "lz_0525",
+   "text": "那 盘 棋 我 真的 挺 幸运 。"
+  },
+  {
+   "sentence_id": "lz_0526",
+   "text": "这 是 没有 办法 的 办法 。 ”"
+  },
+  {
+   "sentence_id": "lz_0527",
+   "text": "对 家长 来说 ， 应该 从 防 “ 冷 ” 入手 。"
+  },
+  {
+   "sentence_id": "lz_0528",
+   "text": "“ 这个 事情 我 现在 不 好说 … … ”"
+  },
+  {
+   "sentence_id": "lz_0529",
+   "text": "不同 项目 的 评审 内容 也 不 一样 。"
+  },
+  {
+   "sentence_id": "lz_0530",
+   "text": "过去 是 ， 今后 永远 是 。"
+  },
+  {
+   "sentence_id": "lz_0531",
+   "text": "这 弄 得 陪同 的 领导 十分 尴尬 。"
+  },
+  {
+   "sentence_id": "lz_0532",
+   "text": "马利基 为何 此时 访问 伊朗 ？"
+  },
+  {
+   "sentence_id": "lz_0533",
+   "text": "如今 毕业 了 ， 可 梦想 在 哪里 呢 ？ ”"
+  },
+  {
+   "sentence_id": "lz_0534",
+   "text": "小 类 ： 是 一个 命题 作文 。"
+  },
+  {
+   "sentence_id": "lz_0535",
+   "text": "当时 只 随便 吃 了 点 药 。"
+  },
+  {
+   "sentence_id": "lz_0536",
+   "text": "主持人 ： 所 占 的 比例 ？"
+  },
+  {
+   "sentence_id": "lz_0537",
+   "text": "这 就是 这 次 集体 返航 事件 的 导火线 。"
+  },
+  {
+   "sentence_id": "lz_0538",
+   "text": "今天 有 几 只 个 股 有 比较 大 的 利 空 。"
+  },
+  {
+   "sentence_id": "lz_0539",
+   "text": "这 是 一个 最 常 引起 争议 的 问题 。"
+  },
+  {
+   "sentence_id": "lz_0540",
+   "text": "我 绝望 地 放声 大 哭 起来 。"
+  },
+  {
+   "sentence_id": "lz_0541",
+   "text": "他们 有 一个 爱心 校长 ―― 叶志平 。"
+  },
+  {
+   "sentence_id": "lz_0542",
+   "text": "自我 满足 是不是 病态 ？"
+  },
+  {
+   "sentence_id": "lz_0543",
+   "text": "我 想 这 是 孩子 心思 的 最 好 写照 。"
+  },
+  {
+   "sentence_id": "lz_0544",
+   "text": "我们 又 该 把 功劳 记 在 谁 的 账 上 ?"
+  },
+  {
+   "sentence_id": "lz_0545",
+   "text": "竺可桢 、 周培源 等 人 都 反对 发表 该 文 。"
+  },
+  {
+   "sentence_id": "lz_0546",
+   "text": "何 屋 无 门 ： 幻 （ 欢 ） 屋 无 门 。"
+  },
+  {
+   "sentence_id": "lz_0547",
+   "text": "一 曲 琵琶 尽 ， 寂寞 霓裳 舞 。"
+  },
+  {
+   "sentence_id": "lz_0548",
+   "text": "第二 ， 担心 新 学期 的 课业 学习 。"
+  },
+  {
+   "sentence_id": "lz_0549",
+   "text": "因 此 作为 父母 的 你 不必 担忧 。"
+  },
+  {
+   "sentence_id": "lz_0550",
+   "text": "生态 补偿 法律 体系 不 健全 。"
+  },
+  {
+   "sentence_id": "lz_0551",
+   "text": "千万 不 要 不懂装懂 、 胡说 乱 侃 。"
+  },
+  {
+   "sentence_id": "lz_0552",
+   "text": "女足 四 年 换 了 七 名 主教练 。"
+  },
+  {
+   "sentence_id": "lz_0553",
+   "text": "这样 的 新 节俭 主义 ， 让 你 返璞归真 。"
+  },
+  {
+   "sentence_id": "lz_0554",
+   "text": "二 是 加强 产销 区域 衔接 。"
+  },
+  {
+   "sentence_id": "lz_0555",
+   "text": "保 岛 定睛 一 看 ： “ 是 你 ？"
+  },
+  {
+   "sentence_id": "lz_0556",
+   "text": "胃 复 安 用于 呕吐 、 暖气 、 胃酸 过 多 、 胃 胀 。"
+  },
+  {
+   "sentence_id": "lz_0557",
+   "text": "每 一 部 她 出 演 的 影片 都 让 人 震撼 。"
+  },
+  {
+   "sentence_id": "lz_0558",
+   "text": "06 大 小 S  cos."
+  },
+  {
+   "sentence_id": "lz_0559",
+   "text": "今天 ， 上海 石化 将 复 牌 。"
+  },
+  {
+   "sentence_id": "lz_0560",
+   "text": "其中 也 有 例外 的 情况 。"
+  },
+  {
+   "sentence_id": "lz_0561",
+   "text": "翻 出 这 一 页 是 不 容易 的 。"
+  },
+  {
+   "sentence_id": "lz_0562",
+   "text": "因为 爱好 不 等于 天赋 ！"
+  },
+  {
+   "sentence_id": "lz_0563",
+   "text": "第三 个 方面 就 是 绩效 考核 。"
+  },
+  {
+   "sentence_id": "lz_0564",
+   "text": "故事 的 女 主人公 婧 ， 是 我 的 发 小 。"
+  },
+  {
+   "sentence_id": "lz_0565",
+   "text": "主要 原因 是 受到 海运费 高涨 的 影响 。"
+  },
+  {
+   "sentence_id": "lz_0566",
+   "text": "“ 你 爱 我 爱 到 激动 吗 ？"
+  },
+  {
+   "sentence_id": "lz_0567",
+   "text": "我 没有 媳妇 ， 哪 来 孩子 啊 ！"
+  },
+  {
+   "sentence_id": "lz_0568",
+   "text": "于是 他 便 在 厕所 旁 等 失主 。"
+  },
+  {
+   "sentence_id": "lz_0569",
+   "text": "阴茎 勃 起 时 向 上 弯曲 是否 正常 ？"
+  },
+  {
+   "sentence_id": "lz_0570",
+   "text": "人 族 杀手 ： 杀手 是 个 很 奇妙 的 职业 。"
+  },
+  {
+   "sentence_id": "lz_0571",
+   "text": "郑林南 ： 5000 元 吧 。"
+  },
+  {
+   "sentence_id": "lz_0572",
+   "text": "习惯 了 珠景 ， 才 知道 自己 的 武断 。"
+  },
+  {
+   "sentence_id": "lz_0573",
+   "text": "是 什么 推动 了 商界 态度 的 转变 呢 ？"
+  },
+  {
+   "sentence_id": "lz_0574",
+   "text": "地震 发生 了 ， 我 能 为 灾区 做 什么 ？"
+  },
+  {
+   "sentence_id": "lz_0575",
+   "text": "胞 层 反而 受到 了 更 大 的 破坏 。"
+  },
+  {
+   "sentence_id": "lz_0576",
+   "text": "我 脸上 写 着 坏蛋 呢 吗 ？"
+  },
+  {
+   "sentence_id": "lz_0577",
+   "text": "第二 是 客户 行为 的 研究 。"
+  },
+  {
+   "sentence_id": "lz_0578",
+   "text": "若 遇 邪 见 者 ， 说 边 地 受 生 报 。"
+  },
+  {
+   "sentence_id": "lz_0579",
+   "text": "诺 盛 电信 咨询 发表 报告 指出 。"
+  },
+  {
+   "sentence_id": "lz_0580",
+   "text": "● 给予 “ 跑 赢 大 市 ” 的 评级 。"
+  },
+  {
+   "sentence_id": "lz_0581",
+   "text": "他们 的 “ 线 上 战略 ” 胜算 几何 ？"
+  },
+  {
+   "sentence_id": "lz_0582",
+   "text": "“ 爸 妈 、 姐姐 ， 我 终于 见到 你们 了 … … ”"
+  },
+  {
+   "sentence_id": "lz_0583",
+   "text": "今天 的 巴西队 究竟 有 多 糟糕 ？"
+  },
+  {
+   "sentence_id": "lz_0584",
+   "text": "“ 你们 目前 都 在 忙 什么 ？ ”"
+  },
+  {
+   "sentence_id": "lz_0585",
+   "text": "其实 我 当时 真 的 没 想 和 她们 发火 呢 。"
+  },
+  {
+   "sentence_id": "lz_0586",
+   "text": "希望 你 做 客观 真实 的 报道 。"
+  },
+  {
+   "sentence_id": "lz_0587",
+   "text": "筚路蓝缕 ， 先辈 拓荒 。"
+  },
+  {
+   "sentence_id": "lz_0588",
+   "text": "之后 ， 谢 女士 再婚 、 怀孕 、 生 女 。"
+  },
+  {
+   "sentence_id": "lz_0589",
+   "text": "“ 我们 以往 的 生活 重心 是 工作 。"
+  },
+  {
+   "sentence_id": "lz_0590",
+   "text": "他们 通过 教会 活动 认识 ."
+  },
+  {
+   "sentence_id": "lz_0591",
+   "text": "这部 法典 是 由 拿破仑 下令 起草 的 。"
+  },
+  {
+   "sentence_id": "lz_0592",
+   "text": "此 项 补贴 居 全国 之 首 。"
+  },
+  {
+   "sentence_id": "lz_0593",
+   "text": "此举 惠及 考生 、 家长 ， 影响 昆 滇 。"
+  },
+  {
+   "sentence_id": "lz_0594",
+   "text": "可见 理想 与 现实 的 差距 有 多 大 。"
+  },
+  {
+   "sentence_id": "lz_0595",
+   "text": "马伊 ? ： 是 ， 有 一 种 渴望 。"
+  },
+  {
+   "sentence_id": "lz_0596",
+   "text": "尊重 对方 的 独立 和 自由 。"
+  },
+  {
+   "sentence_id": "lz_0597",
+   "text": "当 爱情 不 在 的 时候 ， 她 该 怎么 活 ？"
+  },
+  {
+   "sentence_id": "lz_0598",
+   "text": "哪个 男人 没 嫖 过 小姐 ？"
+  },
+  {
+   "sentence_id": "lz_0599",
+   "text": "从此以后 ， 我 象 变 了 一个 人 。"
+  },
+  {
+   "sentence_id": "lz_0600",
+   "text": "本泽马 ： 6分  打 出 了 几 次 不错 的 球 。"
+  },
+  {
+   "sentence_id": "lz_0601",
+   "text": "他们 ， 就是 网络 时代 的 现代 御 宅 族 。"
+  },
+  {
+   "sentence_id": "lz_0602",
+   "text": "你 可以 说 那 是 一 种 犯 错 的 模式 。"
+  },
+  {
+   "sentence_id": "lz_0603",
+   "text": "这 是 爱尔兰 人 本 赛季 第14 粒 入 球 。"
+  },
+  {
+   "sentence_id": "lz_0604",
+   "text": "李德 生 说 ： “ 知道 了 。 ”"
+  },
+  {
+   "sentence_id": "lz_0605",
+   "text": "苗期 管理 的 目标 是 苗全 、 苗齐 、 苗壮 。"
+  },
+  {
+   "sentence_id": "lz_0606",
+   "text": "“ 那 你 坐 在 这里 干 嘛 呢 ？"
+  },
+  {
+   "sentence_id": "lz_0607",
+   "text": "相信 这 也 是 设计师 匠心独运 之 处 。"
+  },
+  {
+   "sentence_id": "lz_0608",
+   "text": "皮肤 的 变化 愈发 明显 。"
+  },
+  {
+   "sentence_id": "lz_0609",
+   "text": "6月 8日 ， 日军 第6 师团 占领 舒城 。"
+  },
+  {
+   "sentence_id": "lz_0610",
+   "text": "过度 的 折腾 会 加速 女人 衰老 。"
+  },
+  {
+   "sentence_id": "lz_0611",
+   "text": "“ 文科 综合 更 是 重 在 审 题 。 ”"
+  },
+  {
+   "sentence_id": "lz_0612",
+   "text": "接 来 家 之后 ， 我 与 先生 彻夜 长 谈 。"
+  },
+  {
+   "sentence_id": "lz_0613",
+   "text": "在 性能 上 MG130AC 也 不 逊色 。"
+  },
+  {
+   "sentence_id": "lz_0614",
+   "text": "Sun 同样 也 会 深受 其 害 。"
+  },
+  {
+   "sentence_id": "lz_0615",
+   "text": "如果 是 这样 ， 陈 可以 去 告 他 。"
+  },
+  {
+   "sentence_id": "lz_0616",
+   "text": "股市 震荡  买 不 买 新 基金 ？"
+  },
+  {
+   "sentence_id": "lz_0617",
+   "text": "刘 辟 反 ， 议 者 欲 释 不 诛 。"
+  },
+  {
+   "sentence_id": "lz_0618",
+   "text": "阚凯力 认为 应该 南北 拆 分 中国移动 。"
+  },
+  {
+   "sentence_id": "lz_0619",
+   "text": "两 室 一 厅 里 被 各种 杂货 堆 得 满满 的 。"
+  },
+  {
+   "sentence_id": "lz_0620",
+   "text": "同时 让 人 感觉 到 它 的 激情 和 个性 。"
+  },
+  {
+   "sentence_id": "lz_0621",
+   "text": "四 春 ： 贾元春 、 贾迎春 、 贾 探 春 、 贾惜春 。"
+  },
+  {
+   "sentence_id": "lz_0622",
+   "text": "本 局 比赛 属于 “ 冤家 路 窄 ” 。"
+  },
+  {
+   "sentence_id": "lz_0623",
+   "text": "这 当然 是 大 男子 主义 。"
+  },
+  {
+   "sentence_id": "lz_0624",
+   "text": "“ 留下来 ， 还 能 为 重建 做 些 事情 。 ”"
+  },
+  {
+   "sentence_id": "lz_0625",
+   "text": "驻 伊 美军 对 声明 反应 谨慎 。"
+  },
+  {
+   "sentence_id": "lz_0626",
+   "text": "来自 浏阳 的 乘客 刘 先生 感慨 地 说 。"
+  },
+  {
+   "sentence_id": "lz_0627",
+   "text": "我 只是 想 争取 自己 的 幸福 。"
+  },
+  {
+   "sentence_id": "lz_0628",
+   "text": "股民 其实 就是 这样 一 群 人 。"
+  },
+  {
+   "sentence_id": "lz_0629",
+   "text": "疑问 ： 7 年 间 他 去 了 哪里 ？"
+  },
+  {
+   "sentence_id": "lz_0630",
+   "text": "划分 年代 确实 是 挺 无聊 的 事 。"
+  },
+  {
+   "sentence_id": "lz_0631",
+   "text": "蓝 光 阵营 并 不为所动 。"
+  },
+  {
+   "sentence_id": "lz_0632",
+   "text": "珍惜 茶 ， 更 应 珍惜 水 。"
+  },
+  {
+   "sentence_id": "lz_0633",
+   "text": "就 在 此时 ， 公司 的 困难 迎刃而解 。"
+  },
+  {
+   "sentence_id": "lz_0634",
+   "text": "下午 2点 左右 ， 有 人 进 了 出租 屋 。"
+  },
+  {
+   "sentence_id": "lz_0635",
+   "text": "赫莱布 即将 步 其 后尘 ？"
+  },
+  {
+   "sentence_id": "lz_0636",
+   "text": "市场 寻找 细分 市场 ， 力 夺 隐形 冠军 。"
+  },
+  {
+   "sentence_id": "lz_0637",
+   "text": "我们 必须 把 垃圾堆 放 到 一个 地方 。"
+  },
+  {
+   "sentence_id": "lz_0638",
+   "text": "可能 在 他 眼里 我 不 是 一个 好 女生 。"
+  },
+  {
+   "sentence_id": "lz_0639",
+   "text": "其 险恶 程度 无法 用 语言 来 形容 。"
+  },
+  {
+   "sentence_id": "lz_0640",
+   "text": "瑶瑶 没有 太 多 推辞 ， 如约 前往 。"
+  },
+  {
+   "sentence_id": "lz_0641",
+   "text": "对于 海航 的 飞速 发展 ， 陈峰 这样 说 。"
+  },
+  {
+   "sentence_id": "lz_0642",
+   "text": "西甲 表现 最 好 的 阿根廷 人 。"
+  },
+  {
+   "sentence_id": "lz_0643",
+   "text": "小辉 指 着 自己 的 伤痕 说 。"
+  },
+  {
+   "sentence_id": "lz_0644",
+   "text": "那么 给 个 机会 让 大家 了解 了解 你 吧 。"
+  },
+  {
+   "sentence_id": "lz_0645",
+   "text": "记者 ： 最 让 你 吃惊 的 黑马 呢 ？"
+  },
+  {
+   "sentence_id": "lz_0646",
+   "text": "主持人 : 已经 获利 不 少 了 。"
+  },
+  {
+   "sentence_id": "lz_0647",
+   "text": "那时 是 福利 分房 ， 就 没 给 我们 分 。 ”"
+  },
+  {
+   "sentence_id": "lz_0648",
+   "text": "“ 我 想 杀 了 那个 黎巴嫩人 。 ”"
+  },
+  {
+   "sentence_id": "lz_0649",
+   "text": "我们 问 怎么 说 是 无价之宝 ？"
+  },
+  {
+   "sentence_id": "lz_0650",
+   "text": "结果 曼 联 客场 5-1 横扫 纽卡斯尔 。"
+  },
+  {
+   "sentence_id": "lz_0651",
+   "text": "王薇 紧跟 王磊 退出 天津 顺 盈 。"
+  },
+  {
+   "sentence_id": "lz_0652",
+   "text": "未来 的 深圳 将 走向 何方 呢 ？"
+  },
+  {
+   "sentence_id": "lz_0653",
+   "text": "石油 等 产品 涨价 在即 。"
+  },
+  {
+   "sentence_id": "lz_0654",
+   "text": "他 身高 189cm ， 体重 78 公斤 。"
+  },
+  {
+   "sentence_id": "lz_0655",
+   "text": "九 、 向上 空间 小于 30％ 不 下 单 。"
+  },
+  {
+   "sentence_id": "lz_0656",
+   "text": "成 了 中国 历史 上 的 爱国 英雄 。"
+  },
+  {
+   "sentence_id": "lz_0657",
+   "text": "专家 认为 ， 安全 套 的 选择 大 有 学问 。"
+  },
+  {
+   "sentence_id": "lz_0658",
+   "text": "苹果 电脑 在 CEO 史蒂夫 ?"
+  },
+  {
+   "sentence_id": "lz_0659",
+   "text": "图 ： 上海 大众 帕 萨 特 GP 。"
+  },
+  {
+   "sentence_id": "lz_0660",
+   "text": "相反 ， 对 老 队友 古蒂 就 客气 得 多 。"
+  },
+  {
+   "sentence_id": "lz_0661",
+   "text": "朱棣 迁都 北京 ， 有 两 个 原因 。"
+  },
+  {
+   "sentence_id": "lz_0662",
+   "text": "如 江湖 中 的 西域 的 阴冷 、 孤 怪 的 男人 。"
+  },
+  {
+   "sentence_id": "lz_0663",
+   "text": "考查 这些 考点 的 常用 题 型 有 哪些 ？"
+  },
+  {
+   "sentence_id": "lz_0664",
+   "text": "诏 充 普安 郡 生 府 教授 。"
+  },
+  {
+   "sentence_id": "lz_0665",
+   "text": "数量 之 多 超过 历届 北京 车 展 。"
+  },
+  {
+   "sentence_id": "lz_0666",
+   "text": "我 认 出 他 是 久违 多时 的 邻居 阿亮 。"
+  },
+  {
+   "sentence_id": "lz_0667",
+   "text": "盾 安 环境 正在 讨论 重大 事项 。"
+  },
+  {
+   "sentence_id": "lz_0668",
+   "text": "至少 2 枚 路边 炸弹 被 引爆 。"
+  },
+  {
+   "sentence_id": "lz_0669",
+   "text": "我们 正在 放弃 一 整 代 人 。 ”"
+  },
+  {
+   "sentence_id": "lz_0670",
+   "text": "因为 销售 环境 和 主体 的 差异 ， A."
+  },
+  {
+   "sentence_id": "lz_0671",
+   "text": "病房 门 大 开 ， 静 得 出奇 。"
+  },
+  {
+   "sentence_id": "lz_0672",
+   "text": "如果 不 是 ， 岂 不 有 厚此薄彼 之 嫌 ？"
+  },
+  {
+   "sentence_id": "lz_0673",
+   "text": "那么 中国 篮球 到底 如何 选 才 ？"
+  },
+  {
+   "sentence_id": "lz_0674",
+   "text": "对于 徒弟 的 诚心 ， 师父 十分 满意 。"
+  },
+  {
+   "sentence_id": "lz_0675",
+   "text": "因此 分 分 合 合 ， 不 需 履行 法律 手续 。"
+  },
+  {
+   "sentence_id": "lz_0676",
+   "text": "姑娘 没有 回答 ， 却 把 脸 侧 了 过去 。"
+  },
+  {
+   "sentence_id": "lz_0677",
+   "text": "“ 无私 ” 地 将 金牌 拱手 送给 中国队 。"
+  },
+  {
+   "sentence_id": "lz_0678",
+   "text": "( 四 ) 交易 所 规定 的 其他 情形 。"
+  },
+  {
+   "sentence_id": "lz_0679",
+   "text": "主持人 ： 熟练 的 工人 。"
+  },
+  {
+   "sentence_id": "lz_0680",
+   "text": "我们 将 与 曼奇尼 一 起 决定 。"
+  },
+  {
+   "sentence_id": "lz_0681",
+   "text": "这 真是 辆 城管 执法 车 吗 ？"
+  },
+  {
+   "sentence_id": "lz_0682",
+   "text": "一 是 其 投 行 部门 的 实力 和 客户 资源 。"
+  },
+  {
+   "sentence_id": "lz_0683",
+   "text": "这 笔 交易 只 是 不同 ， 并非 更 好 。"
+  },
+  {
+   "sentence_id": "lz_0684",
+   "text": "此外 ， 泰达 荷 银 市值 优 ?"
+  },
+  {
+   "sentence_id": "lz_0685",
+   "text": "难怪 会 让 当天 的 比赛 座无虚席 。"
+  },
+  {
+   "sentence_id": "lz_0686",
+   "text": "有 业内人士 如 是 对 记者 描述 。"
+  },
+  {
+   "sentence_id": "lz_0687",
+   "text": "我 来 讲 一些 自己 的 想法 。"
+  },
+  {
+   "sentence_id": "lz_0688",
+   "text": "表面 看 ， 是 调整 收入 结构 。"
+  },
+  {
+   "sentence_id": "lz_0689",
+   "text": "开封 当地 的 一 位 知情 人士 说 。"
+  },
+  {
+   "sentence_id": "lz_0690",
+   "text": "SH ) 、 丰原 生化 ( 000930."
+  },
+  {
+   "sentence_id": "lz_0691",
+   "text": "这 二手 房 市场 可 真 够 乱 的 ！ ”"
+  },
+  {
+   "sentence_id": "lz_0692",
+   "text": "9月 ， 李天佑 副 总参谋长 病故 。"
+  },
+  {
+   "sentence_id": "lz_0693",
+   "text": "若 有所 教 ， 仆 固 愿 闻 也 。 ”"
+  },
+  {
+   "sentence_id": "lz_0694",
+   "text": "一切 爱情 、 事业 都 是 生命 的 一 部分 。"
+  },
+  {
+   "sentence_id": "lz_0695",
+   "text": "但 我 依然 在 佛 前 ， 虔诚 的 祈祷 。"
+  },
+  {
+   "sentence_id": "lz_0696",
+   "text": "这 还 不 包括 预算外 行政 事业费 支出 。"
+  },
+  {
+   "sentence_id": "lz_0697",
+   "text": "问 这样 的 问题 近乎 白痴 。"
+  },
+  {
+   "sentence_id": "lz_0698",
+   "text": "反之 ， 对 王储 查尔斯 就 不 一样 。"
+  },
+  {
+   "sentence_id": "lz_0699",
+   "text": "流行 轮回 ， 金属 重 生 。"
+  },
+  {
+   "sentence_id": "lz_0700",
+   "text": "秀才 ： 回答 正确 ！ ！ ！"
+  },
+  {
+   "sentence_id": "lz_0701",
+   "text": "库班 将 出 站 新 一 期 的 《 与 星 共 舞 》 。"
+  },
+  {
+   "sentence_id": "lz_0702",
+   "text": "“ 怪 侠 ” 为 啥 变成 “ 鬼 客 ” ？"
+  },
+  {
+   "sentence_id": "lz_0703",
+   "text": "姑 爹 听 了 ， 他 也 嘿嘿 的 笑 了 ！"
+  },
+  {
+   "sentence_id": "lz_0704",
+   "text": "这 一 过程 将 持续 数 周 甚至 数 月 。"
+  },
+  {
+   "sentence_id": "lz_0705",
+   "text": "“ 陈锐 ， 刚才 是 谁 来 了 ？ ”"
+  },
+  {
+   "sentence_id": "lz_0706",
+   "text": "梁 ： 当今 中国 ， 生态 问题 日益 突出 。"
+  },
+  {
+   "sentence_id": "lz_0707",
+   "text": "酒店 会 不 会 有 塌陷 危险 ？"
+  },
+  {
+   "sentence_id": "lz_0708",
+   "text": "我 一直 很 喜欢 天 蝎 这个 星座 。"
+  },
+  {
+   "sentence_id": "lz_0709",
+   "text": "原来 闲 谝 也 这么 费劲 的 。"
+  },
+  {
+   "sentence_id": "lz_0710",
+   "text": "Santa  Rosa 年初 大 降价 ？"
+  },
+  {
+   "sentence_id": "lz_0711",
+   "text": "可是 ， 长城 已经 不 愿 再 等 了 。"
+  },
+  {
+   "sentence_id": "lz_0712",
+   "text": "“ 恋爱 ， 如同 再生 一 次 。 ”"
+  },
+  {
+   "sentence_id": "lz_0713",
+   "text": "所以 我 是 坚决 不 会 参加 这种 活动 的 。"
+  },
+  {
+   "sentence_id": "lz_0714",
+   "text": "所以 他 表示 一定 要 闹 个 明白 。"
+  },
+  {
+   "sentence_id": "lz_0715",
+   "text": "（ 七 ） 代表 公司 参与 民事 诉讼 活动 。"
+  },
+  {
+   "sentence_id": "lz_0716",
+   "text": "范 果 逃走 ， 云 无 纤 介 。 ”"
+  },
+  {
+   "sentence_id": "lz_0717",
+   "text": "延红 ： 单纯 的 增高 不 受 影响 ？"
+  },
+  {
+   "sentence_id": "lz_0718",
+   "text": "由 副 总裁 王伟来 做 介绍 。"
+  },
+  {
+   "sentence_id": "lz_0719",
+   "text": "定义 ： 什么 是 教育 2.0 ？"
+  },
+  {
+   "sentence_id": "lz_0720",
+   "text": "2 、 外 需 增长 部分 弥补 了 内需 不足 。"
+  },
+  {
+   "sentence_id": "lz_0721",
+   "text": "怎么 治疗 网 瘾 这 一 顽疾 ？"
+  },
+  {
+   "sentence_id": "lz_0722",
+   "text": "在 投资 中 ， 应该 注意 什么 ？"
+  },
+  {
+   "sentence_id": "lz_0723",
+   "text": "张晓军 的 谨慎 有 他 自己 的 理由 。"
+  },
+  {
+   "sentence_id": "lz_0724",
+   "text": "红军 夺得 联赛 3 连 胜 。"
+  },
+  {
+   "sentence_id": "lz_0725",
+   "text": "⑦ 《 宋 会 要 》 食 货 70 之 40 。"
+  },
+  {
+   "sentence_id": "lz_0726",
+   "text": "譬如 标 配 PRE-SAFE ?"
+  },
+  {
+   "sentence_id": "lz_0727",
+   "text": "一早 起来 ， 发现 眼圈 黯 沉 发 黑 ？"
+  },
+  {
+   "sentence_id": "lz_0728",
+   "text": "想 出 来 治疗 ， 却 赶上 地震 。"
+  },
+  {
+   "sentence_id": "lz_0729",
+   "text": "李矛 ： 我 一直 在 关注 。"
+  },
+  {
+   "sentence_id": "lz_0730",
+   "text": "HK ） 及 闽 信 集团 （ 0222."
+  },
+  {
+   "sentence_id": "lz_0731",
+   "text": "但是 卡尔顿 断然 否决 了 这个 想法 。"
+  },
+  {
+   "sentence_id": "lz_0732",
+   "text": "顺 其 自然 ， 车到山前必有路 。"
+  },
+  {
+   "sentence_id": "lz_0733",
+   "text": "19日 毛泽东 回电 : 完全 同意 。"
+  },
+  {
+   "sentence_id": "lz_0734",
+   "text": "可能 是 情 人 眼里 出 西施 吧 。"
+  },
+  {
+   "sentence_id": "lz_0735",
+   "text": "张 路 ： 联赛 里 防守 是 很 重要 的 因素 。"
+  },
+  {
+   "sentence_id": "lz_0736",
+   "text": "防 干裂 避免 把 木料 放在 通风口 处 。"
+  },
+  {
+   "sentence_id": "lz_0737",
+   "text": "我 在 心里 这样 告诉 自己 ！"
+  },
+  {
+   "sentence_id": "lz_0738",
+   "text": "这 笔 三 方 转会 的 焦点 人物 是 德罗西 。"
+  },
+  {
+   "sentence_id": "lz_0739",
+   "text": "眼 与 手 有 密切 的 关系 。"
+  },
+  {
+   "sentence_id": "lz_0740",
+   "text": "他 在 一 批 次 也 只 剩下 补 录 的 机会 了 。"
+  },
+  {
+   "sentence_id": "lz_0741",
+   "text": "教育部 部长 周济 主持 大会 。"
+  },
+  {
+   "sentence_id": "lz_0742",
+   "text": "莱 万 特 四 连 败 ， 拉科 六 轮 首 胜 。"
+  },
+  {
+   "sentence_id": "lz_0743",
+   "text": "老张 使 劲儿 推 醒 妻子 。"
+  },
+  {
+   "sentence_id": "lz_0744",
+   "text": "那 也 是 马 刺 唯一 赢 下 的 一 场 比赛 。"
+  },
+  {
+   "sentence_id": "lz_0745",
+   "text": "伍德盖特加 时 赛 头球 破门 。"
+  },
+  {
+   "sentence_id": "lz_0746",
+   "text": "除非 你 有 勇气 面对 僵尸 般 的 婚姻 。"
+  },
+  {
+   "sentence_id": "lz_0747",
+   "text": "测绘 工作 对 仪器 有 很 强 的 依赖 。"
+  },
+  {
+   "sentence_id": "lz_0748",
+   "text": "记者 ： 为什么 选择 生 下 宝宝 ？"
+  },
+  {
+   "sentence_id": "lz_0749",
+   "text": "我 觉得 现在 这样 更 有 意义 。 ”"
+  },
+  {
+   "sentence_id": "lz_0750",
+   "text": "我 为 此 非常 地 感动 。 ”"
+  },
+  {
+   "sentence_id": "lz_0751",
+   "text": "遇难 的 同胞 们 ： 安息 吧 。"
+  },
+  {
+   "sentence_id": "lz_0752",
+   "text": "教育 经费 和 师资 力量 排 第三 位 。"
+  },
+  {
+   "sentence_id": "lz_0753",
+   "text": "义乌 小商品 市场 一角 。"
+  },
+  {
+   "sentence_id": "lz_0754",
+   "text": "主持人 ： 体制 方面 您 有 什么 看法 ？"
+  },
+  {
+   "sentence_id": "lz_0755",
+   "text": "变化 是 在 战争 中 ， 最后 会 崩溃 。 ”"
+  },
+  {
+   "sentence_id": "lz_0756",
+   "text": "但 现在 优势 已经 逐步 被 营口 取代 。"
+  },
+  {
+   "sentence_id": "lz_0757",
+   "text": "我 学习 自理 学 得 很 快 。"
+  },
+  {
+   "sentence_id": "lz_0758",
+   "text": "道恒 无 为 ， 而 无不 为 。"
+  },
+  {
+   "sentence_id": "lz_0759",
+   "text": "下榻 市中心 酒店 ， 热闹 又 方便 。"
+  },
+  {
+   "sentence_id": "lz_0760",
+   "text": "妈妈 的 初 乳 会 加速 胎 便 的 排 出 。"
+  },
+  {
+   "sentence_id": "lz_0761",
+   "text": "这 是 公牛 三连冠 的 欢庆 时刻 。"
+  },
+  {
+   "sentence_id": "lz_0762",
+   "text": "（ 有 没有 坐 过 公共 汽车 ？"
+  },
+  {
+   "sentence_id": "lz_0763",
+   "text": "少 来 这种 假惺惺 的 借口 。"
+  },
+  {
+   "sentence_id": "lz_0764",
+   "text": "新 课程 就 像 自助餐 ， 各取所需 。 ”"
+  },
+  {
+   "sentence_id": "lz_0765",
+   "text": "想 发财 ， 自然 是 要 做 大 生意 了 。"
+  },
+  {
+   "sentence_id": "lz_0766",
+   "text": "我 觉得 作 听力 时 有 必要 作 笔记 。"
+  },
+  {
+   "sentence_id": "lz_0767",
+   "text": "此次 却 没有 以前 那样 的 幸运 了 。"
+  },
+  {
+   "sentence_id": "lz_0768",
+   "text": "1999年 4月份 ， 朱 ?"
+  },
+  {
+   "sentence_id": "lz_0769",
+   "text": "mobi 最 大 的 不同 是 注重 移 < !"
+  },
+  {
+   "sentence_id": "lz_0770",
+   "text": "审计 人员 信心 更 足 了 。"
+  },
+  {
+   "sentence_id": "lz_0771",
+   "text": "比利亚 谈 到 罗马里奥 时 说 。"
+  },
+  {
+   "sentence_id": "lz_0772",
+   "text": "不 飞 则 矣 、 一飞冲天 ！"
+  },
+  {
+   "sentence_id": "lz_0773",
+   "text": "这 是 因为 该 企业 自身 的 魅力 所在 。"
+  },
+  {
+   "sentence_id": "lz_0774",
+   "text": "其次 ， 杜威 似乎 也 很 成问题 。"
+  },
+  {
+   "sentence_id": "lz_0775",
+   "text": "可是 信 里 你 却 没有 回答 我 。"
+  },
+  {
+   "sentence_id": "lz_0776",
+   "text": "“ 亚洲 将 成为 我们 未来 成功 的 关键 。"
+  },
+  {
+   "sentence_id": "lz_0777",
+   "text": "为何 要 浪费 在 吃 喝 上 和 面子 上 呢 ？"
+  },
+  {
+   "sentence_id": "lz_0778",
+   "text": "为此 ， 我 甚至 想到 过 自杀 … …"
+  },
+  {
+   "sentence_id": "lz_0779",
+   "text": "这样 的 待遇 分明 就 是 球队 的 核心 。"
+  },
+  {
+   "sentence_id": "lz_0780",
+   "text": "加盟 热 刺 后 ， 他 被 租借 到 狼 队 。"
+  },
+  {
+   "sentence_id": "lz_0781",
+   "text": "这 是 普林斯顿 进攻 体系 。"
+  },
+  {
+   "sentence_id": "lz_0782",
+   "text": "大家 都 是 70 后 ， 我 就 拿 来 用 。"
+  },
+  {
+   "sentence_id": "lz_0783",
+   "text": "这个 修饰 同样 适用 于 曼 联 全队 。"
+  },
+  {
+   "sentence_id": "lz_0784",
+   "text": "美国 不 存在 工党 或 真正 的 劳工 政治 。"
+  },
+  {
+   "sentence_id": "lz_0785",
+   "text": "西部 师范生 下基层 成 过路 神仙 ？"
+  },
+  {
+   "sentence_id": "lz_0786",
+   "text": "山 中 腰 还有 几 眼 清泉 。"
+  },
+  {
+   "sentence_id": "lz_0787",
+   "text": "开 王家坝 闸 分洪 ， 启用 蒙 洼 蓄洪 区 。"
+  },
+  {
+   "sentence_id": "lz_0788",
+   "text": "他 的 目光 很 犀利 的 在 我 的 身上 滑 过 。"
+  },
+  {
+   "sentence_id": "lz_0789",
+   "text": "是的 ， 香港 始终 有 你 。"
+  },
+  {
+   "sentence_id": "lz_0790",
+   "text": "投资者 应该 以 何 策略 应对 后市 呢 ？"
+  },
+  {
+   "sentence_id": "lz_0791",
+   "text": "她 表示 ， 将 力 挺 老字号 网上 商城 。"
+  },
+  {
+   "sentence_id": "lz_0792",
+   "text": "他 不 允许 任何 违反 军纪 的 现象 出现 。"
+  },
+  {
+   "sentence_id": "lz_0793",
+   "text": "如何 应对 ， 才 能 争取 主动 呢 ？"
+  },
+  {
+   "sentence_id": "lz_0794",
+   "text": "安全 一直 是 华晨 公司 的 经营 宗旨 。"
+  },
+  {
+   "sentence_id": "lz_0795",
+   "text": "1380年 冰 、 挪 同 归 丹麦 统治 。"
+  },
+  {
+   "sentence_id": "lz_0796",
+   "text": "我们 都 怀疑 他们 是 不 是 夫妻 。 ”"
+  },
+  {
+   "sentence_id": "lz_0797",
+   "text": "另 一 部分 为 新 作品 的 创作 。"
+  },
+  {
+   "sentence_id": "lz_0798",
+   "text": "一 位 “ 高考 保姆 ” 坦言 。"
+  },
+  {
+   "sentence_id": "lz_0799",
+   "text": "匹 卡 对 他们 的 发展 是 非常 有利 的 。"
+  },
+  {
+   "sentence_id": "lz_0800",
+   "text": "今天 我们 晚饭 AA 制 。"
+  },
+  {
+   "sentence_id": "lz_0801",
+   "text": "新 增 的 门 派 又 是 什么样 的 呢 ？"
+  },
+  {
+   "sentence_id": "lz_0802",
+   "text": "SH ) 昨日 也 涨 停 收盘 。"
+  },
+  {
+   "sentence_id": "lz_0803",
+   "text": "最 好 去 医院 确诊 一下 。"
+  },
+  {
+   "sentence_id": "lz_0804",
+   "text": "- > > 巴 萨 还 能 赶超 皇 马 吗 ？"
+  },
+  {
+   "sentence_id": "lz_0805",
+   "text": "这部 影片 改变 了 我 的 一生 。"
+  },
+  {
+   "sentence_id": "lz_0806",
+   "text": "这 显然 不 是 我们 推进 城市化 的 初衷 。"
+  },
+  {
+   "sentence_id": "lz_0807",
+   "text": "这 一 系列 技术 的 采用 使 H."
+  },
+  {
+   "sentence_id": "lz_0808",
+   "text": "你 觉得 中国队 最 大 的 优势 是 什么 ？"
+  },
+  {
+   "sentence_id": "lz_0809",
+   "text": "剩下 的 时间 ， 他 多半 用来 锻炼 身体 。"
+  },
+  {
+   "sentence_id": "lz_0810",
+   "text": "但 市场 的 担忧 并 未 因 此 而 缓解 。"
+  },
+  {
+   "sentence_id": "lz_0811",
+   "text": "上汽 能 制约 南 汽 MG 的 知识 产权 ？"
+  },
+  {
+   "sentence_id": "lz_0812",
+   "text": "和 我们 一起 ， 搭 上 了 回家 的 车 。"
+  },
+  {
+   "sentence_id": "lz_0813",
+   "text": "万万 没 想到 10 天 后 疼痛 明显 轻 了 。"
+  },
+  {
+   "sentence_id": "lz_0814",
+   "text": "进而 激化 到 打架 ， 抗议 游行 等 。"
+  },
+  {
+   "sentence_id": "lz_0815",
+   "text": "2 ） 我 非常 鼓励 孩子 能 “ 走 出去 ” 。"
+  },
+  {
+   "sentence_id": "lz_0816",
+   "text": "武汉 队 这 段 时间 占据 明显 优势 。"
+  },
+  {
+   "sentence_id": "lz_0817",
+   "text": "赵素萍 代表 是 河南 济源市 的 市长 。"
+  },
+  {
+   "sentence_id": "lz_0818",
+   "text": "丽 家 浪 【 LiGaLang 】 情人 。"
+  },
+  {
+   "sentence_id": "lz_0819",
+   "text": "这 一 下 ， 唐昌发 更 是 感觉 万分 骄傲 。"
+  },
+  {
+   "sentence_id": "lz_0820",
+   "text": "“ 哎呀 ” ，  也 是 一 种 乐趣 。"
+  },
+  {
+   "sentence_id": "lz_0821",
+   "text": "偶尔 我会 翻 出 来 刺激 一下 。"
+  },
+  {
+   "sentence_id": "lz_0822",
+   "text": "上证 指数 有望 冲 高 8000 点 。"
+  },
+  {
+   "sentence_id": "lz_0823",
+   "text": "成本 压力 可以 通过 价格 上涨 消化 。"
+  },
+  {
+   "sentence_id": "lz_0824",
+   "text": "本 周 的 销量 又 增加 了 10% 。"
+  },
+  {
+   "sentence_id": "lz_0825",
+   "text": "朋友 这样 传来 了 她 的 回话 。"
+  },
+  {
+   "sentence_id": "lz_0826",
+   "text": "这样 的 事 什么 时候 是 个 头 ？ ”"
+  },
+  {
+   "sentence_id": "lz_0827",
+   "text": "com 的 有利 竞争者 ， 同时 也 是 ."
+  },
+  {
+   "sentence_id": "lz_0828",
+   "text": "其次 是 情感 作用 缺 失 。"
+  },
+  {
+   "sentence_id": "lz_0829",
+   "text": "布里奇 ： 6分  表现 正常 ， 无 过 无 失 。"
+  },
+  {
+   "sentence_id": "lz_0830",
+   "text": "其实 ， 这 只 是 全场 比赛 的 一个 缩影 。"
+  },
+  {
+   "sentence_id": "lz_0831",
+   "text": "奥运会 的 主角 是 什么 ？"
+  },
+  {
+   "sentence_id": "lz_0832",
+   "text": "再 来 看 市场 个 股 的 演绎 。"
+  },
+  {
+   "sentence_id": "lz_0833",
+   "text": "所以 ， 我 只 小 搞搞 、 小 玩玩 ， 小 腐败 。"
+  },
+  {
+   "sentence_id": "lz_0834",
+   "text": "导 语 ： “ 《 征途 》 是 有 钱 人 游戏 。 ”"
+  },
+  {
+   "sentence_id": "lz_0835",
+   "text": "如何 征求 全体 业主 同意 ？"
+  },
+  {
+   "sentence_id": "lz_0836",
+   "text": "吉林 的 做法 不 是 惟一 的 。"
+  },
+  {
+   "sentence_id": "lz_0837",
+   "text": "老百姓 的 日子 需要 大家 来 照顾 。"
+  },
+  {
+   "sentence_id": "lz_0838",
+   "text": "在 海 岸边 ， 有 遭遇 海啸 的 危险 。"
+  },
+  {
+   "sentence_id": "lz_0839",
+   "text": "自 驾 游 成功 与否 的 最 根本 保障 是 车 。"
+  },
+  {
+   "sentence_id": "lz_0840",
+   "text": "我 想 ， 是 该 谈谈 过 不 过 的 问题 了 。"
+  },
+  {
+   "sentence_id": "lz_0841",
+   "text": "COP 越 大 、 压缩机 效率 越 高 。"
+  },
+  {
+   "sentence_id": "lz_0842",
+   "text": "歇息 片刻 后 ， 他 从头 开始 讲述 。"
+  },
+  {
+   "sentence_id": "lz_0843",
+   "text": "孙济 确实 如 他 所 说 的 很 照顾 我 。"
+  },
+  {
+   "sentence_id": "lz_0844",
+   "text": "气象 部门 、 森林 公园 谁 错 了 ？"
+  },
+  {
+   "sentence_id": "lz_0845",
+   "text": "那 怎样 判断 自己 洗 得 刚刚 好 呢 ？"
+  },
+  {
+   "sentence_id": "lz_0846",
+   "text": "姚明 挡 不 住 杰弗森 的 脚步 。"
+  },
+  {
+   "sentence_id": "lz_0847",
+   "text": "为了 新 的 战斗 ， 勇士 们 奋斗 吧 ！"
+  },
+  {
+   "sentence_id": "lz_0848",
+   "text": "我们 还是 不 要 孩子 了 吧 。 ”"
+  },
+  {
+   "sentence_id": "lz_0849",
+   "text": "那些 日子 ， 我 赚 了 不少 稿费 。"
+  },
+  {
+   "sentence_id": "lz_0850",
+   "text": "所 幸 切尼 本人 没 受到 任何 伤害 。"
+  },
+  {
+   "sentence_id": "lz_0851",
+   "text": "国资 立法 任重而道远 。"
+  },
+  {
+   "sentence_id": "lz_0852",
+   "text": "我 猜 到 是 毛毛 打 来 的 。"
+  },
+  {
+   "sentence_id": "lz_0853",
+   "text": "“ 已经 完成 七 通 一 平 了 。 ”"
+  },
+  {
+   "sentence_id": "lz_0854",
+   "text": "讨论 至此 变成 对 精神 信仰 的 寻求 。"
+  },
+  {
+   "sentence_id": "lz_0855",
+   "text": "代 我 向 你 的 家人 问好 。 ”"
+  },
+  {
+   "sentence_id": "lz_0856",
+   "text": "记者 ： 为何 要 去 买 枪支 ？"
+  },
+  {
+   "sentence_id": "lz_0857",
+   "text": "美国 害怕 了 ， 是 真 的 害怕 ！"
+  },
+  {
+   "sentence_id": "lz_0858",
+   "text": "怎样 理解 各种 所有制 经济 新 格局 ？"
+  },
+  {
+   "sentence_id": "lz_0859",
+   "text": "资本主义 世界 经济 格局 演变 。"
+  },
+  {
+   "sentence_id": "lz_0860",
+   "text": "无奈 之下 ， 他 躲 进 深山 3 年 多 。"
+  },
+  {
+   "sentence_id": "lz_0861",
+   "text": "问 ： 游戏 也 是 数字 艺术 的 一 种 吗 ？"
+  },
+  {
+   "sentence_id": "lz_0862",
+   "text": "这样 的 监督 ， 还 不 是 枉然 ？"
+  },
+  {
+   "sentence_id": "lz_0863",
+   "text": "（ 一 ） 加大 农村 信贷 扶持 力度 。"
+  },
+  {
+   "sentence_id": "lz_0864",
+   "text": "而 香味 成分 并 不 代表 清洁度 。"
+  },
+  {
+   "sentence_id": "lz_0865",
+   "text": "在 唐太宗 的 形象 是 全 图 焦点 。"
+  },
+  {
+   "sentence_id": "lz_0866",
+   "text": "“ 半 年 前 ， 最低 月息 是 2.5% 。"
+  },
+  {
+   "sentence_id": "lz_0867",
+   "text": "写 出 你 最 爱 的 人 的 名字  父母 。"
+  },
+  {
+   "sentence_id": "lz_0868",
+   "text": "1955年 11月 生 。"
+  },
+  {
+   "sentence_id": "lz_0869",
+   "text": "但 其实 ， 他 真正 的 目标 是 你 。"
+  },
+  {
+   "sentence_id": "lz_0870",
+   "text": "并非 所有 的 专业 都 要求 有 数学 考试 。"
+  },
+  {
+   "sentence_id": "lz_0871",
+   "text": "多渠道 增加 全国 社会 保障 基金 。"
+  },
+  {
+   "sentence_id": "lz_0872",
+   "text": "周 士兵 对 杜丽 的 这 一点 很 是 赞赏 。"
+  },
+  {
+   "sentence_id": "lz_0873",
+   "text": "当然 ， 聚众 也 拆 了 不少 分 众 的 台 。"
+  },
+  {
+   "sentence_id": "lz_0874",
+   "text": "撞 了 中国 飞机 ， 拒绝 赔偿 。"
+  },
+  {
+   "sentence_id": "lz_0875",
+   "text": "C 减 持 的 广州 国 光 也 是 如此 。"
+  },
+  {
+   "sentence_id": "lz_0876",
+   "text": "对于 这个 问题 ， 众说纷纭 。"
+  },
+  {
+   "sentence_id": "lz_0877",
+   "text": "但是 政府 并 不 能 独自 行动 。"
+  },
+  {
+   "sentence_id": "lz_0878",
+   "text": "朱棣 心中 顿时 升起 不祥 之 感 。"
+  },
+  {
+   "sentence_id": "lz_0879",
+   "text": "读书 的 直接 功利 目的 就是 入 仕 。"
+  },
+  {
+   "sentence_id": "lz_0880",
+   "text": "同时 要 提防 意外 的 损伤 。"
+  },
+  {
+   "sentence_id": "lz_0881",
+   "text": "此举 预示 着 一个 新 的 开端 。"
+  },
+  {
+   "sentence_id": "lz_0882",
+   "text": "公司 债 的 投资 收益 如何 呢 ？"
+  },
+  {
+   "sentence_id": "lz_0883",
+   "text": "那 是 正确 的 ， 那时 我 刚 伤愈 。 ”"
+  },
+  {
+   "sentence_id": "lz_0884",
+   "text": "过去 三 周 中 投资者 纷纷 要求 退 资 。"
+  },
+  {
+   "sentence_id": "lz_0885",
+   "text": "连 我 住 的 平房 都 不如 ？ ”"
+  },
+  {
+   "sentence_id": "lz_0886",
+   "text": "看来 ， 我们 真 的 是 没有 缘分 了 。"
+  },
+  {
+   "sentence_id": "lz_0887",
+   "text": "第21 计 ： 矫正 担忧 。"
+  },
+  {
+   "sentence_id": "lz_0888",
+   "text": "5 、 准备 去 郊外 度 周末 吗 ？"
+  },
+  {
+   "sentence_id": "lz_0889",
+   "text": "那 女孩 蛮 可爱 的 ， 我 经常 对 笑 天 说 。"
+  },
+  {
+   "sentence_id": "lz_0890",
+   "text": "而 我们 知道 汗液 也 是 有 味 的 。"
+  },
+  {
+   "sentence_id": "lz_0891",
+   "text": "3月份 在 昆明 与 国家队 一起 集中 。"
+  },
+  {
+   "sentence_id": "lz_0892",
+   "text": "要 诀 4： 只 做 孩子 顾问 。"
+  },
+  {
+   "sentence_id": "lz_0893",
+   "text": "我 此时 对 自己 以前 的 推测 更 确信 了 。"
+  },
+  {
+   "sentence_id": "lz_0894",
+   "text": "跟 他们 连 在 一起 ， 没 法 打官司 ” 。"
+  },
+  {
+   "sentence_id": "lz_0895",
+   "text": "汤 臣 一品 不再 孤单 寂寞 。"
+  },
+  {
+   "sentence_id": "lz_0896",
+   "text": "遥想 曾经 那 场 “ 东 盛 科技 ” 的 传言 。"
+  },
+  {
+   "sentence_id": "lz_0897",
+   "text": "q： 什么 鱼 我们 不 该 吃 ？"
+  },
+  {
+   "sentence_id": "lz_0898",
+   "text": "球衣 ， 扔 给 波特兰 的 球迷 。"
+  },
+  {
+   "sentence_id": "lz_0899",
+   "text": "应该 算是 状态 一般 吧 。"
+  },
+  {
+   "sentence_id": "lz_0900",
+   "text": "需要 看 本科 的 情况 了 吗 ？"
+  },
+  {
+   "sentence_id": "lz_0901",
+   "text": "可 面对 现实 ， 老百姓 怎么 过 啊 ！"
+  },
+  {
+   "sentence_id": "lz_0902",
+   "text": "考生 弃 考 ， 就是 不 诚信 吗 ？"
+  },
+  {
+   "sentence_id": "lz_0903",
+   "text": "可是 内心 常常 被 寂寞 痛苦 吞噬 着 。"
+  },
+  {
+   "sentence_id": "lz_0904",
+   "text": "我 的 心里 有 一些 激动 。"
+  },
+  {
+   "sentence_id": "lz_0905",
+   "text": "4％ ， 达到 164亿5千万 欧元 。"
+  },
+  {
+   "sentence_id": "lz_0906",
+   "text": "“ 现在 的 学生 仔 都 这样 了 吗 ？"
+  },
+  {
+   "sentence_id": "lz_0907",
+   "text": "我们 还有 一 颗 负 责任 的 心 。"
+  },
+  {
+   "sentence_id": "lz_0908",
+   "text": "付逸 需要 我 ， 我 实在 太 想念 他 了 。"
+  },
+  {
+   "sentence_id": "lz_0909",
+   "text": "51% 到 99% 应该 讲 都 叫 。"
+  },
+  {
+   "sentence_id": "lz_0910",
+   "text": "还有 哪些 生活 方式 需要 调整 一下 ？"
+  },
+  {
+   "sentence_id": "lz_0911",
+   "text": "关于 教师 ， 关于 教师节 !"
+  },
+  {
+   "sentence_id": "lz_0912",
+   "text": "他 和 同事 决定 “ 蹲点 ” 。"
+  },
+  {
+   "sentence_id": "lz_0913",
+   "text": "我 说 ： “ 我 不 知道 。 ”"
+  },
+  {
+   "sentence_id": "lz_0914",
+   "text": "预祝 中 克 经贸 论坛 取得 圆满 成功 ！"
+  },
+  {
+   "sentence_id": "lz_0915",
+   "text": "一个 人 冲 到 中间 把 我们 拉开 ！"
+  },
+  {
+   "sentence_id": "lz_0916",
+   "text": "能 到 这 份儿 上 ， 一定 有 极 深 的 仇恨 。"
+  },
+  {
+   "sentence_id": "lz_0917",
+   "text": "目前 ， 止 赎 现象 正 在 升级 。"
+  },
+  {
+   "sentence_id": "lz_0918",
+   "text": "必将 屹立 在 世界 的 东方 ！"
+  },
+  {
+   "sentence_id": "lz_0919",
+   "text": "54 ) 原子价 ： 亦 称 化合价 。"
+  },
+  {
+   "sentence_id": "lz_0920",
+   "text": "潘静 则 稳扎稳打 用 单 鞭 拿下 第2 分 。"
+  },
+  {
+   "sentence_id": "lz_0921",
+   "text": "幸免 于 难 的 ， 乃 属 神 迹 。"
+  },
+  {
+   "sentence_id": "lz_0922",
+   "text": "如果 换 个 角度 ， 沉迷 未必 是 坏事 。"
+  },
+  {
+   "sentence_id": "lz_0923",
+   "text": "不过 他 毕竟 身 为 一 镇 之 长 。"
+  },
+  {
+   "sentence_id": "lz_0924",
+   "text": "到 2015年 ， 全国 25 家 商场 。"
+  },
+  {
+   "sentence_id": "lz_0925",
+   "text": "网上 的 视频 持续 6分 10秒 。"
+  },
+  {
+   "sentence_id": "lz_0926",
+   "text": "我 认为 是 在 自然 状态 下 要 好 些 。"
+  },
+  {
+   "sentence_id": "lz_0927",
+   "text": "全国 各地 都 是 路不拾遗 ， 夜不闭户 。"
+  },
+  {
+   "sentence_id": "lz_0928",
+   "text": "此外 ， 财经 类 院校 今年 依旧 火爆 。"
+  },
+  {
+   "sentence_id": "lz_0929",
+   "text": "我们 能 告诉 妈妈 什么 呢 ？"
+  },
+  {
+   "sentence_id": "lz_0930",
+   "text": "或许 ， 这 已经 成为 一 种 必然 。"
+  },
+  {
+   "sentence_id": "lz_0931",
+   "text": "素质 教育 的 提出 已 有 好多 年 了 。"
+  },
+  {
+   "sentence_id": "lz_0932",
+   "text": "以 央 企 为 投资 对象 ， 好处 多多 。"
+  },
+  {
+   "sentence_id": "lz_0933",
+   "text": "分红 就 正是 这样 一 份 额外 的 惊喜 。"
+  },
+  {
+   "sentence_id": "lz_0934",
+   "text": "现在 大学 城 还有 共享 区 、 四 个 自然村 。"
+  },
+  {
+   "sentence_id": "lz_0935",
+   "text": "路 死路 埋 ， 沟 死 沟 埋 。"
+  },
+  {
+   "sentence_id": "lz_0936",
+   "text": "“ 什么 是 老 坑 玉 啊 ？ ”"
+  },
+  {
+   "sentence_id": "lz_0937",
+   "text": "“ 这 是 一 次 全面 性 的 打击 行动 。 ”"
+  },
+  {
+   "sentence_id": "lz_0938",
+   "text": "价格 变动 时 应当 及时 调整 。"
+  },
+  {
+   "sentence_id": "lz_0939",
+   "text": "李 凌云 ： 对 ， 是 我 的 梦想 。"
+  },
+  {
+   "sentence_id": "lz_0940",
+   "text": "国泰 君安 钢铁 行业 分析 师 蒋 ?"
+  },
+  {
+   "sentence_id": "lz_0941",
+   "text": "备受 关注 的 粮食 价格 走势 如何 ？"
+  },
+  {
+   "sentence_id": "lz_0942",
+   "text": "不 是 “ 封 ” ， 是 “ 疯 ” 吧 ？ ？ ！ ！"
+  },
+  {
+   "sentence_id": "lz_0943",
+   "text": "对 北京 当地 食品 消费 数量 会 有 要求 。"
+  },
+  {
+   "sentence_id": "lz_0944",
+   "text": "转嫁 汇率 负担 ， 则 有 着 现实 之 难 。"
+  },
+  {
+   "sentence_id": "lz_0945",
+   "text": "和 你 给 人 的 感觉 差别 也 太 大 了 吧 ？"
+  },
+  {
+   "sentence_id": "lz_0946",
+   "text": "那 位 GG ， 请 把 陷阱 收 起来 … …"
+  },
+  {
+   "sentence_id": "lz_0947",
+   "text": "车 里 是 干净 了 ， 但 马路 呢 ？"
+  },
+  {
+   "sentence_id": "lz_0948",
+   "text": "我 抹 了 抹 眼泪 ， 说 ， 老公 ， 我 要 吻 。"
+  },
+  {
+   "sentence_id": "lz_0949",
+   "text": "现实 总 让 人 感到 忧虑 。"
+  },
+  {
+   "sentence_id": "lz_0950",
+   "text": "拜托 ， 你 叫 人家 怎么 开口 ？"
+  },
+  {
+   "sentence_id": "lz_0951",
+   "text": "两 个 月 后 ， 传闻 得到 证实 。"
+  },
+  {
+   "sentence_id": "lz_0952",
+   "text": "物质 回 馈 有 延迟 迹象 。"
+  },
+  {
+   "sentence_id": "lz_0953",
+   "text": "便 和 那个 叫 影 儿 的 女孩子 呆 在 一起 。"
+  },
+  {
+   "sentence_id": "lz_0954",
+   "text": "有人 说 ， 得 中高级 车 市 者 得 天下 。"
+  },
+  {
+   "sentence_id": "lz_0955",
+   "text": "有 多少 个 无法 言 说 的 心思 。 。 。 。 。 。"
+  },
+  {
+   "sentence_id": "lz_0956",
+   "text": "有色 差 ， 衣 衣 本身 是 大 红色 的 。"
+  },
+  {
+   "sentence_id": "lz_0957",
+   "text": "昔日 的 “ 红 魔 ” 究竟 怎么 了 ？"
+  },
+  {
+   "sentence_id": "lz_0958",
+   "text": "其实 ， 胃病 已经 不 是 第一 次 出现 了 。"
+  },
+  {
+   "sentence_id": "lz_0959",
+   "text": "拍卖师 ： “ 第二 次 ， 3 号 。"
+  },
+  {
+   "sentence_id": "lz_0960",
+   "text": "让 我们 来 看看 素食 的 好处 吧 !"
+  },
+  {
+   "sentence_id": "lz_0961",
+   "text": "你 这 样子 高 要求 ， 很 不人道 的 。 ”"
+  },
+  {
+   "sentence_id": "lz_0962",
+   "text": "文字 如此 ， 摄影 也 是 如此 。"
+  },
+  {
+   "sentence_id": "lz_0963",
+   "text": "这种 混沌 给 刘西尧 出 了 一 道 难题 。"
+  },
+  {
+   "sentence_id": "lz_0964",
+   "text": "他 没有 挽留 ， 客气 地 说 ， 那 我 送 你 。"
+  },
+  {
+   "sentence_id": "lz_0965",
+   "text": "长城 电脑  （ 000066."
+  },
+  {
+   "sentence_id": "lz_0966",
+   "text": "但 小 罗 却 聪明 地 想 出 了 破解 之 道 。"
+  },
+  {
+   "sentence_id": "lz_0967",
+   "text": "不过 ， 我们 没 想到 能 赢 得 如此 轻松 。"
+  },
+  {
+   "sentence_id": "lz_0968",
+   "text": "史少晨 ： 搜狐 网友 大家 好 。"
+  },
+  {
+   "sentence_id": "lz_0969",
+   "text": "主持人 : 结果 呆 了 15 天 。"
+  },
+  {
+   "sentence_id": "lz_0970",
+   "text": "后来 ， 每 到 雨 夜 她 都 会 出来 … …"
+  },
+  {
+   "sentence_id": "lz_0971",
+   "text": "他 主动 要求 参与 护送 群众 转移 。"
+  },
+  {
+   "sentence_id": "lz_0972",
+   "text": "蒋介石 对 这个 事情 就 有 点 顾虑 了 。"
+  },
+  {
+   "sentence_id": "lz_0973",
+   "text": "坐 在 最 右边 的 团长 will."
+  },
+  {
+   "sentence_id": "lz_0974",
+   "text": "杰拉德 为何 总 能 在 终场 前 进球 ？"
+  },
+  {
+   "sentence_id": "lz_0975",
+   "text": "发展 ， 是 中国 特色 社会主义 的 主题 。"
+  },
+  {
+   "sentence_id": "lz_0976",
+   "text": "功效 ： 温 补 肾 阳 ， 强 腰 壮 骨 。"
+  },
+  {
+   "sentence_id": "lz_0977",
+   "text": "日 人 在 东 省 扰乱 事实 ； 5."
+  },
+  {
+   "sentence_id": "lz_0978",
+   "text": "摘要 ：  有 集团 整体 上市 的 预期 。"
+  },
+  {
+   "sentence_id": "lz_0979",
+   "text": "世界 上 最 远 的 距离 是 什么 ？"
+  },
+  {
+   "sentence_id": "lz_0980",
+   "text": "政府 还 亲自 挑选 学习 宗教 学 的 学生 。"
+  },
+  {
+   "sentence_id": "lz_0981",
+   "text": "LG 小 1 匹 压缩机 大部分 是 自供 。"
+  },
+  {
+   "sentence_id": "lz_0982",
+   "text": "第二 是 重视 查 漏 补缺 。"
+  },
+  {
+   "sentence_id": "lz_0983",
+   "text": "说 真 也 可以 ， 说 假 也 可以 。"
+  },
+  {
+   "sentence_id": "lz_0984",
+   "text": "在 一 次 访 谈 中 耐 特 说道 。"
+  },
+  {
+   "sentence_id": "lz_0985",
+   "text": "作坊 有 成品 区 、 加工 区 。"
+  },
+  {
+   "sentence_id": "lz_0986",
+   "text": "你们 老 关心 这个 问题 。"
+  },
+  {
+   "sentence_id": "lz_0987",
+   "text": "目前 这 一 提案 正 交 由 各 成员国 审议 。"
+  },
+  {
+   "sentence_id": "lz_0988",
+   "text": "孔子 说 ： “ 己所不欲 ， 勿施于人 。 ”"
+  },
+  {
+   "sentence_id": "lz_0989",
+   "text": "“ 我 刚刚 从 瑞典 、 德国 访问 回来 。"
+  },
+  {
+   "sentence_id": "lz_0990",
+   "text": "情 种 一 词 ， 通常 讲 得 是 男人 。"
+  },
+  {
+   "sentence_id": "lz_0991",
+   "text": "耿宇 的 眼泪 又 下来 了 。"
+  },
+  {
+   "sentence_id": "lz_0992",
+   "text": "完美 居民 们 都 在 忙碌 些 什么 呢 ？"
+  },
+  {
+   "sentence_id": "lz_0993",
+   "text": "中国 人 喜欢 打 冰球 吗 ？"
+  },
+  {
+   "sentence_id": "lz_0994",
+   "text": "你 计划 什么 时候 退役 ？"
+  },
+  {
+   "sentence_id": "lz_0995",
+   "text": "因此 ， 合同 生 变 一定 另 有 原因 。"
+  },
+  {
+   "sentence_id": "lz_0996",
+   "text": "同时 ， 应 使用 含 酒精 的 杀菌 洗手 液 。"
+  },
+  {
+   "sentence_id": "lz_0997",
+   "text": "片刻 后 阿克拉 姆 任意球 又 形成 冲击 。"
+  },
+  {
+   "sentence_id": "lz_0998",
+   "text": "抬 起 头 ， 就 看见 了 雨 深 。"
+  },
+  {
+   "sentence_id": "lz_0999",
+   "text": "“ 新华 过去 为什么 做 得 好 ？"
+  }
+ ]
+}

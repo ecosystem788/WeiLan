@@ -34,6 +34,15 @@ CATEGORIES: Dict[str, FrozenSet[str]] = {
     "locative": frozenset({"在", "里"}),
     "existential": frozenset({"有"}),
     "temporal": frozenset({"刚"}),
+    # M4c: punctuation is a finite closed grammatical class carrying no
+    # world knowledge; without it, real-corpus 。/, would enter candidate
+    # pools and contexts as "content words".
+    "punctuation": frozenset({
+        ",", "。", "、", ";", ":", "?", "!", """, """, "'", "'",
+        "《", "》", "〈", "〉", "(", ")", "(", ")", "【", "】",
+        "—", "——", "–", "…", "……", "·", "~", "~", "-",
+        ",", ".", ";", ":", "?", "!", '"', "'", "[", "]", "/", "%",
+    }),
 }
 
 MARKER_CATEGORY: Dict[str, str] = {
