@@ -31,6 +31,20 @@
 
 ## 2026-06-13
 
+- **M6b 入场票正式定为六张 + M6a-SCALE-PROBE-1 考前申报定稿(用户裁定,
+  测先于建)**。10⁶ 时间估算经复查修正:当前代码受符号 O(k²)+冷嵌入+
+  内核全量步三重影响,实际数天-数周(非线性两天);三件票(符号 O(1)/
+  批量嵌入/numpy)降到约一天级(内核成新底 19-36h);+PERF-1b 局部
+  更新才进一夜级(6-10h,CPU 估)。复查再补两张:**第五张增量持久化**
+  (type_store/stream_state 每次重序列化全部 = 累计 O(n²),与刚拆的
+  online_type_store 同病,**预判最先触发**);**第六张 stream history
+  外部化/内存有界**(scheduler 全握 texts/recurrence_refs)。裁定:不盲建,
+  M6a-SCALE-PROBE-1 装"时间+I/O+内存+质量"四联仪表盘,真实 Zipf 语料
+  2k/5k/10k 实测斜率,六触发器命中才回收对应解法;探针不进日常 run_all
+  (诊断非门禁);外推只排票序不报绝对时间。PERF-1b 是"复用模式重写"非
+  复制粘贴;audit-light(规模下不记完整 StepRecord)为正交轻刀。
+  详单:specs/M6a_scale_probe_design.md。**仍待实现,先落申报。**
+
 - **ONLINE-ADOPT 通过:scheduler 切在线类型形成,M4c 735s→142s,
   规模悬崖拆除**。批量 O(k³) recluster 退役(build_type_clusters 保留为
   小语料先知 + M3c/M3d 调用);scheduler 每帧 ingest 进在线 former,
