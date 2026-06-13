@@ -41,6 +41,9 @@ WORDS: FrozenSet[str] = frozenset({
     "鱼", "鸟", "树", "桥", "船", "马", "锅", "水", "草", "花", "窗",
     "信", "米", "光", "吃", "喝", "追", "推", "修", "洗", "搬", "种",
     "大", "高", "长", "干", "亮", "黑", "苦", "三", "十", "雪", "小",
+    # M5b interrogatives (segmentation only; closed-class status lives in
+    # the marker lexicon)
+    "谁", "什么", "哪个", "吗",
 })
 
 MAX_WORD_LENGTH: int = max(len(word) for word in WORDS)

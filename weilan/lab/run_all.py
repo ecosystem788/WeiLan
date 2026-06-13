@@ -31,6 +31,7 @@ CHECKS = (
     "weilan.lab.recall_loop_m4b_check",
     "weilan.lab.real_stream_m4c_check",
     "weilan.lab.readout_m5a_check",
+    "weilan.lab.question_m5b_check",
 )
 
 

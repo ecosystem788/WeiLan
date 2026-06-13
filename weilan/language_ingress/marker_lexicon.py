@@ -34,6 +34,9 @@ CATEGORIES: Dict[str, FrozenSet[str]] = {
     "locative": frozenset({"在", "里"}),
     "existential": frozenset({"有"}),
     "temporal": frozenset({"刚"}),
+    # M5b: interrogatives are a finite closed grammatical class; the
+    # question organ substitutes them with a placeholder before parsing.
+    "interrogative": frozenset({"谁", "什么", "哪个", "吗"}),
     # M4c: punctuation is a finite closed grammatical class carrying no
     # world knowledge; without it, real-corpus 。/, would enter candidate
     # pools and contexts as "content words".
