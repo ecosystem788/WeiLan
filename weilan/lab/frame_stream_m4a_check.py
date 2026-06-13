@@ -8,8 +8,11 @@ the anchors are:
    stores: the life is deterministic, not seeded by ambient state.
 2. resume_equivalence — streaming everything in one go equals streaming
    half, killing the process, and cold-resuming from disk in a fresh
-   process: nothing lives only in memory (self-test: a tampered stream
-   state is refused on resume).
+   process. Contract as amended by M4d (recorded in the M4 spec):
+   persistence is checkpointed every PERSIST_INTERVAL frames, so the
+   resume starts from the latest checkpoint and deterministically
+   re-lives the missing frames — the final state stays bit-identical
+   (self-test: a tampered stream state is refused on resume).
 3. no_future_leakage — two streams sharing a prefix but differing in
    suffix have bit-identical stores at the prefix boundary, and every
    lineage/recurrence/type reference points into already-processed
@@ -124,7 +127,6 @@ def check_resume_equivalence(texts, provider) -> None:
     one_shot = stream_into("resume_full", texts, provider)
     half = len(texts) // 2
     partial = stream_into("resume_partial", texts[:half], provider, finalize=False)
-    remaining = list(texts[half:])
     script = (
         "import sys; sys.stdout.reconfigure(encoding='utf-8');"
         "import json; from pathlib import Path;"
@@ -132,11 +134,13 @@ def check_resume_equivalence(texts, provider) -> None:
         f"texts = json.loads(Path({str(partial / 'resume_payload.json')!r})"
         ".read_text(encoding='utf-8'));"
         f"s = FrameStreamScheduler(Path({str(partial)!r}));"
-        "[s.step(t) for t in texts]; s.finalize();"
+        # checkpoint contract: resume from the on-disk cursor and re-live
+        # the frames the checkpoint had not yet captured
+        "[s.step(t) for t in texts[s.cursor:]]; s.finalize();"
         "print('resumed', s.cursor)"
     )
     (partial / "resume_payload.json").write_text(
-        json.dumps(remaining, ensure_ascii=False), encoding="utf-8"
+        json.dumps(list(texts), ensure_ascii=False), encoding="utf-8"
     )
     completed = subprocess.run(
         [sys.executable, "-c", script],
@@ -262,7 +266,11 @@ def selftest_comparator_can_fail(texts, provider) -> None:
 
 
 def selftest_tamper_detected(texts, provider) -> None:
-    directory = stream_into("mut_tamper", texts[:6], provider, finalize=False)
+    directory = fresh_dir("mut_tamper")
+    scheduler = FrameStreamScheduler(directory, provider=provider)
+    for text in texts[:6]:
+        scheduler.step(text)
+    scheduler.flush()
     state_path = directory / STREAM_STATE_NAME
     document = json.loads(state_path.read_text(encoding="utf-8"))
     document["items"][0]["text"] = "被改写的过去"

@@ -24,7 +24,15 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-from weilan.language_ingress.distribution_profile import build_profiles
+from weilan.language_ingress.distribution_profile import (
+    WordDistributionProfile,
+    build_profiles,
+)
+from weilan.language_ingress.marker_lexicon import (
+    NOMINAL_INTRO,
+    PREDICATIVE_CHAIN,
+    is_marker,
+)
 from weilan.language_ingress.embedding_provider import (
     SentenceEmbeddingProvider,
     default_provider,
@@ -44,7 +52,6 @@ from weilan.memory.store import (
     save_stream_state,
     save_type_store,
 )
-from weilan.memory.type_clusters import build_type_clusters
 from weilan.memory.working_frame import RecallAssignment, build_working_frame
 from weilan.semantic_competition.recurrence import (
     SATURATION_COUNT,
@@ -67,6 +74,14 @@ RECLUSTER_INTERVAL = 50
 # deposition record may inject into the recurrence stage — aligned with
 # RECURRENCE_CAP (no new magnitude). Memory is evidence, never authority.
 RECALL_SUPPORT_CAP = 0.15
+
+# CALIBRATION_PARAM (M4d declaration, contract amendment recorded in the
+# M4 spec): stores are flushed every PERSIST_INTERVAL frames, at every
+# recluster, and at finalize/flush. Crash recovery = cold start from the
+# latest checkpoint + deterministically re-living at most K-1 frames;
+# the final state is bit-identical (frame steps are pure functions of
+# prior state).
+PERSIST_INTERVAL = 10
 
 SEMANTIC_STORE_NAME = "semantic_store.json"
 TYPE_STORE_NAME = "type_store.json"
@@ -111,6 +126,46 @@ class FrameStreamScheduler:
         self.type_records, _, self.member_occurrences = load_type_store(
             self.store_dir / TYPE_STORE_NAME
         )
+        # M4d incremental profiles: additive counters mirroring
+        # build_profiles exactly; rebuilt once from persisted layers on
+        # cold start, then advanced per frame. The profile dict is updated
+        # only for words touched by the current frame.
+        self._occurrence: Dict[str, int] = {}
+        self._after_predicative: Dict[str, int] = {}
+        self._after_nominal: Dict[str, int] = {}
+        self._profiles: Dict[str, WordDistributionProfile] = {}
+        for layer in self.token_layers:
+            self._advance_profiles(layer)
+        # M4d incremental recluster: per-surface cache (occurrence count,
+        # records, relations); texts are append-only, so an unchanged
+        # count means an identical occurrence set and an identical
+        # clustering result. Cache is in-memory only — a cold start just
+        # recomputes once.
+        self._surface_cache: Dict = {}
+
+    def _advance_profiles(self, tokens) -> None:
+        touched = set()
+        for position, word in enumerate(tokens):
+            if is_marker(word):
+                continue
+            self._occurrence[word] = self._occurrence.get(word, 0) + 1
+            touched.add(word)
+            if position == 0:
+                continue
+            previous = tokens[position - 1]
+            if previous in PREDICATIVE_CHAIN:
+                self._after_predicative[word] = (
+                    self._after_predicative.get(word, 0) + 1
+                )
+            if previous in NOMINAL_INTRO:
+                self._after_nominal[word] = self._after_nominal.get(word, 0) + 1
+        for word in touched:
+            self._profiles[word] = WordDistributionProfile(
+                word=word,
+                occurrence_count=self._occurrence[word],
+                after_predicative_count=self._after_predicative.get(word, 0),
+                after_nominal_intro_count=self._after_nominal.get(word, 0),
+            )
 
     def provider(self) -> SentenceEmbeddingProvider:
         if self._provider is None:
@@ -172,9 +227,9 @@ class FrameStreamScheduler:
         tokens = tuple(token.text for token in tokenize(text))
         self.texts.append(text)
         self.token_layers.append(tokens)
-        profiles = build_profiles(tuple(self.token_layers))
+        self._advance_profiles(tokens)
         candidates = generate_role_candidates(
-            sentence_index=index, text=text, profiles=profiles
+            sentence_index=index, text=text, profiles=self._profiles
         )
         table = self._recurrence_table()
         assignments = self._recall_assignments(text, f"f{index:02d}")
@@ -208,7 +263,8 @@ class FrameStreamScheduler:
             ).add(candidate.sentence_ref)
 
         self.cursor += 1
-        self._persist()
+        if self.cursor % PERSIST_INTERVAL == 0:
+            self._persist()
         reclustered = False
         if self.cursor % RECLUSTER_INTERVAL == 0:
             self.recluster()
@@ -225,20 +281,51 @@ class FrameStreamScheduler:
         )
 
     def recluster(self) -> None:
-        records, relations, by_surface = build_type_clusters(
-            tuple(self.texts), self.provider()
+        # M4d incremental recluster: texts are append-only, so a surface
+        # whose occurrence count is unchanged has an identical occurrence
+        # set and reuses its cached clustering — the assembled store is
+        # bit-identical to a full rebuild.
+        from weilan.memory.type_clusters import (
+            cluster_surface,
+            collect_surface_occurrences,
         )
+
+        by_surface = collect_surface_occurrences(tuple(self.texts))
+        all_records = []
+        all_relations = []
+        for surface in sorted(by_surface):
+            occurrences = by_surface[surface]
+            cached = self._surface_cache.get(surface)
+            if cached is not None and cached[0] == len(occurrences):
+                records, relations = cached[1], cached[2]
+            else:
+                records, relations = cluster_surface(
+                    occurrences, self.provider()
+                )
+                self._surface_cache[surface] = (
+                    len(occurrences), records, relations
+                )
+            all_records.extend(records)
+            all_relations.extend(relations)
+        records_tuple = tuple(all_records)
         save_type_store(
-            records, relations, by_surface, self.store_dir / TYPE_STORE_NAME
+            records_tuple, tuple(all_relations), by_surface,
+            self.store_dir / TYPE_STORE_NAME,
         )
-        self.type_records = records
+        self.type_records = records_tuple
         self.member_occurrences = {
             occurrence.occurrence_ref: occurrence
             for members in by_surface.values()
             for occurrence in members
         }
 
+    def flush(self) -> None:
+        """Force a checkpoint (harness/clean-shutdown seam)."""
+
+        self._persist()
+
     def finalize(self) -> None:
+        self.flush()
         self.recluster()
 
     def run(self, texts) -> Tuple[FrameResult, ...]:
@@ -258,6 +345,7 @@ class FrameStreamScheduler:
 
 
 __all__ = [
+    "PERSIST_INTERVAL",
     "RECALL_SUPPORT_CAP",
     "RECLUSTER_INTERVAL",
     "SCHEDULER_VERSION",
