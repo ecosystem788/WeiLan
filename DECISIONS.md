@@ -31,6 +31,21 @@
 
 ## 2026-06-13
 
+- **性能墙定位 + TYPE-FORMATION-ONLINE 立项(M6 前置)**。profile 确认
+  墙在类型聚类(recluster 占 76%,核心 cluster_surface 两两 cosine);
+  两病:A 复杂度(每 50 帧全量重聚 O(k²~k³)/表面,10⁶ 必死)、B 常数
+  (纯 Python cosine)。裁决(用户):批量重聚改**在线沉淀+有界复议+
+  坍缩重组**;numpy 重新界定(零强制依赖=可导入+fallback,非禁用;
+  治 B 不治 A)。M6 规模口径校准:原"千级"与 CORPUS-2(10⁶-10⁷)漂移,
+  分层为 M6a(千级,涌现苗头)/ M6b(10⁶,坍缩死刑线)。
+  实现纪律(用户裁决):**第三四层(压力/分裂)不预防性建,是失败诱导
+  器官**——ONLINE-1 先建一二层(provisional→stable,复用 MIN_OCCURRENCES=4
+  /RECALL_MIN_SOURCES=2 雏形)+ 对抗炉(水果苹果后灌公司苹果);对抗炉
+  红了才进 ONLINE-2 建 split/regroup。三样预写:事件词表(type_pressure_
+  observed/type_split_required/type_regroup_event)、失败触发条件、
+  禁止 silent history rewrite(只追加不偷改,在线化的魂)。确定性
+  (质心存和+计数非迭代均值)与持久化(在线状态升 type_store v3)
+  为硬约束。设计详单:specs/TYPE-FORMATION-ONLINE_design.md(待实现)。
 - **文档系统两日试运行后校准(本窗口收尾)**:CLAUDE.md 三区地图补
   memory/runtime/speech 三器官 + wir 改为"M3b 已审计采用";资源节
   纠正冷启动谎言(嵌入由"未安装"改为"已安装 M2 起在用",provider

@@ -359,7 +359,8 @@ specs/
 ├── OBS-1_observatory.md
 ├── OBS-2_observatory_v1.md
 ├── OBS-3_observatory_m3.md
-└── QA-1_answer_cabin.md
+├── QA-1_answer_cabin.md
+└── TYPE-FORMATION-ONLINE_design.md
 theory/
 ├── LLM成熟库利用.md
 ├── WIR.md
