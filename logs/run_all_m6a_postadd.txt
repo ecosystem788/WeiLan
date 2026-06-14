@@ -1,0 +1,25 @@
+PASS     0.9s  weilan.lab.layout_check
+PASS     0.9s  weilan.lab.doc_check
+PASS     0.3s  weilan.lab.ingress_20_8a_check
+PASS     0.3s  weilan.lab.rules_20_8b_check
+PASS     0.5s  weilan.lab.competition_20_8c_check
+PASS     0.7s  weilan.lab.eval_20_8d_check
+PASS    45.3s  weilan.lab.ablation_20_8e_check
+PASS     0.6s  weilan.lab.overmerge_audit_20_8f_check
+PASS     0.5s  weilan.lab.generalization_m1_check
+PASS    25.3s  weilan.lab.arbitration_m2_check
+PASS     1.5s  weilan.lab.deposition_m3a_check
+PASS    28.2s  weilan.lab.type_clusters_m3c_check
+PASS    53.1s  weilan.lab.recall_m3d_check
+PASS     2.0s  weilan.lab.reinforcement_m3e_check
+PASS    26.8s  weilan.lab.corpus_expansion_m3f_check
+PASS    57.5s  weilan.lab.frame_stream_m4a_check
+PASS    28.3s  weilan.lab.recall_loop_m4b_check
+PASS   114.4s  weilan.lab.real_stream_m4c_check
+PASS    31.9s  weilan.lab.readout_m5a_check
+PASS    31.4s  weilan.lab.question_m5b_check
+PASS     0.6s  weilan.lab.noise_probe_m5c_check
+PASS    50.3s  weilan.lab.online_type_t1_check
+PASS    23.9s  weilan.lab.order_audit_t1_check
+
+RESULT: PASS (23/23 suites green, 525.1s)

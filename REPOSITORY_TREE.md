@@ -324,7 +324,11 @@ logs/
 ├── 20260610.md
 ├── 20260611.md
 ├── 20260612.md
-└── 20260613.md
+├── 20260613.md
+├── 20260614.md
+├── m6a_probe_full_run.txt
+├── run_all_m6a_baseline.txt
+└── run_all_m6a_postadd.txt
 memory_store/
 ├── m4c_real_cold_snapshot/
 │   ├── semantic_store.json
@@ -333,9 +337,14 @@ memory_store/
 │   ├── semantic_store.json
 │   ├── stream_state.json
 │   └── type_store.json
+├── m6a_scale_probe_work/
+│   ├── semantic_store.json
+│   ├── stream_state.json
+│   └── type_store.json
 ├── answer_cabin.err.txt
 ├── answer_cabin.out.txt
 ├── embedding_cache.json
+├── m6a_scale_probe.json
 ├── run_all_perf2.err.txt
 ├── run_all_perf2.out.txt
 ├── selftest_m3f_store.json
@@ -403,6 +412,7 @@ weilan/
 │   ├── generalization_m1_check.py
 │   ├── ingress_20_8a_check.py
 │   ├── layout_check.py
+│   ├── m6a_scale_probe.py
 │   ├── noise_probe_m5c.py
 │   ├── noise_probe_m5c_check.py
 │   ├── observatory.py
