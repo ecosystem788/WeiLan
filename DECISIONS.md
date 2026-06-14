@@ -72,6 +72,48 @@
   复发)。回归网 23→24。证据:weilan/language_ingress/role_rules.py、
   weilan/lab/profile_drift_m6a_check.py(入网,变异=漂移破词对门则 modifies 消失)、
   weilan/lab/m6a_profile_drift_probe.py(端到端真实流 0/5k/10k=30)。
+- **M6a-PERF-WALL 总纲立站(用户裁定):性能从"能跑"切到"能扩"**。依据 M6a-SCALE-PROBE
+  10k 实测墙地形(store 3161.18s O(N²) 最大墙 / recall 2443.62s / online 925.07s
+  复杂度墙 / 内存 ~17KB·句→10⁶ 约 53GiB 上限墙 / kernel 237.85s 暂非墙)。六站
+  WALL-0..5:0 算力画像(基线仪表) / 1 sqlite 存储+stream 外部化(最大杠杆) /
+  2 recall 确定性 exact index+numpy / 3 online 高频簇 O(1) 签名 / 4 audit-light+
+  kernel perf watch / 5 parallel probe+硬件对照。**存储 sqlite-first**(标准库、
+  事务、增量写、索引;落盘全是结构化符号、无大向量——former 向量按 ONLINE-ADOPT
+  不序列化),**log/shard 仅退路**(实测延迟不达标才转,阈值留 WALL-1 基准定,不预设
+  魔数)。**WALL-1 必先建 StorageBackend 接缝 + 影子双写/双读逐位等价、run_all 不动
+  后再切主链**,不直接换心。**八条共享红线**:确定性+冷读一致、缺依赖降级、语义等价
+  (逐位或容差证书)、run_all 不退、并行不进主帧循环、近似索引不偷可复算、外推只排
+  票序不报绝对时间、不碰内核动力学。**UHD620 暂不进主路线**(微澜慢在 I/O/对象/索引,
+  非大矩阵乘),只作 WALL-5 对照,WALL-0 实测浮点占比后正式定性。目标=跨 2-3 数量级
+  到 10⁶-10⁷,非常数提速。四处措辞用户确认:浮点占比不判死、WALL-1 可证伪点
+  (O(N)→O(delta)+active window+逐位等价)、WALL-4 kernel 每千句 >50% 触发 PERF-1b、
+  sqlite 退路阈值留基准定。详单 specs/M6a_perf_wall_design.md。先做 WALL-0(薄、
+  只测不改、不入 run_all)。
+- **WALL-0 算力画像完成:微澜"非 FLOPS 受限"从直觉变数据;UHD620 优先级低正式
+  入账**。热稳态 1200 帧 cProfile 四类 self-time:io_store 35.2% / python_loop
+  36.3% / vector_numpy 18.1% / kernel 10.4%(TOTAL 159.76s;RSS 768MB,主要模型
+  常驻;cold_encodes=0 全热)。**浮点仅 18.1%,I/O+Python 对象占 71.5%**——微澜
+  瓶颈在序列化/对象/索引/复杂度,非大矩阵乘;与 LLM 互补,更像数据库+稀疏结构
+  生命体。**裁定:UHD620 暂不进主路线**(只加速 18% 浮点小块且本身弱),仅作 WALL-5
+  对照;16GB+4C8T 足够支撑下一轮结构优化验证。这给 WALL-1..5 立 before 基准:拆
+  io_store(WALL-1 sqlite)与 python_loop(WALL-2/3 索引/签名)是主战场,kernel
+  (WALL-4)暂非墙。探针 weilan/lab/m6a_compute_profile.py(只测不改、不入 run_all、
+  profile_nonvacuous/share_consistent + 两变异自测绿);原始输出
+  logs/wall0_compute_profile.txt(gitignored)。
+- **WALL-1a 完成:存储接缝 + sqlite 影子 + 逐位等价(地基,未拆墙)**。StorageBackend
+  接缝(json 主 / sqlite 影子 / dual 双写),store.py 公开 save/load 分派(默认 json
+  **逐位不变**,import 无循环);sqlite 单 .db 多表、主索引关系化、确定 ORDER BY、REAL
+  往返。**逐位等价三证**:5k 快照往返 smoke + storage_backends_agree(dual 双读 7 字段,
+  入 run_all 24→25)+ sqlite resume bit-equal(backend-load 比较);防篡改 checksum +
+  对比器变异。修单 .db 多表边界(表未建→空,等价 json 文件不存在)。**延迟基准(5k):
+  sqlite 全量写 ≈ json**(semantic 1.22x、type/stream 持平,文件小 20%)。**裁定:sqlite
+  路线延迟达标,不需 log/shard 退路;但全量写仍 O(N)/次,store O(N²) 墙未拆**。
+  **范围诚实界定(实现后修订,留痕)**:WALL-1a = 接缝+影子+逐位等价+基准;**O(delta)
+  增量写(真拆 store 墙)+ active window 内存有界 + M4a check 去 raw-file 耦合,全归
+  WALL-1b**。诚实发现:M4a check 的 resume/no-future-leak 锚用原始 .json 文件 diff 绕过
+  接缝,sqlite-only 跑失败(check 文件耦合,非 resume 坏;sqlite resume 真等价已实证),
+  切主链前改其走 backend。证据:weilan/memory/storage_backend.py、
+  weilan/lab/storage_backend_wall1a_check.py、run_all 25/25(536.8s)。回归网 24→25。
 
 ## 2026-06-13
 

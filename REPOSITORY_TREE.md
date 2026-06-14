@@ -334,7 +334,10 @@ logs/
 ├── run_all_m6a_postadd.txt
 ├── run_all_m6a_profdrift.txt
 ├── run_all_profdrift_fix.txt
-└── run_all_profdrift_formC.txt
+├── run_all_profdrift_formC.txt
+├── run_all_wall1a_final.txt
+├── run_all_wall1a_refactor.txt
+└── wall0_compute_profile.txt
 memory_store/
 ├── m4c_real_cold_snapshot/
 │   ├── semantic_store.json
@@ -343,6 +346,26 @@ memory_store/
 │   ├── semantic_store.json
 │   ├── stream_state.json
 │   └── type_store.json
+├── selftest_m4a_streams/
+│   ├── leak_a/
+│   │   └── store.db
+│   ├── leak_a_at_prefix/
+│   │   └── store.db
+│   ├── leak_b/
+│   │   └── store.db
+│   ├── leak_b_at_prefix/
+│   │   └── store.db
+│   ├── replay_a/
+│   │   └── store.db
+│   ├── replay_b/
+│   │   └── store.db
+│   ├── resume_full/
+│   │   └── store.db
+│   └── resume_partial/
+│       ├── semantic_store.json
+│       ├── store.db
+│       ├── stream_state.json
+│       └── type_store.json
 ├── answer_cabin.err.txt
 ├── answer_cabin.out.txt
 ├── embedding_cache.json
@@ -367,6 +390,7 @@ specs/
 ├── M6a_perf_wall_design.md
 ├── M6a_profile_drift_design.md
 ├── M6a_scale_probe_design.md
+├── M6a_wall1_storage_design.md
 ├── OBS-1_observatory.md
 ├── OBS-2_observatory_v1.md
 ├── OBS-3_observatory_m3.md
@@ -416,6 +440,7 @@ weilan/
 │   ├── generalization_m1_check.py
 │   ├── ingress_20_8a_check.py
 │   ├── layout_check.py
+│   ├── m6a_compute_profile.py
 │   ├── m6a_profile_drift_probe.py
 │   ├── m6a_scale_probe.py
 │   ├── noise_probe_m5c.py
@@ -434,6 +459,7 @@ weilan/
 │   ├── reinforcement_m3e_check.py
 │   ├── rules_20_8b_check.py
 │   ├── run_all.py
+│   ├── storage_backend_wall1a_check.py
 │   └── type_clusters_m3c_check.py
 ├── language_ingress/
 │   ├── __init__.py
@@ -451,6 +477,7 @@ weilan/
 │   ├── __init__.py
 │   ├── deposition.py
 │   ├── online_type.py
+│   ├── storage_backend.py
 │   ├── store.py
 │   ├── type_clusters.py
 │   └── working_frame.py

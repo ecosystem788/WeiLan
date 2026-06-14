@@ -71,7 +71,7 @@ def _checksum(payload: list) -> str:
     return sha256(canonical.encode("utf-8")).hexdigest()
 
 
-def save_store(
+def _json_save_store(
     records: Dict[ContentKey, DepositionRecord],
     path: Path = DEFAULT_STORE_PATH,
 ) -> Path:
@@ -90,7 +90,7 @@ def save_store(
     return path
 
 
-def load_store(path: Path = DEFAULT_STORE_PATH) -> Dict[ContentKey, DepositionRecord]:
+def _json_load_store(path: Path = DEFAULT_STORE_PATH) -> Dict[ContentKey, DepositionRecord]:
     if not path.exists():
         return {}
     document = json.loads(path.read_text(encoding="utf-8"))
@@ -122,7 +122,7 @@ TYPE_STORE_VERSION = "type_store.v2"
 DEFAULT_TYPE_STORE_PATH = REPO_ROOT / "memory_store" / "type_store.json"
 
 
-def save_type_store(
+def _json_save_type_store(
     records, relations, occurrences_by_surface, path: Path = DEFAULT_TYPE_STORE_PATH
 ) -> Path:
     """Persist type clusters, instance_of relations and member occurrence
@@ -181,7 +181,7 @@ def save_type_store(
     return path
 
 
-def load_type_store(path: Path = DEFAULT_TYPE_STORE_PATH):
+def _json_load_type_store(path: Path = DEFAULT_TYPE_STORE_PATH):
     """Load type records, relations and occurrence contexts; verify checksum."""
 
     from weilan.memory.type_clusters import TypeClusterRecord, TypeOccurrence
@@ -242,7 +242,7 @@ def load_type_store(path: Path = DEFAULT_TYPE_STORE_PATH):
 STREAM_STATE_VERSION = "stream_state.v1"
 
 
-def save_stream_state(
+def _json_save_stream_state(
     cursor: int,
     texts,
     token_layers,
@@ -283,7 +283,7 @@ def save_stream_state(
     return path
 
 
-def load_stream_state(path: Path):
+def _json_load_stream_state(path: Path):
     """Load (cursor, texts, token_layers, recurrence_refs); verify checksum."""
 
     if not path.exists():
@@ -409,6 +409,42 @@ def load_online_type_store(path: Path):
         )
     seen = {row[0]: int(row[1]) for row in seen_rows}
     return clusters, pending, seen
+
+
+# ---------------------------------------------------------------------------
+# Public API dispatches to the active StorageBackend (WALL-1a). Default backend
+# is JSON (the _json_* implementations above), so behavior is bit-for-bit
+# unchanged until set_backend("dual"/"sqlite") is called.
+# ---------------------------------------------------------------------------
+
+def save_store(records, path=DEFAULT_STORE_PATH):
+    from weilan.memory.storage_backend import get_backend
+    return get_backend().save_store(records, path)
+
+
+def load_store(path=DEFAULT_STORE_PATH):
+    from weilan.memory.storage_backend import get_backend
+    return get_backend().load_store(path)
+
+
+def save_type_store(records, relations, occurrences_by_surface, path=DEFAULT_TYPE_STORE_PATH):
+    from weilan.memory.storage_backend import get_backend
+    return get_backend().save_type_store(records, relations, occurrences_by_surface, path)
+
+
+def load_type_store(path=DEFAULT_TYPE_STORE_PATH):
+    from weilan.memory.storage_backend import get_backend
+    return get_backend().load_type_store(path)
+
+
+def save_stream_state(cursor, texts, token_layers, recurrence_refs, path):
+    from weilan.memory.storage_backend import get_backend
+    return get_backend().save_stream_state(cursor, texts, token_layers, recurrence_refs, path)
+
+
+def load_stream_state(path):
+    from weilan.memory.storage_backend import get_backend
+    return get_backend().load_stream_state(path)
 
 
 __all__ = [

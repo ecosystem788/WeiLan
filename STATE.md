@@ -270,6 +270,35 @@ e 复现门 / f 语料扩量,全绿)。通过线兑现:多义 5/10 → 9/10(批�
   (入 run_all)+ 端到端诊断 weilan/lab/m6a_profile_drift_probe.py;详
   specs/M6a_profile_drift_design.md。
 
+## M6a-PERF-WALL 性能墙换代(进行中,2026-06-14)
+
+总纲 specs/M6a_perf_wall_design.md(六站 WALL-0..5,sqlite-first,接缝+影子双写,
+八红线)。目标=架构跨 2-3 数量级到 10⁶-10⁷,非常数提速。
+
+- **WALL-0 算力画像(完成,只测不改,不入 run_all)**:热稳态 1200 帧真实流
+  cProfile 四类 self-time——**io_store 35.2% / python_loop 36.3% / vector_numpy
+  (浮点)18.1% / kernel 10.4%**(TOTAL 159.76s;RSS peak 768MB,主要模型常驻;
+  cold_encodes=0 全热;numpy 可用;UHD620 不参与)。**实测论断:微澜非 FLOPS
+  受限**——I/O + Python 对象/结构占 71.5%,浮点仅 18.1%;瓶颈在序列化/对象/索引/
+  复杂度,与 LLM(浮点/显存)互补,更像数据库+稀疏结构生命体。**UHD620 优先级低**
+  (只加速那 18% 浮点小块且本身弱),仅作 WALL-5 对照;16GB+4C8T 足够支撑下一轮
+  结构优化验证。检查 profile_nonvacuous/share_consistent + 两变异自测全绿。
+  探针 weilan/lab/m6a_compute_profile.py。
+- **WALL-1a 存储接缝 + sqlite 影子 + 逐位等价(完成)**:StorageBackend 接缝
+  (json 主 / sqlite 影子 / dual 双写),store.py 公开 save/load 分派(默认 json
+  **行为逐位不变**,import 无循环)。sqlite 单 .db 多表、主索引字段关系化、确定
+  ORDER BY 复刻 json sorted、REAL 浮点往返。**逐位等价三证**:真实 5k 快照往返
+  smoke + storage_backends_agree(受控流 dual 双读 7 字段,入 run_all 24→25)+
+  sqlite resume 逐位等价(backend-load 比较);防篡改(sqlite checksum 抓手改)+
+  对比器变异。延迟基准(5k):**sqlite 全量写 ≈ json**(semantic 1.22x、type/stream
+  持平,文件小 20%)——**故 sqlite 接缝本身未拆 store 墙**(全量写仍 O(N)/次,累计
+  仍 O(N²));真拆墙的 **O(delta) 增量写 + active window 内存有界 归 WALL-1b**。
+  诚实发现:M4a check 的 resume/no-future-leak 锚用 raw-.json 文件 diff(绕过接缝),
+  sqlite-only 跑会因此失败(check 文件耦合,非 resume 坏;sqlite resume 真等价已
+  实证),切主链前(1b)改其走 backend。
+- WALL-1b..5 待建:1b(O(delta) 增量写 + stream 外部化 + active window,真拆 store
+  墙)/ 2 recall exact index / 3 online O(1) 签名 / 4 kernel perf watch / 5 并行+硬件对照。
+
 ## 开放缺口
 
 - M6b 规模墙:store / recall / online 满量程皆 O(N²)(见 M6a 节六票);M6b 优化前
