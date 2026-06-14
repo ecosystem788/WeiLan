@@ -56,6 +56,22 @@
   改写 M1 零样本测量,**否决原文**;#1/#2(探针观测+诚实裁决)**采纳**。修复站
   specs/M6a_profile_drift_design.md(靶=SVO-cap 稀释鲁棒性,M1 显式受保护,带杀死
   测试),待裁决后实现。证据:weilan/lab/m6a_profile_drift_probe.py(诊断+冻结消融)。
+- **M6a-PROFILE-DRIFT-1 修复落地(形态C,用户裁定方向二"不硬排除交竞争")**。
+  实现:role_rules._pair_candidates 的 **type_of 分支尊重** SVO/voice 排除、
+  **modifies 分支(裸定语/的连接)豁免**;generate_role_candidates 仍传
+  excluded=(rel_idx,)。一处先天层改动,无中文字面量(rules_20_8b 绿)。
+  **形态A→C 转折(可证伪实证)**:先试形态A(generate excluded=() 全不排除),
+  run_all 当场否决——SVO 句相邻对落 type_of 分支造虚假 type_of,破 m5a(10/12)/
+  m5c(噪声重写 q06/q11)/overmerge;回归网抓副作用,收敛到形态C(只豁免 modifies)。
+  **杀死测试全兑现**:0/5k/10k 真实流地板恢复 30/36 且 attr_mod_001 复正;M1 零位移
+  (profile_strict 0/4、few_shot 4/4,M1_PASS);6 旧失分不假修(batch 30/36 逐题
+  不变);无新裸定语假阳(变异演示 head 压破词对门 0.2 则不救);不写内容词特例;
+  run_all 24/24(521.3s);M5 问答/噪声不变。诊断器官随修复**反转为"修复回归"**
+  (原冻结消融证据见上条与 logs)。**为何方向二非方向一**:方向二贴内核(结构提
+  候选、竞争定胜负)、对 M1 零影响、不引入隐形调参(方向一平滑/下限估计 100k 可能
+  复发)。回归网 23→24。证据:weilan/language_ingress/role_rules.py、
+  weilan/lab/profile_drift_m6a_check.py(入网,变异=漂移破词对门则 modifies 消失)、
+  weilan/lab/m6a_profile_drift_probe.py(端到端真实流 0/5k/10k=30)。
 
 ## 2026-06-13
 

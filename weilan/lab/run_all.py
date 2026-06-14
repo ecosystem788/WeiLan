@@ -36,6 +36,7 @@ CHECKS = (
     "weilan.lab.noise_probe_m5c_check",
     "weilan.lab.online_type_t1_check",
     "weilan.lab.order_audit_t1_check",
+    "weilan.lab.profile_drift_m6a_check",
 )
 
 

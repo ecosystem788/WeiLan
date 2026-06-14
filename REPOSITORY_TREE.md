@@ -328,10 +328,13 @@ logs/
 ├── 20260614.md
 ├── m6a_floor_diag.txt
 ├── m6a_probe_full_run.txt
+├── m6a_profdrift_10k.txt
 ├── m6a_profile_drift_diag.txt
 ├── run_all_m6a_baseline.txt
 ├── run_all_m6a_postadd.txt
-└── run_all_m6a_profdrift.txt
+├── run_all_m6a_profdrift.txt
+├── run_all_profdrift_fix.txt
+└── run_all_profdrift_formC.txt
 memory_store/
 ├── m4c_real_cold_snapshot/
 │   ├── semantic_store.json
@@ -421,6 +424,7 @@ weilan/
 │   ├── order_audit_t1_check.py
 │   ├── overmerge_audit_20_8f.py
 │   ├── overmerge_audit_20_8f_check.py
+│   ├── profile_drift_m6a_check.py
 │   ├── question_m5b_check.py
 │   ├── readout_m5a_check.py
 │   ├── real_stream_m4c_check.py

@@ -378,7 +378,11 @@ def _pair_candidates(
             if saw_attributive and probe < len(texts):
                 y_idx = probe
                 attributive_link = True
-        if y_idx < 0 or (y_idx in excluded_indexes and not attributive_link):
+        # form C: the modifies branches below are exempt from the SVO/voice
+        # exclusion (a property-like head still modifies its noun even when that
+        # noun was chosen as the relation under profile drift); only the type_of
+        # branch honors the exclusion (guarded there).
+        if y_idx < 0:
             continue
         y_term = texts[y_idx]
         slot_key = f"attr:{x_term}:{y_term}"
@@ -424,6 +428,11 @@ def _pair_candidates(
             x_property < PROPERTY_PAIR_THRESHOLD
             and y_property < PROPERTY_PAIR_THRESHOLD
         ):
+            # form C: type_of (entity pairing) honors the SVO/voice exclusion so
+            # the relation word and its agent/patient neighbors do not spawn
+            # spurious type_of pairs (form A did, breaking m5a/m5c/overmerge).
+            if x_idx in excluded_indexes or y_idx in excluded_indexes:
+                continue
             type_slot = f"type:{x_term}:{y_term}"
             candidates.extend((
                 _candidate(sid=sid, sentence_ref=sentence_ref, slot_key=type_slot,
@@ -464,6 +473,16 @@ def generate_role_candidates(
         svo, rel_idx = _svo_candidates(sid, sentence_ref, texts, profiles)
         candidates.extend(svo)
     candidates.extend(_predicative_candidates(sid, sentence_ref, texts, profiles))
+    # M6a-PROFILE-DRIFT-1 (form C): SVO/voice still mark their relation word as
+    # excluded, but the pair rule honors that exclusion ONLY for its type_of
+    # (entity-pairing) branch — the modifies branches (attributive-de and
+    # prenominal-property) are exempt. So when open-vocabulary profile drift
+    # makes SVO pick a noun as the relation (property_score diluted past the
+    # cap), a property-like head still forms its bare `modifies` slot (fixing
+    # the measured 30->29 controlled-floor drop), while the relation word does
+    # NOT spawn spurious type_of pairs from the agent/verb/patient run (form A
+    # did, which broke m5a/m5c/overmerge). Candidates are proposed by structure;
+    # winners are decided by competition.
     excluded = (rel_idx,) if rel_idx is not None else ()
     candidates.extend(
         _pair_candidates(sid, sentence_ref, texts, profiles, excluded)

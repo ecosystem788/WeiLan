@@ -1,48 +1,38 @@
-"""M6a-PROFILE-DRIFT-1 diagnostic: localize and prove the scale-induced floor
-corruption (the evidence pointer behind DECISIONS 2026-06-14).
+"""M6a-PROFILE-DRIFT-1 fix regression (end-to-end, real stream): after the SVO
+"don't hard-exclude, compete" fix (form A), living real Leipzig news no longer
+corrupts the controlled floor — attr_mod_001 '红苹果放在桌上' stays correct at
+scale and the 42-item floor holds at 30/36.
 
-This is a DIAGNOSTIC, not a gate: it is NOT in weilan.lab.run_all (it streams
-thousands of real sentences; ~6-7 min). It builds no organ and changes none.
+This is the end-to-end companion to weilan.lab.profile_drift_m6a_check (which
+guards the same property fast + synthetically + with a mutation self-test, in
+run_all). It is a DIAGNOSTIC, NOT in run_all (~3-4 min: a records-only
+reproduction of 0 and 5k real sentences).
 
-Finding it reproduces: living real Leipzig news corrupts exactly one controlled
-exam item — attr_mod_001 '红苹果放在桌上' (expected `modifies`) — flipping the
-42-item floor 30/36 -> 29/36 at 5k. The channel is the DISTRIBUTION PROFILE,
-not recall: real news dilutes property_score(红)=after_predicative/occurrence
-from 6/10=0.60 down past SVO_LEFT_PROPERTY_CAP=0.4 to 6/16=0.375, so the SVO
-rule wrongly promotes 苹果 to a relation (verb) and consumes it, and the bare
-attributive `modifies` slot never forms.
+History (DECISIONS 2026-06-14): BEFORE the fix this same run showed 0-real=30 /
+5k-real=29 — the first measured open-vocabulary corruption of a controlled
+judgment, proven (by a freeze ablation) to flow through the DISTRIBUTION
+PROFILE channel, not recall. AFTER the fix the floor holds at both scales.
 
-Method (faithful but fast): the floor verdict is a function of (rule layer +
-deposition store records) only — the online type former and the working-frame
-type-recall are observational in scheduler.step() (their assignments never
-enter the competition). So this reproduces the records faithfully while
-skipping the observational clustering / type-recall / disk I/O / embeddings
-(which never touch records), then scores all 42 controlled items per item.
+Method: the floor verdict is a function of (rule layer + deposition records);
+the online former and the working-frame type-recall are observational in
+scheduler.step() (their assignments never enter the competition). So this
+reproduces the records faithfully while skipping them (and disk I/O, embeddings,
+which never touch records), then scores all 42 controlled items per item.
 
-What is verified, and how each can fail:
-
-  1. corruption_reproduced — at 0 real sentences the floor is 30/36 and
-     attr_mod_001 is correct; at 5k real sentences the floor is < 30 and
-     attr_mod_001 is wrong. (The finding is real and reproducible.)
-  2. profile_channel_isolated — freezing the distribution profiles during the
-     real stream (while records AND recurrence still accumulate real-news
-     content) RECOVERS the floor to 30/36 and fixes attr_mod_001. (The cause is
-     the profile channel, proven by ablation — not recall, not clustering.)
-
-Self-test (teeth): the freeze ablation must actually DISTINGUISH — live-5k and
-frozen-5k must disagree on attr_mod_001; a no-op ablation would prove nothing
-and is rejected.
+Verified:
+  floor_holds_under_real_stream — 0-real and 5k-real both score 30/36 with
+  attr_mod_001 correct (exposure no longer corrupts judgment).
+Self-test: a forged sub-floor point is rejected (the check is non-vacuous).
 
 Run:
 
-    python -m weilan.lab.m6a_profile_drift_probe
-    python -m weilan.lab.m6a_profile_drift_probe --scale 5000
+    python -m weilan.lab.m6a_profile_drift_probe [--scale 5000]
 """
 
 import sys
 import tempfile
 from pathlib import Path
-from typing import Callable, Dict, List, Tuple
+from typing import Callable, List, Tuple
 
 import weilan.runtime.scheduler as sched_mod
 from weilan.lab.eval_20_8d import evaluate_item, load_items, winners_of
@@ -62,12 +52,10 @@ def _noop(*args, **kwargs):
     return None
 
 
-def build_records_state(n_real: int, provider, freeze_profiles: bool):
+def build_records_state(n_real: int, provider):
     """Stream the first ``n_real`` Leipzig sentences, reproducing the deposition
-    store faithfully while skipping everything the floor does not depend on. If
-    ``freeze_profiles`` the real-news frames do NOT advance the distribution
-    profiles (records and recurrence still accumulate real-news content), which
-    isolates the profile channel."""
+    store faithfully while skipping everything the floor does not depend on
+    (online clustering, type-recall, disk I/O, embeddings)."""
 
     sched_mod.save_store = _noop
     sched_mod.save_stream_state = _noop
@@ -77,19 +65,13 @@ def build_records_state(n_real: int, provider, freeze_profiles: bool):
     sch._ingest_online = _noop          # observational w.r.t. records
     sch.recluster = _noop               # observational
     sch._recall_assignments = lambda *a, **k: ()  # observational (type recall)
-
-    real_advance = sch._advance_profiles
-    if freeze_profiles:
-        sch._advance_profiles = _noop
     for text in leipzig_stream(n_real):
         sch.step(text)
-    if freeze_profiles:
-        sch._advance_profiles = real_advance  # controlled items profile normally
     return sch
 
 
-def floor_and_item(n_real: int, provider, freeze_profiles: bool) -> Tuple[int, int, bool]:
-    sch = build_records_state(n_real, provider, freeze_profiles)
+def floor_and_item(n_real: int, provider) -> Tuple[int, int, bool]:
+    sch = build_records_state(n_real, provider)
     items = load_items()
     for item in items:  # cold pass
         sch.step(item.text)
@@ -106,48 +88,23 @@ def floor_and_item(n_real: int, provider, freeze_profiles: bool) -> Tuple[int, i
     return correct, scoreable, item_ok
 
 
-# ---------------------------------------------------------------------------
-# Checks
-# ---------------------------------------------------------------------------
-
-def check_corruption_reproduced(base, live) -> None:
-    b_correct, b_score, b_item = base
-    l_correct, _l_score, l_item = live
-    if not (b_correct == FLOOR_FULL and b_item):
+def check_floor_holds(label: str, point: Tuple[int, int, bool]) -> None:
+    correct, scoreable, item_ok = point
+    if not (correct >= FLOOR_FULL and item_ok):
         raise DiagFailure(
-            f"baseline (0 real) should be {FLOOR_FULL}/{b_score} with {CORRUPTED_ITEM}"
-            f" correct; got {b_correct}/{b_score}, item_ok={b_item}"
-        )
-    if not (l_correct < FLOOR_FULL and not l_item):
-        raise DiagFailure(
-            f"5k-real should drop below {FLOOR_FULL} with {CORRUPTED_ITEM} wrong;"
-            f" got {l_correct}, item_ok={l_item}"
+            f"{label}: floor {correct}/{scoreable}, {CORRUPTED_ITEM}_ok={item_ok};"
+            f" expected >= {FLOOR_FULL}/{scoreable} with the item correct"
+            " (exposure must not corrupt judgment after the fix)"
         )
 
 
-def check_profile_channel_isolated(frozen) -> None:
-    f_correct, f_score, f_item = frozen
-    if not (f_correct == FLOOR_FULL and f_item):
-        raise DiagFailure(
-            f"freezing profiles should recover {FLOOR_FULL}/{f_score} with"
-            f" {CORRUPTED_ITEM} correct (channel = profiles); got"
-            f" {f_correct}/{f_score}, item_ok={f_item}"
-        )
+def selftest_rejects_subfloor() -> None:
+    try:
+        check_floor_holds("forged", (FLOOR_FULL - 1, 36, False))
+    except DiagFailure:
+        return
+    raise DiagFailure("sub-floor point accepted — check is vacuous")
 
-
-def selftest_ablation_has_teeth(live, frozen) -> None:
-    """The ablation must distinguish: live and frozen must disagree on the
-    corrupted item, else freezing proved nothing."""
-
-    if live[2] == frozen[2]:
-        raise DiagFailure(
-            "live-5k and frozen-5k agree on the item — ablation is vacuous"
-        )
-
-
-# ---------------------------------------------------------------------------
-# Harness
-# ---------------------------------------------------------------------------
 
 def main(argv=None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
@@ -157,20 +114,18 @@ def main(argv=None) -> int:
     if "--scale" in argv:
         scale = int(argv[argv.index("--scale") + 1])
 
-    print("== M6a-PROFILE-DRIFT-1 diagnostic ==")
+    print("== M6a-PROFILE-DRIFT-1 fix regression ==")
     provider = default_provider()
     print(f"provider: {provider.provider_kind}")
     if provider.provider_kind.startswith("hash_fallback"):
         print("RESULT: FAIL (real embedding model unavailable)")
         return 1
-    print(f"scale={scale} (records-only reproduction; ~6-7 min)")
+    print(f"scale={scale} (records-only reproduction; ~3-4 min)")
 
-    base = floor_and_item(0, provider, freeze_profiles=False)
-    live = floor_and_item(scale, provider, freeze_profiles=False)
-    frozen = floor_and_item(scale, provider, freeze_profiles=True)
-    print(f"  0-real            floor={base[0]}/{base[1]}  {CORRUPTED_ITEM}_ok={base[2]}")
-    print(f"  {scale}-real live      floor={live[0]}/{live[1]}  {CORRUPTED_ITEM}_ok={live[2]}")
-    print(f"  {scale}-real frozen    floor={frozen[0]}/{frozen[1]}  {CORRUPTED_ITEM}_ok={frozen[2]}")
+    base = floor_and_item(0, provider)
+    live = floor_and_item(scale, provider)
+    print(f"  0-real        floor={base[0]}/{base[1]}  {CORRUPTED_ITEM}_ok={base[2]}")
+    print(f"  {scale}-real      floor={live[0]}/{live[1]}  {CORRUPTED_ITEM}_ok={live[2]}")
 
     failures: List[str] = []
 
@@ -182,23 +137,23 @@ def main(argv=None) -> int:
             failures.append(f"{name}: {failure}")
             print(f"[check] {name}: FAIL — {failure}")
 
-    run_check("corruption_reproduced", lambda: check_corruption_reproduced(base, live))
-    run_check("profile_channel_isolated", lambda: check_profile_channel_isolated(frozen))
+    run_check("floor_holds@0", lambda: check_floor_holds("0-real", base))
+    run_check(f"floor_holds@{scale}", lambda: check_floor_holds(f"{scale}-real", live))
 
     try:
-        selftest_ablation_has_teeth(live, frozen)
-        print("[self-test] ablation_has_teeth: PASS (freeze changes the verdict)")
+        selftest_rejects_subfloor()
+        print("[self-test] rejects_subfloor: PASS (sub-floor rejected)")
     except DiagFailure as failure:
-        failures.append(f"self-test ablation_has_teeth: {failure}")
-        print(f"[self-test] ablation_has_teeth: FAIL — {failure}")
+        failures.append(f"self-test rejects_subfloor: {failure}")
+        print(f"[self-test] rejects_subfloor: FAIL — {failure}")
 
     print()
     if failures:
         print(f"RESULT: FAIL ({len(failures)} problems)")
         return 1
     print(
-        "RESULT: PASS — corruption localized to "
-        f"{CORRUPTED_ITEM}; profile channel proven by freeze ablation"
+        "RESULT: PASS — controlled floor holds under real-stream exposure"
+        f" (0 and {scale}); profile drift no longer flips the bare modifier"
     )
     return 0
 
