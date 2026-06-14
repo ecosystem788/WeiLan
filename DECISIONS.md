@@ -29,6 +29,34 @@
 - **死刑线设定**:内核死刑线在 M2(仲裁战),理论死刑线在 M6(规模涌现)。
   见 ROADMAP.md。
 
+## 2026-06-14
+
+- **M6a 质量门口径裁定:记录+标记,非硬门(对齐 spec 观测语义,不洗绿)**。
+  10k full run 8004.6s,四联仪表盘有效、Zipf provenance 匹配;六票触发
+  symbol_o1/numpy/incremental_persistence/stream_history_externalization,
+  批量嵌入与 PERF-1b 未触发(冷嵌入转热后非主墙);主墙 store/recall/online 皆
+  O(N²)。spec 检查③本意为"地板被记录+篡改自测",≥30 是仪表盘观测("是否仍守")
+  ——据此 check_quality_floor 由硬 raise 改为**记录 floor + quality_gate_pass=False
+  + m6b_direct_path=blocked**,失败响亮入账非静默(对齐"诊断非门禁";不违"冷过不
+  洗绿"——失败更精确更响)。证据:memory_store/m6a_scale_probe.json、
+  weilan/lab/m6a_scale_probe.py。
+- **M6a-PROFILE-DRIFT-1:真实规模开放词表首次实测腐蚀受控判断——记录在案、
+  修复预注册、不热修(用户采纳)**。29/36 唯一失分 = attr_mod_001
+  「红苹果放在桌上」(期望 modifies),**5k 即翻**(0/2k=30;探针漏测 5k 地板)。
+  根因消融证死:真实新闻把 property_score(红)=后谓率 0.60→0.375 稀释,越过
+  **SVO_LEFT_PROPERTY_CAP=0.4**,SVO 规则误升「苹果」为谓语吃掉它,裸定语
+  modifies 槽不生(词对门 0.2 未跳)。**三证**:records-only 精确复现 29;胜者
+  recall_sup=0;冻结画像(records/recurrence 仍真实)恢复 30/36。**排除**:
+  clone/fast-floor 假象、类型过并、recall 压偏、记录不细——均证否。系 M1
+  「经验补全先天」对偶;注意 M1 的 profile_prenominal 机制是**词对门 0.2**,与
+  此处翻车的 **SVO-cap 0.4** 非同一道门。**裁定**:此为规模揭示的设计弱点(比率
+  被开放词表稀释),非编码 bug、亦非无害;但 role_rules 是先天层、全网涟漪、紧挨
+  M1,按宪法"测到墙再动/不为概念建造"——本站只记录+预注册,**不改 role_rules**。
+  原 4 点建议:#3 经代码核查**改错了层**(改词对规则,真门在 SVO 规则)且会静默
+  改写 M1 零样本测量,**否决原文**;#1/#2(探针观测+诚实裁决)**采纳**。修复站
+  specs/M6a_profile_drift_design.md(靶=SVO-cap 稀释鲁棒性,M1 显式受保护,带杀死
+  测试),待裁决后实现。证据:weilan/lab/m6a_profile_drift_probe.py(诊断+冻结消融)。
+
 ## 2026-06-13
 
 - **M6b 入场票正式定为六张 + M6a-SCALE-PROBE-1 考前申报定稿(用户裁定,

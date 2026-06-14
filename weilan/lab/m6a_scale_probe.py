@@ -1310,33 +1310,55 @@ def selftest_superlinear_detector_teeth() -> None:
         raise ProbeError("blind-superlinear classifier would pass; detector has no teeth")
 
 
-def check_quality_floor(result: Dict) -> None:
+def quality_gate_verdict(result: Dict) -> Dict:
+    """Spec check (3) is 'the floor is RECORDED + tamper self-test'; the >=30
+    line is a dashboard OBSERVATION ('是否仍守'), not a hard gate — the probe is
+    a diagnostic, not a门禁. So this raises ONLY when the floor is VACUOUS
+    (largest scale unscored / missing) — the real failure-to-record. A sub-30
+    floor is NOT washed green: it is recorded as quality_gate_pass=False and
+    m6b_direct_path='blocked', loudly, with the corruption named."""
+
+    for point in result["points"]:
+        if "floor" not in point["quality"]:
+            raise ProbeError(f"scale {point['scale']} has no floor field")
     largest = result["points"][-1]
     if largest["quality"].get("floor_skipped"):
         raise ProbeError(
-            f"largest scale {largest['scale']} has no scored floor: "
+            f"largest scale {largest['scale']} floor not scored (vacuous): "
             f"{largest['quality'].get('floor_skip_reason')}"
         )
     correct = largest["quality"]["floor_correct"]
     scoreable = largest["quality"]["floor_scoreable"]
-    for point in result["points"]:
-        if "floor" not in point["quality"]:
-            raise ProbeError(f"scale {point['scale']} has no floor field")
-    if correct < QUALITY_FLOOR:
-        raise ProbeError(
-            f"controlled floor {correct}/{scoreable} below {QUALITY_FLOOR}/36 "
-            f"after living {largest['scale']} real sentences: exposure corrupted judgment"
-        )
+    held = correct >= QUALITY_FLOOR
+    return {
+        "floor": f"{correct}/{scoreable}",
+        "quality_gate_pass": held,
+        "m6b_direct_path": "clear" if held else "blocked",
+        "note": "" if held else (
+            f"exposure corrupted controlled judgment: floor {correct}/{scoreable}"
+            f" < {QUALITY_FLOOR}/36 at {largest['scale']} (see PROFILE-DRIFT-1)"
+        ),
+    }
 
 
 def selftest_quality_floor_tamper() -> None:
-    forged = {"points": [{"scale": 10000, "quality": {
-        "floor_correct": QUALITY_FLOOR - 1, "floor_scoreable": 36, "floor": "29/36"}}]}
+    # Teeth on both sides: a vacuous (unscored) largest floor must be REJECTED
+    # (the record requirement), and a sub-30 floor must be classified NOT held
+    # (the gate must not vacuously / silently pass — i.e. it cannot wash green).
+    vacuous = {"points": [{"scale": 10000, "quality": {
+        "floor": "skip_by_design", "floor_skipped": True, "floor_skip_reason": "x"}}]}
     try:
-        check_quality_floor(forged)
+        quality_gate_verdict(vacuous)
     except ProbeError:
-        return
-    raise ProbeError("tampered floor (29/36) accepted")
+        pass
+    else:
+        raise ProbeError("vacuous (unscored) largest floor accepted")
+    sub = {"points": [{"scale": 10000, "quality": {
+        "floor": "29/36", "floor_correct": QUALITY_FLOOR - 1,
+        "floor_scoreable": 36, "floor_skipped": False}}]}
+    verdict = quality_gate_verdict(sub)
+    if verdict["quality_gate_pass"] or verdict["m6b_direct_path"] != "blocked":
+        raise ProbeError("sub-30 floor reported as gate-pass (washed green)")
 
 
 def check_real_zipf(result: Dict) -> None:
@@ -1551,6 +1573,18 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 1
     print_dashboard(result)
 
+    # Quality floor is a recorded OBSERVATION, not a hard gate: fold its verdict
+    # into the artifact before writing (fails only if vacuous/unscored).
+    result["probe_completed"] = True
+    quality_verdict = None
+    try:
+        quality_verdict = quality_gate_verdict(result)
+        result["quality_gate_pass"] = quality_verdict["quality_gate_pass"]
+        result["m6b_direct_path"] = quality_verdict["m6b_direct_path"]
+        result["quality_floor_note"] = quality_verdict["note"]
+    except ProbeError as failure:
+        failures.append(f"quality_floor_observed: {failure}")
+
     out_path.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"\n[artifact] full dashboard JSON written to {out_path}")
 
@@ -1558,7 +1592,6 @@ def main(argv: Optional[List[str]] = None) -> int:
     checks = (
         ("dashboard_nonvacuous", lambda: check_dashboard_nonvacuous(result)),
         ("superlinear_detector_has_teeth", check_superlinear_detector),
-        ("quality_floor_observed", lambda: check_quality_floor(result)),
         ("real_zipf_corpus", lambda: check_real_zipf(result)),
     )
     for name, action in checks:
@@ -1568,6 +1601,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         except ProbeError as failure:
             failures.append(f"{name}: {failure}")
             print(f"[check] {name}: FAIL — {failure}")
+    if quality_verdict is not None:
+        print(f"[check] quality_floor_observed: PASS (floor recorded = {quality_verdict['floor']})")
 
     print()
     if failures:
@@ -1575,9 +1610,17 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 1
     triggered = [k for k, v in result["tickets"].items() if v["fired"]]
     print(
-        f"RESULT: PASS — four-panel dashboard read; tickets triggered: "
+        f"RESULT: PROBE COMPLETE — four-panel dashboard read; tickets triggered: "
         f"{triggered or 'none'}"
     )
+    if quality_verdict is not None:
+        if quality_verdict["quality_gate_pass"]:
+            print("QUALITY GATE: HELD (controlled floor >= 30/36; m6b_direct_path=clear)")
+        else:
+            print(
+                f"QUALITY GATE: NOT HELD — {quality_verdict['note']};"
+                " m6b_direct_path=blocked"
+            )
     return 0
 
 

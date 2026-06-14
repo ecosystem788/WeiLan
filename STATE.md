@@ -256,11 +256,21 @@ e 复现门 / f 语料扩量,全绿)。通过线兑现:多义 5/10 → 9/10(批�
   1378.29s;10k bucket 分相 store=562.71s,recall=479.15s,online=163.50s。
   六票触发:incremental_persistence / stream_history_externalization /
   symbol_o1 / numpy_hot_path。**M6b direct path blocked**。
+- **PROFILE-DRIFT-1 归因(记录在案,不热修)**:29/36 唯一失分 =
+  attr_mod_001「红苹果放在桌上」(属性组,期望 modifies),**5k 即翻**
+  (0/2k=30,5k/10k=29;探针漏测 5k 地板故表面记成 10k)。根因经消融证死:
+  真实新闻把 property_score(红)=后谓率 6/10=0.60 稀释到 6/16=0.375,**越过
+  SVO_LEFT_PROPERTY_CAP=0.4** → SVO 规则误将「苹果」升为谓语(红=施事/放=受事)
+  吃掉苹果,裸定语 modifies 槽不再生成;词对门 PROPERTY_PAIR_THRESHOLD=0.2 未跳。
+  三证:records-only 精确复现 29;胜者 recall_sup=0;**冻结画像(records/recurrence
+  仍真实)即恢复 30/36**。排除 clone 假象/类型过并/recall 压偏/记录不细。系 M1
+  「经验补全先天」的对偶(经验从非代表分布漂走判断)。诊断
+  weilan/lab/m6a_profile_drift_probe.py;修复预注册 specs/M6a_profile_drift_design.md。
 
 ## 开放缺口
 
-- M6b 不能直进:10k 质量地板已红,必须先处理导致 29/36 的规模后质量退化,
-  且优先墙为 store / recall / online。
+- M6b 不能直进:10k 质量地板红(29/36),已归因为 PROFILE-DRIFT-1(SVO-cap 比率
+  被开放词表稀释,见上),修复预注册不热修;且规模墙为 store / recall / online。
 - 输出边界:已有检索式嘴(M5),但尚无生成式复述/多轮对话层;答案仍以
   结构化读出和血统为中心。
 - OOV 零弃权:先天规则层对词表外内容词满信心做句法,噪声沉积
