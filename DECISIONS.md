@@ -422,3 +422,18 @@
   Main slope walls:store,recall,online。证据:
   `memory_store/m6a_scale_probe.json`, `logs/20260614.md`,
   `weilan/lab/m6a_scale_probe.py`。
+- **WALL-1b-1 完成:sqlite delta checkpoint,不是 active window / stream 外部化**。
+  裁定口径落地:① type recluster 暂时周期全写;② delta 由 scheduler 传 dirty,
+  backend 不做全量 diff;③ active window W 与 stream history externalization 留给
+  WALL-1b-2;④ sqlite 仍不决定语义,只存储和恢复痕迹。实现:StorageBackend 增
+  `dirty` 透明参数,JSON 忽略并保持 full save;SQLite 在 dirty 存在时只写 dirty
+  semantic records、append 新 lineage、append 新 frames / recurrence refs,checksum
+  保持,失败或禁用退回 full-write。验证:`python -m weilan.lab.storage_delta_wall1b_check`
+  PASS;三库(json full / sqlite full / sqlite delta)冷读逐位等价,sqlite-only resume
+  bit-equal,no-future-leak 不退,空 delta flush 不改变 recurrence/lineage eligibility,
+  手改 sqlite semantic 行被 checksum 抓住。结构计数:42 句 semantic+stream full=892
+  vs delta=275;同一帧增量 N=13 与 N=37 均 semantic=7 / stream=6,说明已拆写入
+  行数墙,但尚未声明 active window 或内存有界。证据:
+  `weilan/memory/storage_backend.py`, `weilan/runtime/scheduler.py`,
+  `weilan/lab/storage_delta_wall1b_check.py`, `python -m weilan.lab.run_all`
+  26/26(448.9s)。

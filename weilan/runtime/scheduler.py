@@ -150,6 +150,9 @@ class FrameStreamScheduler:
         self._online = OnlineTypeFormer(self.provider())
         for layer_index, layer in enumerate(self.token_layers):
             self._ingest_online(layer_index, self.texts[layer_index], layer)
+        self._dirty_semantic_keys = set()
+        self._dirty_frame_indices = set()
+        self._dirty_recurrence_refs = set()
 
     def _advance_profiles(self, tokens) -> None:
         touched = set()
@@ -230,11 +233,25 @@ class FrameStreamScheduler:
         )
         return frame.assignments
 
+    def _semantic_dirty_from_slots(self, slot_results) -> set:
+        dirty = set()
+        for result in slot_results:
+            if result.deferred:
+                continue
+            winner = next(
+                c for c in result.candidates if c.candidate_id == result.final_winner_id
+            )
+            if winner.role_type == "unknown_or_defer":
+                continue
+            dirty.add(candidate_content_key(winner))
+        return dirty
+
     def step(self, text: str) -> FrameResult:
         index = self.cursor
         tokens = tuple(token.text for token in tokenize(text))
         self.texts.append(text)
         self.token_layers.append(tokens)
+        self._dirty_frame_indices.add(index)
         self._advance_profiles(tokens)
         candidates = generate_role_candidates(
             sentence_index=index, text=text, profiles=self._profiles
@@ -259,6 +276,7 @@ class FrameStreamScheduler:
         )
 
         before = len(self.records)
+        self._dirty_semantic_keys.update(self._semantic_dirty_from_slots(slot_results))
         self.records = deposit_winners(self.records, slot_results)
 
         for candidate in candidates:
@@ -266,9 +284,12 @@ class FrameStreamScheduler:
                 continue
             if candidate.pattern_evidence < STRONG_EVIDENCE_FLOOR:
                 continue
-            self.recurrence_refs.setdefault(
-                candidate_content_key(candidate), set()
-            ).add(candidate.sentence_ref)
+            key = candidate_content_key(candidate)
+            refs = self.recurrence_refs.setdefault(key, set())
+            before_ref_count = len(refs)
+            refs.add(candidate.sentence_ref)
+            if len(refs) != before_ref_count:
+                self._dirty_recurrence_refs.add((key, candidate.sentence_ref))
 
         self._ingest_online(index, text, tokens)
 
@@ -370,14 +391,27 @@ class FrameStreamScheduler:
         return results
 
     def _persist(self) -> None:
-        save_store(self.records, self.store_dir / SEMANTIC_STORE_NAME)
+        semantic_dirty = {"semantic_keys": set(self._dirty_semantic_keys)}
+        stream_dirty = {
+            "frame_indices": set(self._dirty_frame_indices),
+            "recurrence_refs": set(self._dirty_recurrence_refs),
+        }
+        save_store(
+            self.records,
+            self.store_dir / SEMANTIC_STORE_NAME,
+            dirty=semantic_dirty,
+        )
         save_stream_state(
             self.cursor,
             self.texts,
             self.token_layers,
             self.recurrence_refs,
             self.store_dir / STREAM_STATE_NAME,
+            dirty=stream_dirty,
         )
+        self._dirty_semantic_keys.clear()
+        self._dirty_frame_indices.clear()
+        self._dirty_recurrence_refs.clear()
 
 
 __all__ = [

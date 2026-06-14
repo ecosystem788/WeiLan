@@ -1,6 +1,6 @@
 # STATE — 已测真相
 
-最后验证:2026-06-14,`python -m weilan.lab.run_all` 24/24 绿(521.3s 热缓存)。
+最后验证:2026-06-14,`python -m weilan.lab.run_all` 26/26 绿(448.9s 热缓存)。
 本文件只记录测量结果;就绪与否问 lab,不问本文件。
 
 **当前进度**:M1–M5 全站通过(工程站完成,牌桌见各节);CORPUS-2 真实
@@ -296,8 +296,16 @@ e 复现门 / f 语料扩量,全绿)。通过线兑现:多义 5/10 → 9/10(批�
   诚实发现:M4a check 的 resume/no-future-leak 锚用 raw-.json 文件 diff(绕过接缝),
   sqlite-only 跑会因此失败(check 文件耦合,非 resume 坏;sqlite resume 真等价已
   实证),切主链前(1b)改其走 backend。
-- WALL-1b..5 待建:1b(O(delta) 增量写 + stream 外部化 + active window,真拆 store
-  墙)/ 2 recall exact index / 3 online O(1) 签名 / 4 kernel perf watch / 5 并行+硬件对照。
+- **WALL-1b-1 sqlite delta checkpoint(完成,非 active window)**:scheduler 维护
+  dirty semantic keys / frame indices / recurrence refs,sqlite backend 在 dirty 存在时
+  只 UPSERT/append 脏记录并保留 checksum;dirty=None 或 delta 失败退回 full-write。
+  JSON 默认主链仍 full save,行为逐位不变。三库冷读逐位等价(json full / sqlite full /
+  sqlite delta),sqlite-only resume bit-equal,no-future-leak 不退,recurrence_refs 空
+  flush 不自证。结构计数:受控 42 句 semantic+stream 写入 full=892 行级操作 vs
+  delta=275;同一帧增量在 N=13 与 N=37 均为 semantic=7 / stream=6。检查
+  weilan/lab/storage_delta_wall1b_check.py 入 run_all(25→26)。
+- WALL-1b-2..5 待建:1b-2(stream 外部化 + active window,内存有界)/ 2 recall exact
+  index / 3 online O(1) 签名 / 4 kernel perf watch / 5 并行+硬件对照。
 
 ## 开放缺口
 

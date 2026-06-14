@@ -53,6 +53,58 @@ def _table_exists(conn, name: str) -> bool:
     ).fetchone() is not None
 
 
+def _semantic_checksum_rows(records: Dict[ContentKey, DepositionRecord]) -> list:
+    rows = []
+    for key in sorted(records):
+        record = records[key]
+        rows.append(
+            [
+                list(key[:3]) + [bool(key[3])],
+                record.strength,
+                record.win_count,
+                [
+                    [entry.sentence_ref, entry.slot_key, entry.margin]
+                    for entry in record.lineage
+                ],
+            ]
+        )
+    return rows
+
+
+def _stream_checksum_rows(texts, token_layers, recurrence_refs) -> Tuple[list, list]:
+    item_rows = [
+        {"text": text, "tokens": list(tokens)}
+        for text, tokens in zip(texts, token_layers)
+    ]
+    recur_rows = [
+        {"key": list(key[:3]) + [bool(key[3])], "refs": sorted(recurrence_refs[key])}
+        for key in sorted(recurrence_refs)
+    ]
+    return item_rows, recur_rows
+
+
+def _semantic_dirty_keys(dirty) -> Optional[set]:
+    if dirty is None:
+        return None
+    if isinstance(dirty, dict):
+        return set(dirty.get("semantic_keys", dirty.get("keys", ())))
+    return set(dirty)
+
+
+def _stream_dirty_parts(dirty) -> Optional[Tuple[set, set]]:
+    if dirty is None:
+        return None
+    if isinstance(dirty, dict):
+        frames = set(dirty.get("frame_indices", dirty.get("frames", ())))
+        recurrence_refs = set(dirty.get("recurrence_refs", ()))
+        return frames, recurrence_refs
+    return set(), set()
+
+
+class _DeltaUnavailable(Exception):
+    """Internal signal: this database needs a full checkpoint first."""
+
+
 # ---------------------------------------------------------------------------
 # JSON backend — delegates to the existing store.py JSON implementation.
 # ---------------------------------------------------------------------------
@@ -60,7 +112,7 @@ def _table_exists(conn, name: str) -> bool:
 class JsonBackend:
     kind = "json"
 
-    def save_store(self, records, path):
+    def save_store(self, records, path, dirty=None):
         from weilan.memory import store
         return store._json_save_store(records, path)
 
@@ -76,7 +128,7 @@ class JsonBackend:
         from weilan.memory import store
         return store._json_load_type_store(path)
 
-    def save_stream_state(self, cursor, texts, token_layers, recurrence_refs, path):
+    def save_stream_state(self, cursor, texts, token_layers, recurrence_refs, path, dirty=None):
         from weilan.memory import store
         return store._json_save_stream_state(cursor, texts, token_layers, recurrence_refs, path)
 
@@ -92,6 +144,17 @@ class JsonBackend:
 class SqliteBackend:
     kind = "sqlite"
 
+    def __init__(self, delta_enabled: bool = True):
+        self.delta_enabled = delta_enabled
+        self.last_write_stats: Dict[str, dict] = {}
+        self.write_history: List[dict] = []
+
+    def _record_stats(self, store_name: str, stats: dict) -> None:
+        stats = dict(stats)
+        stats["store"] = store_name
+        self.last_write_stats[store_name] = stats
+        self.write_history.append(stats)
+
     def _db(self, path) -> Path:
         return Path(path).parent / SQLITE_DB_NAME
 
@@ -104,27 +167,41 @@ class SqliteBackend:
 
     # --- semantic ---------------------------------------------------------
 
-    def save_store(self, records: Dict[ContentKey, DepositionRecord], path):
+    def _ensure_semantic_schema(self, conn: sqlite3.Connection) -> None:
+        conn.executescript(
+            """
+            CREATE TABLE IF NOT EXISTS records(
+              role TEXT, src TEXT, tgt TEXT, neg INTEGER,
+              strength REAL, win_count INTEGER,
+              PRIMARY KEY(role, src, tgt, neg));
+            CREATE TABLE IF NOT EXISTS lineage(
+              id INTEGER PRIMARY KEY AUTOINCREMENT,
+              role TEXT, src TEXT, tgt TEXT, neg INTEGER, seq INTEGER,
+              sentence_ref TEXT, slot_key TEXT, margin REAL);
+            CREATE TABLE IF NOT EXISTS semantic_meta(k TEXT PRIMARY KEY, v TEXT);
+            CREATE INDEX IF NOT EXISTS lineage_key
+              ON lineage(role, src, tgt, neg, seq);
+            """
+        )
+
+    def save_store(self, records: Dict[ContentKey, DepositionRecord], path, dirty=None):
+        dirty_keys = _semantic_dirty_keys(dirty)
+        if dirty_keys is not None and self.delta_enabled:
+            try:
+                return self._save_store_delta(records, path, dirty_keys)
+            except Exception:
+                return self._save_store_full(records, path, mode="fallback_full")
+        mode = "full_disabled" if dirty_keys is not None else "full"
+        return self._save_store_full(records, path, mode=mode)
+
+    def _save_store_full(
+        self, records: Dict[ContentKey, DepositionRecord], path, mode: str = "full"
+    ):
         conn = self._connect(path)
         try:
-            conn.executescript(
-                """
-                CREATE TABLE IF NOT EXISTS records(
-                  role TEXT, src TEXT, tgt TEXT, neg INTEGER,
-                  strength REAL, win_count INTEGER,
-                  PRIMARY KEY(role, src, tgt, neg));
-                CREATE TABLE IF NOT EXISTS lineage(
-                  id INTEGER PRIMARY KEY AUTOINCREMENT,
-                  role TEXT, src TEXT, tgt TEXT, neg INTEGER, seq INTEGER,
-                  sentence_ref TEXT, slot_key TEXT, margin REAL);
-                CREATE TABLE IF NOT EXISTS semantic_meta(k TEXT PRIMARY KEY, v TEXT);
-                CREATE INDEX IF NOT EXISTS lineage_key
-                  ON lineage(role, src, tgt, neg, seq);
-                """
-            )
+            self._ensure_semantic_schema(conn)
             conn.execute("DELETE FROM records")
             conn.execute("DELETE FROM lineage")
-            checks = []
             for key in sorted(records):
                 record = records[key]
                 role, src, tgt, neg = key[0], key[1], key[2], 1 if key[3] else 0
@@ -139,14 +216,98 @@ class SqliteBackend:
                         (role, src, tgt, neg, seq, entry.sentence_ref,
                          entry.slot_key, entry.margin),
                     )
-                checks.append([list(key[:3]) + [bool(key[3])], record.strength,
-                               record.win_count,
-                               [[e.sentence_ref, e.slot_key, e.margin] for e in record.lineage]])
             conn.execute(
                 "INSERT OR REPLACE INTO semantic_meta VALUES('checksum', ?)",
-                (_canonical_checksum(checks),),
+                (_canonical_checksum(_semantic_checksum_rows(records)),),
             )
             conn.commit()
+            lineage_count = sum(len(record.lineage) for record in records.values())
+            self._record_stats(
+                "semantic",
+                {
+                    "mode": mode,
+                    "record_upserts": len(records),
+                    "lineage_inserts": lineage_count,
+                    "lineage_deletes": "all",
+                    "meta_upserts": 1,
+                    "row_writes": len(records) + lineage_count + 1,
+                    "historical_records": len(records),
+                },
+            )
+        finally:
+            conn.close()
+        return self._db(path)
+
+    def _save_store_delta(
+        self, records: Dict[ContentKey, DepositionRecord], path, dirty_keys: set
+    ):
+        conn = self._connect(path)
+        try:
+            if not _table_exists(conn, "records"):
+                raise _DeltaUnavailable()
+            self._ensure_semantic_schema(conn)
+            record_upserts = 0
+            lineage_inserts = 0
+            lineage_deletes = 0
+            for key in sorted(dirty_keys):
+                role, src, tgt, neg = key[0], key[1], key[2], 1 if key[3] else 0
+                record = records.get(key)
+                if record is None:
+                    conn.execute(
+                        "DELETE FROM records WHERE role=? AND src=? AND tgt=? AND neg=?",
+                        (role, src, tgt, neg),
+                    )
+                    conn.execute(
+                        "DELETE FROM lineage WHERE role=? AND src=? AND tgt=? AND neg=?",
+                        (role, src, tgt, neg),
+                    )
+                    record_upserts += 1
+                    lineage_deletes += 1
+                    continue
+                conn.execute(
+                    "INSERT OR REPLACE INTO records VALUES(?,?,?,?,?,?)",
+                    (role, src, tgt, neg, record.strength, record.win_count),
+                )
+                record_upserts += 1
+                row = conn.execute(
+                    "SELECT COUNT(*) FROM lineage"
+                    " WHERE role=? AND src=? AND tgt=? AND neg=?",
+                    (role, src, tgt, neg),
+                ).fetchone()
+                existing_count = int(row[0]) if row else 0
+                if existing_count > len(record.lineage):
+                    conn.execute(
+                        "DELETE FROM lineage WHERE role=? AND src=? AND tgt=? AND neg=?",
+                        (role, src, tgt, neg),
+                    )
+                    existing_count = 0
+                    lineage_deletes += 1
+                for seq, entry in enumerate(record.lineage[existing_count:], existing_count):
+                    conn.execute(
+                        "INSERT INTO lineage(role,src,tgt,neg,seq,sentence_ref,slot_key,margin)"
+                        " VALUES(?,?,?,?,?,?,?,?)",
+                        (role, src, tgt, neg, seq, entry.sentence_ref,
+                         entry.slot_key, entry.margin),
+                    )
+                    lineage_inserts += 1
+            conn.execute(
+                "INSERT OR REPLACE INTO semantic_meta VALUES('checksum', ?)",
+                (_canonical_checksum(_semantic_checksum_rows(records)),),
+            )
+            conn.commit()
+            self._record_stats(
+                "semantic",
+                {
+                    "mode": "delta",
+                    "record_upserts": record_upserts,
+                    "lineage_inserts": lineage_inserts,
+                    "lineage_deletes": lineage_deletes,
+                    "meta_upserts": 1,
+                    "row_writes": record_upserts + lineage_inserts + lineage_deletes + 1,
+                    "dirty_keys": len(dirty_keys),
+                    "historical_records": len(records),
+                },
+            )
         finally:
             conn.close()
         return self._db(path)
@@ -192,6 +353,25 @@ class SqliteBackend:
 
     # --- type -------------------------------------------------------------
 
+    def _ensure_type_schema(self, conn: sqlite3.Connection) -> None:
+        conn.executescript(
+            """
+            CREATE TABLE IF NOT EXISTS types(
+              type_id TEXT PRIMARY KEY, surface TEXT, member_count INTEGER,
+              mean_internal_similarity REAL, member_refs TEXT);
+            CREATE TABLE IF NOT EXISTS occurrences(
+              occurrence_ref TEXT PRIMARY KEY, surface TEXT,
+              sentence_index INTEGER, sentence_text TEXT, context_tokens TEXT);
+            CREATE TABLE IF NOT EXISTS relations(
+              relation_id TEXT PRIMARY KEY, relation_type TEXT,
+              source_object_id TEXT, target_object_id TEXT,
+              strength REAL, evidence TEXT);
+            CREATE TABLE IF NOT EXISTS type_meta(k TEXT PRIMARY KEY, v TEXT);
+            CREATE INDEX IF NOT EXISTS types_surface ON types(surface);
+            CREATE INDEX IF NOT EXISTS occ_surface ON occurrences(surface);
+            """
+        )
+
     def save_type_store(self, records, relations, occurrences_by_surface, path):
         flat_occ = sorted(
             (occ for members in occurrences_by_surface.values() for occ in members),
@@ -199,23 +379,7 @@ class SqliteBackend:
         )
         conn = self._connect(path)
         try:
-            conn.executescript(
-                """
-                CREATE TABLE IF NOT EXISTS types(
-                  type_id TEXT PRIMARY KEY, surface TEXT, member_count INTEGER,
-                  mean_internal_similarity REAL, member_refs TEXT);
-                CREATE TABLE IF NOT EXISTS occurrences(
-                  occurrence_ref TEXT PRIMARY KEY, surface TEXT,
-                  sentence_index INTEGER, sentence_text TEXT, context_tokens TEXT);
-                CREATE TABLE IF NOT EXISTS relations(
-                  relation_id TEXT PRIMARY KEY, relation_type TEXT,
-                  source_object_id TEXT, target_object_id TEXT,
-                  strength REAL, evidence TEXT);
-                CREATE TABLE IF NOT EXISTS type_meta(k TEXT PRIMARY KEY, v TEXT);
-                CREATE INDEX IF NOT EXISTS types_surface ON types(surface);
-                CREATE INDEX IF NOT EXISTS occ_surface ON occurrences(surface);
-                """
-            )
+            self._ensure_type_schema(conn)
             for t in ("types", "occurrences", "relations"):
                 conn.execute(f"DELETE FROM {t}")
             tps, rels, occs = [], [], []
@@ -254,6 +418,17 @@ class SqliteBackend:
             conn.execute("INSERT OR REPLACE INTO type_meta VALUES('checksum', ?)",
                          (_canonical_checksum(tps + rels + occs),))
             conn.commit()
+            self._record_stats(
+                "type",
+                {
+                    "mode": "full",
+                    "type_upserts": len(records),
+                    "relation_upserts": len(relations),
+                    "occurrence_upserts": len(flat_occ),
+                    "meta_upserts": 1,
+                    "row_writes": len(records) + len(relations) + len(flat_occ) + 1,
+                },
+            )
         finally:
             conn.close()
         return self._db(path)
@@ -290,35 +465,78 @@ class SqliteBackend:
                 )
             )
             occ_by_ref = {}
+            occs = []
             for oref, surface, sidx, stext, ctx in conn.execute(
                 "SELECT occurrence_ref,surface,sentence_index,sentence_text,context_tokens"
                 " FROM occurrences ORDER BY occurrence_ref"
             ):
+                context_tokens = json.loads(ctx)
                 occ_by_ref[oref] = TypeOccurrence(
                     occurrence_ref=oref, surface=surface, sentence_index=sidx,
-                    sentence_text=stext, context_tokens=tuple(json.loads(ctx)),
+                    sentence_text=stext, context_tokens=tuple(context_tokens),
                 )
+                occs.append({"occurrence_ref": oref, "surface": surface,
+                             "sentence_index": sidx, "sentence_text": stext,
+                             "context_tokens": list(context_tokens)})
+            tps = [{"type_id": r.type_id, "surface": r.surface,
+                    "member_refs": list(r.member_refs),
+                    "member_count": r.member_count,
+                    "mean_internal_similarity": r.mean_internal_similarity}
+                   for r in records]
+            rels = [{"relation_id": rel.relation_id,
+                     "relation_type": rel.relation_type,
+                     "source_object_id": rel.source_object_id,
+                     "target_object_id": rel.target_object_id,
+                     "strength": rel.strength, "evidence": list(rel.evidence)}
+                    for rel in relations]
+            stored = conn.execute(
+                "SELECT v FROM type_meta WHERE k='checksum'"
+            ).fetchone()
+            if stored and stored[0] != _canonical_checksum(tps + rels + occs):
+                raise StorageIntegrityError("sqlite type checksum mismatch")
             return records, relations, occ_by_ref
         finally:
             conn.close()
 
     # --- stream -----------------------------------------------------------
 
-    def save_stream_state(self, cursor, texts, token_layers, recurrence_refs, path):
+    def _ensure_stream_schema(self, conn: sqlite3.Connection) -> None:
+        conn.executescript(
+            """
+            CREATE TABLE IF NOT EXISTS frames(
+              idx INTEGER PRIMARY KEY, text TEXT, tokens TEXT);
+            CREATE TABLE IF NOT EXISTS recurrence(
+              role TEXT, src TEXT, tgt TEXT, neg INTEGER, ref TEXT,
+              PRIMARY KEY(role, src, tgt, neg, ref));
+            CREATE TABLE IF NOT EXISTS stream_meta(k TEXT PRIMARY KEY, v TEXT);
+            CREATE INDEX IF NOT EXISTS recurrence_key
+              ON recurrence(role, src, tgt, neg);
+            """
+        )
+
+    def save_stream_state(self, cursor, texts, token_layers, recurrence_refs, path, dirty=None):
+        dirty_parts = _stream_dirty_parts(dirty)
+        if dirty_parts is not None and self.delta_enabled:
+            try:
+                return self._save_stream_state_delta(
+                    cursor, texts, token_layers, recurrence_refs, path, dirty_parts
+                )
+            except Exception:
+                return self._save_stream_state_full(
+                    cursor, texts, token_layers, recurrence_refs, path,
+                    mode="fallback_full",
+                )
+        mode = "full_disabled" if dirty_parts is not None else "full"
+        return self._save_stream_state_full(
+            cursor, texts, token_layers, recurrence_refs, path, mode=mode
+        )
+
+    def _save_stream_state_full(
+        self, cursor, texts, token_layers, recurrence_refs, path, mode: str = "full"
+    ):
         conn = self._connect(path)
         try:
-            conn.executescript(
-                """
-                CREATE TABLE IF NOT EXISTS frames(
-                  idx INTEGER PRIMARY KEY, text TEXT, tokens TEXT);
-                CREATE TABLE IF NOT EXISTS recurrence(
-                  role TEXT, src TEXT, tgt TEXT, neg INTEGER, ref TEXT,
-                  PRIMARY KEY(role, src, tgt, neg, ref));
-                CREATE TABLE IF NOT EXISTS stream_meta(k TEXT PRIMARY KEY, v TEXT);
-                CREATE INDEX IF NOT EXISTS recurrence_key
-                  ON recurrence(role, src, tgt, neg);
-                """
-            )
+            self._ensure_stream_schema(conn)
             conn.execute("DELETE FROM frames")
             conn.execute("DELETE FROM recurrence")
             for idx, (text, tokens) in enumerate(zip(texts, token_layers)):
@@ -326,7 +544,6 @@ class SqliteBackend:
                     "INSERT OR REPLACE INTO frames VALUES(?,?,?)",
                     (idx, text, json.dumps(list(tokens), ensure_ascii=False)),
                 )
-            recur_rows = []
             for key in sorted(recurrence_refs):
                 role, src, tgt, neg = key[0], key[1], key[2], 1 if key[3] else 0
                 for ref in sorted(recurrence_refs[key]):
@@ -334,15 +551,71 @@ class SqliteBackend:
                         "INSERT OR REPLACE INTO recurrence VALUES(?,?,?,?,?)",
                         (role, src, tgt, neg, ref),
                     )
-                recur_rows.append({"key": list(key[:3]) + [bool(key[3])],
-                                   "refs": sorted(recurrence_refs[key])})
-            item_rows = [{"text": t, "tokens": list(tk)}
-                         for t, tk in zip(texts, token_layers)]
+            item_rows, recur_rows = _stream_checksum_rows(texts, token_layers, recurrence_refs)
             conn.execute("INSERT OR REPLACE INTO stream_meta VALUES('cursor', ?)",
                          (str(int(cursor)),))
             conn.execute("INSERT OR REPLACE INTO stream_meta VALUES('checksum', ?)",
                          (_canonical_checksum(item_rows + recur_rows),))
             conn.commit()
+            recurrence_count = sum(len(refs) for refs in recurrence_refs.values())
+            self._record_stats(
+                "stream",
+                {
+                    "mode": mode,
+                    "frame_upserts": len(texts),
+                    "recurrence_upserts": recurrence_count,
+                    "meta_upserts": 2,
+                    "row_writes": len(texts) + recurrence_count + 2,
+                    "historical_frames": len(texts),
+                },
+            )
+        finally:
+            conn.close()
+        return self._db(path)
+
+    def _save_stream_state_delta(
+        self, cursor, texts, token_layers, recurrence_refs, path, dirty_parts
+    ):
+        frame_indices, dirty_recurrence_refs = dirty_parts
+        conn = self._connect(path)
+        try:
+            if not _table_exists(conn, "frames"):
+                raise _DeltaUnavailable()
+            self._ensure_stream_schema(conn)
+            frame_upserts = 0
+            for idx in sorted(frame_indices):
+                if idx < 0 or idx >= len(texts):
+                    continue
+                conn.execute(
+                    "INSERT OR REPLACE INTO frames VALUES(?,?,?)",
+                    (idx, texts[idx], json.dumps(list(token_layers[idx]), ensure_ascii=False)),
+                )
+                frame_upserts += 1
+            recurrence_upserts = 0
+            for key, ref in sorted(dirty_recurrence_refs):
+                role, src, tgt, neg = key[0], key[1], key[2], 1 if key[3] else 0
+                conn.execute(
+                    "INSERT OR REPLACE INTO recurrence VALUES(?,?,?,?,?)",
+                    (role, src, tgt, neg, ref),
+                )
+                recurrence_upserts += 1
+            item_rows, recur_rows = _stream_checksum_rows(texts, token_layers, recurrence_refs)
+            conn.execute("INSERT OR REPLACE INTO stream_meta VALUES('cursor', ?)",
+                         (str(int(cursor)),))
+            conn.execute("INSERT OR REPLACE INTO stream_meta VALUES('checksum', ?)",
+                         (_canonical_checksum(item_rows + recur_rows),))
+            conn.commit()
+            self._record_stats(
+                "stream",
+                {
+                    "mode": "delta",
+                    "frame_upserts": frame_upserts,
+                    "recurrence_upserts": recurrence_upserts,
+                    "meta_upserts": 2,
+                    "row_writes": frame_upserts + recurrence_upserts + 2,
+                    "historical_frames": len(texts),
+                },
+            )
         finally:
             conn.close()
         return self._db(path)
@@ -364,10 +637,17 @@ class SqliteBackend:
             refs: Dict[ContentKey, set] = {}
             for role, src, tgt, neg, ref in conn.execute(
                 "SELECT role,src,tgt,neg,ref FROM recurrence"
+                " ORDER BY role,src,tgt,neg,ref"
             ):
                 refs.setdefault((role, src, tgt, bool(neg)), set()).add(ref)
             row = conn.execute("SELECT v FROM stream_meta WHERE k='cursor'").fetchone()
             cursor = int(row[0]) if row else 0
+            item_rows, recur_rows = _stream_checksum_rows(texts, token_layers, refs)
+            stored = conn.execute(
+                "SELECT v FROM stream_meta WHERE k='checksum'"
+            ).fetchone()
+            if stored and stored[0] != _canonical_checksum(item_rows + recur_rows):
+                raise StorageIntegrityError("sqlite stream checksum mismatch")
             return cursor, texts, token_layers, refs
         finally:
             conn.close()
@@ -384,9 +664,9 @@ class DualBackend:
         self.primary = primary or JsonBackend()
         self.shadow = shadow or SqliteBackend()
 
-    def save_store(self, records, path):
-        result = self.primary.save_store(records, path)
-        self.shadow.save_store(records, path)
+    def save_store(self, records, path, dirty=None):
+        result = self.primary.save_store(records, path, dirty=dirty)
+        self.shadow.save_store(records, path, dirty=dirty)
         return result
 
     def load_store(self, path):
@@ -400,9 +680,13 @@ class DualBackend:
     def load_type_store(self, path):
         return self.primary.load_type_store(path)
 
-    def save_stream_state(self, cursor, texts, token_layers, recurrence_refs, path):
-        result = self.primary.save_stream_state(cursor, texts, token_layers, recurrence_refs, path)
-        self.shadow.save_stream_state(cursor, texts, token_layers, recurrence_refs, path)
+    def save_stream_state(self, cursor, texts, token_layers, recurrence_refs, path, dirty=None):
+        result = self.primary.save_stream_state(
+            cursor, texts, token_layers, recurrence_refs, path, dirty=dirty
+        )
+        self.shadow.save_stream_state(
+            cursor, texts, token_layers, recurrence_refs, path, dirty=dirty
+        )
         return result
 
     def load_stream_state(self, path):

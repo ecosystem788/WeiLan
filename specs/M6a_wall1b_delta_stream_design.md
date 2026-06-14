@@ -1,7 +1,7 @@
 # M6a-PERF-WALL-1b 设计(delta checkpoint + stream 外部化)
 
-状态:**考前申报(2026-06-14,用户裁定。先于任何代码。待过目)**。
-归属:WALL-1b,**真正拆 store O(N²) 墙 + 内存上限墙**。承 WALL-1a(接缝 + sqlite
+状态:**WALL-1b-1 已完成(2026-06-14);WALL-1b-2 待做**。
+归属:WALL-1b,**先拆 store O(N²) 写入墙;内存上限墙留给 WALL-1b-2**。承 WALL-1a(接缝 + sqlite
 影子 + 逐位等价的地基已就位)。总纲 specs/M6a_perf_wall_design.md。
 依据:WALL-1a 基准——全量 sqlite 写 ≈ json(都 O(N)/次),故墙未拆;WALL-0 画像
 io_store 35.2% + SCALE-PROBE store 3161s/10k O(N²) + 内存 ~17KB·句 → 10⁶ 约 53GiB。
@@ -110,8 +110,75 @@ diff**,绕过接缝,sqlite/外部化下失败(check 文件耦合,非 resume 坏)
 | 外部化后召回/复现/resume 缺数据 | active window 退回全握 RAM |
 | sqlite 整体不达标 | json backend(WALL-1a 接缝保留) |
 
+## WALL-1b-1 完成记录(2026-06-14)
+
+本次只完成 **delta checkpoint**,不完成 active window,不完成 stream history
+externalization,不切 sqlite 为主链。裁定口径已落地:
+
+1. type recluster 暂时周期全写。
+2. delta 接口由 scheduler 传 dirty,backend 不做内部全量 diff。
+3. active window W 与 stream externalization 留给 WALL-1b-2。
+
+实现要点:StorageBackend 增加 `dirty` 透明参数;JSON backend 忽略 dirty,仍走原 full
+save,默认主链逐位不变。SQLite backend 在 dirty 存在时只 upsert dirty semantic
+records、append 新 lineage、新 frames、新 recurrence refs,继续写 checksum;delta
+出错或禁用时退回 sqlite full-write。scheduler 在每帧 deposit / append frame /
+recurrence_refs 新增时记录 dirty,checkpoint 成功后清空 dirty。
+
+实测:json full-write、sqlite full-write、sqlite delta-write 三者冷读逐位等价;
+sqlite-only resume bit-equal;no-future-leak 不退;recurrence_refs 空 flush 不自证;
+手改 sqlite semantic 行被 checksum 抓住。结构计数显示 store 墙开始下降:受控 42 句
+semantic+stream 写入 full=892 vs delta=275;同一帧增量 N=13 与 N=37 均为
+semantic=7 / stream=6。该证据只证明写入行数墙已拆,不声称 active window 或 RAM
+有界已经完成。
+
 ## 待拍残点
 
-1. type recluster:周期全写(简单,频率低)vs 也增量(更纯)——我倾向先周期全写。
-2. delta 接口:scheduler 传 dirty(我推荐,O(delta) 真)vs backend 内部 diff(O(N) 读,放弃)。
-3. active window W 值(回看深度实测后定)。
+1. active window W 值(回看深度实测后定)。
+2. stream history externalization 的 query 边界与 M4a backend-level 四锚改造。
+
+## 交付记录(WALL-1b-1)
+
+### 改动文件清单
+
+- `weilan/memory/storage_backend.py`
+- `weilan/memory/store.py`
+- `weilan/runtime/scheduler.py`
+- `weilan/lab/storage_delta_wall1b_check.py`
+- `weilan/lab/run_all.py`
+- `STATE.md`
+- `DECISIONS.md`
+- `logs/20260614.md`
+- `specs/M6a_wall1b_delta_stream_design.md`
+
+### run_all 输出尾部
+
+```text
+PASS    17.9s  weilan.lab.storage_backend_wall1a_check
+PASS    19.6s  weilan.lab.storage_delta_wall1b_check
+
+RESULT: PASS (26/26 suites green, 448.9s)
+```
+
+### 变异演练输出
+
+```text
+python -m weilan.lab.storage_delta_wall1b_check
+[check] three_way_cold_read_equivalence: PASS
+[check] resume_bit_equal: PASS
+[check] no_future_leakage: PASS
+[check] recurrence_refs_do_not_self_prove: PASS
+[check] checksum_tamper_detected: PASS
+[check] delta_structural_scaling: PASS
+[self-test] comparator_has_teeth: PASS (bad input rejected)
+[self-test] delta_count_has_teeth: PASS (bad input rejected)
+[observe] semantic+stream row writes: full=892 delta=275
+[observe] one-frame delta rows: N=13 sem=7 stream=6; N=37 sem=7 stream=6
+RESULT: PASS - sqlite delta checkpoint is bit-equal and structurally incremental
+```
+
+### 未决问题
+
+- active window / stream history externalization 尚未完成,留给 WALL-1b-2。
+- M4a 原检查仍有 raw-.json 文件 diff 耦合;本次新增检查已用 backend-load 比较,
+  旧检查改造留给 WALL-1b-2。

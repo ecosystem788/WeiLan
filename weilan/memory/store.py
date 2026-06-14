@@ -417,9 +417,9 @@ def load_online_type_store(path: Path):
 # unchanged until set_backend("dual"/"sqlite") is called.
 # ---------------------------------------------------------------------------
 
-def save_store(records, path=DEFAULT_STORE_PATH):
+def save_store(records, path=DEFAULT_STORE_PATH, dirty=None):
     from weilan.memory.storage_backend import get_backend
-    return get_backend().save_store(records, path)
+    return get_backend().save_store(records, path, dirty=dirty)
 
 
 def load_store(path=DEFAULT_STORE_PATH):
@@ -437,9 +437,11 @@ def load_type_store(path=DEFAULT_TYPE_STORE_PATH):
     return get_backend().load_type_store(path)
 
 
-def save_stream_state(cursor, texts, token_layers, recurrence_refs, path):
+def save_stream_state(cursor, texts, token_layers, recurrence_refs, path, dirty=None):
     from weilan.memory.storage_backend import get_backend
-    return get_backend().save_stream_state(cursor, texts, token_layers, recurrence_refs, path)
+    return get_backend().save_stream_state(
+        cursor, texts, token_layers, recurrence_refs, path, dirty=dirty
+    )
 
 
 def load_stream_state(path):

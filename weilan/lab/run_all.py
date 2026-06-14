@@ -38,6 +38,7 @@ CHECKS = (
     "weilan.lab.order_audit_t1_check",
     "weilan.lab.profile_drift_m6a_check",
     "weilan.lab.storage_backend_wall1a_check",
+    "weilan.lab.storage_delta_wall1b_check",
 )
 
 

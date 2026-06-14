@@ -346,26 +346,6 @@ memory_store/
 │   ├── semantic_store.json
 │   ├── stream_state.json
 │   └── type_store.json
-├── selftest_m4a_streams/
-│   ├── leak_a/
-│   │   └── store.db
-│   ├── leak_a_at_prefix/
-│   │   └── store.db
-│   ├── leak_b/
-│   │   └── store.db
-│   ├── leak_b_at_prefix/
-│   │   └── store.db
-│   ├── replay_a/
-│   │   └── store.db
-│   ├── replay_b/
-│   │   └── store.db
-│   ├── resume_full/
-│   │   └── store.db
-│   └── resume_partial/
-│       ├── semantic_store.json
-│       ├── store.db
-│       ├── stream_state.json
-│       └── type_store.json
 ├── answer_cabin.err.txt
 ├── answer_cabin.out.txt
 ├── embedding_cache.json
@@ -461,6 +441,7 @@ weilan/
 │   ├── rules_20_8b_check.py
 │   ├── run_all.py
 │   ├── storage_backend_wall1a_check.py
+│   ├── storage_delta_wall1b_check.py
 │   └── type_clusters_m3c_check.py
 ├── language_ingress/
 │   ├── __init__.py
