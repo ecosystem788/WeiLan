@@ -25,14 +25,16 @@ The four checks, and how each can fail:
 
   1. dashboard_nonvacuous — at the smallest scale point every axis is present
      and sane (positive bucket time, positive store bytes, positive memory
-     peak, >=1 cluster, a scored floor). Self-test: a zeroed dashboard is
+     RSS sample (or an explicit degradation note), >=1 cluster, a scored floor
+     somewhere in the run). Self-test: a zeroed dashboard is
      rejected.
   2. superlinear_detector_has_teeth — the detector flags a known O(n^2) series
      as superlinear and a linear series as linear. Self-test: a blind detector
      (always-linear / always-superlinear) is caught on the series it gets
      wrong.
   3. quality_floor_observed — after living the real stream, the 42-sentence
-     controlled exam is replayed and scored at each scale; the largest scale
+     controlled exam is replayed and scored at 2k and at the largest scale;
+     skipped points are explicit. The largest scale
      must still hold >= 30/36 (exposure must not corrupt judgment). Self-test:
      a tampered score (claiming 29/36 passes) is rejected.
   4. real_zipf_corpus — the slice is verified to be real Leipzig: its first
@@ -52,23 +54,22 @@ Dev seam (fast machinery smoke over the cached region, all hot embeddings):
 
 import json
 import math
+import os
 import shutil
 import sys
 import time
+import copy
+import ctypes
+from ctypes import wintypes
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Callable, Dict, List, Optional, Sequence, Tuple
+from typing import Dict, List, Optional, Sequence, Tuple
 
 from weilan.language_ingress.embedding_provider import default_provider
 from weilan.language_ingress.marker_lexicon import CATEGORIES, is_marker
 from weilan.language_ingress.tokenizer import tokenize
 from weilan.memory.online_type import OnlineTypeFormer
-from weilan.memory.store import (
-    DEFAULT_STORE_PATH,
-    load_store,
-    load_stream_state,
-    load_type_store,
-)
+from weilan.memory.store import DEFAULT_STORE_PATH
 from weilan.memory.type_clusters import MIN_OCCURRENCES, TypeOccurrence
 
 PUNCTUATION = CATEGORIES["punctuation"]
@@ -89,6 +90,7 @@ SLICE_MAX_CHARS = 15
 DEFAULT_MILESTONES = (2000, 5000, 10000)
 DEFAULT_BUCKET = 1000
 QUALITY_FLOOR = 30  # out of 36 scoreable controlled items
+COLD_REBUILD_SCALES = frozenset({2000, 5000})
 # "superlinear" threshold (declared in the spec): a per-1k cost that rises
 # monotonically AND whose largest-scale value exceeds the smallest by >1.5x.
 SUPERLINEAR_RATIO = 1.5
@@ -103,6 +105,109 @@ RAM_BUDGET_10E6_BYTES = 2 * 1024 ** 3  # 2 GiB
 
 class ProbeError(Exception):
     """A measured property the probe asserts does not hold."""
+
+
+# ---------------------------------------------------------------------------
+# Process memory sampling
+# ---------------------------------------------------------------------------
+
+def process_rss_sample() -> Tuple[Optional[int], Optional[int], Optional[str]]:
+    """Return (current RSS, peak RSS, degradation reason).
+
+    The probe used to rely on a Python-allocation sampler, which observes
+    interpreter allocations and perturbs long runs. RSS is sampled through the OS instead. On Windows this
+    uses GetProcessMemoryInfo; portable fallbacks are best-effort and may only
+    expose a peak value.
+    """
+
+    if sys.platform == "win32":
+        try:
+            class ProcessMemoryCounters(ctypes.Structure):
+                _fields_ = [
+                    ("cb", wintypes.DWORD),
+                    ("PageFaultCount", wintypes.DWORD),
+                    ("PeakWorkingSetSize", ctypes.c_size_t),
+                    ("WorkingSetSize", ctypes.c_size_t),
+                    ("QuotaPeakPagedPoolUsage", ctypes.c_size_t),
+                    ("QuotaPagedPoolUsage", ctypes.c_size_t),
+                    ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t),
+                    ("QuotaNonPagedPoolUsage", ctypes.c_size_t),
+                    ("PagefileUsage", ctypes.c_size_t),
+                    ("PeakPagefileUsage", ctypes.c_size_t),
+                ]
+
+            kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+            psapi = ctypes.WinDLL("psapi", use_last_error=True)
+            kernel32.GetCurrentProcess.argtypes = []
+            kernel32.GetCurrentProcess.restype = wintypes.HANDLE
+            psapi.GetProcessMemoryInfo.argtypes = [
+                wintypes.HANDLE,
+                ctypes.POINTER(ProcessMemoryCounters),
+                wintypes.DWORD,
+            ]
+            psapi.GetProcessMemoryInfo.restype = wintypes.BOOL
+
+            counters = ProcessMemoryCounters()
+            counters.cb = ctypes.sizeof(ProcessMemoryCounters)
+            handle = kernel32.GetCurrentProcess()
+            ok = psapi.GetProcessMemoryInfo(
+                handle, ctypes.byref(counters), counters.cb
+            )
+            if ok:
+                return (
+                    int(counters.WorkingSetSize),
+                    int(counters.PeakWorkingSetSize),
+                    None,
+                )
+            return (
+                None,
+                None,
+                f"GetProcessMemoryInfo returned false: {ctypes.get_last_error()}",
+            )
+        except Exception as exc:
+            return None, None, f"GetProcessMemoryInfo failed: {exc}"
+
+    try:
+        statm = Path("/proc/self/statm")
+        if statm.exists():
+            parts = statm.read_text(encoding="ascii").split()
+            rss_pages = int(parts[1])
+            return rss_pages * os.sysconf("SC_PAGE_SIZE"), None, None
+    except Exception:
+        pass
+
+    try:
+        import resource
+
+        peak = int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)
+        if sys.platform != "darwin":
+            peak *= 1024
+        return None, peak, "current RSS unavailable; only ru_maxrss peak available"
+    except Exception as exc:
+        return None, None, f"RSS unavailable: {exc}"
+
+
+def estimate_history_bytes(scheduler) -> int:
+    """Cheap fallback for stream-history growth when RSS is unavailable."""
+
+    text_bytes = sum(len(text.encode("utf-8")) for text in scheduler.texts)
+    token_bytes = sum(
+        len(token.encode("utf-8"))
+        for layer in scheduler.token_layers
+        for token in layer
+    )
+    ref_bytes = sum(
+        len(str(key).encode("utf-8"))
+        + sum(len(str(ref).encode("utf-8")) for ref in refs)
+        for key, refs in scheduler.recurrence_refs.items()
+    )
+    type_bytes = sum(
+        len(record.type_id.encode("utf-8"))
+        + len(record.surface.encode("utf-8"))
+        + sum(len(ref.encode("utf-8")) for ref in record.member_refs)
+        for record in scheduler.type_records
+    )
+    return text_bytes + token_bytes + ref_bytes + type_bytes
 
 
 # ---------------------------------------------------------------------------
@@ -412,6 +517,68 @@ def score_replay_floor(scheduler) -> Tuple[int, int]:
     return correct, scoreable
 
 
+def refresh_type_snapshot_no_disk(scheduler) -> None:
+    """Refresh a throwaway scheduler's type snapshot without writing files."""
+
+    records = scheduler._online.records()
+    by_surface: Dict[str, List[TypeOccurrence]] = {}
+    for surface in sorted(scheduler._online.clusters):
+        for cluster in scheduler._online.clusters[surface]:
+            for ref, ctx in zip(cluster.member_refs, cluster.member_contexts):
+                index = int(ref.split(":")[1][1:])
+                by_surface.setdefault(surface, []).append(
+                    TypeOccurrence(
+                        occurrence_ref=ref,
+                        surface=surface,
+                        sentence_index=index,
+                        sentence_text=scheduler.texts[index],
+                        context_tokens=ctx,
+                    )
+                )
+    scheduler.type_records = records
+    scheduler.member_occurrences = {
+        occurrence.occurrence_ref: occurrence
+        for members in by_surface.values()
+        for occurrence in members
+    }
+
+
+def clone_scheduler_for_floor(scheduler):
+    """Clone scheduler state for floor replay without cold rebuild or disk I/O."""
+
+    clone = object.__new__(type(scheduler))
+    clone.store_dir = scheduler.store_dir
+    clone._provider = scheduler.provider()
+    clone.recall_supports_enabled = scheduler.recall_supports_enabled
+    clone.cursor = scheduler.cursor
+    clone.texts = list(scheduler.texts)
+    clone.token_layers = list(scheduler.token_layers)
+    clone.recurrence_refs = {
+        key: set(refs) for key, refs in scheduler.recurrence_refs.items()
+    }
+    clone.records = dict(scheduler.records)
+    clone.type_records = tuple(scheduler.type_records)
+    clone.member_occurrences = dict(scheduler.member_occurrences)
+    clone._occurrence = dict(scheduler._occurrence)
+    clone._after_predicative = dict(scheduler._after_predicative)
+    clone._after_nominal = dict(scheduler._after_nominal)
+    clone._profiles = dict(scheduler._profiles)
+
+    online = scheduler._online
+    clone._online = OnlineTypeFormer(
+        provider=clone.provider(),
+        threshold=online.threshold,
+        min_occurrences=online.min_occurrences,
+        use_numpy=online.use_numpy,
+        clusters=copy.deepcopy(online.clusters),
+        _pending=copy.deepcopy(online._pending),
+        _seen=dict(online._seen),
+    )
+    clone._persist = lambda: None
+    clone.recluster = lambda: refresh_type_snapshot_no_disk(clone)
+    return clone
+
+
 # ---------------------------------------------------------------------------
 # Order-sensitivity proxy (reuses ORDER-AUDIT-1's clustering comparison)
 # ---------------------------------------------------------------------------
@@ -527,27 +694,42 @@ def top_surface_occurrences(scheduler, cap: int = 200):
     return tuple(occs)
 
 
+def floor_scales_for(milestones: Sequence[int]) -> frozenset:
+    """Score floor at 2k when present and at the largest requested scale."""
+
+    largest = max(milestones)
+    scales = {largest}
+    if 2000 in milestones:
+        scales.add(2000)
+    return frozenset(scales)
+
+
 def capture_milestone(
-    scale: int, scheduler, work_dir: Path, provider, meters: Meters
+    scale: int,
+    scheduler,
+    work_dir: Path,
+    provider,
+    meters: Meters,
+    floor_scales: Sequence[int],
+    rss_baseline_bytes: Optional[int],
 ) -> Dict:
     """Point-in-time I/O + memory + quality snapshot at one scale point.
 
-    The cumulative meters and the live-heap reading are taken FIRST, before any
-    capture-internal work; then the meters are paused so the cold rebuild,
-    floor scoring and order proxy (which run through the same wrapped organ
-    functions) do not pollute the ongoing stream's measurements."""
-
-    from weilan.runtime.scheduler import FrameStreamScheduler
+    The cumulative meters and memory reading are taken FIRST, before any
+    capture-internal work; then the meters are paused so cold rebuild, floor
+    scoring and order proxy do not pollute the ongoing stream's measurements."""
 
     # --- clean reads, before capture allocates or recomputes anything ---
-    traced_current, traced_peak = tracemalloc.get_traced_memory()
-    rss = None
-    try:
-        import psutil
-
-        rss = psutil.Process().memory_info().rss
-    except Exception:
-        rss = None
+    rss, rss_peak, rss_reason = process_rss_sample()
+    rss_bytes_per_sentence = round(rss / scale, 1) if rss is not None else None
+    rss_growth_bytes = (
+        max(0, rss - rss_baseline_bytes)
+        if rss is not None and rss_baseline_bytes is not None
+        else None
+    )
+    rss_growth_bytes_per_sentence = (
+        round(rss_growth_bytes / scale, 1) if rss_growth_bytes is not None else None
+    )
     time_cumulative = {
         "kernel_competition_s": round(meters.timers.get("kernel_competition", 0.0), 2),
         "online_s": round(meters.timers.get("online", 0.0), 2),
@@ -576,6 +758,8 @@ def capture_milestone(
         # Ensure all three stores + type_records reflect the current life.
         scheduler.flush()
         scheduler.recluster()
+        history_bytes = estimate_history_bytes(scheduler)
+        history_bytes_per_sentence = round(history_bytes / scale, 1)
         growth = growth_metrics(scheduler)
         quality = high_frequency_clusters(scheduler)
 
@@ -588,16 +772,50 @@ def capture_milestone(
         recluster_seconds = time.perf_counter() - recluster_started
         files = store_bytes(work_dir)
 
-        # Cold rebuild: copy the store aside, time a fresh scheduler over it.
-        snap_dir = work_dir.parent / f"m6a_snap_{scale}"
-        shutil.rmtree(snap_dir, ignore_errors=True)
-        shutil.copytree(work_dir, snap_dir)
-        rebuild_started = time.perf_counter()
-        rebuilt = FrameStreamScheduler(snap_dir, provider=provider)
-        cold_rebuild_seconds = time.perf_counter() - rebuild_started
+        # Cold rebuild is intentionally sampled only at 2k/5k. At 10k it repeats
+        # the online/store slope at high cost, so the probe records an explicit
+        # skip instead of spending another long rebuilt life.
+        cold_rebuild_seconds = None
+        cold_rebuild_skipped = True
+        cold_rebuild_skip_reason = (
+            "cold rebuild measured only at 2k/5k; other milestones skip by design"
+        )
+        if scale in COLD_REBUILD_SCALES:
+            from weilan.runtime.scheduler import FrameStreamScheduler
 
-        # Quality floor on the throwaway rebuilt snapshot (life not polluted).
-        floor_correct, floor_scoreable = score_replay_floor(rebuilt)
+            snap_dir = work_dir.parent / f"m6a_snap_{scale}"
+            shutil.rmtree(snap_dir, ignore_errors=True)
+            shutil.copytree(work_dir, snap_dir)
+            try:
+                rebuild_started = time.perf_counter()
+                FrameStreamScheduler(snap_dir, provider=provider)
+                cold_rebuild_seconds = time.perf_counter() - rebuild_started
+                cold_rebuild_skipped = False
+                cold_rebuild_skip_reason = None
+            finally:
+                shutil.rmtree(snap_dir, ignore_errors=True)
+        elif scale >= 10000:
+            cold_rebuild_skip_reason = (
+                "10k cold rebuild repeats online/store slope and is too costly"
+            )
+
+        # Quality floor uses an in-memory clone of the current scheduler state:
+        # no cold rebuild, no persistent writes, and no contamination of the
+        # main continuous life. It is scored at 2k and the largest milestone.
+        floor_correct = floor_scoreable = None
+        floor_seconds = None
+        floor_skipped = True
+        floor_skip_reason = (
+            "floor scored only at 2k and the largest milestone to reduce replay cost"
+        )
+        if scale in floor_scales:
+            floor_started = time.perf_counter()
+            floor_correct, floor_scoreable = score_replay_floor(
+                clone_scheduler_for_floor(scheduler)
+            )
+            floor_seconds = time.perf_counter() - floor_started
+            floor_skipped = False
+            floor_skip_reason = None
 
         # Order-sensitivity proxy on the top high-freq surface (bounded sample).
         occs = top_surface_occurrences(scheduler)
@@ -605,35 +823,60 @@ def capture_milestone(
             order_divergence(occs, provider) if len(occs) >= MIN_OCCURRENCES else 0.0
         )
         top_surface = occs[0].surface if occs else None
-
-        shutil.rmtree(snap_dir, ignore_errors=True)
     finally:
         meters.paused = False
-        tracemalloc.reset_peak()  # keep peak meaningful for the next segment
 
+    bytes_per_sentence = (
+        rss_growth_bytes_per_sentence
+        if rss_growth_bytes_per_sentence is not None
+        else history_bytes_per_sentence
+    )
+    bytes_per_sentence_source = (
+        "rss_growth"
+        if rss_growth_bytes_per_sentence is not None
+        else "history_estimate_rss_unavailable"
+    )
     return {
         "scale": scale,
         "io": {
             "files": files,
             "single_checkpoint_write_seconds": round(single_write_seconds, 4),
             "recluster_seconds": round(recluster_seconds, 4),
-            "cold_rebuild_seconds": round(cold_rebuild_seconds, 4),
+            "cold_rebuild_seconds": (
+                round(cold_rebuild_seconds, 4)
+                if cold_rebuild_seconds is not None
+                else None
+            ),
+            "cold_rebuild_skipped": cold_rebuild_skipped,
+            "cold_rebuild_skip_reason": cold_rebuild_skip_reason,
         },
         "memory": {
-            "tracemalloc_peak_bytes": traced_peak,
-            "tracemalloc_current_bytes": traced_current,
             "rss_bytes": rss,
-            # live-heap footprint of WeiLan's own objects (excludes the C++
-            # embedding model in RSS) — the honest "history in RAM" measure.
-            "bytes_per_sentence": round(traced_current / scale, 1),
+            "rss_peak_bytes": rss_peak,
+            "rss_bytes_per_sentence": rss_bytes_per_sentence,
+            "rss_growth_bytes": rss_growth_bytes,
+            "rss_growth_bytes_per_sentence": rss_growth_bytes_per_sentence,
+            "history_estimated_bytes": history_bytes,
+            "history_bytes_per_sentence": history_bytes_per_sentence,
+            "bytes_per_sentence": bytes_per_sentence,
+            "bytes_per_sentence_source": bytes_per_sentence_source,
+            "memory_degraded": rss is None,
+            "memory_degradation_reason": rss_reason,
         },
         "growth": growth,
         "quality": {
             **quality,
             "clusters_per_1k": round(quality["total_clusters"] / (scale / 1000.0), 2),
-            "floor": f"{floor_correct}/{floor_scoreable}",
+            "floor": (
+                f"{floor_correct}/{floor_scoreable}"
+                if not floor_skipped
+                else "skip_by_design"
+            ),
             "floor_correct": floor_correct,
             "floor_scoreable": floor_scoreable,
+            "floor_seconds": round(floor_seconds, 4) if floor_seconds else None,
+            "floor_skipped": floor_skipped,
+            "floor_skip_reason": floor_skip_reason,
             "order_proxy_surface": top_surface,
             "order_proxy_divergence": round(divergence, 4),
         },
@@ -645,31 +888,110 @@ def capture_milestone(
 # The run
 # ---------------------------------------------------------------------------
 
+def seed_meters_from_point(meters: Meters, point: Dict) -> None:
+    """Restore cumulative meters from the latest partial milestone."""
+
+    tc = point.get("time_cumulative", {})
+    meters.timers.update(
+        {
+            "kernel_competition": float(tc.get("kernel_competition_s", 0.0)),
+            "online": float(tc.get("online_s", 0.0)),
+            "recall": float(tc.get("recall_s", 0.0)),
+            "store": float(tc.get("store_s", 0.0)),
+            "embed_cold": float(tc.get("embed_cold_s", 0.0)),
+            "embed_hot": float(tc.get("embed_hot_s", 0.0)),
+            "kernel_step": float(tc.get("kernel_step_total_s", 0.0)),
+        }
+    )
+    meters.counts.update(
+        {
+            "embed_cold": int(tc.get("embed_cold_n", 0)),
+            "embed_hot": int(tc.get("embed_hot_n", 0)),
+            "slot": int(tc.get("slots", 0)),
+            "kernel_step": int(tc.get("kernel_steps", 0)),
+        }
+    )
+
+
+def load_resume_payload(checkpoint_path: Optional[Path]) -> Dict:
+    if checkpoint_path is None or not checkpoint_path.exists():
+        raise ProbeError(
+            "--resume needs memory_store/m6a_scale_probe.json plus the work store; "
+            "JSON alone cannot recreate the scheduler life"
+        )
+    payload = json.loads(checkpoint_path.read_text(encoding="utf-8"))
+    if payload.get("version") != "m6a_scale_probe.partial":
+        raise ProbeError(
+            "--resume only accepts a partial m6a_scale_probe checkpoint; "
+            "use a fresh run for completed artifacts"
+        )
+    return payload
+
+
 def run_probe(
     milestones: Tuple[int, ...], bucket: int, provider,
     checkpoint_path: Optional[Path] = None,
+    resume: bool = False,
 ) -> Dict:
-    from weilan.runtime.scheduler import FrameStreamScheduler
+    from weilan.runtime.scheduler import FrameStreamScheduler, STREAM_STATE_NAME
 
     work_dir = DEFAULT_STORE_PATH.parent / "m6a_scale_probe_work"
-    shutil.rmtree(work_dir, ignore_errors=True)
-    work_dir.mkdir(parents=True, exist_ok=True)
+    resume_payload: Dict = {}
+    if resume:
+        resume_payload = load_resume_payload(checkpoint_path)
+        if not (work_dir / STREAM_STATE_NAME).exists():
+            raise ProbeError(
+                "--resume found partial JSON but no persisted work store; "
+                "fallback is an engineering rerun such as "
+                "--milestones 5000,10000 with a warm embedding cache, not a strict "
+                "single-life slope"
+            )
+    else:
+        shutil.rmtree(work_dir, ignore_errors=True)
+        work_dir.mkdir(parents=True, exist_ok=True)
 
     meters = Meters()
     scheduler = FrameStreamScheduler(work_dir, provider=provider)
     wrap_online_ingest(scheduler, meters)
 
     largest = max(milestones)
-    buckets: List[Dict] = []
-    milestone_rows: List[Dict] = []
+    floor_scales = floor_scales_for(milestones)
+    buckets: List[Dict] = list(resume_payload.get("buckets", []))
+    milestone_rows: List[Dict] = list(resume_payload.get("points", []))
+    completed_scales = {int(point["scale"]) for point in milestone_rows}
+    if milestone_rows:
+        seed_meters_from_point(meters, milestone_rows[-1])
+    start_index = scheduler.cursor if resume else 0
+    if resume and start_index <= 0:
+        raise ProbeError("--resume work store has no streamed frames to continue")
+    if resume and not completed_scales:
+        raise ProbeError("--resume partial JSON has no completed milestone to continue from")
+    if resume and completed_scales and start_index != max(completed_scales):
+        raise ProbeError(
+            f"--resume work store cursor {start_index} does not equal latest "
+            f"completed milestone {max(completed_scales)}; strict metered resume "
+            "is unsupported from a between-milestone cursor"
+        )
+    if start_index > largest:
+        raise ProbeError(
+            f"--resume work store cursor {start_index} already exceeds requested "
+            f"largest milestone {largest}"
+        )
     prev_snapshot = meters.snapshot()
     prev_wall = time.perf_counter()
-    streamed_texts: List[str] = []
+    streamed_texts: List[str] = list(scheduler.texts) if resume else []
 
-    tracemalloc.start()
+    rss_baseline_bytes = process_rss_sample()[0]
     started = time.perf_counter()
+    elapsed_offset = float(resume_payload.get("elapsed_so_far_s", 0.0)) if resume else 0.0
     with instrument(meters, provider):
         for index, text in enumerate(leipzig_stream(largest)):
+            if index < start_index:
+                if index < len(streamed_texts) and streamed_texts[index] != text:
+                    raise ProbeError(
+                        f"--resume stream prefix mismatch at sentence {index + 1}"
+                    )
+                continue
             streamed_texts.append(text)
             scheduler.step(text)
             done = index + 1
@@ -688,9 +1010,19 @@ def run_probe(
                 prev_wall = now
 
             if done in milestones:
-                milestone_rows.append(
-                    capture_milestone(done, scheduler, work_dir, provider, meters)
-                )
+                if done not in completed_scales:
+                    milestone_rows.append(
+                        capture_milestone(
+                            done,
+                            scheduler,
+                            work_dir,
+                            provider,
+                            meters,
+                            floor_scales,
+                            rss_baseline_bytes,
+                        )
+                    )
+                    completed_scales.add(done)
                 # Capture (cold rebuild, floor, order proxy) is NOT stream work:
                 # reset the bucket clock so its wall time is not charged to the
                 # next stream bucket. Milestones land on bucket boundaries, so
@@ -708,15 +1040,22 @@ def run_probe(
                                 "bucket": bucket,
                                 "buckets": buckets,
                                 "points": milestone_rows,
-                                "elapsed_so_far_s": round(time.perf_counter() - started, 1),
+                                "resume": {
+                                    "supported": True,
+                                    "resumed": resume,
+                                    "start_cursor": start_index,
+                                    "work_dir": str(work_dir),
+                                },
+                                "elapsed_so_far_s": round(
+                                    elapsed_offset + time.perf_counter() - started, 1
+                                ),
                             },
                             ensure_ascii=False,
                             indent=1,
                         ),
                         encoding="utf-8",
                     )
-    total_seconds = time.perf_counter() - started
-    tracemalloc.stop()
+    total_seconds = elapsed_offset + time.perf_counter() - started
     scheduler.finalize()
 
     result = {
@@ -726,6 +1065,15 @@ def run_probe(
         "total_seconds": round(total_seconds, 1),
         "buckets": buckets,
         "points": milestone_rows,
+        "resume": {
+            "resumed": resume,
+            "start_cursor": start_index,
+            "note": (
+                "resumed from persisted scheduler work store"
+                if resume
+                else "fresh continuous scheduler life"
+            ),
+        },
         "zipf": None,
         "tickets": None,
     }
@@ -890,12 +1238,23 @@ def check_dashboard_nonvacuous(result: Dict) -> None:
         raise ProbeError("time axis empty: no positive bucket wall time")
     if sum(point["io"]["files"].values()) <= 0:
         raise ProbeError("I/O axis empty: store files have zero bytes")
-    if point["memory"]["tracemalloc_peak_bytes"] <= 0:
-        raise ProbeError("memory axis empty: tracemalloc peak is zero")
+    memory = point["memory"]
+    if memory.get("rss_bytes") is None:
+        if not memory.get("memory_degraded") or not memory.get("memory_degradation_reason"):
+            raise ProbeError("memory axis empty: no RSS sample or degradation reason")
+    elif memory["rss_bytes"] <= 0:
+        raise ProbeError("memory axis empty: RSS is zero")
+    if memory.get("bytes_per_sentence") is None:
+        raise ProbeError("memory axis empty: no per-sentence footprint")
     if point["quality"]["total_clusters"] <= 0:
         raise ProbeError("quality axis empty: no clusters formed")
-    if point["quality"]["floor_scoreable"] <= 0:
-        raise ProbeError("quality axis empty: floor not scored")
+    scored_floor = [
+        p for p in result["points"]
+        if not p["quality"].get("floor_skipped")
+        and (p["quality"].get("floor_scoreable") or 0) > 0
+    ]
+    if not scored_floor:
+        raise ProbeError("quality axis empty: no scored floor point")
 
 
 def selftest_dashboard_nonvacuous() -> None:
@@ -904,8 +1263,16 @@ def selftest_dashboard_nonvacuous() -> None:
         "points": [
             {
                 "io": {"files": {}},
-                "memory": {"tracemalloc_peak_bytes": 0},
-                "quality": {"total_clusters": 0, "floor_scoreable": 0},
+                "memory": {
+                    "rss_bytes": None,
+                    "memory_degraded": False,
+                    "bytes_per_sentence": None,
+                },
+                "quality": {
+                    "total_clusters": 0,
+                    "floor_scoreable": 0,
+                    "floor_skipped": False,
+                },
             }
         ],
     }
@@ -945,11 +1312,16 @@ def selftest_superlinear_detector_teeth() -> None:
 
 def check_quality_floor(result: Dict) -> None:
     largest = result["points"][-1]
+    if largest["quality"].get("floor_skipped"):
+        raise ProbeError(
+            f"largest scale {largest['scale']} has no scored floor: "
+            f"{largest['quality'].get('floor_skip_reason')}"
+        )
     correct = largest["quality"]["floor_correct"]
     scoreable = largest["quality"]["floor_scoreable"]
     for point in result["points"]:
-        # recorded at every scale; the largest must hold the floor
-        _ = point["quality"]["floor"]
+        if "floor" not in point["quality"]:
+            raise ProbeError(f"scale {point['scale']} has no floor field")
     if correct < QUALITY_FLOOR:
         raise ProbeError(
             f"controlled floor {correct}/{scoreable} below {QUALITY_FLOOR}/36 "
@@ -1001,6 +1373,10 @@ def _fmt_bytes(value: Optional[int]) -> str:
     return f"{value:.1f}GiB"
 
 
+def _fmt_seconds(value: Optional[float]) -> str:
+    return "skip" if value is None else f"{value}s"
+
+
 def print_dashboard(result: Dict) -> None:
     print("\n================ M6a four-panel dashboard ================")
     print(
@@ -1044,13 +1420,17 @@ def print_dashboard(result: Dict) -> None:
             f"stream={_fmt_bytes(io['files'].get('stream_state.json'))} | "
             f"1-write={io['single_checkpoint_write_seconds']}s "
             f"recluster={io['recluster_seconds']}s "
-            f"cold_rebuild={io['cold_rebuild_seconds']}s"
+            f"cold_rebuild={_fmt_seconds(io['cold_rebuild_seconds'])}"
         )
         print(
-            f"  MEMORY  tracemalloc_peak={_fmt_bytes(mem['tracemalloc_peak_bytes'])} "
-            f"rss={_fmt_bytes(mem['rss_bytes'])} "
-            f"({mem['bytes_per_sentence']}B/sentence)"
+            f"  MEMORY  rss={_fmt_bytes(mem['rss_bytes'])} "
+            f"rss_peak={_fmt_bytes(mem['rss_peak_bytes'])} "
+            f"rss/sent={mem['rss_bytes_per_sentence']} "
+            f"growth/sent={mem['bytes_per_sentence']}B "
+            f"({mem['bytes_per_sentence_source']})"
         )
+        if mem.get("memory_degraded"):
+            print(f"          memory_degraded={mem['memory_degradation_reason']}")
         print(
             f"          texts={gr['texts']} tokens={gr['token_layer_tokens']} "
             f"recur_keys={gr['recurrence_keys']} recur_refs={gr['recurrence_refs_total']} "
@@ -1064,8 +1444,13 @@ def print_dashboard(result: Dict) -> None:
         )
         print(
             f"          floor={ql['floor']} (>= {QUALITY_FLOOR}/36) "
+            f"floor_time={_fmt_seconds(ql['floor_seconds'])} "
             f"order_proxy[{ql['order_proxy_surface']}]={ql['order_proxy_divergence']}"
         )
+        if io.get("cold_rebuild_skipped"):
+            print(f"          cold_rebuild_skip={io['cold_rebuild_skip_reason']}")
+        if ql.get("floor_skipped"):
+            print(f"          floor_skip={ql['floor_skip_reason']}")
 
     zipf = result["zipf"]
     print(
@@ -1098,9 +1483,10 @@ def print_dashboard(result: Dict) -> None:
 # Harness
 # ---------------------------------------------------------------------------
 
-def parse_argv(argv: List[str]) -> Tuple[Tuple[int, ...], int]:
+def parse_argv(argv: List[str]) -> Tuple[Tuple[int, ...], int, bool]:
     milestones = DEFAULT_MILESTONES
     bucket = DEFAULT_BUCKET
+    resume = False
     for index, arg in enumerate(argv):
         if arg == "--smoke":
             milestones, bucket = (200, 350, 500), 100
@@ -1108,14 +1494,16 @@ def parse_argv(argv: List[str]) -> Tuple[Tuple[int, ...], int]:
             milestones = tuple(int(x) for x in argv[index + 1].split(","))
         elif arg == "--bucket" and index + 1 < len(argv):
             bucket = int(argv[index + 1])
-    return milestones, bucket
+        elif arg == "--resume":
+            resume = True
+    return milestones, bucket, resume
 
 
 def main(argv: Optional[List[str]] = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     argv = list(sys.argv[1:] if argv is None else argv)
-    milestones, bucket = parse_argv(argv)
+    milestones, bucket, resume = parse_argv(argv)
 
     print("== M6a-SCALE-PROBE-1 ==")
     if not SOURCE_PATH.exists():
@@ -1126,7 +1514,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     if provider.provider_kind.startswith("hash_fallback"):
         print("RESULT: FAIL (real embedding model unavailable; probe needs real Zipf geometry)")
         return 1
-    print(f"milestones={milestones} bucket={bucket} (this runs for many minutes)")
+    print(
+        f"milestones={milestones} bucket={bucket} resume={resume} "
+        "(this runs for many minutes)"
+    )
 
     failures: List[str] = []
 
@@ -1147,7 +1538,17 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     out_path = DEFAULT_STORE_PATH.parent / "m6a_scale_probe.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    result = run_probe(milestones, bucket, provider, checkpoint_path=out_path)
+    try:
+        result = run_probe(
+            milestones,
+            bucket,
+            provider,
+            checkpoint_path=out_path,
+            resume=resume,
+        )
+    except ProbeError as failure:
+        print(f"RESULT: FAIL ({failure})")
+        return 1
     print_dashboard(result)
 
     out_path.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
