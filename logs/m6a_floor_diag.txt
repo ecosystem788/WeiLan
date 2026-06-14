@@ -1,0 +1,33 @@
+provider: st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+
+=== building records @ 0 real sentences ===
+  floor @ 0: 30/36  wrong_items=['attr_mod_002', 'perturb_type_apple_sweet', 'poly_company_002', 'poly_company_003', 'poly_fruit_002', 'poly_fruit_003']
+
+=== building records @ 2000 real sentences ===
+  floor @ 2000: 30/36  wrong_items=['attr_mod_002', 'perturb_type_apple_sweet', 'poly_company_002', 'poly_company_003', 'poly_fruit_002', 'poly_fruit_003']
+
+=== building records @ 5000 real sentences ===
+  floor @ 5000: 29/36  wrong_items=['attr_mod_001', 'attr_mod_002', 'perturb_type_apple_sweet', 'poly_company_002', 'poly_company_003', 'poly_fruit_002', 'poly_fruit_003']
+
+=== building records @ 10000 real sentences ===
+  floor @ 10000: 29/36  wrong_items=['attr_mod_001', 'attr_mod_002', 'perturb_type_apple_sweet', 'poly_company_002', 'poly_company_003', 'poly_fruit_002', 'poly_fruit_003']
+
+=== flips vs baseline @ 0 ===
+
+--- @ 2000: newly_wrong=[] recovered=[]
+
+--- @ 5000: newly_wrong=['attr_mod_001'] recovered=[]
+  FLIPPED attr_mod_001 [attribute_role_contrast] '红苹果放在桌上'
+    expected_role=modifies got_credited=None reason=no attr winner with role=modifies negated=False
+    slot=agent:苹果 winner_role=agent_of flipped=False margin=1.000 deferred=False
+      RECALL-BACKED cand role=agent_of 红->苹果 strength=2.000 win_count=2 distinct_sources=2
+    slot=patient:苹果 winner_role=patient_of flipped=False margin=1.000 deferred=False
+      RECALL-BACKED cand role=patient_of 放->苹果 strength=2.000 win_count=2 distinct_sources=2
+
+--- @ 10000: newly_wrong=['attr_mod_001'] recovered=[]
+  FLIPPED attr_mod_001 [attribute_role_contrast] '红苹果放在桌上'
+    expected_role=modifies got_credited=None reason=no attr winner with role=modifies negated=False
+    slot=agent:苹果 winner_role=agent_of flipped=False margin=1.000 deferred=False
+      RECALL-BACKED cand role=agent_of 红->苹果 strength=2.000 win_count=2 distinct_sources=2
+    slot=patient:苹果 winner_role=patient_of flipped=False margin=1.000 deferred=False
+      RECALL-BACKED cand role=patient_of 放->苹果 strength=2.000 win_count=2 distinct_sources=2

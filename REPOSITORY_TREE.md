@@ -27,6 +27,10 @@ STATE.md
 convert_docx.py
 generate_repo_tree.py
 observatory.html
+scratch_m6a_floor_diag.py
+scratch_m6a_floor_why.py
+scratch_m6a_why2.py
+scratch_m6a_why3.py
 关于微澜内核的讨论.txt
 ```
 
@@ -326,6 +330,7 @@ logs/
 ├── 20260612.md
 ├── 20260613.md
 ├── 20260614.md
+├── m6a_floor_diag.txt
 ├── m6a_probe_full_run.txt
 ├── run_all_m6a_baseline.txt
 └── run_all_m6a_postadd.txt
@@ -334,10 +339,6 @@ memory_store/
 │   ├── semantic_store.json
 │   └── stream_state.json
 ├── m4c_real_snapshot/
-│   ├── semantic_store.json
-│   ├── stream_state.json
-│   └── type_store.json
-├── m6a_scale_probe_work/
 │   ├── semantic_store.json
 │   ├── stream_state.json
 │   └── type_store.json
@@ -508,5 +509,9 @@ STATE.md
 convert_docx.py
 generate_repo_tree.py
 observatory.html
+scratch_m6a_floor_diag.py
+scratch_m6a_floor_why.py
+scratch_m6a_why2.py
+scratch_m6a_why3.py
 关于微澜内核的讨论.txt
 ```
