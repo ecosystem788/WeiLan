@@ -327,3 +327,12 @@
   标记+语序=先天可迁移,性质画像=经验依赖且可由暴露习得。规则层未记忆
   样本,免于回炉。词表扩 20 个探针词(纯切分);probe 入
   corpus/generalization_probe_m1/;检查入 run_all(现 9 套件)。
+
+## 2026-06-14
+
+- **M6a-SCALE-PROBE-1 completed;M6b direct path blocked**。10k full run
+  completed in 8004.6s;dashboard valid;RSS peak 1.33GB。Quality floor =
+  29/36 < 30,触发 M6a quality gate failed,因此不得直接进入 M6b 建器官路径。
+  Main slope walls:store,recall,online。证据:
+  `memory_store/m6a_scale_probe.json`, `logs/20260614.md`,
+  `weilan/lab/m6a_scale_probe.py`。

@@ -1,11 +1,11 @@
 # STATE — 已测真相
 
-最后验证:2026-06-13,`python -m weilan.lab.run_all` 23/23 绿(~476s 热缓存)。
+最后验证:2026-06-14,`python -m weilan.lab.run_all` 23/23 绿(458.9s 热缓存)。
 本文件只记录测量结果;就绪与否问 lab,不问本文件。
 
 **当前进度**:M1–M5 全站通过(工程站完成,牌桌见各节);CORPUS-2 真实
-语料已入库并预注册涌现预言。**下一站 M6 规模(理论死刑线:吸引子须
-自涌现、不塌)**;M7 自调节(开放研究)。下方"能力"表为 20.8d 基线
+语料已入库并预注册涌现预言。**M6a 规模探针已完成,10k 质量地板失败,
+M6b direct path blocked**;M7 自调节(开放研究)。下方"能力"表为 20.8d 基线
 (多义 5/10),其后各站记演进(多义经 M3c 升 9/10 等),勿把基线当现状。
 
 <!-- doc_check:loo_overall=30/36 verdict=kernel_weak_edge -->
@@ -241,8 +241,26 @@ e 复现门 / f 语料扩量,全绿)。通过线兑现:多义 5/10 → 9/10(批�
   (2k/5k/10k 真实斜率)→ M6B-GATE-POLICY(10⁶ 不进日常 run_all,
   独立规模门禁;"回归网只增不减但分层")。ONLINE-2 仍待触发。
 
+## M6a 规模探针(2026-06-14,10k full run)
+
+- **M6a-SCALE-PROBE-1 completed,但 M6a quality gate failed**。正式命令
+  `python -m weilan.lab.m6a_scale_probe` 等价于
+  `--milestones 2000,5000,10000 --bucket 1000`;10k full run completed in
+  **8004.6s**。Dashboard valid:10 个 1k bucket,2k/5k/10k 三个 scale point,
+  Zipf provenance matched。
+- **RSS peak 1.33GB**(1,327,190,016 bytes;约 1.24GiB)。10k
+  `rss_bytes=939,704,320`;10k cold rebuild 按探针设计跳过,2k/5k 已采样。
+- **Quality floor = 29/36 < 30**,低于预注册 QUALITY_FLOOR=30,因此
+  M6a 质量门失败。2k floor=30/36;5k floor 按设计跳过;10k floor=29/36。
+- **Main slope walls:store,recall,online**。每 1k wall 从 107.61s 增至
+  1378.29s;10k bucket 分相 store=562.71s,recall=479.15s,online=163.50s。
+  六票触发:incremental_persistence / stream_history_externalization /
+  symbol_o1 / numpy_hot_path。**M6b direct path blocked**。
+
 ## 开放缺口
 
+- M6b 不能直进:10k 质量地板已红,必须先处理导致 29/36 的规模后质量退化,
+  且优先墙为 store / recall / online。
 - 输出边界:已有检索式嘴(M5),但尚无生成式复述/多轮对话层;答案仍以
   结构化读出和血统为中心。
 - OOV 零弃权:先天规则层对词表外内容词满信心做句法,噪声沉积
