@@ -1,6 +1,6 @@
 # M6a-PERF-WALL-1b 设计(delta checkpoint + stream 外部化)
 
-状态:**WALL-1b-1 已完成(2026-06-14);WALL-1b-2 待做**。
+状态:**WALL-1b-1 与 PERF-SMOKE 已完成(2026-06-14);WALL-1b-2 待做**。
 归属:WALL-1b,**先拆 store O(N²) 写入墙;内存上限墙留给 WALL-1b-2**。承 WALL-1a(接缝 + sqlite
 影子 + 逐位等价的地基已就位)。总纲 specs/M6a_perf_wall_design.md。
 依据:WALL-1a 基准——全量 sqlite 写 ≈ json(都 O(N)/次),故墙未拆;WALL-0 画像
@@ -132,6 +132,33 @@ semantic+stream 写入 full=892 vs delta=275;同一帧增量 N=13 与 N=37 均�
 semantic=7 / stream=6。该证据只证明写入行数墙已拆,不声称 active window 或 RAM
 有界已经完成。
 
+## WALL-1b-1-PERF-SMOKE 记录(2026-06-14)
+
+本次只做 delta 性能烟测,不改主链语义,不进入 run_all,不做 active window,
+不做 stream history externalization,不切 sqlite 为主链。新增
+`weilan/lab/storage_delta_perf_smoke.py`,默认命令:
+
+```text
+python -m weilan.lab.storage_delta_perf_smoke
+```
+
+2k 真实 Leipzig 流实测 PASS:
+
+- total_frames=2000,checkpoint_interval=10,checkpoint_count=201。
+- json full / sqlite full / sqlite delta 冷读与 resume 等价。
+- quality_floor 三路均 30/36,质量不退。
+- sqlite semantic+stream checkpoint rows:full=3,629,312 vs delta=37,073
+  (delta/full=1.02%)。
+- rows/checkpoint p95:full=34,077 vs delta=211。
+- early/mid/late rows mean:sqlite full=6,034/17,862/29,916;sqlite delta=184/187/183。
+- checkpoint-core seconds:sqlite full=74.7597s vs delta=42.9311s(delta/full=57.4%)。
+- all-store seconds(含 type 周期全写):sqlite full=87.2640s vs delta=57.7426s。
+
+结论:delta 已开始拆 store 墙,结构行数证据充分,可以进入 WALL-1b-2。诚实残项:
+delta late checkpoint seconds 仍从 0.0708/0.1899/0.3754s 上升,说明 checksum
+全表扫描、事务频率、type 周期全写仍可能钝化时间收益;这些不是 active window
+完成证据,也不是 stream externalization 完成证据。
+
 ## 待拍残点
 
 1. active window W 值(回看深度实测后定)。
@@ -182,3 +209,50 @@ RESULT: PASS - sqlite delta checkpoint is bit-equal and structurally incremental
 - active window / stream history externalization 尚未完成,留给 WALL-1b-2。
 - M4a 原检查仍有 raw-.json 文件 diff 耦合;本次新增检查已用 backend-load 比较,
   旧检查改造留给 WALL-1b-2。
+
+## 交付记录(WALL-1b-1-PERF-SMOKE)
+
+### 改动文件清单
+
+- `weilan/lab/storage_delta_perf_smoke.py`
+- `STATE.md`
+- `DECISIONS.md`
+- `logs/20260614.md`
+- `specs/M6a_wall1b_delta_stream_design.md`
+
+### run_all 输出尾部
+
+```text
+PASS    23.2s  weilan.lab.storage_backend_wall1a_check
+PASS    25.3s  weilan.lab.storage_delta_wall1b_check
+
+RESULT: PASS (26/26 suites green, 697.1s)
+```
+
+### 变异演练输出
+
+```text
+python -m weilan.lab.storage_delta_perf_smoke
+[check] resume_equivalent: PASS
+[check] quality_not_regressed: PASS
+[check] delta_structural: PASS
+sqlite checkpoint rows: full=3,629,312 delta=37,073
+sqlite rows/checkpoint p95: full=34,077 delta=211
+sqlite early/mid/late rows mean:
+  full=6,034/17,862/29,916
+  delta=184/187/183
+RESULT: PASS - sqlite delta checkpoint shows structural store-wall relief
+
+python -m weilan.lab.storage_delta_wall1b_check
+[check] checksum_tamper_detected: PASS
+[self-test] comparator_has_teeth: PASS (bad input rejected)
+[self-test] delta_count_has_teeth: PASS (bad input rejected)
+RESULT: PASS - sqlite delta checkpoint is bit-equal and structurally incremental
+```
+
+### 未决问题
+
+- active window / stream history externalization 尚未完成,留给 WALL-1b-2。
+- delta 行数已转平,但 checkpoint 秒数 late bin 仍上升;怀疑 checksum 全表扫描、
+  事务频率、type 周期全写拖累时间收益。
+- smoke 按裁定不进入 run_all;需要时人工运行 `python -m weilan.lab.storage_delta_perf_smoke`。

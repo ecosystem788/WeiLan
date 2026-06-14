@@ -437,3 +437,12 @@
   `weilan/memory/storage_backend.py`, `weilan/runtime/scheduler.py`,
   `weilan/lab/storage_delta_wall1b_check.py`, `python -m weilan.lab.run_all`
   26/26(448.9s)。
+- **WALL-1b-1-PERF-SMOKE 裁定:delta 开始拆 store 墙,下一步进 WALL-1b-2**。
+  `python -m weilan.lab.storage_delta_perf_smoke` 在 2k 真实 Leipzig 流上 PASS:
+  json full / sqlite full / sqlite delta 冷读与 resume 等价,quality_floor 均 30/36。
+  sqlite checkpoint rows full=3,629,312 vs delta=37,073(1.02%);p95 rows/checkpoint
+  full=34,077 vs delta=211;early/mid/late rows mean full=6,034/17,862/29,916,
+  delta=184/187/183。checkpoint-core seconds full=74.7597s vs delta=42.9311s,
+  all-store seconds(含 type 周期全写)87.2640s vs 57.7426s。判定:结构行数证据
+  充分,delta 路径已经开始拆 store 墙;时间收益仍被 checksum 全表扫描、事务频率、
+  type 周期全写等残项钝化,这些不是 1b-1 的语义问题,留给 1b-2/后续墙项继续拆。

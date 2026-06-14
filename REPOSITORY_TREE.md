@@ -371,6 +371,7 @@ specs/
 ├── M6a_profile_drift_design.md
 ├── M6a_scale_probe_design.md
 ├── M6a_wall1_storage_design.md
+├── M6a_wall1b15_checkpoint_cleanup_design.md
 ├── M6a_wall1b_delta_stream_design.md
 ├── OBS-1_observatory.md
 ├── OBS-2_observatory_v1.md
@@ -441,6 +442,7 @@ weilan/
 │   ├── rules_20_8b_check.py
 │   ├── run_all.py
 │   ├── storage_backend_wall1a_check.py
+│   ├── storage_delta_perf_smoke.py
 │   ├── storage_delta_wall1b_check.py
 │   └── type_clusters_m3c_check.py
 ├── language_ingress/

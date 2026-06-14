@@ -304,6 +304,17 @@ e 复现门 / f 语料扩量,全绿)。通过线兑现:多义 5/10 → 9/10(批�
   flush 不自证。结构计数:受控 42 句 semantic+stream 写入 full=892 行级操作 vs
   delta=275;同一帧增量在 N=13 与 N=37 均为 semantic=7 / stream=6。检查
   weilan/lab/storage_delta_wall1b_check.py 入 run_all(25→26)。
+- **WALL-1b-1-PERF-SMOKE 完成(只测性能,不入 run_all)**:新增
+  weilan/lab/storage_delta_perf_smoke.py,默认 2k 真实 Leipzig 流,比较 json full /
+  sqlite full / sqlite delta。实测 PASS:total_frames=2000,checkpoint_interval=10,
+  checkpoint_count=201,resume_equivalent=True,quality_floor 三路均 30/36。sqlite
+  semantic+stream checkpoint rows:full=3,629,312 vs delta=37,073(1.02%);p95 rows/
+  checkpoint:full=34,077 vs delta=211。early/mid/late rows mean:sqlite full =
+  6,034/17,862/29,916,sqlite delta = 184/187/183,说明写入行数不再随历史 N 线性涨。
+  checkpoint-core seconds:sqlite full=74.7597s vs delta=42.9311s(57.4%);all-store
+  seconds(含 type 周期全写):87.2640s vs 57.7426s。结论:delta 已开始拆 store 墙,
+  可以进入 WALL-1b-2;但 delta late checkpoint seconds 仍从 0.0708/0.1899/0.3754s
+  上升,怀疑 checksum 全表扫描、事务频率与 type 周期全写仍在拖累。
 - WALL-1b-2..5 待建:1b-2(stream 外部化 + active window,内存有界)/ 2 recall exact
   index / 3 online O(1) 签名 / 4 kernel perf watch / 5 并行+硬件对照。
 
