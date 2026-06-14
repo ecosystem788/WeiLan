@@ -1,0 +1,117 @@
+# M6a-PERF-WALL-1b 设计(delta checkpoint + stream 外部化)
+
+状态:**考前申报(2026-06-14,用户裁定。先于任何代码。待过目)**。
+归属:WALL-1b,**真正拆 store O(N²) 墙 + 内存上限墙**。承 WALL-1a(接缝 + sqlite
+影子 + 逐位等价的地基已就位)。总纲 specs/M6a_perf_wall_design.md。
+依据:WALL-1a 基准——全量 sqlite 写 ≈ json(都 O(N)/次),故墙未拆;WALL-0 画像
+io_store 35.2% + SCALE-PROBE store 3161s/10k O(N²) + 内存 ~17KB·句 → 10⁶ 约 53GiB。
+
+## 为何分两步(用户裁定:刀口清楚,不缠一团)
+
+- **WALL-1b-1:delta checkpoint** —— 先让 sqlite 从"全量写"变"增量写",证冷读完整。
+  (这是 store 的病:单次 O(N) × 周期写 = 累计 O(N²)。)
+- **WALL-1b-2:stream externalization + active window** —— 再把 runtime 历史从 RAM
+  外部化。(这是内存上限的病:全握历史 → 10⁶ 撑不住。)
+先 store 增量(store bug),再 runtime 内存(memory bug),不把两类 bug 缠成毛线兽。
+
+## 红线(承 WALL-1a 八条;本站重点)
+
+确定性 + 冷读逐位一致(M4a 四锚)、语义等价(逐位)、run_all 不退、缺依赖降级、
+**不碰内核动力学**、外推只排序。**失败可退回 json / sqlite full-write**(条9)——
+delta 与外部化都是可关掉的开关,关掉即回 WALL-1a 全量 + 全握 RAM 的已验证状态。
+
+---
+
+## WALL-1b-1:delta checkpoint(单次写 O(N)→O(delta))
+
+### 目标
+
+单次 checkpoint 只写**自上次 checkpoint 变化的行**,不 DELETE+INSERT 全表。
+累计 O(N²) → O(N)。
+
+### delta 来源(scheduler 脏集,非 backend 全量 diff)
+
+backend 全量 diff 仍是 O(N) 读 → 失去 O(delta)。改由 **scheduler 跟踪脏集**(它本就
+知道每帧改了什么),save 时传给 backend:
+- **semantic**:本批 `deposit_winners` 触及的 content_keys → UPSERT 这些 records 行 +
+  **append** 新增 lineage entries(lineage 是 append-only,带 seq)。
+- **stream**:新 frames(append idx 范围)+ 新 recurrence (ck,ref) 行(append)+
+  cursor 更新(单行)。
+- **type**:recluster 是周期(1/RECLUSTER_INTERVAL)全替换 online-former 快照,
+  频率低;**待拍:type 仍周期全写,还是也增量**(全写频率低,可接受;增量更纯)。
+
+backend 增量接口:`save_store(records, *, dirty=None)`——`dirty=None` → 全写
+(WALL-1a 行为 / 退路);给 `dirty`(脏 keys / 新 frame 区间 / 新 recurrence rows)
+→ 只 UPSERT/append 这些。接口对调用方默认透明(dirty 缺省 = 全写,行为不变)。
+
+### 冷读等价(命根)
+
+增量写后的 db 内容必须 == 全量写 db == json(逐位)。lineage append 的 seq 递增 =
+deposit 顺序,冷读 ORDER BY seq 复刻。冷读 load 逐位等价 WALL-1a/json。
+
+### 通过线(1b-1,可证伪)
+
+1. **单次 checkpoint 写 O(delta)**:写入耗时不随 N 线性涨;SCALE-PROBE 复测 store
+   每千句成本**转平**(不再超线性)(条1)。
+2. **冷读重建逐位等价 json / 1a 全量写**(条2):新增 `delta_checkpoint` check ——
+   同一批流,delta 写的 db 与 full 写的 db 冷读逐位等价。变异:delta 漏写一个脏 key
+   → 与 full 不等价,被对比抓(否则空洞)。
+3. **resume bit-equal**(条3,backend-load 比较,非 raw-file)。
+4. **no-future-leak 不退**(条4)。
+5. **recurrence_refs 不自证**(条5):M3e 复现门按 distinct source count;delta append
+   不改门语义(重放免疫:同语料二次沉积不开门)。
+6. **run_all 不退**(条8)。
+7. **退路**:`dirty=None` 退全写(条9)。
+
+---
+
+## WALL-1b-2:stream externalization + active window(内存有界)
+
+### 目标
+
+runtime RAM 只握 **active window**(最近 W 帧 texts/token_layers)+ 索引 + former
+摘要;老历史落 sqlite,召回 / 画像 / 冷读按需 query。RAM 不随 N 线性涨(条6)。
+
+### recurrence 外部化(条5)
+
+recurrence_refs 不再全握 RAM;按 content_key query sqlite(用 WALL-1a 的 recurrence
+索引)。**M3e 复现门(distinct source count)由 query 算,不靠 win_count / 自我确认**;
+重放免疫(同语料二次沉积推不开门)不变。
+
+### active window W
+
+W 按 **M4b 召回 / M4c 复现门 / M4a resume 回看深度**定——active window 不得浅于这些
+机制需要回看的历史深度(否则召回/复现/恢复会缺数据)。**待拍:W 具体值**(回看深度
+实测后定;保守起点 = 索引/recurrence 常驻,先把最大的 texts/token_layers 改按需)。
+
+### M4a 四锚改 backend-level check(条7)
+
+WALL-1a 发现:m4a check 的 resume_equivalence / no_future_leakage 用 **raw-.json 文件
+diff**,绕过接缝,sqlite/外部化下失败(check 文件耦合,非 resume 坏)。1b-2 把这些锚
+改为 **StorageBackend.load 出对象的比较**,使 sqlite + 外部化下四锚可验、不退。
+
+### 通过线(1b-2,可证伪)
+
+1. **active window 内存有界**(条6):RAM 不随 N 线性涨;on-demand query 命中老历史;
+   SCALE-PROBE 复测内存每句字节转平 / 10⁶ 投影回落到可容。
+2. **M4a 四锚 backend-level 全绿**(条7);no-future-leak 不退(条4);resume bit-equal
+   (条3)。
+3. **recurrence_refs 不自证**(条5):M3e 门由 sqlite query 算,重放免疫实测不变。
+4. **run_all 不退**(条8)。
+5. **退路**:active window 退回全握 RAM(条9)。
+
+---
+
+## 失败/退路矩阵(条9,显式)
+
+| 出问题 | 退到 |
+|---|---|
+| delta 写不等价 / 有 bug | `dirty=None` 全写(WALL-1a) |
+| 外部化后召回/复现/resume 缺数据 | active window 退回全握 RAM |
+| sqlite 整体不达标 | json backend(WALL-1a 接缝保留) |
+
+## 待拍残点
+
+1. type recluster:周期全写(简单,频率低)vs 也增量(更纯)——我倾向先周期全写。
+2. delta 接口:scheduler 传 dirty(我推荐,O(delta) 真)vs backend 内部 diff(O(N) 读,放弃)。
+3. active window W 值(回看深度实测后定)。

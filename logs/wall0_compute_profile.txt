@@ -1,0 +1,22 @@
+== M6a-PERF-WALL WALL-0: compute profile ==
+provider: st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+frames=1200 (warm-cache steady state; cProfile self-time)
+
+-- compute profile (self-time) --
+  io_store         56.25s   35.2%
+  python_loop      57.95s   36.3%
+  vector_numpy     28.90s   18.1%
+  kernel           16.65s   10.4%
+  TOTAL           159.76s
+
+-- hardware profile --
+  cpu_logical=8 rss_peak=768MB numpy=True provider=st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+  cold_encodes_during_run=0 (0 = warm steady state) gpu_in_pipeline=False (UHD620 reserved as WALL-5 contrast)
+  FLOPS share (vector_numpy) = 18.1% — 佐证非 FLOPS 受限(观测,不判死)
+
+[check] profile_nonvacuous: PASS
+[check] share_consistent: PASS
+[self-test] collapsed_rejected: PASS (bad input rejected)
+[self-test] over_100_rejected: PASS (bad input rejected)
+
+RESULT: PASS — compute profile recorded; FLOPS share 18.1%
