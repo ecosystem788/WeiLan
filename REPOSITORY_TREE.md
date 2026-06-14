@@ -27,10 +27,6 @@ STATE.md
 convert_docx.py
 generate_repo_tree.py
 observatory.html
-scratch_m6a_floor_diag.py
-scratch_m6a_floor_why.py
-scratch_m6a_why2.py
-scratch_m6a_why3.py
 关于微澜内核的讨论.txt
 ```
 
@@ -332,8 +328,10 @@ logs/
 ├── 20260614.md
 ├── m6a_floor_diag.txt
 ├── m6a_probe_full_run.txt
+├── m6a_profile_drift_diag.txt
 ├── run_all_m6a_baseline.txt
-└── run_all_m6a_postadd.txt
+├── run_all_m6a_postadd.txt
+└── run_all_m6a_profdrift.txt
 memory_store/
 ├── m4c_real_cold_snapshot/
 │   ├── semantic_store.json
@@ -363,6 +361,7 @@ specs/
 ├── M3f_corpus_expansion_design.md
 ├── M4_frame_stream_design.md
 ├── M5_speech_design.md
+├── M6a_profile_drift_design.md
 ├── M6a_scale_probe_design.md
 ├── OBS-1_observatory.md
 ├── OBS-2_observatory_v1.md
@@ -413,6 +412,7 @@ weilan/
 │   ├── generalization_m1_check.py
 │   ├── ingress_20_8a_check.py
 │   ├── layout_check.py
+│   ├── m6a_profile_drift_probe.py
 │   ├── m6a_scale_probe.py
 │   ├── noise_probe_m5c.py
 │   ├── noise_probe_m5c_check.py
@@ -509,9 +509,5 @@ STATE.md
 convert_docx.py
 generate_repo_tree.py
 observatory.html
-scratch_m6a_floor_diag.py
-scratch_m6a_floor_why.py
-scratch_m6a_why2.py
-scratch_m6a_why3.py
 关于微澜内核的讨论.txt
 ```
