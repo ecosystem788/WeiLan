@@ -364,6 +364,7 @@ specs/
 ├── M3f_corpus_expansion_design.md
 ├── M4_frame_stream_design.md
 ├── M5_speech_design.md
+├── M6a_perf_wall_design.md
 ├── M6a_profile_drift_design.md
 ├── M6a_scale_probe_design.md
 ├── OBS-1_observatory.md

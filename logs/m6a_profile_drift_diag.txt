@@ -1,0 +1,11 @@
+== M6a-PROFILE-DRIFT-1 diagnostic ==
+provider: st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+scale=5000 (records-only reproduction; ~6-7 min)
+  0-real            floor=30/36  attr_mod_001_ok=True
+  5000-real live      floor=29/36  attr_mod_001_ok=False
+  5000-real frozen    floor=30/36  attr_mod_001_ok=True
+[check] corruption_reproduced: PASS
+[check] profile_channel_isolated: PASS
+[self-test] ablation_has_teeth: PASS (freeze changes the verdict)
+
+RESULT: PASS — corruption localized to attr_mod_001; profile channel proven by freeze ablation

@@ -1,0 +1,61 @@
+PASS     1.0s  weilan.lab.layout_check
+PASS     1.2s  weilan.lab.doc_check
+PASS     0.3s  weilan.lab.ingress_20_8a_check
+PASS     0.3s  weilan.lab.rules_20_8b_check
+PASS     0.7s  weilan.lab.competition_20_8c_check
+PASS     1.1s  weilan.lab.eval_20_8d_check
+PASS    55.2s  weilan.lab.ablation_20_8e_check
+FAIL     0.7s  weilan.lab.overmerge_audit_20_8f_check
+      [check] detector_fires_on_true_identity: PASS
+      [check] negation_flag_is_load_bearing: PASS
+      [check] signatures_from_real_pipeline: FAIL — 狗咬人 signature [('agent_of', '狗', '咬', False), ('patient_of', '人', '咬', False), ('type_of', '咬', '人', False), ('type_of', '狗', '咬', False)] != expected [('agent_of', '狗', '咬', False), ('patient_of', '人', '咬', False)]
+      
+      [self-test] detector_can_fire: PASS (bad input rejected)
+      [self-test] vacuity_detected: PASS (bad input rejected)
+      [self-test] global_scan_can_fire: PASS (bad input rejected)
+      [self-test] global_scan_respects_paraphrase: PASS (bad input rejected)
+      [self-test] paraphrase_check_can_fail: PASS (bad input rejected)
+      [self-test] deferred_excluded_from_signature: PASS (bad input rejected)
+      
+      RESULT: FAIL (1 problems)
+PASS     0.4s  weilan.lab.generalization_m1_check
+PASS    35.3s  weilan.lab.arbitration_m2_check
+PASS     1.1s  weilan.lab.deposition_m3a_check
+PASS    35.0s  weilan.lab.type_clusters_m3c_check
+PASS    76.5s  weilan.lab.recall_m3d_check
+PASS     2.1s  weilan.lab.reinforcement_m3e_check
+PASS    33.8s  weilan.lab.corpus_expansion_m3f_check
+PASS    75.4s  weilan.lab.frame_stream_m4a_check
+PASS    29.8s  weilan.lab.recall_loop_m4b_check
+PASS   117.8s  weilan.lab.real_stream_m4c_check
+FAIL    33.0s  weilan.lab.readout_m5a_check
+        q09_who_delivers: PASS (top='邮递员' expected '邮递员')
+        q10_who_flies: PASS (abstained as required)
+        q11_dog_is_a: FAIL (answered '咬' on no evidence)
+        q12_what_is_sweet: PASS (top='苹果' expected '苹果')
+      [check] twelve_questions: FAIL — readout scored 10/12 — the mouth misread a known store
+      
+      [self-test] pass_line_can_fail: PASS (bad input rejected)
+      [self-test] blind_join_detected: PASS (bad input rejected)
+      [self-test] empty_store_abstains: PASS (bad input rejected)
+      [self-test] forged_lineage_detected: PASS (bad input rejected)
+      
+      RESULT: FAIL (1 problems)
+PASS    28.5s  weilan.lab.question_m5b_check
+FAIL     0.9s  weilan.lab.noise_probe_m5c_check
+      == M5c noise-probe check (read-only over M4c snapshot) ==
+      [snapshot] 7027 records loaded read-only at 1042 frames
+      [check] noise_guard: FAIL — noise rewrote 2 answer(s): ['q06_apple_is_a', 'q11_dog_is_a'] — verdict-2 TRIGGER, OOV discount back to the table
+      [check] lineage_self_certifies: PASS
+      [check] trigger_stats: PASS
+        [verdict-2 evidence] total=7027 gate_passing=239 noise_gate=227 same_slot_competition=0 -> CONFIRMED-DEFERRED (gate suffices)
+      
+      [self-test] guard_can_fail: PASS (forged record caught)
+      [self-test] empty_stats_rejected: PASS (bad input rejected)
+      
+      RESULT: FAIL (1 problems)
+PASS    60.8s  weilan.lab.online_type_t1_check
+PASS    36.0s  weilan.lab.order_audit_t1_check
+PASS     0.5s  weilan.lab.profile_drift_m6a_check
+
+RESULT: FAIL (3/24 suites failed)

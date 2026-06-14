@@ -1,0 +1,10 @@
+== M6a-PROFILE-DRIFT-1 fix regression ==
+provider: st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+scale=10000 (records-only reproduction; ~3-4 min)
+  0-real        floor=30/36  attr_mod_001_ok=True
+  10000-real      floor=30/36  attr_mod_001_ok=True
+[check] floor_holds@0: PASS
+[check] floor_holds@10000: PASS
+[self-test] rejects_subfloor: PASS (sub-floor rejected)
+
+RESULT: PASS — controlled floor holds under real-stream exposure (0 and 10000); profile drift no longer flips the bare modifier
