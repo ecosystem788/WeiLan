@@ -1032,14 +1032,21 @@ class SqliteBackend:
             if not _table_exists(conn, "frames"):
                 return
             self._ensure_stream_schema(conn)
-            has_manifest = _maybe_read_manifest(conn, "stream_meta", "frames") is not None
+            frames_stored_manifest = _maybe_read_manifest(conn, "stream_meta", "frames")
+            frames_manifest = _manifest_empty()
             for idx, text, tokens, row_hash in conn.execute(
                 "SELECT idx,text,tokens,row_hash FROM frames ORDER BY idx"
             ):
                 parsed_tokens = tuple(json.loads(tokens))
-                if has_manifest and row_hash != _frame_row_hash(idx, text, parsed_tokens):
+                if (
+                    frames_stored_manifest is not None
+                    and row_hash != _frame_row_hash(idx, text, parsed_tokens)
+                ):
                     raise StorageIntegrityError("sqlite frame row_hash mismatch")
+                _manifest_add(frames_manifest, _frame_key_payload(idx))
                 yield int(idx), text, parsed_tokens
+            if frames_stored_manifest is not None:
+                _assert_manifest(frames_manifest, frames_stored_manifest, "frames")
         finally:
             conn.close()
 

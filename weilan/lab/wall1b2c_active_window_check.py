@@ -9,6 +9,7 @@ Run:
 
 import json
 import shutil
+import sqlite3
 import sys
 import tempfile
 from pathlib import Path
@@ -234,6 +235,35 @@ def selftest_missing_frame_row_detected(root: Path) -> None:
         sb.set_backend("json")
 
 
+def selftest_iter_manifest_delete_detected(root: Path, provider, stream_texts) -> None:
+    directory = fresh_dir(root, "mut_iter_manifest_delete")
+    backend = sb.SqliteBackend(delta_enabled=True)
+    sb.set_backend(backend)
+    try:
+        scheduler = FrameStreamScheduler(
+            directory,
+            provider=provider,
+            active_window_frames=ACTIVE_WINDOW_FRAMES,
+        )
+        for text in stream_texts[:MATURE_FRAME]:
+            scheduler.step(text)
+        scheduler.flush()
+        with sqlite3.connect(directory / "store.db") as conn:
+            conn.execute("DELETE FROM frames WHERE idx=?", (0,))
+            conn.commit()
+        try:
+            FrameStreamScheduler(
+                directory,
+                provider=provider,
+                active_window_frames=ACTIVE_WINDOW_FRAMES,
+            )
+        except sb.StorageIntegrityError:
+            return
+        raise CheckFailure("active cold resume accepted a deleted frame row")
+    finally:
+        sb.set_backend("json")
+
+
 def main() -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -268,6 +298,7 @@ def main() -> int:
         ("old_frame_query_has_teeth", lambda: selftest_old_frame_query_has_teeth(root, provider, stream_texts)),
         ("window_bound_has_teeth", selftest_window_bound_has_teeth),
         ("missing_frame_row_detected", lambda: selftest_missing_frame_row_detected(root)),
+        ("iter_manifest_delete_detected", lambda: selftest_iter_manifest_delete_detected(root, provider, stream_texts)),
     )
     for name, selftest in selftests:
         try:

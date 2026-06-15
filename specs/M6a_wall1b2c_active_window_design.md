@@ -130,6 +130,8 @@ type 形成算法或校准参数。
   不等价;若仍绿,说明检查没有咬到外部化路径。
 - 将窗口裁剪关闭或放宽为全历史常驻,active-window bound 检查必须失败。
 - 漏写 dirty frame_rows 中一帧,冷读或 baseline 等价比较必须失败。
+- 删除 SQLite `frames` 表中一行后,active cold resume 走 `iter_stream_frames`
+  必须因 frames manifest 的 `row_count/keys_xor` 不一致而失败。
 
 ### 验收(全绿才算完成)
 
@@ -194,6 +196,7 @@ RESULT: PASS (27/27 suites green, 601.5s)
 [self-test] old_frame_query_has_teeth: PASS (bad input rejected)
 [self-test] window_bound_has_teeth: PASS (bad input rejected)
 [self-test] missing_frame_row_detected: PASS (bad input rejected)
+[self-test] iter_manifest_delete_detected: PASS (bad input rejected)
 RESULT: PASS - sqlite active window is bounded and backend-equivalent
 ```
 
@@ -238,3 +241,15 @@ RESULT: PASS — docs point at reality and lies would be caught
 ### 未决问题
 
 recurrence_refs 仍全量常驻,留 1b-2d;本次只完成 texts/token_layers active window。
+
+## 补丁记录(2026-06-14,Codex)
+
+用户复核指出:active cold resume 依赖 `iter_stream_frames()`,而 SQLite iterator
+若只逐行校验 `row_hash`,删除/等量替换 frame 行这类集合级篡改不会在该读路径上
+立即暴露。修正:
+
+- `weilan/memory/storage_backend.py`:SQLite `iter_stream_frames()` 在完整迭代结束后
+  重算 frames manifest 并 `_assert_manifest(row_count/keys_xor)`。
+- `weilan/lab/wall1b2c_active_window_check.py`:新增
+  `iter_manifest_delete_detected` 变异,删除 `frames` 一行后 active cold resume 必须
+  被 iterator manifest 校验拒绝。
