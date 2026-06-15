@@ -12,9 +12,10 @@ LLM/嵌入可作感觉器官,永不替它思考。
 ## 启动协议
 
 1. 读本文件(新会话自动加载)。
-2. `python -m weilan.lab.run_all` —— 日常快网(快层 24 套件,网络无关);
-   **提交/推送前必跑 `python -m weilan.lab.run_all --all`**(全网 28 套件,
-   主门禁,最近热缓存 830.5s)。回归网只增不减但分层(DECISIONS 2026-06-14)。
+2. `python -m weilan.lab.run_all` —— 日常快网(快层 24 套件,网络无关;
+   `--jobs 4` 并行约 2.78x,默认串行);**提交/推送前必跑
+   `python -m weilan.lab.run_all --all`**(全网 28 套件,主门禁,热缓存约 830s)。
+   回归网只增不减但分层(DECISIONS 2026-06-14)。
 3. 读 STATE.md;动工前对照 ROADMAP.md 与 DECISIONS.md。
 4. 不要从 legacy/ 或 logs/ 启动,除非任务就是考古。
 
@@ -52,21 +53,31 @@ logs/                      编年日志,logs/<YYYYMMDD>.md,只增
 4. 回归网只增不减;每站交付附变异演练(真实坏路径,走真实管道)。
 5. 死刑线提前写入 ROADMAP,触发即停,不找借口。
 
+## 执行守则(所有 agent:Claude / Codex / 其他)
+
+规则一套,按**工作模式**分、不按身份分:
+- **执行 spec 工单**:设计已在考前申报定;只动工单列出的文件;工单未写明的设计决定,
+  停下在 spec 末尾留问题,不自行发挥。
+- **被授权设计**(用户委托或写考前申报):按方法宪法设计,产出归 specs / DECISIONS。
+
+补充铁律(余者见方法宪法):不删文件、不动 legacy/、不擅自 git commit(项目方定);
+交付记录入该 spec 末尾四节(改动清单 / run_all 尾部 / 变异输出 / 未决问题),
+不灌 DECISIONS/STATE、raw 转储归 logs。
+
 ## 文档契约(各归其位;机器能回答的不写,只指)
 
 | 文档 | 职责 | 纪律 |
 |---|---|---|
-| CLAUDE.md | 入口:地图/协议/宪法/契约/资源 | 百行级;改动须过 doc_check |
-| STATE.md | 已测真相:能力数字、裁决、开放缺口 | 只写测量结果;数字与 lab 一致(doc_check 校验) |
-| ROADMAP.md | 目标形态、器官图、M1-M7、死刑线 | 计划可改;完成与否以 lab 为准,不以文档为准 |
-| DECISIONS.md | 裁决账本 | 只增不删;每条带日期与证据指针 |
-| AGENTS.md | 外聘执行者守则 | specs 范围、越权边界、交付格式;执行者必须遵守 |
-| logs/ | 编年过程记录 | 只增,按日;不作真理来源 |
+| CLAUDE.md | 入口:地图/协议/宪法/执行守则/契约/资源 | 百行级(doc_check 限行数);不写站点细节;改动须过 doc_check |
+| STATE.md | 已测真相:能力数字、关键指标、开放缺口 | 每站至多一小段;裁决只指 DECISIONS 不复述;不贴验收输出(doc_check 校验);数字与 lab 一致 |
+| ROADMAP.md | 目标形态、器官图、M1-M7、死刑线 | 只写未来路线与死刑线;不追每站完成细节;完成与否以 lab 为准 |
+| DECISIONS.md | 裁决账本:裁了什么 + 为什么 | 只增不删;每条带日期 + 证据指针;不复述完整验收输出(doc_check 校验) |
+| logs/ | 编年过程流水 + 命令输出(可详细) | 只增,按日;详细但不作真理来源 |
 | theory/ | 理论参考 | 非规范;取件须经工程验证 |
 | corpus/README.md | 数据出处与构成 | 随数据走 |
-| specs/ | 工单与考前申报:站点设计、通过/降级线、参数申报、执行边界 | 实现前写明;修订必须留痕并指向 DECISIONS;完成事实归 STATE,裁决归 DECISIONS,不替代 lab |
+| specs/ | 单站档案:设计/边界/通过线/参数申报/交付记录 | 实现前写明;修订留痕指向 DECISIONS;交付记录=策展摘要+指针(raw dump 归 logs);裁决归 DECISIONS、事实归 STATE;不替代 lab |
 | legacy/README.md | 阁楼门牌与回收候选 | 勿 import |
-| REPOSITORY_TREE.md | 目录树快照 | 由提交流程自动生成,不许手改,不作真理来源 |
+| REPOSITORY_TREE.md | 目录树快照 | 自动生成,不许手改;只作快照不参与解释;不作真理来源 |
 | weilan/kernel/KERNEL-PRINCIPLE-CONTRACT.md | 内核长期边界契约 | 命名例外;改动等同改理论核心 |
 | 微澜过程代码文件备份/ | 废弃开发线历史记录 | 非规范,勿引用为现状 |
 

@@ -522,3 +522,21 @@
   (CHECKS = FAST_CHECKS + PERF_CHECKS)只增不减、无删除;`--list` 看分层构成。
   快层较全网省约 177s(存储层耗时)。墙钟根治(并行 runner)留后续 probe,
   本裁定只做零风险分层,不改任何 check 逻辑。证据:`weilan/lab/run_all.py`。
+- **DOC-CONTRACT-2 裁定:文档契约校准——各司其职、信息不重复(2026-06-14)**。
+  同一组验收输出曾被复制进 specs 交付记录 / DECISIONS / STATE / logs 四处,一次
+  分层改动要动 4 个文档。重申并收紧各归其位:CLAUDE 不写站点细节;STATE 每站至多
+  一小段、裁决只指不复述、不贴验收输出;DECISIONS 只写裁决 + 为什么 + 证据指针,
+  不复述完整验收输出;logs 收纳详细命令输出(可详细,不作真理来源);specs 为单站
+  档案,交付记录是策展摘要 + 指针、raw dump 归 logs;ROADMAP 不追每站完成细节;
+  REPOSITORY_TREE 只作快照不参与解释;AGENTS 交付格式随之改(交付记录入 spec)。
+  机器化防漂移:doc_check 新增"CLAUDE 行数上限"与"STATE/DECISIONS 禁贴 run_all
+  验收块"两颗牙(均带变异自测)。既有冗余按只增不删不追溯重写,规则与牙齿向前
+  生效。证据:`CLAUDE.md` 文档契约表、`weilan/lab/doc_check.py`。
+- **DOC-CONTRACT-3 裁定:取消 agent 身份等级,合一为单一规则书(2026-06-14)**。
+  旧 AGENTS.md 把执行者框为"外聘(Codex 等)",隐含 Claude=架构者 / 他者=外包的等级。
+  实则不管 Claude 还是 Codex,做的是同一种工作、守同一套规则。裁定:**删除 AGENTS.md,
+  执行守则并入 CLAUDE.md**——规则只有一套、一个文件;按**工作模式**分(执行 spec 工单
+  vs 被授权设计),不按身份分;任何 agent 都可能处于任一模式。文件名不再承载等级:
+  Codex 执行时由项目方明确指其读 CLAUDE.md 启动(关键在指令,不在自动加载入口)。
+  既有 specs 里"守 AGENTS.md"的历史指针视为指向 CLAUDE 执行守则,不追溯重写。
+  证据:`CLAUDE.md` 执行守则 + 文档契约表。

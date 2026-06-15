@@ -58,6 +58,22 @@ PATH_PATTERN = re.compile(
 )
 
 
+# DOC-CONTRACT-2 (各司其职/信息不重复): machine-guard two rules prose alone let
+# drift. CLAUDE.md is the entry map/contract, not a station log — cap its size.
+# STATE/DECISIONS are facts/rulings, not acceptance receipts — they must not
+# carry run_all output blocks (those belong in specs 交付记录 / logs).
+CLAUDE_MAX_LINES = 120
+LEDGER_DOCS = ("STATE.md", "DECISIONS.md")
+ACCEPTANCE_DUMP_PATTERNS = (
+    re.compile(r"RESULT:\s*(?:PASS|FAIL)\s*\(\d+\s*/\s*\d+"),
+    re.compile(r"(?m)^\s*(?:PASS|FAIL)\s+\d+\.\d+s\s+weilan\.lab\."),
+)
+
+
+def _has_acceptance_dump(text: str) -> bool:
+    return any(pattern.search(text) for pattern in ACCEPTANCE_DUMP_PATTERNS)
+
+
 class CheckFailure(Exception):
     """Raised when a verified property does not hold."""
 
@@ -140,6 +156,27 @@ def check_state_matches_measurement(state_text: str) -> None:
         )
 
 
+def check_claude_within_budget(claude_text: str) -> int:
+    lines = len(claude_text.splitlines())
+    if lines > CLAUDE_MAX_LINES:
+        raise CheckFailure(
+            f"CLAUDE.md is {lines} lines (> {CLAUDE_MAX_LINES}); it is the entry "
+            "map/contract, not a station log — detail belongs in specs / STATE"
+        )
+    return lines
+
+
+def check_ledgers_carry_no_acceptance_dump(root: Path = ROOT) -> int:
+    for doc in LEDGER_DOCS:
+        text = (root / doc).read_text(encoding="utf-8")
+        if _has_acceptance_dump(text):
+            raise CheckFailure(
+                f"{doc} carries a run_all acceptance dump; 验收输出归 specs 交付记录"
+                " / logs,此处只留结论 + 证据指针(DOC-CONTRACT-2)"
+            )
+    return len(LEDGER_DOCS)
+
+
 # ---------------------------------------------------------------------------
 # Mutation self-tests
 # ---------------------------------------------------------------------------
@@ -178,6 +215,22 @@ def selftest_tampered_state_detected() -> None:
     raise CheckFailure("state check accepted inflated numbers")
 
 
+def selftest_claude_budget_detected() -> None:
+    bloated = "\n".join(f"line {i}" for i in range(CLAUDE_MAX_LINES + 10))
+    try:
+        check_claude_within_budget(bloated)
+    except CheckFailure:
+        return
+    raise CheckFailure("claude budget check accepted an over-long doc")
+
+
+def selftest_acceptance_dump_detected() -> None:
+    if not _has_acceptance_dump("RESULT: PASS (28/28 suites green, 100.0s)"):
+        raise CheckFailure("acceptance-dump detector missed a planted run_all block")
+    if _has_acceptance_dump("run_all --all 28/28 绿(830.5s)"):
+        raise CheckFailure("acceptance-dump detector false-flagged a terse mention")
+
+
 def main() -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -204,12 +257,19 @@ def main() -> int:
         "state_matches_measurement",
         lambda: check_state_matches_measurement(state_text),
     )
+    run_check("claude_within_budget", lambda: check_claude_within_budget(claude_text))
+    run_check(
+        "ledgers_carry_no_acceptance_dump",
+        check_ledgers_carry_no_acceptance_dump,
+    )
 
     selftests = (
         ("missing_doc_detected", selftest_missing_doc_detected),
         ("bad_module_detected", selftest_bad_module_detected),
         ("bad_path_detected", selftest_bad_path_detected),
         ("tampered_state_detected", selftest_tampered_state_detected),
+        ("claude_budget_detected", selftest_claude_budget_detected),
+        ("acceptance_dump_detected", selftest_acceptance_dump_detected),
     )
     for name, selftest in selftests:
         try:
