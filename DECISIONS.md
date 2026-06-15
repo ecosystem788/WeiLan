@@ -557,3 +557,21 @@
   numpy 标记为 candidate_for_2b,但按 WALL-2-DECOMP 裁定,是否进入 2b 等 exact
   index 后复测再由用户裁。证据:`weilan/lab/wall2_recall_cost_probe.py`,
   `memory_store/wall2_recall_cost.json`,`specs/M6a_wall2_recall_index_design.md`。
+- **WALL-2a 裁定:exact index 清白,只拆 full-store scan,不宣称拆完主热区(2026-06-15)**。
+  TypeRecallIndex 按 surface 建桶,但多 surface 查询必须恢复原始 `type_records`
+  global rank,不得按 surface 顺序拼接;WinnerRecallIndex 按 term 建桶,只收
+  recall-eligible records,查询后去重并按 `record.record_id` 排序。实现为派生 RAM
+  index,不落 sqlite 持久表、不做 numpy、不改复现门/沉积/kernel/role_rules/online_type。
+  验证:`wall2a_recall_exact_index_check` PASS,working_frame/scheduler/backend loads
+  与 full scan 逐位等价,dirty record 从 single-source 变 eligible 后会进入 index,
+  四变异全抓。2k probe after index:cluster_filter 0.49%,winner_scan 0.34%,
+  type_scoring 99.17%;similarity calls/frame 仍 70.389/201.705/345.538。结论:
+  2a 完成 exact-index 地基刀;WALL-2 是否进入 2b 由用户按复测裁定。验证:
+  `python -m weilan.lab.recall_m3d_check` PASS,
+  `python -m weilan.lab.recall_loop_m4b_check` PASS,
+  `python -m weilan.lab.frame_stream_m4a_check` PASS,
+  `python -m weilan.lab.wall2_recall_cost_probe` PASS,
+  `python -m weilan.lab.run_all --all` 29/29(645.5s)。证据:
+  `weilan/memory/working_frame.py`,`weilan/runtime/scheduler.py`,
+  `weilan/lab/wall2a_recall_exact_index_check.py`,
+  `specs/M6a_wall2a_recall_exact_index_design.md`。

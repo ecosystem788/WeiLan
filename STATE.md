@@ -1,7 +1,7 @@
 # STATE — 已测真相
 
-最后验证:2026-06-14,`python -m weilan.lab.run_all --all` 28/28 绿(830.5s 热缓存)。
-回归网已分层(快层 24 默认 / `--all` 全网 28;只增不减但分层,见 DECISIONS);
+最后验证:2026-06-15,`python -m weilan.lab.run_all --all` 29/29 绿(645.5s 热缓存)。
+回归网已分层(快层 25 默认 / `--all` 全网 29;只增不减但分层,见 DECISIONS);
 日常跑快层,提交/推送前跑全网。本文件只记录测量结果;就绪与否问 lab,不问本文件。
 
 **当前进度**:M1–M5 全站通过(工程站完成,牌桌见各节);CORPUS-2 真实
@@ -367,7 +367,16 @@ e 复现门 / f 语料扩量,全绿)。通过线兑现:多义 5/10 → 9/10(批�
   cluster_filter 1.53%。相似度调用/帧 early/mid/late =
   70.389/201.705/345.538,late/early=4.908977;numpy 标为 candidate_for_2b,
   但 2b 去留仍待 exact index 后用户裁定。
-- WALL-2a..5 待建:2a recall exact index / 2b numpy hot path(条件性) / 3 online O(1) 签名 /
+- **WALL-2a recall exact index 完成(2026-06-15)**:working_frame 增加派生
+  TypeRecallIndex(surface bucket,多 surface 查询按原始 type_records global rank
+  排序)与 WinnerRecallIndex(term bucket,eligible gate + 去重 + record_id 排序);
+  scheduler 默认 indexed recall,full scan seam 保留。`wall2a_recall_exact_index_check`
+  PASS:working_frame / scheduler / backend-loaded stores 与 full scan 逐位等价,
+  scan 计数下降且 similarity_calls 不变;四变异全抓(missing surface bucket,
+  missing winner bucket,dirty eligible update,order/dedup)。2k probe after index:
+  winner_scan 19.15%→0.34%,cluster_filter 1.53%→0.49%,type_scoring 99.17%;
+  similarity calls/frame 仍 70.389/201.705/345.538。run_all --all 29/29。
+- WALL-2b..5 待建:2b numpy hot path(条件性,待用户裁) / 3 online O(1) 签名 /
   4 kernel perf watch / 5 并行+硬件对照。
 
 ## 开放缺口

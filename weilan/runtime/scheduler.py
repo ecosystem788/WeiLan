@@ -61,7 +61,12 @@ from weilan.memory.store import (
 import weilan.memory.storage_backend as storage_backend
 from weilan.memory.online_type import OnlineTypeFormer
 from weilan.memory.type_clusters import INSTANCE_OF_RELATION_TYPE, TypeOccurrence
-from weilan.memory.working_frame import RecallAssignment, build_working_frame
+from weilan.memory.working_frame import (
+    RecallAssignment,
+    TypeRecallIndex,
+    WinnerRecallIndex,
+    build_working_frame,
+)
 from weilan.wir.relation import WirRelation
 from weilan.semantic_competition.recurrence import (
     SATURATION_COUNT,
@@ -121,6 +126,7 @@ class FrameStreamScheduler:
         recall_supports_enabled: bool = True,
         active_window_frames: Optional[int] = None,
         recurrence_externalized: bool = False,
+        recall_index_enabled: bool = True,
     ) -> None:
         # ``recall_supports_enabled`` is an exam/mutation seam (like the
         # recurrence_cap override in run_slot_competition): real streams
@@ -130,6 +136,7 @@ class FrameStreamScheduler:
         self.recall_supports_enabled = recall_supports_enabled
         self.active_window_frames = active_window_frames
         self.recurrence_externalized = recurrence_externalized
+        self.recall_index_enabled = recall_index_enabled
         self._active_window_enabled = active_window_frames is not None
         if self.recurrence_externalized and storage_backend.get_backend().kind != "sqlite":
             raise ValueError("recurrence externalization is only supported by sqlite backend")
@@ -170,6 +177,8 @@ class FrameStreamScheduler:
         self.type_records, _, self.member_occurrences = load_type_store(
             self.store_dir / TYPE_STORE_NAME
         )
+        self._type_recall_index = TypeRecallIndex(self.type_records)
+        self._winner_recall_index = WinnerRecallIndex(self.records)
         # M4d incremental profiles: additive counters mirroring
         # build_profiles exactly; rebuilt once from persisted layers on
         # cold start, then advanced per frame. The profile dict is updated
@@ -338,6 +347,12 @@ class FrameStreamScheduler:
             self.member_occurrences,
             self.records,
             self.provider(),
+            type_index=(
+                self._type_recall_index if self.recall_index_enabled else None
+            ),
+            winner_index=(
+                self._winner_recall_index if self.recall_index_enabled else None
+            ),
         )
         return frame.assignments
 
@@ -385,8 +400,14 @@ class FrameStreamScheduler:
         )
 
         before = len(self.records)
-        self._dirty_semantic_keys.update(self._semantic_dirty_from_slots(slot_results))
+        semantic_dirty = self._semantic_dirty_from_slots(slot_results)
+        self._dirty_semantic_keys.update(semantic_dirty)
         self.records = deposit_winners(self.records, slot_results)
+        if self.recall_index_enabled:
+            for key in semantic_dirty:
+                record = self.records.get(key)
+                if record is not None:
+                    self._winner_recall_index.upsert(key, record)
 
         for candidate in candidates:
             if candidate.role_type == "unknown_or_defer":
@@ -488,6 +509,7 @@ class FrameStreamScheduler:
             for members in by_surface.values()
             for occurrence in members
         }
+        self._type_recall_index = TypeRecallIndex(self.type_records)
 
     def flush(self) -> None:
         """Force a checkpoint (harness/clean-shutdown seam)."""

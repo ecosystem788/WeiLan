@@ -32,7 +32,8 @@ index 证成逐位精确,再加 numpy 带容差,顺序不可反。且 **index �
 
 - **WALL-2-probe(测先于建)**:recall 成本拆解。考前申报见下(本站第一刀,本文件即工单)。
 - **WALL-2a(exact index,逐位精确)**:确定性分桶(surface / role / content_key /
-  type_id / source_count)取有界候选,召回结果与全库扫逐位一致。**probe 后另行申报**。
+  type_id / source_count)取有界候选,召回结果与全库扫逐位一致。考前申报见
+  `specs/M6a_wall2a_recall_exact_index_design.md`。
 - **WALL-2b(numpy hot path,容差,条件性)**:有界候选批量相似度,与纯 Python 1e-6
   容差,缺 numpy 降级纯 Python。**仅当 probe / 2a 实测打分仍热才做;probe 后另行申报**。
 

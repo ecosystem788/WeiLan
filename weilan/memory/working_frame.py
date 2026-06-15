@@ -30,6 +30,7 @@ from weilan.memory.type_clusters import (
     TypeOccurrence,
     occurrence_similarity,
 )
+from weilan.semantic_competition.recurrence import ContentKey
 from weilan.wir.relation import WirRelation
 
 WORKING_FRAME_VERSION = "working_frame_m3d.v1"
@@ -58,6 +59,68 @@ class WorkingFrame:
     recalled_types: Tuple[TypeClusterRecord, ...]
     recalled_winners: Tuple[DepositionRecord, ...]
     assignments: Tuple[RecallAssignment, ...]
+
+
+class TypeRecallIndex:
+    """Exact surface index over type records.
+
+    Multi-surface queries return records in the original global type_records
+    order, matching the full-scan filter exactly.
+    """
+
+    def __init__(self, type_records: Sequence[TypeClusterRecord]) -> None:
+        self._rank = {record.type_id: i for i, record in enumerate(type_records)}
+        by_surface: Dict[str, list] = {}
+        for record in type_records:
+            by_surface.setdefault(record.surface, []).append(record)
+        self._by_surface = {
+            surface: tuple(records) for surface, records in by_surface.items()
+        }
+
+    def recalled_types(self, surfaces) -> Tuple[TypeClusterRecord, ...]:
+        records = []
+        for surface in surfaces:
+            records.extend(self._by_surface.get(surface, ()))
+        records.sort(key=lambda record: self._rank[record.type_id])
+        return tuple(records)
+
+
+class WinnerRecallIndex:
+    """Exact term index over recall-eligible deposition records."""
+
+    def __init__(self, deposition_records: Dict[ContentKey, DepositionRecord]) -> None:
+        self._records: Dict[ContentKey, DepositionRecord] = dict(deposition_records)
+        self._by_term: Dict[str, set] = {}
+        for key, record in self._records.items():
+            self.upsert(key, record)
+
+    def _remove_key(self, key: ContentKey) -> None:
+        for term in (key[1], key[2]):
+            bucket = self._by_term.get(term)
+            if bucket is None:
+                continue
+            bucket.discard(key)
+            if not bucket:
+                self._by_term.pop(term, None)
+
+    def upsert(self, key: ContentKey, record: DepositionRecord) -> None:
+        self._records[key] = record
+        self._remove_key(key)
+        if not recall_eligible(record):
+            return
+        self._by_term.setdefault(key[1], set()).add(key)
+        self._by_term.setdefault(key[2], set()).add(key)
+
+    def recalled_winners(self, terms) -> Tuple[DepositionRecord, ...]:
+        keys = self.candidate_keys(terms)
+        records = [self._records[key] for key in keys]
+        return tuple(sorted(records, key=lambda record: record.record_id))
+
+    def candidate_keys(self, terms) -> set:
+        keys = set()
+        for term in terms:
+            keys.update(self._by_term.get(term, ()))
+        return keys
 
 
 def sentence_occurrences(text: str, sentence_ref: str) -> Tuple[TypeOccurrence, ...]:
@@ -193,14 +256,19 @@ def build_working_frame(
     deposition_records: Dict,
     provider: SentenceEmbeddingProvider,
     threshold: float = AVG_LINK_THRESHOLD,
+    type_index: Optional[TypeRecallIndex] = None,
+    winner_index: Optional[WinnerRecallIndex] = None,
 ) -> WorkingFrame:
     """Assemble the co-presence set for one sentence, from stores alone."""
 
     occurrences = sentence_occurrences(text, sentence_ref)
     surfaces = {occurrence.surface for occurrence in occurrences}
-    recalled_types = tuple(
-        record for record in type_records if record.surface in surfaces
-    )
+    if type_index is None:
+        recalled_types = tuple(
+            record for record in type_records if record.surface in surfaces
+        )
+    else:
+        recalled_types = type_index.recalled_types(surfaces)
     by_surface: Dict[str, list] = {}
     for record in recalled_types:
         by_surface.setdefault(record.surface, []).append(record)
@@ -219,14 +287,20 @@ def build_working_frame(
         sentence_text=text,
         occurrences=occurrences,
         recalled_types=recalled_types,
-        recalled_winners=recall_winner_records(occurrences, deposition_records),
+        recalled_winners=(
+            recall_winner_records(occurrences, deposition_records)
+            if winner_index is None
+            else winner_index.recalled_winners(surfaces)
+        ),
         assignments=assignments,
     )
 
 
 __all__ = [
     "RecallAssignment",
+    "TypeRecallIndex",
     "WORKING_FRAME_VERSION",
+    "WinnerRecallIndex",
     "WorkingFrame",
     "build_working_frame",
     "recall_type_assignment",

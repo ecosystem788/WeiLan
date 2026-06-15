@@ -3,9 +3,11 @@
 Diagnostic, NOT in run_all. It measures the current recall path without
 changing semantics:
 
-  * cluster_filter: scan type_records by current-frame surfaces.
+  * cluster_filter: scan type_records by current-frame surfaces, or indexed
+    surface-bucket reads after WALL-2a.
   * type_scoring: recall_type_assignment member similarities.
-  * winner_scan: recall_winner_records scan over deposition records.
+  * winner_scan: recall_winner_records scan over deposition records, or indexed
+    term-bucket reads after WALL-2a.
 
 It also records early/mid/late candidate sizes and similarity-call slope for
 the next WALL-2a / WALL-2b decision. The probe proves its wrappers are read-only
@@ -192,10 +194,19 @@ def _instrumented_recall_type_assignment(
         meters.add_seconds("type_scoring", time.perf_counter() - started)
 
 
-def _instrumented_recall_winner_records(meters: RecallCostMeters, occurrences, deposition_records):
+def _instrumented_recall_winner_records(
+    meters: RecallCostMeters, occurrences, deposition_records, winner_index=None
+):
     started = time.perf_counter()
     try:
         terms = {occurrence.surface for occurrence in occurrences}
+        if winner_index is not None:
+            keys = winner_index.candidate_keys(terms)
+            recalled = winner_index.recalled_winners(terms)
+            meters.bump("deposition_records_scanned", len(keys))
+            meters.bump("winner_term_matches", len(keys))
+            meters.bump("winner_records_recalled", len(recalled))
+            return recalled
         recalled = []
         for key, record in deposition_records.items():
             meters.bump("deposition_records_scanned", 1)
@@ -211,21 +222,27 @@ def _instrumented_recall_winner_records(meters: RecallCostMeters, occurrences, d
 
 def _instrumented_build_working_frame(meters: RecallCostMeters, text, sentence_ref, type_records,
                                       member_occurrences, deposition_records, provider,
-                                      threshold=AVG_LINK_THRESHOLD):
+                                      threshold=AVG_LINK_THRESHOLD,
+                                      type_index=None, winner_index=None):
     with meters.frame(text, sentence_ref):
         occurrences = wf.sentence_occurrences(text, sentence_ref)
         meters.bump("occurrences", len(occurrences))
         surfaces = {occurrence.surface for occurrence in occurrences}
 
         started = time.perf_counter()
-        recalled_types = tuple(
-            record for record in type_records if record.surface in surfaces
-        )
+        if type_index is None:
+            recalled_types = tuple(
+                record for record in type_records if record.surface in surfaces
+            )
+            scanned_types = len(type_records)
+        else:
+            recalled_types = type_index.recalled_types(surfaces)
+            scanned_types = len(recalled_types)
         by_surface: Dict[str, list] = {}
         for record in recalled_types:
             by_surface.setdefault(record.surface, []).append(record)
         meters.add_seconds("cluster_filter", time.perf_counter() - started)
-        meters.bump("type_records_scanned", len(type_records))
+        meters.bump("type_records_scanned", scanned_types)
         meters.bump("matched_surface_clusters", len(recalled_types))
 
         assignments = tuple(
@@ -245,7 +262,7 @@ def _instrumented_build_working_frame(meters: RecallCostMeters, text, sentence_r
             occurrences=occurrences,
             recalled_types=recalled_types,
             recalled_winners=_instrumented_recall_winner_records(
-                meters, occurrences, deposition_records
+                meters, occurrences, deposition_records, winner_index=winner_index
             ),
             assignments=assignments,
         )
@@ -273,12 +290,16 @@ def fresh_dir(root: Path, name: str) -> Path:
 
 
 def run_stream(directory: Path, backend, provider, texts: Sequence[str],
-               meters: RecallCostMeters = None) -> None:
+               meters: RecallCostMeters = None, recall_index_enabled: bool = True) -> None:
     sb.set_backend(backend)
     context = instrument_recall(meters) if meters is not None else nullcontext()
     try:
         with context:
-            scheduler = FrameStreamScheduler(directory, provider=provider)
+            scheduler = FrameStreamScheduler(
+                directory,
+                provider=provider,
+                recall_index_enabled=recall_index_enabled,
+            )
             for text in texts:
                 scheduler.step(text)
             scheduler.finalize()
