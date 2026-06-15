@@ -10,7 +10,8 @@ Verified properties:
 3. no-future-leak stays green under sqlite_delta.
 4. repeat flush with no dirty state is a no-op, so recurrence/lineage cannot
    promote itself through checkpoint repetition.
-5. a hand-edited SQLite semantic row is caught by checksum.
+5. hand-edited SQLite semantic mutations are caught by row_hash / count /
+   keys_xor manifest checks.
 6. delta write counts are lower than full-write counts, and one-frame delta
    writes are structurally tied to dirty rows, not historical N.
 
@@ -250,20 +251,80 @@ def check_recurrence_refs_do_not_self_prove(delta_dir: Path, backend, provider) 
         raise CheckFailure("empty delta flush changed recall eligibility")
 
 
-def check_checksum_tamper_detected(root: Path, delta_dir: Path) -> None:
-    tampered = fresh_dir(root, "tampered")
-    shutil.copy2(delta_dir / "store.db", tampered / "store.db")
-    conn = sqlite3.connect(str(tampered / "store.db"))
-    conn.execute(
-        "UPDATE records SET strength=999.0 WHERE rowid IN (SELECT rowid FROM records LIMIT 1)"
-    )
-    conn.commit()
-    conn.close()
+def copy_sqlite_store(delta_dir: Path, target: Path) -> None:
+    for path in delta_dir.glob("store.db*"):
+        shutil.copy2(path, target / path.name)
+
+
+def assert_semantic_integrity_error(directory: Path, label: str) -> None:
     try:
-        sb.SqliteBackend().load_store(tampered / SEMANTIC_STORE_NAME)
+        sb.SqliteBackend().load_store(directory / SEMANTIC_STORE_NAME)
     except sb.StorageIntegrityError:
         return
-    raise CheckFailure("tampered sqlite semantic row loaded without checksum failure")
+    raise CheckFailure(f"{label} loaded without integrity failure")
+
+
+def check_field_tamper_row_hash_detected(root: Path, delta_dir: Path) -> None:
+    tampered = fresh_dir(root, "tampered_field")
+    copy_sqlite_store(delta_dir, tampered)
+    conn = sqlite3.connect(str(tampered / "store.db"))
+    try:
+        conn.execute(
+            "UPDATE records SET strength=999.0 "
+            "WHERE rowid IN (SELECT rowid FROM records LIMIT 1)"
+        )
+        conn.commit()
+    finally:
+        conn.close()
+    assert_semantic_integrity_error(tampered, "field tamper")
+
+
+def check_delete_row_count_detected(root: Path, delta_dir: Path) -> None:
+    tampered = fresh_dir(root, "tampered_delete")
+    copy_sqlite_store(delta_dir, tampered)
+    conn = sqlite3.connect(str(tampered / "store.db"))
+    try:
+        conn.execute("DELETE FROM records WHERE rowid IN (SELECT rowid FROM records LIMIT 1)")
+        conn.commit()
+    finally:
+        conn.close()
+    assert_semantic_integrity_error(tampered, "row delete")
+
+
+def insert_record(conn, role: str, src: str, tgt: str, neg: int, strength: float, win_count: int) -> None:
+    conn.execute(
+        "INSERT INTO records(role,src,tgt,neg,strength,win_count,row_hash)"
+        " VALUES(?,?,?,?,?,?,?)",
+        (
+            role, src, tgt, neg, strength, win_count,
+            sb._semantic_record_row_hash(role, src, tgt, neg, strength, win_count),
+        ),
+    )
+
+
+def check_insert_row_count_detected(root: Path, delta_dir: Path) -> None:
+    tampered = fresh_dir(root, "tampered_insert")
+    copy_sqlite_store(delta_dir, tampered)
+    conn = sqlite3.connect(str(tampered / "store.db"))
+    try:
+        insert_record(conn, "__tamper_role__", "__tamper_src__", "__tamper_tgt__", 0, 1.0, 1)
+        conn.commit()
+    finally:
+        conn.close()
+    assert_semantic_integrity_error(tampered, "row insert")
+
+
+def check_equal_replace_keys_xor_detected(root: Path, delta_dir: Path) -> None:
+    tampered = fresh_dir(root, "tampered_replace")
+    copy_sqlite_store(delta_dir, tampered)
+    conn = sqlite3.connect(str(tampered / "store.db"))
+    try:
+        conn.execute("DELETE FROM records WHERE rowid IN (SELECT rowid FROM records LIMIT 1)")
+        insert_record(conn, "__replace_role__", "__replace_src__", "__replace_tgt__", 0, 1.0, 1)
+        conn.commit()
+    finally:
+        conn.close()
+    assert_semantic_integrity_error(tampered, "equal-count replacement")
 
 
 def last_stat(backend, store_name: str) -> dict:
@@ -381,8 +442,24 @@ def main() -> int:
             ),
         )
         run_check(
-            "checksum_tamper_detected",
-            lambda: check_checksum_tamper_detected(root, three_way["sqlite_delta_dir"]),
+            "field_tamper_row_hash_detected",
+            lambda: check_field_tamper_row_hash_detected(
+                root, three_way["sqlite_delta_dir"]
+            ),
+        )
+        run_check(
+            "delete_row_count_detected",
+            lambda: check_delete_row_count_detected(root, three_way["sqlite_delta_dir"]),
+        )
+        run_check(
+            "insert_row_count_detected",
+            lambda: check_insert_row_count_detected(root, three_way["sqlite_delta_dir"]),
+        )
+        run_check(
+            "equal_replace_keys_xor_detected",
+            lambda: check_equal_replace_keys_xor_detected(
+                root, three_way["sqlite_delta_dir"]
+            ),
         )
 
     run_check("delta_structural_scaling", lambda: check_delta_structural_scaling(root, provider, texts))

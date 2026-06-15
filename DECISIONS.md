@@ -446,3 +446,20 @@
   all-store seconds(含 type 周期全写)87.2640s vs 57.7426s。判定:结构行数证据
   充分,delta 路径已经开始拆 store 墙;时间收益仍被 checksum 全表扫描、事务频率、
   type 周期全写等残项钝化,这些不是 1b-1 的语义问题,留给 1b-2/后续墙项继续拆。
+- **WALL-1b-1.5 裁定:剪掉每 checkpoint 全量 checksum 暗 O(N),改为 row_hash +
+  manifest 增量校验;冷读/审计仍全量验**。实现范围收窄在 storage backend 的
+  semantic/stream checkpoint 表:records/lineage/frames/recurrence 每行写 row_hash,
+  meta 存 row_count + keys_xor;常规 delta checkpoint 只维护 touched row_hash 与
+  增量 manifest。退路仍在:full-checksum-per-checkpoint 模式可回 1b-1 行为。防篡改
+  裁定不退:四变异 field/delete/insert/equal replace 分别由 row_hash/count/count/
+  keys_xor 抓住。2k perf smoke:checkpoint checksum seconds full=96.369733 vs
+  delta=0.850244(0.88%),checksum share 0.512482 vs 0.067550,delta checksum
+  early/mid/late 0.005008/0.003830/0.003869s;checkpoint trend late/early
+  delta=1.168048 vs full=4.008360。验证:
+  `python -m weilan.lab.storage_delta_wall1b_check` PASS,
+  `python -m weilan.lab.storage_delta_perf_smoke` PASS,
+  `python -m weilan.lab.run_all` 26/26(506.3s)。证据:
+  `weilan/memory/storage_backend.py`,
+  `weilan/lab/storage_delta_wall1b_check.py`,
+  `weilan/lab/storage_delta_perf_smoke.py`,
+  `specs/M6a_wall1b15_checkpoint_cleanup_design.md`。

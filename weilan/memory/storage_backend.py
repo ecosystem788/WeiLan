@@ -53,6 +53,136 @@ def _table_exists(conn, name: str) -> bool:
     ).fetchone() is not None
 
 
+def _table_columns(conn, name: str) -> set:
+    return {row[1] for row in conn.execute(f"PRAGMA table_info({name})")}
+
+
+def _ensure_column(conn, table_name: str, column_name: str, column_type: str) -> None:
+    if column_name not in _table_columns(conn, table_name):
+        conn.execute(f"ALTER TABLE {table_name} ADD COLUMN {column_name} {column_type}")
+
+
+def _digest_width() -> int:
+    return len(_canonical_checksum([]))
+
+
+def _zero_keys_xor() -> str:
+    return format(0, f"0{_digest_width()}x")
+
+
+def _xor_key(keys_xor: str, key_payload) -> str:
+    digest = _canonical_checksum(key_payload)
+    value = int(keys_xor or "0", 16) ^ int(digest, 16)
+    return format(value, f"0{len(digest)}x")
+
+
+def _manifest_empty() -> dict:
+    return {"row_count": 0, "keys_xor": _zero_keys_xor()}
+
+
+def _manifest_add(manifest: dict, key_payload) -> None:
+    manifest["row_count"] = int(manifest["row_count"]) + 1
+    manifest["keys_xor"] = _xor_key(str(manifest["keys_xor"]), key_payload)
+
+
+def _manifest_remove(manifest: dict, key_payload) -> None:
+    manifest["row_count"] = int(manifest["row_count"]) - 1
+    manifest["keys_xor"] = _xor_key(str(manifest["keys_xor"]), key_payload)
+    if manifest["row_count"] < 0:
+        raise StorageIntegrityError("sqlite manifest row count went negative")
+
+
+def _manifest_key(table_name: str) -> str:
+    return f"manifest:{table_name}"
+
+
+def _write_manifest(conn, meta_table: str, table_name: str, manifest: dict) -> None:
+    payload = {
+        "row_count": int(manifest["row_count"]),
+        "keys_xor": str(manifest["keys_xor"]),
+    }
+    conn.execute(
+        f"INSERT OR REPLACE INTO {meta_table} VALUES(?, ?)",
+        (
+            _manifest_key(table_name),
+            json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")),
+        ),
+    )
+
+
+def _read_manifest(conn, meta_table: str, table_name: str) -> dict:
+    row = conn.execute(
+        f"SELECT v FROM {meta_table} WHERE k=?", (_manifest_key(table_name),)
+    ).fetchone()
+    if not row:
+        raise _DeltaUnavailable()
+    payload = json.loads(row[0])
+    return {
+        "row_count": int(payload["row_count"]),
+        "keys_xor": str(payload["keys_xor"]),
+    }
+
+
+def _maybe_read_manifest(conn, meta_table: str, table_name: str) -> Optional[dict]:
+    row = conn.execute(
+        f"SELECT v FROM {meta_table} WHERE k=?", (_manifest_key(table_name),)
+    ).fetchone()
+    if not row:
+        return None
+    payload = json.loads(row[0])
+    return {
+        "row_count": int(payload["row_count"]),
+        "keys_xor": str(payload["keys_xor"]),
+    }
+
+
+def _assert_manifest(actual: dict, stored: dict, table_name: str) -> None:
+    if int(actual["row_count"]) != int(stored["row_count"]):
+        raise StorageIntegrityError(f"sqlite {table_name} row_count mismatch")
+    if str(actual["keys_xor"]) != str(stored["keys_xor"]):
+        raise StorageIntegrityError(f"sqlite {table_name} keys_xor mismatch")
+
+
+def _content_key_payload(role, src, tgt, neg) -> list:
+    return [role, src, tgt, bool(neg)]
+
+
+def _semantic_record_key_payload(role, src, tgt, neg) -> list:
+    return _content_key_payload(role, src, tgt, neg)
+
+
+def _semantic_record_row_hash(role, src, tgt, neg, strength, win_count) -> str:
+    return _canonical_checksum(
+        [_semantic_record_key_payload(role, src, tgt, neg), strength, win_count]
+    )
+
+
+def _lineage_key_payload(role, src, tgt, neg, seq) -> list:
+    return [_content_key_payload(role, src, tgt, neg), int(seq)]
+
+
+def _lineage_row_hash(role, src, tgt, neg, seq, sentence_ref, slot_key, margin) -> str:
+    return _canonical_checksum(
+        [_lineage_key_payload(role, src, tgt, neg, seq), sentence_ref, slot_key, margin]
+    )
+
+
+def _frame_key_payload(idx) -> list:
+    return [int(idx)]
+
+
+def _frame_row_hash(idx, text, tokens) -> str:
+    return _canonical_checksum([int(idx), text, list(tokens)])
+
+
+def _recurrence_key_payload(role, src, tgt, neg, ref) -> list:
+    return [_content_key_payload(role, src, tgt, neg), ref]
+
+
+def _recurrence_row_hash(role, src, tgt, neg, ref) -> str:
+    return _canonical_checksum(_recurrence_key_payload(role, src, tgt, neg, ref))
+
+
 def _semantic_checksum_rows(records: Dict[ContentKey, DepositionRecord]) -> list:
     rows = []
     for key in sorted(records):
@@ -144,8 +274,13 @@ class JsonBackend:
 class SqliteBackend:
     kind = "sqlite"
 
-    def __init__(self, delta_enabled: bool = True):
+    def __init__(
+        self, delta_enabled: bool = True, full_checksum_per_checkpoint: bool = False
+    ):
         self.delta_enabled = delta_enabled
+        self.full_checksum_per_checkpoint = (
+            full_checksum_per_checkpoint or not delta_enabled
+        )
         self.last_write_stats: Dict[str, dict] = {}
         self.write_history: List[dict] = []
 
@@ -172,17 +307,19 @@ class SqliteBackend:
             """
             CREATE TABLE IF NOT EXISTS records(
               role TEXT, src TEXT, tgt TEXT, neg INTEGER,
-              strength REAL, win_count INTEGER,
+              strength REAL, win_count INTEGER, row_hash TEXT,
               PRIMARY KEY(role, src, tgt, neg));
             CREATE TABLE IF NOT EXISTS lineage(
               id INTEGER PRIMARY KEY AUTOINCREMENT,
               role TEXT, src TEXT, tgt TEXT, neg INTEGER, seq INTEGER,
-              sentence_ref TEXT, slot_key TEXT, margin REAL);
+              sentence_ref TEXT, slot_key TEXT, margin REAL, row_hash TEXT);
             CREATE TABLE IF NOT EXISTS semantic_meta(k TEXT PRIMARY KEY, v TEXT);
             CREATE INDEX IF NOT EXISTS lineage_key
               ON lineage(role, src, tgt, neg, seq);
             """
         )
+        _ensure_column(conn, "records", "row_hash", "TEXT")
+        _ensure_column(conn, "lineage", "row_hash", "TEXT")
 
     def save_store(self, records: Dict[ContentKey, DepositionRecord], path, dirty=None):
         dirty_keys = _semantic_dirty_keys(dirty)
@@ -202,24 +339,46 @@ class SqliteBackend:
             self._ensure_semantic_schema(conn)
             conn.execute("DELETE FROM records")
             conn.execute("DELETE FROM lineage")
+            records_manifest = _manifest_empty()
+            lineage_manifest = _manifest_empty()
             for key in sorted(records):
                 record = records[key]
                 role, src, tgt, neg = key[0], key[1], key[2], 1 if key[3] else 0
                 conn.execute(
-                    "INSERT OR REPLACE INTO records VALUES(?,?,?,?,?,?)",
-                    (role, src, tgt, neg, record.strength, record.win_count),
+                    "INSERT OR REPLACE INTO records VALUES(?,?,?,?,?,?,?)",
+                    (
+                        role, src, tgt, neg, record.strength, record.win_count,
+                        _semantic_record_row_hash(
+                            role, src, tgt, neg, record.strength, record.win_count
+                        ),
+                    ),
                 )
+                _manifest_add(records_manifest, _semantic_record_key_payload(role, src, tgt, neg))
                 for seq, entry in enumerate(record.lineage):
                     conn.execute(
-                        "INSERT INTO lineage(role,src,tgt,neg,seq,sentence_ref,slot_key,margin)"
-                        " VALUES(?,?,?,?,?,?,?,?)",
+                        "INSERT INTO lineage(role,src,tgt,neg,seq,sentence_ref,slot_key,margin,row_hash)"
+                        " VALUES(?,?,?,?,?,?,?,?,?)",
                         (role, src, tgt, neg, seq, entry.sentence_ref,
-                         entry.slot_key, entry.margin),
+                         entry.slot_key, entry.margin,
+                         _lineage_row_hash(
+                             role, src, tgt, neg, seq,
+                             entry.sentence_ref, entry.slot_key, entry.margin,
+                         )),
                     )
-            conn.execute(
-                "INSERT OR REPLACE INTO semantic_meta VALUES('checksum', ?)",
-                (_canonical_checksum(_semantic_checksum_rows(records)),),
-            )
+                    _manifest_add(
+                        lineage_manifest, _lineage_key_payload(role, src, tgt, neg, seq)
+                    )
+            _write_manifest(conn, "semantic_meta", "records", records_manifest)
+            _write_manifest(conn, "semantic_meta", "lineage", lineage_manifest)
+            meta_upserts = 2
+            if self.full_checksum_per_checkpoint:
+                conn.execute(
+                    "INSERT OR REPLACE INTO semantic_meta VALUES('checksum', ?)",
+                    (_canonical_checksum(_semantic_checksum_rows(records)),),
+                )
+                meta_upserts += 1
+            else:
+                conn.execute("DELETE FROM semantic_meta WHERE k='checksum'")
             conn.commit()
             lineage_count = sum(len(record.lineage) for record in records.values())
             self._record_stats(
@@ -229,9 +388,10 @@ class SqliteBackend:
                     "record_upserts": len(records),
                     "lineage_inserts": lineage_count,
                     "lineage_deletes": "all",
-                    "meta_upserts": 1,
-                    "row_writes": len(records) + lineage_count + 1,
+                    "meta_upserts": meta_upserts,
+                    "row_writes": len(records) + lineage_count + meta_upserts,
                     "historical_records": len(records),
+                    "full_checksum_per_checkpoint": self.full_checksum_per_checkpoint,
                 },
             )
         finally:
@@ -246,6 +406,8 @@ class SqliteBackend:
             if not _table_exists(conn, "records"):
                 raise _DeltaUnavailable()
             self._ensure_semantic_schema(conn)
+            records_manifest = _read_manifest(conn, "semantic_meta", "records")
+            lineage_manifest = _read_manifest(conn, "semantic_meta", "lineage")
             record_upserts = 0
             lineage_inserts = 0
             lineage_deletes = 0
@@ -253,6 +415,25 @@ class SqliteBackend:
                 role, src, tgt, neg = key[0], key[1], key[2], 1 if key[3] else 0
                 record = records.get(key)
                 if record is None:
+                    existed = conn.execute(
+                        "SELECT 1 FROM records WHERE role=? AND src=? AND tgt=? AND neg=?",
+                        (role, src, tgt, neg),
+                    ).fetchone()
+                    if existed:
+                        _manifest_remove(
+                            records_manifest,
+                            _semantic_record_key_payload(role, src, tgt, neg),
+                        )
+                    lineage_rows = conn.execute(
+                        "SELECT seq FROM lineage"
+                        " WHERE role=? AND src=? AND tgt=? AND neg=?",
+                        (role, src, tgt, neg),
+                    ).fetchall()
+                    for (seq,) in lineage_rows:
+                        _manifest_remove(
+                            lineage_manifest,
+                            _lineage_key_payload(role, src, tgt, neg, seq),
+                        )
                     conn.execute(
                         "DELETE FROM records WHERE role=? AND src=? AND tgt=? AND neg=?",
                         (role, src, tgt, neg),
@@ -262,38 +443,77 @@ class SqliteBackend:
                         (role, src, tgt, neg),
                     )
                     record_upserts += 1
-                    lineage_deletes += 1
+                    lineage_deletes += len(lineage_rows)
                     continue
+                existed = conn.execute(
+                    "SELECT 1 FROM records WHERE role=? AND src=? AND tgt=? AND neg=?",
+                    (role, src, tgt, neg),
+                ).fetchone()
+                if not existed:
+                    _manifest_add(
+                        records_manifest,
+                        _semantic_record_key_payload(role, src, tgt, neg),
+                    )
                 conn.execute(
-                    "INSERT OR REPLACE INTO records VALUES(?,?,?,?,?,?)",
-                    (role, src, tgt, neg, record.strength, record.win_count),
+                    "INSERT OR REPLACE INTO records VALUES(?,?,?,?,?,?,?)",
+                    (
+                        role, src, tgt, neg, record.strength, record.win_count,
+                        _semantic_record_row_hash(
+                            role, src, tgt, neg, record.strength, record.win_count
+                        ),
+                    ),
                 )
                 record_upserts += 1
                 row = conn.execute(
-                    "SELECT COUNT(*) FROM lineage"
+                    "SELECT COALESCE(MAX(seq) + 1, 0) FROM lineage"
                     " WHERE role=? AND src=? AND tgt=? AND neg=?",
                     (role, src, tgt, neg),
                 ).fetchone()
                 existing_count = int(row[0]) if row else 0
                 if existing_count > len(record.lineage):
+                    existing_rows = conn.execute(
+                        "SELECT seq FROM lineage"
+                        " WHERE role=? AND src=? AND tgt=? AND neg=?",
+                        (role, src, tgt, neg),
+                    ).fetchall()
+                    for (seq,) in existing_rows:
+                        _manifest_remove(
+                            lineage_manifest,
+                            _lineage_key_payload(role, src, tgt, neg, seq),
+                        )
                     conn.execute(
                         "DELETE FROM lineage WHERE role=? AND src=? AND tgt=? AND neg=?",
                         (role, src, tgt, neg),
                     )
                     existing_count = 0
-                    lineage_deletes += 1
+                    lineage_deletes += len(existing_rows)
                 for seq, entry in enumerate(record.lineage[existing_count:], existing_count):
                     conn.execute(
-                        "INSERT INTO lineage(role,src,tgt,neg,seq,sentence_ref,slot_key,margin)"
-                        " VALUES(?,?,?,?,?,?,?,?)",
+                        "INSERT INTO lineage(role,src,tgt,neg,seq,sentence_ref,slot_key,margin,row_hash)"
+                        " VALUES(?,?,?,?,?,?,?,?,?)",
                         (role, src, tgt, neg, seq, entry.sentence_ref,
-                         entry.slot_key, entry.margin),
+                         entry.slot_key, entry.margin,
+                         _lineage_row_hash(
+                             role, src, tgt, neg, seq,
+                             entry.sentence_ref, entry.slot_key, entry.margin,
+                         )),
+                    )
+                    _manifest_add(
+                        lineage_manifest,
+                        _lineage_key_payload(role, src, tgt, neg, seq),
                     )
                     lineage_inserts += 1
-            conn.execute(
-                "INSERT OR REPLACE INTO semantic_meta VALUES('checksum', ?)",
-                (_canonical_checksum(_semantic_checksum_rows(records)),),
-            )
+            _write_manifest(conn, "semantic_meta", "records", records_manifest)
+            _write_manifest(conn, "semantic_meta", "lineage", lineage_manifest)
+            meta_upserts = 2
+            if self.full_checksum_per_checkpoint:
+                conn.execute(
+                    "INSERT OR REPLACE INTO semantic_meta VALUES('checksum', ?)",
+                    (_canonical_checksum(_semantic_checksum_rows(records)),),
+                )
+                meta_upserts += 1
+            else:
+                conn.execute("DELETE FROM semantic_meta WHERE k='checksum'")
             conn.commit()
             self._record_stats(
                 "semantic",
@@ -302,10 +522,11 @@ class SqliteBackend:
                     "record_upserts": record_upserts,
                     "lineage_inserts": lineage_inserts,
                     "lineage_deletes": lineage_deletes,
-                    "meta_upserts": 1,
-                    "row_writes": record_upserts + lineage_inserts + lineage_deletes + 1,
+                    "meta_upserts": meta_upserts,
+                    "row_writes": record_upserts + lineage_inserts + lineage_deletes + meta_upserts,
                     "dirty_keys": len(dirty_keys),
                     "historical_records": len(records),
+                    "full_checksum_per_checkpoint": self.full_checksum_per_checkpoint,
                 },
             )
         finally:
@@ -320,21 +541,44 @@ class SqliteBackend:
         try:
             if not _table_exists(conn, "records"):
                 return {}
+            self._ensure_semantic_schema(conn)
+            records_stored_manifest = _maybe_read_manifest(conn, "semantic_meta", "records")
+            lineage_stored_manifest = _maybe_read_manifest(conn, "semantic_meta", "lineage")
+            has_manifest = (
+                records_stored_manifest is not None and lineage_stored_manifest is not None
+            )
+            records_manifest = _manifest_empty()
+            lineage_manifest = _manifest_empty()
             lineage: Dict[tuple, List[LineageEntry]] = {}
-            for role, src, tgt, neg, sref, slot, margin in conn.execute(
-                "SELECT role,src,tgt,neg,sentence_ref,slot_key,margin"
+            for role, src, tgt, neg, seq, sref, slot, margin, row_hash in conn.execute(
+                "SELECT role,src,tgt,neg,seq,sentence_ref,slot_key,margin,row_hash"
                 " FROM lineage ORDER BY role,src,tgt,neg,seq"
             ):
+                key_payload = _lineage_key_payload(role, src, tgt, neg, seq)
+                expected_hash = _lineage_row_hash(
+                    role, src, tgt, neg, seq, sref, slot, margin
+                )
+                if has_manifest and row_hash != expected_hash:
+                    raise StorageIntegrityError("sqlite lineage row_hash mismatch")
+                _manifest_add(lineage_manifest, key_payload)
                 lineage.setdefault((role, src, tgt, neg), []).append(
                     LineageEntry(sentence_ref=sref, slot_key=slot, margin=margin)
                 )
             records: Dict[ContentKey, DepositionRecord] = {}
             checks = []
-            for role, src, tgt, neg, strength, win_count in conn.execute(
-                "SELECT role,src,tgt,neg,strength,win_count FROM records"
+            for role, src, tgt, neg, strength, win_count, row_hash in conn.execute(
+                "SELECT role,src,tgt,neg,strength,win_count,row_hash FROM records"
                 " ORDER BY role,src,tgt,neg"
             ):
                 key: ContentKey = (role, src, tgt, bool(neg))
+                expected_hash = _semantic_record_row_hash(
+                    role, src, tgt, neg, strength, win_count
+                )
+                if has_manifest and row_hash != expected_hash:
+                    raise StorageIntegrityError("sqlite semantic row_hash mismatch")
+                _manifest_add(
+                    records_manifest, _semantic_record_key_payload(role, src, tgt, neg)
+                )
                 entries = tuple(lineage.get((role, src, tgt, neg), ()))
                 records[key] = DepositionRecord(
                     record_id=record_id_for(key), content_key=key,
@@ -342,6 +586,10 @@ class SqliteBackend:
                 )
                 checks.append([list(key[:3]) + [bool(key[3])], strength, win_count,
                                [[e.sentence_ref, e.slot_key, e.margin] for e in entries]])
+            if has_manifest:
+                _assert_manifest(records_manifest, records_stored_manifest, "records")
+                _assert_manifest(lineage_manifest, lineage_stored_manifest, "lineage")
+                return records
             stored = conn.execute(
                 "SELECT v FROM semantic_meta WHERE k='checksum'"
             ).fetchone()
@@ -504,15 +752,17 @@ class SqliteBackend:
         conn.executescript(
             """
             CREATE TABLE IF NOT EXISTS frames(
-              idx INTEGER PRIMARY KEY, text TEXT, tokens TEXT);
+              idx INTEGER PRIMARY KEY, text TEXT, tokens TEXT, row_hash TEXT);
             CREATE TABLE IF NOT EXISTS recurrence(
-              role TEXT, src TEXT, tgt TEXT, neg INTEGER, ref TEXT,
+              role TEXT, src TEXT, tgt TEXT, neg INTEGER, ref TEXT, row_hash TEXT,
               PRIMARY KEY(role, src, tgt, neg, ref));
             CREATE TABLE IF NOT EXISTS stream_meta(k TEXT PRIMARY KEY, v TEXT);
             CREATE INDEX IF NOT EXISTS recurrence_key
               ON recurrence(role, src, tgt, neg);
             """
         )
+        _ensure_column(conn, "frames", "row_hash", "TEXT")
+        _ensure_column(conn, "recurrence", "row_hash", "TEXT")
 
     def save_stream_state(self, cursor, texts, token_layers, recurrence_refs, path, dirty=None):
         dirty_parts = _stream_dirty_parts(dirty)
@@ -539,23 +789,41 @@ class SqliteBackend:
             self._ensure_stream_schema(conn)
             conn.execute("DELETE FROM frames")
             conn.execute("DELETE FROM recurrence")
+            frames_manifest = _manifest_empty()
+            recurrence_manifest = _manifest_empty()
             for idx, (text, tokens) in enumerate(zip(texts, token_layers)):
+                tokens_json = json.dumps(list(tokens), ensure_ascii=False)
                 conn.execute(
-                    "INSERT OR REPLACE INTO frames VALUES(?,?,?)",
-                    (idx, text, json.dumps(list(tokens), ensure_ascii=False)),
+                    "INSERT OR REPLACE INTO frames VALUES(?,?,?,?)",
+                    (idx, text, tokens_json, _frame_row_hash(idx, text, tokens)),
                 )
+                _manifest_add(frames_manifest, _frame_key_payload(idx))
             for key in sorted(recurrence_refs):
                 role, src, tgt, neg = key[0], key[1], key[2], 1 if key[3] else 0
                 for ref in sorted(recurrence_refs[key]):
                     conn.execute(
-                        "INSERT OR REPLACE INTO recurrence VALUES(?,?,?,?,?)",
-                        (role, src, tgt, neg, ref),
+                        "INSERT OR REPLACE INTO recurrence VALUES(?,?,?,?,?,?)",
+                        (role, src, tgt, neg, ref,
+                         _recurrence_row_hash(role, src, tgt, neg, ref)),
                     )
-            item_rows, recur_rows = _stream_checksum_rows(texts, token_layers, recurrence_refs)
+                    _manifest_add(
+                        recurrence_manifest,
+                        _recurrence_key_payload(role, src, tgt, neg, ref),
+                    )
             conn.execute("INSERT OR REPLACE INTO stream_meta VALUES('cursor', ?)",
                          (str(int(cursor)),))
-            conn.execute("INSERT OR REPLACE INTO stream_meta VALUES('checksum', ?)",
-                         (_canonical_checksum(item_rows + recur_rows),))
+            _write_manifest(conn, "stream_meta", "frames", frames_manifest)
+            _write_manifest(conn, "stream_meta", "recurrence", recurrence_manifest)
+            meta_upserts = 3
+            if self.full_checksum_per_checkpoint:
+                item_rows, recur_rows = _stream_checksum_rows(
+                    texts, token_layers, recurrence_refs
+                )
+                conn.execute("INSERT OR REPLACE INTO stream_meta VALUES('checksum', ?)",
+                             (_canonical_checksum(item_rows + recur_rows),))
+                meta_upserts += 1
+            else:
+                conn.execute("DELETE FROM stream_meta WHERE k='checksum'")
             conn.commit()
             recurrence_count = sum(len(refs) for refs in recurrence_refs.values())
             self._record_stats(
@@ -564,9 +832,10 @@ class SqliteBackend:
                     "mode": mode,
                     "frame_upserts": len(texts),
                     "recurrence_upserts": recurrence_count,
-                    "meta_upserts": 2,
-                    "row_writes": len(texts) + recurrence_count + 2,
+                    "meta_upserts": meta_upserts,
+                    "row_writes": len(texts) + recurrence_count + meta_upserts,
                     "historical_frames": len(texts),
+                    "full_checksum_per_checkpoint": self.full_checksum_per_checkpoint,
                 },
             )
         finally:
@@ -582,28 +851,59 @@ class SqliteBackend:
             if not _table_exists(conn, "frames"):
                 raise _DeltaUnavailable()
             self._ensure_stream_schema(conn)
+            frames_manifest = _read_manifest(conn, "stream_meta", "frames")
+            recurrence_manifest = _read_manifest(conn, "stream_meta", "recurrence")
             frame_upserts = 0
             for idx in sorted(frame_indices):
                 if idx < 0 or idx >= len(texts):
                     continue
+                existed = conn.execute(
+                    "SELECT 1 FROM frames WHERE idx=?", (idx,)
+                ).fetchone()
+                if not existed:
+                    _manifest_add(frames_manifest, _frame_key_payload(idx))
+                tokens_json = json.dumps(list(token_layers[idx]), ensure_ascii=False)
                 conn.execute(
-                    "INSERT OR REPLACE INTO frames VALUES(?,?,?)",
-                    (idx, texts[idx], json.dumps(list(token_layers[idx]), ensure_ascii=False)),
+                    "INSERT OR REPLACE INTO frames VALUES(?,?,?,?)",
+                    (
+                        idx, texts[idx], tokens_json,
+                        _frame_row_hash(idx, texts[idx], token_layers[idx]),
+                    ),
                 )
                 frame_upserts += 1
             recurrence_upserts = 0
             for key, ref in sorted(dirty_recurrence_refs):
                 role, src, tgt, neg = key[0], key[1], key[2], 1 if key[3] else 0
-                conn.execute(
-                    "INSERT OR REPLACE INTO recurrence VALUES(?,?,?,?,?)",
+                existed = conn.execute(
+                    "SELECT 1 FROM recurrence"
+                    " WHERE role=? AND src=? AND tgt=? AND neg=? AND ref=?",
                     (role, src, tgt, neg, ref),
+                ).fetchone()
+                if not existed:
+                    _manifest_add(
+                        recurrence_manifest,
+                        _recurrence_key_payload(role, src, tgt, neg, ref),
+                    )
+                conn.execute(
+                    "INSERT OR REPLACE INTO recurrence VALUES(?,?,?,?,?,?)",
+                    (role, src, tgt, neg, ref,
+                     _recurrence_row_hash(role, src, tgt, neg, ref)),
                 )
                 recurrence_upserts += 1
-            item_rows, recur_rows = _stream_checksum_rows(texts, token_layers, recurrence_refs)
             conn.execute("INSERT OR REPLACE INTO stream_meta VALUES('cursor', ?)",
                          (str(int(cursor)),))
-            conn.execute("INSERT OR REPLACE INTO stream_meta VALUES('checksum', ?)",
-                         (_canonical_checksum(item_rows + recur_rows),))
+            _write_manifest(conn, "stream_meta", "frames", frames_manifest)
+            _write_manifest(conn, "stream_meta", "recurrence", recurrence_manifest)
+            meta_upserts = 3
+            if self.full_checksum_per_checkpoint:
+                item_rows, recur_rows = _stream_checksum_rows(
+                    texts, token_layers, recurrence_refs
+                )
+                conn.execute("INSERT OR REPLACE INTO stream_meta VALUES('checksum', ?)",
+                             (_canonical_checksum(item_rows + recur_rows),))
+                meta_upserts += 1
+            else:
+                conn.execute("DELETE FROM stream_meta WHERE k='checksum'")
             conn.commit()
             self._record_stats(
                 "stream",
@@ -611,9 +911,10 @@ class SqliteBackend:
                     "mode": "delta",
                     "frame_upserts": frame_upserts,
                     "recurrence_upserts": recurrence_upserts,
-                    "meta_upserts": 2,
-                    "row_writes": frame_upserts + recurrence_upserts + 2,
+                    "meta_upserts": meta_upserts,
+                    "row_writes": frame_upserts + recurrence_upserts + meta_upserts,
                     "historical_frames": len(texts),
+                    "full_checksum_per_checkpoint": self.full_checksum_per_checkpoint,
                 },
             )
         finally:
@@ -628,20 +929,49 @@ class SqliteBackend:
         try:
             if not _table_exists(conn, "frames"):
                 return 0, [], [], {}
+            self._ensure_stream_schema(conn)
+            frames_stored_manifest = _maybe_read_manifest(conn, "stream_meta", "frames")
+            recurrence_stored_manifest = _maybe_read_manifest(
+                conn, "stream_meta", "recurrence"
+            )
+            has_manifest = (
+                frames_stored_manifest is not None
+                and recurrence_stored_manifest is not None
+            )
+            frames_manifest = _manifest_empty()
+            recurrence_manifest = _manifest_empty()
             texts, token_layers = [], []
-            for _idx, text, tokens in conn.execute(
-                "SELECT idx,text,tokens FROM frames ORDER BY idx"
+            for idx, text, tokens, row_hash in conn.execute(
+                "SELECT idx,text,tokens,row_hash FROM frames ORDER BY idx"
             ):
+                parsed_tokens = tuple(json.loads(tokens))
+                if has_manifest and row_hash != _frame_row_hash(idx, text, parsed_tokens):
+                    raise StorageIntegrityError("sqlite frame row_hash mismatch")
+                _manifest_add(frames_manifest, _frame_key_payload(idx))
                 texts.append(text)
-                token_layers.append(tuple(json.loads(tokens)))
+                token_layers.append(parsed_tokens)
             refs: Dict[ContentKey, set] = {}
-            for role, src, tgt, neg, ref in conn.execute(
-                "SELECT role,src,tgt,neg,ref FROM recurrence"
+            for role, src, tgt, neg, ref, row_hash in conn.execute(
+                "SELECT role,src,tgt,neg,ref,row_hash FROM recurrence"
                 " ORDER BY role,src,tgt,neg,ref"
             ):
+                if has_manifest and row_hash != _recurrence_row_hash(
+                    role, src, tgt, neg, ref
+                ):
+                    raise StorageIntegrityError("sqlite recurrence row_hash mismatch")
+                _manifest_add(
+                    recurrence_manifest,
+                    _recurrence_key_payload(role, src, tgt, neg, ref),
+                )
                 refs.setdefault((role, src, tgt, bool(neg)), set()).add(ref)
             row = conn.execute("SELECT v FROM stream_meta WHERE k='cursor'").fetchone()
             cursor = int(row[0]) if row else 0
+            if has_manifest:
+                _assert_manifest(frames_manifest, frames_stored_manifest, "frames")
+                _assert_manifest(
+                    recurrence_manifest, recurrence_stored_manifest, "recurrence"
+                )
+                return cursor, texts, token_layers, refs
             item_rows, recur_rows = _stream_checksum_rows(texts, token_layers, refs)
             stored = conn.execute(
                 "SELECT v FROM stream_meta WHERE k='checksum'"

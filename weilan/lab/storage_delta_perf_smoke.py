@@ -77,25 +77,117 @@ class _MeterMixin:
         self.write_events.append(event)
 
 
+class _TimedConnection:
+    def __init__(self, conn, segments: Dict[str, float]) -> None:
+        self._conn = conn
+        self._segments = segments
+
+    def __getattr__(self, name):
+        return getattr(self._conn, name)
+
+    def execute(self, *args, **kwargs):
+        started = time.perf_counter()
+        try:
+            return self._conn.execute(*args, **kwargs)
+        finally:
+            self._segments["upsert"] += time.perf_counter() - started
+
+    def executescript(self, *args, **kwargs):
+        started = time.perf_counter()
+        try:
+            return self._conn.executescript(*args, **kwargs)
+        finally:
+            self._segments["upsert"] += time.perf_counter() - started
+
+    def commit(self):
+        started = time.perf_counter()
+        try:
+            return self._conn.commit()
+        finally:
+            self._segments["commit"] += time.perf_counter() - started
+
+    def close(self):
+        return self._conn.close()
+
+
 class MeteredSqliteBackend(_MeterMixin, sb.SqliteBackend):
     def __init__(self, *, delta_enabled: bool):
         sb.SqliteBackend.__init__(self, delta_enabled=delta_enabled)
         _MeterMixin.__init__(self)
 
-    def save_store(self, records, path, dirty=None):
+    def _timed_save(self, action):
+        original_checksum = sb._canonical_checksum
+        original_semantic_rows = sb._semantic_checksum_rows
+        original_stream_rows = sb._stream_checksum_rows
+        original_connect = sb.sqlite3.connect
+        segments = {"checksum": 0.0, "upsert": 0.0, "commit": 0.0}
+
+        def timed_checksum(payload):
+            started = time.perf_counter()
+            try:
+                return original_checksum(payload)
+            finally:
+                segments["checksum"] += time.perf_counter() - started
+
+        def timed_semantic_rows(records):
+            started = time.perf_counter()
+            try:
+                return original_semantic_rows(records)
+            finally:
+                segments["checksum"] += time.perf_counter() - started
+
+        def timed_stream_rows(texts, token_layers, recurrence_refs):
+            started = time.perf_counter()
+            try:
+                return original_stream_rows(texts, token_layers, recurrence_refs)
+            finally:
+                segments["checksum"] += time.perf_counter() - started
+
+        def timed_connect(*args, **kwargs):
+            return _TimedConnection(original_connect(*args, **kwargs), segments)
+
+        sb._canonical_checksum = timed_checksum
+        sb._semantic_checksum_rows = timed_semantic_rows
+        sb._stream_checksum_rows = timed_stream_rows
+        sb.sqlite3.connect = timed_connect
         started = time.perf_counter()
-        result = super().save_store(records, path, dirty=dirty)
-        elapsed = time.perf_counter() - started
-        self._append_event("semantic", elapsed, self.write_history[-1])
+        try:
+            result = action()
+        finally:
+            elapsed = time.perf_counter() - started
+            sb._canonical_checksum = original_checksum
+            sb._semantic_checksum_rows = original_semantic_rows
+            sb._stream_checksum_rows = original_stream_rows
+            sb.sqlite3.connect = original_connect
+
+        unmetered = max(0.0, elapsed - sum(segments.values()))
+        return result, elapsed, {
+            "checksum_seconds": segments["checksum"],
+            "upsert_seconds": segments["upsert"],
+            "commit_seconds": segments["commit"],
+            "unmetered_seconds": unmetered,
+        }
+
+    def save_store(self, records, path, dirty=None):
+        result, elapsed, segments = self._timed_save(
+            lambda: super(MeteredSqliteBackend, self).save_store(records, path, dirty=dirty)
+        )
+        stats = dict(self.write_history[-1])
+        stats.update(segments)
+        self.write_history[-1].update(segments)
+        self._append_event("semantic", elapsed, stats)
         return result
 
     def save_stream_state(self, cursor, texts, token_layers, recurrence_refs, path, dirty=None):
-        started = time.perf_counter()
-        result = super().save_stream_state(
-            cursor, texts, token_layers, recurrence_refs, path, dirty=dirty
+        result, elapsed, segments = self._timed_save(
+            lambda: super(MeteredSqliteBackend, self).save_stream_state(
+                cursor, texts, token_layers, recurrence_refs, path, dirty=dirty
+            )
         )
-        elapsed = time.perf_counter() - started
-        self._append_event("stream", elapsed, self.write_history[-1], cursor=cursor)
+        stats = dict(self.write_history[-1])
+        stats.update(segments)
+        self.write_history[-1].update(segments)
+        self._append_event("stream", elapsed, stats, cursor=cursor)
         return result
 
     def save_type_store(self, records, relations, occurrences_by_surface, path):
@@ -218,10 +310,31 @@ def aggregate_checkpoints(events: Sequence[dict]) -> List[dict]:
             continue
         rows = int(pending_semantic.get("row_writes", 0)) + int(event.get("row_writes", 0))
         seconds = float(pending_semantic.get("seconds", 0.0)) + float(event.get("seconds", 0.0))
+        checksum_seconds = (
+            float(pending_semantic.get("checksum_seconds", 0.0))
+            + float(event.get("checksum_seconds", 0.0))
+        )
+        upsert_seconds = (
+            float(pending_semantic.get("upsert_seconds", 0.0))
+            + float(event.get("upsert_seconds", 0.0))
+        )
+        commit_seconds = (
+            float(pending_semantic.get("commit_seconds", 0.0))
+            + float(event.get("commit_seconds", 0.0))
+        )
+        unmetered_seconds = (
+            float(pending_semantic.get("unmetered_seconds", 0.0))
+            + float(event.get("unmetered_seconds", 0.0))
+        )
         checkpoints.append(
             {
                 "cursor": int(event.get("cursor", event.get("historical_frames", 0))),
                 "seconds": seconds,
+                "checksum_seconds": checksum_seconds,
+                "upsert_seconds": upsert_seconds,
+                "commit_seconds": commit_seconds,
+                "unmetered_seconds": unmetered_seconds,
+                "checksum_ratio": checksum_seconds / max(1e-12, seconds),
                 "row_writes": rows,
                 "semantic_mode": pending_semantic.get("mode"),
                 "stream_mode": event.get("mode"),
@@ -253,12 +366,22 @@ def summarize_bins(checkpoints: Sequence[dict], frames: int) -> Dict[str, dict]:
     for name, rows in bins.items():
         row_values = [float(row["row_writes"]) for row in rows]
         seconds = [float(row["seconds"]) for row in rows]
+        checksum = [float(row.get("checksum_seconds", 0.0)) for row in rows]
+        upsert = [float(row.get("upsert_seconds", 0.0)) for row in rows]
+        commit = [float(row.get("commit_seconds", 0.0)) for row in rows]
+        unmetered = [float(row.get("unmetered_seconds", 0.0)) for row in rows]
+        checksum_ratio = [float(row.get("checksum_ratio", 0.0)) for row in rows]
         out[name] = {
             "checkpoint_count": len(rows),
             "rows_written_mean": round_float(mean(row_values), 3),
             "rows_written_p95": round_float(percentile95(row_values), 3),
             "seconds_mean": round_float(mean(seconds), 6),
             "seconds_p95": round_float(percentile95(seconds), 6),
+            "checksum_seconds_mean": round_float(mean(checksum), 6),
+            "upsert_seconds_mean": round_float(mean(upsert), 6),
+            "commit_seconds_mean": round_float(mean(commit), 6),
+            "unmetered_seconds_mean": round_float(mean(unmetered), 6),
+            "checksum_ratio_mean": round_float(mean(checksum_ratio), 6),
         }
     return out
 
@@ -268,6 +391,9 @@ def summarize_mode(name: str, backend, directory: Path, frames: int, quality_flo
     checkpoints = aggregate_checkpoints(events)
     checkpoint_seconds = [float(row["seconds"]) for row in checkpoints]
     checkpoint_rows = [float(row["row_writes"]) for row in checkpoints]
+    checkpoint_checksum = [float(row.get("checksum_seconds", 0.0)) for row in checkpoints]
+    checkpoint_upsert = [float(row.get("upsert_seconds", 0.0)) for row in checkpoints]
+    checkpoint_commit = [float(row.get("commit_seconds", 0.0)) for row in checkpoints]
     total_store_seconds = sum(float(event.get("seconds", 0.0)) for event in events)
     store_rows_total = sum(
         int(event.get("row_writes", 0))
@@ -282,6 +408,13 @@ def summarize_mode(name: str, backend, directory: Path, frames: int, quality_flo
         "checkpoint_count": len(checkpoints),
         "total_store_seconds": round_float(total_store_seconds, 6),
         "checkpoint_store_seconds": round_float(sum(checkpoint_seconds), 6),
+        "checkpoint_checksum_seconds": round_float(sum(checkpoint_checksum), 6),
+        "checkpoint_upsert_seconds": round_float(sum(checkpoint_upsert), 6),
+        "checkpoint_commit_seconds": round_float(sum(checkpoint_commit), 6),
+        "checkpoint_checksum_ratio": round_float(
+            sum(checkpoint_checksum) / max(1e-12, sum(checkpoint_seconds)),
+            6,
+        ),
         "type_store_seconds": round_float(
             sum(float(event.get("seconds", 0.0)) for event in events if event.get("store") == "type"),
             6,
@@ -422,6 +555,70 @@ def verify_delta_structural(summaries: Dict[str, dict]) -> Dict[str, object]:
     }
 
 
+def verify_delta_timing(summaries: Dict[str, dict]) -> Dict[str, object]:
+    full = summaries["sqlite_full"]
+    delta = summaries["sqlite_delta"]
+    if not delta["checkpoint_checksum_seconds"] < full["checkpoint_checksum_seconds"]:
+        raise SmokeFailure(
+            "delta checkpoint checksum seconds did not fall below full-save checksum seconds: "
+            f"delta={delta['checkpoint_checksum_seconds']} "
+            f"full={full['checkpoint_checksum_seconds']}"
+        )
+    if not delta["checkpoint_checksum_ratio"] < full["checkpoint_checksum_ratio"]:
+        raise SmokeFailure(
+            "delta checkpoint checksum share did not fall below full-save checksum share: "
+            f"delta={delta['checkpoint_checksum_ratio']} "
+            f"full={full['checkpoint_checksum_ratio']}"
+        )
+
+    bins = delta["early_mid_late"]
+    seconds = [
+        bins["early"]["seconds_mean"],
+        bins["mid"]["seconds_mean"],
+        bins["late"]["seconds_mean"],
+    ]
+    checksum = [
+        bins["early"]["checksum_seconds_mean"],
+        bins["mid"]["checksum_seconds_mean"],
+        bins["late"]["checksum_seconds_mean"],
+    ]
+    full_bins = full["early_mid_late"]
+    full_seconds = [
+        full_bins["early"]["seconds_mean"],
+        full_bins["mid"]["seconds_mean"],
+        full_bins["late"]["seconds_mean"],
+    ]
+    full_growth = full_seconds[2] / max(1e-12, full_seconds[0])
+    delta_growth = seconds[2] / max(1e-12, seconds[0])
+    if not delta_growth < full_growth:
+        raise SmokeFailure(
+            "delta checkpoint core trend is not flatter than full-save trend: "
+            f"delta_late_over_early={delta_growth:.6f} "
+            f"full_late_over_early={full_growth:.6f}"
+        )
+    if checksum[0] < checksum[1] < checksum[2]:
+        raise SmokeFailure(
+            f"delta checkpoint checksum seconds still rise monotonically: {checksum}"
+        )
+    return {
+        "checkpoint_checksum_delta_vs_full_ratio": round_float(
+            delta["checkpoint_checksum_seconds"]
+            / max(1e-12, full["checkpoint_checksum_seconds"]),
+            6,
+        ),
+        "checkpoint_checksum_share_delta_vs_full_ratio": round_float(
+            delta["checkpoint_checksum_ratio"]
+            / max(1e-12, full["checkpoint_checksum_ratio"]),
+            6,
+        ),
+        "delta_checkpoint_seconds_early_mid_late": seconds,
+        "delta_checksum_seconds_early_mid_late": checksum,
+        "full_checkpoint_seconds_early_mid_late": full_seconds,
+        "delta_checkpoint_seconds_late_over_early": round_float(delta_growth, 6),
+        "full_checkpoint_seconds_late_over_early": round_float(full_growth, 6),
+    }
+
+
 def parse_args(argv: Sequence[str]) -> Tuple[int, bool, bool]:
     frames = DEFAULT_FRAMES
     include_json = True
@@ -504,6 +701,7 @@ def main(argv=None) -> int:
             ("resume_equivalent", lambda: verify_equivalence(results, provider)),
             ("quality_not_regressed", lambda: verify_quality(results)),
             ("delta_structural", lambda: verify_delta_structural(summaries)),
+            ("delta_timing", lambda: verify_delta_timing(summaries)),
         ):
             try:
                 value = check()
@@ -522,6 +720,9 @@ def main(argv=None) -> int:
         "sqlite_delta_started_store_wall_break": not any(
             f.startswith("delta_structural") for f in failures
         ),
+        "sqlite_delta_checkpoint_timing_flattened": not any(
+            f.startswith("delta_timing") for f in failures
+        ),
         "evidence": evidence,
         "modes": summaries,
     }
@@ -538,7 +739,7 @@ def main(argv=None) -> int:
         return 1
     if not keep_work:
         shutil.rmtree(root, ignore_errors=True)
-    print("RESULT: PASS - sqlite delta checkpoint shows structural store-wall relief")
+    print("RESULT: PASS - sqlite delta checkpoint shows structural and timing relief")
     return 0
 
 

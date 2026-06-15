@@ -1,6 +1,6 @@
 # STATE — 已测真相
 
-最后验证:2026-06-14,`python -m weilan.lab.run_all` 26/26 绿(448.9s 热缓存)。
+最后验证:2026-06-14,`python -m weilan.lab.run_all` 26/26 绿(506.3s 热缓存)。
 本文件只记录测量结果;就绪与否问 lab,不问本文件。
 
 **当前进度**:M1–M5 全站通过(工程站完成,牌桌见各节);CORPUS-2 真实
@@ -315,6 +315,19 @@ e 复现门 / f 语料扩量,全绿)。通过线兑现:多义 5/10 → 9/10(批�
   seconds(含 type 周期全写):87.2640s vs 57.7426s。结论:delta 已开始拆 store 墙,
   可以进入 WALL-1b-2;但 delta late checkpoint seconds 仍从 0.0708/0.1899/0.3754s
   上升,怀疑 checksum 全表扫描、事务频率与 type 周期全写仍在拖累。
+- **WALL-1b-1.5 checkpoint hidden O(N) cleanup 完成(2026-06-14)**:SqliteBackend
+  semantic/stream 数据表(records/lineage/frames/recurrence)加 `row_hash`,meta
+  维护每表 `row_count` + `keys_xor`;默认 checkpoint 不再写全量 semantic/stream
+  checksum,退路模式仍可走 full-checksum-per-checkpoint。冷读逐行重算 row_hash 并重算
+  manifest,防篡改不退。`storage_delta_wall1b_check` PASS:三路冷读等价、resume、
+  no-future-leak、recurrence 不自证均绿;四变异全抓(field→row_hash,delete→count,
+  insert→count,equal replace→keys_xor);semantic+stream row writes full=912 vs
+  delta=285,one-frame delta 在 N=13/N=37 均 sem=8 / stream=7。`storage_delta_perf_smoke`
+  PASS(2k):sqlite checkpoint rows full=3,630,116 vs delta=37,475(1.03%);
+  checkpoint checksum seconds full=96.369733 vs delta=0.850244(0.88%);checksum
+  share 0.512482 vs 0.067550;delta checksum early/mid/late =
+  0.005008/0.003830/0.003869s;checkpoint trend late/early delta=1.168048 vs
+  full=4.008360。run_all 26/26(506.3s)。
 - WALL-1b-2..5 待建:1b-2(stream 外部化 + active window,内存有界)/ 2 recall exact
   index / 3 online O(1) 签名 / 4 kernel perf watch / 5 并行+硬件对照。
 
