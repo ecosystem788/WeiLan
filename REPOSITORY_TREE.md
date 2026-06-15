@@ -383,6 +383,7 @@ specs/
 ├── M6a_wall1b_delta_stream_design.md
 ├── M6a_wall2_recall_index_design.md
 ├── M6a_wall2a_recall_exact_index_design.md
+├── M6a_wall2b_numpy_hot_path_design.md
 ├── OBS-1_observatory.md
 ├── OBS-2_observatory_v1.md
 ├── OBS-3_observatory_m3.md
@@ -460,7 +461,8 @@ weilan/
 │   ├── wall1b2c_active_window_check.py
 │   ├── wall1b2d_recurrence_externalization_check.py
 │   ├── wall2_recall_cost_probe.py
-│   └── wall2a_recall_exact_index_check.py
+│   ├── wall2a_recall_exact_index_check.py
+│   └── wall2b_numpy_hot_path_check.py
 ├── language_ingress/
 │   ├── __init__.py
 │   ├── distribution_profile.py
