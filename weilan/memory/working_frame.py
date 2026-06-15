@@ -28,7 +28,7 @@ from weilan.memory.type_clusters import (
     INSTANCE_OF_RELATION_TYPE,
     TypeClusterRecord,
     TypeOccurrence,
-    occurrence_similarity,
+    occurrence_similarities_to_members,
 )
 from weilan.semantic_competition.recurrence import ContentKey
 from weilan.wir.relation import WirRelation
@@ -150,6 +150,7 @@ def recall_type_assignment(
     member_occurrences: Dict[str, TypeOccurrence],
     provider: SentenceEmbeddingProvider,
     threshold: float = AVG_LINK_THRESHOLD,
+    use_numpy: bool = True,
 ) -> RecallAssignment:
     """Assign one occurrence to a stored type, or abstain.
 
@@ -167,10 +168,9 @@ def recall_type_assignment(
         ]
         if not members:
             continue
-        sims = [
-            occurrence_similarity(occurrence, member, provider)
-            for member in members
-        ]
+        sims = occurrence_similarities_to_members(
+            occurrence, members, provider, use_numpy=use_numpy
+        )
         scored.append((sum(sims) / len(sims), record.type_id))
 
     if not scored:
@@ -258,6 +258,7 @@ def build_working_frame(
     threshold: float = AVG_LINK_THRESHOLD,
     type_index: Optional[TypeRecallIndex] = None,
     winner_index: Optional[WinnerRecallIndex] = None,
+    recall_use_numpy: bool = True,
 ) -> WorkingFrame:
     """Assemble the co-presence set for one sentence, from stores alone."""
 
@@ -279,6 +280,7 @@ def build_working_frame(
             member_occurrences,
             provider,
             threshold,
+            use_numpy=recall_use_numpy,
         )
         for occurrence in occurrences
     )
@@ -305,5 +307,6 @@ __all__ = [
     "build_working_frame",
     "recall_type_assignment",
     "recall_winner_records",
+    "occurrence_similarities_to_members",
     "sentence_occurrences",
 ]

@@ -1,7 +1,7 @@
 # STATE — 已测真相
 
-最后验证:2026-06-15,`python -m weilan.lab.run_all --all --jobs 4` 29/29 绿(504.6s 热缓存)。
-回归网已分层(快层 25 默认 / `--all` 全网 29;只增不减但分层,见 DECISIONS);
+最后验证:2026-06-15,`python -m weilan.lab.run_all --all --jobs 4` 30/30 绿(414.1s 热缓存)。
+回归网已分层(快层 26 默认 / `--all` 全网 30;只增不减但分层,见 DECISIONS);
 日常跑快层,提交/推送前跑全网。本文件只记录测量结果;就绪与否问 lab,不问本文件。
 
 **当前进度**:M1–M5 全站通过(工程站完成,牌桌见各节);CORPUS-2 真实
@@ -377,8 +377,18 @@ e 复现门 / f 语料扩量,全绿)。通过线兑现:多义 5/10 → 9/10(批�
   winner_scan 19.15%→0.34%,cluster_filter 1.53%→0.49%,type_scoring 99.17%;
   similarity calls/frame 仍 70.389/201.705/345.538。补修 noise_probe 并行快照依赖后,
   run_all --all --jobs 4 29/29。
-- WALL-2b..5 待建:2b numpy hot path(条件性,待用户裁) / 3 online O(1) 签名 /
-  4 kernel perf watch / 5 并行+硬件对照。
+- **WALL-2b numpy hot path 完成(2026-06-15)**:新增
+  `occurrence_similarities_to_members`,recall type_scoring 的 embedding cosine
+  改为 numpy 批量带 norm 计算,jaccard 仍逐 member Python;缺 numpy/异常降级纯
+  Python。`wall2b_numpy_hot_path_check` PASS:controlled 762 pairs + Leipzig 501
+  pairs 对 scalar oracle / numpy / pure Python 等价,贴阈值/贴 tie 无翻转,
+  fallback 路径实测,四变异全抓(missing member,skipped norm,over tolerance,
+  jaccard zero)。2k probe after 2b:type_scoring 32.4095s/98.91%,
+  cluster_filter 0.2150s/0.66%,winner_scan 0.1435s/0.44%;
+  member pairs/frame 仍 70.389/201.705/345.538(late/early=4.908977)。
+  结论:2b 常数刀完成,member-explosion 复杂度墙仍登记为 WALL-2c(recall→centroid,
+  动语义,另立强护栏)。
+  WALL-3 online O(1) 签名 / 4 kernel perf watch / 5 并行+硬件对照待建。
 
 ## 开放缺口
 

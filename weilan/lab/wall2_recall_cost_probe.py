@@ -10,7 +10,9 @@ changing semantics:
     term-bucket reads after WALL-2a.
 
 It also records early/mid/late candidate sizes and similarity-call slope for
-the next WALL-2a / WALL-2b decision. The probe proves its wrappers are read-only
+the next WALL-2a / WALL-2b decision. After WALL-2b, that counter is a compared
+``(occurrence, member)`` pair count: numpy may batch the calls, but the semantic
+pairs must stay fixed. The probe proves its wrappers are read-only
 by running the same Leipzig stream through baseline and instrumented schedulers
 on SQLite delta stores, then comparing backend-loaded semantic/type/stream
 objects.
@@ -39,7 +41,6 @@ from weilan.memory.deposition import recall_eligible
 from weilan.memory.type_clusters import (
     AVG_LINK_THRESHOLD,
     INSTANCE_OF_RELATION_TYPE,
-    occurrence_similarity,
 )
 from weilan.runtime.scheduler import FrameStreamScheduler
 from weilan.wir.relation import WirRelation
@@ -62,6 +63,9 @@ class RecallCostMeters:
             "type_records_scanned": 0,
             "matched_surface_clusters": 0,
             "member_candidates": 0,
+            "member_pairs": 0,
+            # Backward-compatible alias; after WALL-2b this is a pair count,
+            # not a Python scalar cosine call count.
             "similarity_calls": 0,
             "deposition_records_scanned": 0,
             "winner_term_matches": 0,
@@ -79,6 +83,7 @@ class RecallCostMeters:
             "type_records_scanned": 0,
             "matched_surface_clusters": 0,
             "member_candidates": 0,
+            "member_pairs": 0,
             "similarity_calls": 0,
             "deposition_records_scanned": 0,
             "winner_term_matches": 0,
@@ -131,11 +136,11 @@ def _instrumented_recall_type_assignment(
             meters.bump("member_candidates", len(members))
             if not members:
                 continue
-            sims = [
-                occurrence_similarity(occurrence, member, provider)
-                for member in members
-            ]
-            meters.bump("similarity_calls", len(sims))
+            sims = wf.occurrence_similarities_to_members(
+                occurrence, members, provider
+            )
+            meters.bump("member_pairs", len(members))
+            meters.bump("similarity_calls", len(members))
             scored.append((sum(sims) / len(sims), record.type_id))
 
         if not scored:
@@ -340,6 +345,7 @@ def early_mid_late(frames: Sequence[dict]) -> Dict[str, dict]:
         "matched_surface_clusters",
         "member_candidates",
         "similarity_calls",
+        "member_pairs",
         "deposition_records_scanned",
         "winner_term_matches",
         "winner_records_recalled",
@@ -379,11 +385,11 @@ def build_report(frames: int, provider_kind: str, meters: RecallCostMeters,
         for name in SUBPATHS
     }
     scale = early_mid_late(meters.frames)
-    sim_ratio = slope_ratio(scale, "similarity_calls")
+    pair_ratio = slope_ratio(scale, "member_pairs")
     scoring_share = phase_share["type_scoring"]
     numpy_recommendation = (
         "candidate_for_2b"
-        if scoring_share >= 0.20 and meters.counts["similarity_calls"] > 0
+        if scoring_share >= 0.20 and meters.counts["member_pairs"] > 0
         else "defer_until_after_2a"
     )
     return {
@@ -400,10 +406,20 @@ def build_report(frames: int, provider_kind: str, meters: RecallCostMeters,
         },
         "counts": dict(sorted(meters.counts.items())),
         "candidate_scale": scale,
+        "member_pairs": {
+            "total": meters.counts["member_pairs"],
+            "late_over_early_mean": (
+                "inf" if pair_ratio == float("inf") else round(pair_ratio, 6)
+            ),
+            "early_mean_per_frame": scale.get("early", {}).get("member_pairs_mean", 0.0),
+            "mid_mean_per_frame": scale.get("mid", {}).get("member_pairs_mean", 0.0),
+            "late_mean_per_frame": scale.get("late", {}).get("member_pairs_mean", 0.0),
+        },
         "similarity_calls": {
+            "note": "compatibility alias for compared member_pairs after WALL-2b",
             "total": meters.counts["similarity_calls"],
             "late_over_early_mean": (
-                "inf" if sim_ratio == float("inf") else round(sim_ratio, 6)
+                "inf" if pair_ratio == float("inf") else round(pair_ratio, 6)
             ),
             "early_mean_per_frame": scale.get("early", {}).get("similarity_calls_mean", 0.0),
             "mid_mean_per_frame": scale.get("mid", {}).get("similarity_calls_mean", 0.0),
@@ -417,18 +433,18 @@ def build_report(frames: int, provider_kind: str, meters: RecallCostMeters,
             "Q2_candidate_scale": scale,
             "Q3_similarity_call_slope": {
                 "late_over_early_mean": (
-                    "inf" if sim_ratio == float("inf") else round(sim_ratio, 6)
+                    "inf" if pair_ratio == float("inf") else round(pair_ratio, 6)
                 ),
                 "interpretation": (
-                    "similarity calls grow across the stream"
-                    if sim_ratio > 1.25 else
-                    "similarity calls are roughly flat on this prefix"
+                    "member pairs grow across the stream"
+                    if pair_ratio > 1.25 else
+                    "member pairs are roughly flat on this prefix"
                 ),
             },
             "Q4_numpy_recommendation": {
                 "decision": numpy_recommendation,
                 "reason": (
-                    "type_scoring subpath is material and made of member similarity calls"
+                    "type_scoring subpath is material and made of member-pair comparisons"
                     if numpy_recommendation == "candidate_for_2b"
                     else "measure exact index first; current scoring share is not decisive"
                 ),
@@ -447,28 +463,35 @@ def check_report_nonvacuous(report: dict) -> None:
     if report["counts"]["deposition_records_scanned"] <= 0:
         raise ProbeFailure("winner scan never scanned deposition records")
     if report["counts"]["similarity_calls"] <= 0:
-        raise ProbeFailure("type scoring made no similarity calls")
+        raise ProbeFailure("type scoring compared no member pairs")
+    if report["counts"]["member_pairs"] <= 0:
+        raise ProbeFailure("type scoring compared no member pairs")
     if report["recall_seconds"]["total_measured_subpaths"] <= 0:
         raise ProbeFailure("subpath timing is empty")
 
 
 def check_count_consistency(report: dict) -> None:
     counts = report["counts"]
-    if counts["similarity_calls"] != counts["member_candidates"]:
+    if counts["member_pairs"] != counts["member_candidates"]:
         raise ProbeFailure(
-            "similarity_calls does not match member_candidates: "
-            f"{counts['similarity_calls']} vs {counts['member_candidates']}"
+            "member_pairs does not match member_candidates: "
+            f"{counts['member_pairs']} vs {counts['member_candidates']}"
         )
-    frame_sum = sum(row["similarity_calls"] for row in report["_frame_rows"])
-    if frame_sum != counts["similarity_calls"]:
+    if counts["similarity_calls"] != counts["member_pairs"]:
         raise ProbeFailure(
-            f"frame similarity sum {frame_sum} != total {counts['similarity_calls']}"
+            "similarity_calls compatibility alias does not match member_pairs: "
+            f"{counts['similarity_calls']} vs {counts['member_pairs']}"
+        )
+    frame_sum = sum(row["member_pairs"] for row in report["_frame_rows"])
+    if frame_sum != counts["member_pairs"]:
+        raise ProbeFailure(
+            f"frame member-pair sum {frame_sum} != total {counts['member_pairs']}"
         )
 
 
 def selftest_bad_count_rejected(report: dict) -> None:
     bad = json.loads(json.dumps(report, ensure_ascii=False))
-    bad["counts"]["similarity_calls"] += 1
+    bad["counts"]["member_pairs"] += 1
     try:
         check_count_consistency(bad)
     except ProbeFailure:
@@ -582,10 +605,10 @@ def main(argv=None) -> int:
                 selftest_bad_count_rejected(report)
                 teeth["bad_count_rejected"] = True
                 report["teeth"] = teeth
-                print("[self-test] bad_similarity_count_rejected: PASS (bad input rejected)")
+                print("[self-test] bad_member_pair_count_rejected: PASS (bad input rejected)")
             except ProbeFailure as exc:
                 failures.append(str(exc))
-                print(f"[self-test] bad_similarity_count_rejected: FAIL - {exc}")
+                print(f"[self-test] bad_member_pair_count_rejected: FAIL - {exc}")
 
             public_report = dict(report)
             public_report.pop("_frame_rows", None)
@@ -602,8 +625,8 @@ def main(argv=None) -> int:
                 sec = seconds["subpath_seconds"][name]
                 share = seconds["subpath_share"][name]
                 print(f"  {name:<15} {sec:9.4f}s  {share:6.2%}")
-            print("-- early/mid/late similarity calls per frame --")
-            sim = public_report["similarity_calls"]
+            print("-- early/mid/late member pairs per frame --")
+            sim = public_report["member_pairs"]
             print(
                 "  "
                 f"early={sim['early_mean_per_frame']} "

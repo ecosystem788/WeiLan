@@ -35,7 +35,12 @@ index 证成逐位精确,再加 numpy 带容差,顺序不可反。且 **index �
   type_id / source_count)取有界候选,召回结果与全库扫逐位一致。考前申报见
   `specs/M6a_wall2a_recall_exact_index_design.md`。
 - **WALL-2b(numpy hot path,容差,条件性)**:有界候选批量相似度,与纯 Python 1e-6
-  容差,缺 numpy 降级纯 Python。**仅当 probe / 2a 实测打分仍热才做;probe 后另行申报**。
+  容差,缺 numpy 降级纯 Python。**已触发并申报(2026-06-15)**:2a 实测 type_scoring
+  99.17% 满足条件门;定性收窄为**常数刀**(只批量化逐 member cosine,不解决 O(member)
+  增长)。考前申报见 `specs/M6a_wall2b_numpy_hot_path_design.md`,裁决见 DECISIONS 2026-06-15。
+- **WALL-2c(member-explosion,动语义,另立)**:recall 改打 cluster centroid/signature,
+  O(member)→O(cluster)。2b 之后的真复杂度墙;踩 WALL-2 红线(改召回语义),须单独
+  考前申报 + 强 30/36 护栏 + 等价/容差证书,或并入 WALL-3。详见 2b spec 末节登记。
 
 ## 共享红线(承总纲)
 
@@ -87,8 +92,13 @@ WALL-0 compute_profile / wall1b2a lookback probe)。不碰语义 / kernel / 沉�
 ### 待拍(probe 后,用户裁)
 
 1. 2a 分桶键集合(surface / role / content_key / type_id / source_count 取哪些)。
+   → 已裁(2026-06-15,WALL-2a 完成):surface 桶(type)+ term 桶(winner),派生 RAM。
 2. 2b 是否做(打分实测是否仍热)。
+   → **已裁(2026-06-15):做,定性为常数刀**;考前申报
+   `specs/M6a_wall2b_numpy_hot_path_design.md`;member-explosion 复杂度墙另立 WALL-2c。
+   见 DECISIONS 2026-06-15。
 3. index 常驻 RAM 还是落 sqlite(与 WALL-1 后端、type_store 内存残洞一并看)。
+   → 2a 采派生 RAM index(不落 sqlite);type_store/centroid 持久化留 WALL-2c 一并裁。
 
 ## 交付记录(2026-06-15,Codex)
 

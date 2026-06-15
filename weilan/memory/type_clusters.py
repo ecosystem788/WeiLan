@@ -125,6 +125,60 @@ def occurrence_similarity(
     return W_EMBEDDING * embedding_term + W_SYMBOLIC * symbolic_term
 
 
+def occurrence_similarities_to_members(
+    occurrence: TypeOccurrence,
+    members: Sequence[TypeOccurrence],
+    provider: SentenceEmbeddingProvider,
+    use_numpy: bool = True,
+) -> List[float]:
+    """Blended similarity from one occurrence to many members.
+
+    The numpy path batches only the embedding cosine term and keeps the same
+    full-norm cosine as ``cosine``. Symbolic jaccard remains per member.
+    Missing numpy, ragged vectors, or any unexpected vectorization failure
+    falls back to the scalar Python path with the same formula.
+    """
+
+    if not members:
+        return []
+
+    embedding_terms = None
+    if use_numpy:
+        try:
+            import numpy as np
+
+            query = np.asarray(
+                provider.vector(occurrence.sentence_text), dtype=np.float64
+            )
+            matrix = np.asarray(
+                [provider.vector(member.sentence_text) for member in members],
+                dtype=np.float64,
+            )
+            query_norm = np.linalg.norm(query) or 1.0
+            member_norms = np.linalg.norm(matrix, axis=1)
+            member_norms[member_norms == 0] = 1.0
+            embedding_terms = (matrix @ query) / (member_norms * query_norm)
+        except Exception:
+            embedding_terms = None
+
+    if embedding_terms is None:
+        embedding_values = [
+            cosine(
+                provider.vector(occurrence.sentence_text),
+                provider.vector(member.sentence_text),
+            )
+            for member in members
+        ]
+    else:
+        embedding_values = [float(value) for value in embedding_terms]
+
+    return [
+        W_EMBEDDING * max(0.0, embedding_values[index])
+        + W_SYMBOLIC * _jaccard(occurrence.context_tokens, member.context_tokens)
+        for index, member in enumerate(members)
+    ]
+
+
 def _average_link(
     cluster_a: Tuple[int, ...],
     cluster_b: Tuple[int, ...],
@@ -307,4 +361,5 @@ __all__ = [
     "cluster_surface",
     "collect_surface_occurrences",
     "occurrence_similarity",
+    "occurrence_similarities_to_members",
 ]

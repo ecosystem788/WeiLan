@@ -583,3 +583,42 @@
   M5c 判据不变。验证:缺共享快照路径 PASS(source=private),共享路径 PASS(source=shared),
   `python -m weilan.lab.run_all --all --jobs 4` 29/29(504.6s)。证据:
   `weilan/lab/noise_probe_m5c_check.py`,`weilan/lab/run_all.py`。
+- **WALL-2b 立站裁定:numpy 常数刀,口径收窄;member-explosion 另立 WALL-2c(2026-06-15)**。
+  2a 实测 `type_scoring` 99.17%(similarity calls/frame 70/202/346,late/early 4.9)触发
+  母纲 2b 条件门。**2b 定性=常数刀**:把 recall type_scoring 的逐 member Python cosine
+  批量化(照 `online_type.centroid_similarities` 形状:numpy 批量 + 带 norm 完整 cosine +
+  try/except 降级 + 1e-6),jaccard 留 Python;**明确不解决 O(member) 增长**。口径三项收窄
+  (讨论纠偏):① 通过线=被比较 (occurrence,member) **pair 集合不变**,不是 similarity
+  calls 不变(批量化本就减少函数调用);② 离散归属(`type_id`/`reason`/`abstained`)
+  scalar vs numpy **逐位相等**,1e-6 只对连续 blended 值,测试须含贴阈值/贴 tie 样本断言
+  无翻转;③ numpy **复刻带 norm cosine**,不假设向量归一化只做 dot(fallback/未来换
+  provider 会破,且偏离 house style)——跳 norm 快刀留 provider `normalized` 契约另议。
+  **护栏定位**:embedding 热路径只在 `_recall_assignments`;`_recall_supports`(喂竞争)
+  纯符号 content-key 匹配无嵌入(2a 已索引),2b 不碰竞争支持通道——贴身护栏=recall 等价 +
+  `recall_m3d`(8/10)+ `recall_loop_m4b`(4/4+2),30/36 强护栏属 2c 非 2b。
+  **member-explosion 登记为 WALL-2c**(或并入 WALL-3):终局解=recall 改打 cluster
+  centroid/signature(O(member)→O(cluster));`online_type` 的 `OnlineCluster` 已存 centroid
+  (`vector_sum`/`count`)但 recall 未用、且 centroid 当前不序列化(ONLINE-ADOPT)——动
+  recall 语义、踩 WALL-2 红线,必单独立站 + 强 30/36 护栏 + 等价/容差证书,不进 2b。
+  热链已核实:`weilan/runtime/scheduler.py:333`、`weilan/memory/working_frame.py:147`、
+  `weilan/memory/online_type.py:83`。详单 `specs/M6a_wall2b_numpy_hot_path_design.md`;
+  探针证据 `memory_store/wall2_recall_cost.json`。**先落申报,后实现。**
+- **WALL-2b 完成裁定:numpy hot path 清白,但只治常数不治 member-explosion(2026-06-15)**。
+  实现把 recall type_scoring 的逐 member embedding cosine 批量化为
+  `occurrence_similarities_to_members`:numpy 路径复刻带 norm cosine,缺 numpy/异常
+  降级 scalar,公式仍为 `0.7 * max(0, cosine) + 0.3 * jaccard`。验证:
+  `wall2b_numpy_hot_path_check` PASS,controlled 762 pairs + Leipzig 501 pairs
+  对 scalar oracle / numpy / pure Python 等价,离散归属逐位一致,贴阈值/贴 tie
+  无翻转,fallback 路径实测;四变异 missing member / skipped norm / over tolerance /
+  jaccard zero 全抓。2k probe after 2b:type_scoring 32.4095s/98.91%,
+  cluster_filter 0.2150s/0.66%,winner_scan 0.1435s/0.44%;member pairs/frame
+  仍 70.389/201.705/345.538(late/early=4.908977)。裁定:2b 常数刀完成,
+  WALL-2 仍不得宣称拆完;下一复杂度墙仍是 WALL-2c centroid/signature 语义站。
+  验证:`python -m weilan.lab.recall_m3d_check` PASS,
+  `python -m weilan.lab.recall_loop_m4b_check` PASS,
+  `python -m weilan.lab.frame_stream_m4a_check` PASS,
+  `python -m weilan.lab.wall2_recall_cost_probe` PASS,
+  `python -m weilan.lab.run_all --all --jobs 4` 30/30(414.1s)。证据:
+  `weilan/memory/type_clusters.py`,`weilan/memory/working_frame.py`,
+  `weilan/lab/wall2b_numpy_hot_path_check.py`,
+  `specs/M6a_wall2b_numpy_hot_path_design.md`。
