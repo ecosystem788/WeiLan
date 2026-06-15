@@ -1,6 +1,6 @@
 # M6a-PERF-WALL-2 设计(recall exact index + numpy hot path)
 
-状态:**考前申报(2026-06-14,用户裁定多步。先于运行)**。
+状态:**WALL-2-probe 完成(2026-06-15;只测不改,不入 run_all)**。
 归属:M6a-PERF-WALL 第三墙(WALL-0 画像、WALL-1 store/内存墙已拆)。总纲
 specs/M6a_perf_wall_design.md。本墙拆 **recall 的 O(k²) 相似度墙**:只缩候选 + 批量算,
 **不改召回语义、不碰 kernel / role_rules / 沉积 / 复现门 / online 算法**。
@@ -87,4 +87,76 @@ WALL-0 compute_profile / wall1b2a lookback probe)。不碰语义 / kernel / 沉�
 
 1. 2a 分桶键集合(surface / role / content_key / type_id / source_count 取哪些)。
 2. 2b 是否做(打分实测是否仍热)。
+3. index 常驻 RAM 还是落 sqlite(与 WALL-1 后端、type_store 内存残洞一并看)。
+
+## 交付记录(2026-06-15,Codex)
+
+### 改动文件清单
+
+- `weilan/lab/wall2_recall_cost_probe.py`:新增 WALL-2-probe 诊断脚本;使用
+  `SqliteBackend(delta_enabled=True)` 同流 baseline / instrumented 双跑,以
+  backend-loaded semantic/type/stream 冷读对象比较证明包装零位移;instrument
+  三个 recall 子路径的 seconds、计数与候选规模。
+- `memory_store/wall2_recall_cost.json`:默认 2k Leipzig probe 输出(生成物,
+  gitignored),供 WALL-2a/2b 过目裁定。
+- `specs/M6a_wall2_recall_index_design.md`:更新 probe 完成状态与交付记录。
+- `STATE.md`:追加 WALL-2-probe 已测事实。
+- `DECISIONS.md`:追加 WALL-2-probe 测量结论与待裁项指针。
+- `logs/20260615.md`:追加 probe 命令与摘要。
+
+### run_all 输出尾部
+
+本工单明示为诊断站:不改 recall、不建 index、**不入 run_all**。因此未运行
+`python -m weilan.lab.run_all`。执行的验收命令为:
+
+```text
+python -m py_compile weilan/lab/wall2_recall_cost_probe.py
+python -m weilan.lab.wall2_recall_cost_probe --frames 120
+python -m weilan.lab.wall2_recall_cost_probe
+```
+
+默认 2k probe 尾部:
+
+```text
+-- recall seconds share --
+  cluster_filter     1.7666s   1.53%
+  type_scoring      91.5061s  79.31%
+  winner_scan       22.0990s  19.15%
+-- early/mid/late similarity calls per frame --
+  early=70.389 mid=201.705 late=345.538 late/early=4.908977
+-- numpy recommendation --
+  candidate_for_2b: type_scoring subpath is material and made of member similarity calls
+wrote memory_store\wall2_recall_cost.json
+RESULT: PASS - recall cost decomposition measured with read-only wrappers
+```
+
+### 变异演练输出
+
+`python -m weilan.lab.wall2_recall_cost_probe`:
+
+```text
+[check] deterministic_counts: PASS (80 frame sample)
+[check] wrapper_semantic_zero_displacement: PASS
+[check] recall_probe_nonvacuous: PASS
+[check] counter_consistency: PASS
+[self-test] bad_similarity_count_rejected: PASS (bad input rejected)
+```
+
+2k 测量口径:输入 2000 帧,前 50 帧 type store 为空不进入 working-frame recall,
+实际 measured recall frames=1950。候选规模 early/mid/late:
+
+```text
+matched_surface_clusters_mean = 63.083 / 161.143 / 254.802
+member_candidates_mean        = 70.389 / 201.705 / 345.538
+deposition_records_scanned    = 2075.535 / 5563.748 / 8989.762
+type_records_scanned_mean     = 858.077 / 3005.154 / 5504.154
+winner_term_matches_mean      = 118.468 / 294.229 / 476.458
+```
+
+### 未决问题
+
+按本 spec "待拍"保留,不在本步自行裁定:
+
+1. WALL-2a 分桶键集合(surface / role / content_key / type_id / source_count 取哪些)。
+2. WALL-2b 是否做;numpy 现在是 `candidate_for_2b`,但应在 exact index 后复测再定。
 3. index 常驻 RAM 还是落 sqlite(与 WALL-1 后端、type_store 内存残洞一并看)。

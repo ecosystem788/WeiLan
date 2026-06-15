@@ -546,3 +546,14 @@
   常数提速)是两种等价制度——混一刀则等价对比分不清漏桶 bug 与浮点;且 index 必做拆墙、
   numpy 条件性(打分仍热才做)。故 probe 瞄准 → 2a 精确 index → 2b 按需 numpy。
   证据:`specs/M6a_wall2_recall_index_design.md`。
+- **WALL-2-PROBE 测量结论:recall 当前主热在 type scoring,但 2a/2b 仍分步(2026-06-15)**。
+  `python -m weilan.lab.wall2_recall_cost_probe` 默认 2k Leipzig PASS;包装前后
+  backend-loaded semantic/type/stream 逐位一致,deterministic_counts 绿,坏 similarity
+  counter 自测被拒。measured recall frames=1950(前 50 帧 type store 为空);
+  子路径 share:type_scoring 79.31%,winner_scan 19.15%,cluster_filter 1.53%。
+  相似度调用/帧 early/mid/late=70.389/201.705/345.538,late/early=4.908977;
+  matched surface clusters=63.083/161.143/254.802,member candidates 同相似度调用,
+  deposition scan=2075.535/5563.748/8989.762。结论:2a 必须先拆候选/扫描墙;
+  numpy 标记为 candidate_for_2b,但按 WALL-2-DECOMP 裁定,是否进入 2b 等 exact
+  index 后复测再由用户裁。证据:`weilan/lab/wall2_recall_cost_probe.py`,
+  `memory_store/wall2_recall_cost.json`,`specs/M6a_wall2_recall_index_design.md`。

@@ -360,7 +360,14 @@ e 复现门 / f 语料扩量,全绿)。通过线兑现:多义 5/10 → 9/10(批�
   cold resume 不加载全量 recurrence_refs;五变异全抓(query empty,same-source
   self-prove,bad lineage_source_count,missing dirty recurrence,tampered recurrence row)。2c/M4a/storage_delta/
   doc_check 均绿;run_all 28/28(830.5s)。
-- WALL-2..5 待建:2 recall exact index / 3 online O(1) 签名 /
+- **WALL-2-probe recall 成本拆解完成(2026-06-15)**:只测不改,不入 run_all。
+  默认 2k Leipzig probe PASS,包装零位移(backend-loaded semantic/type/stream 逐位等价),
+  deterministic_counts 绿,坏 similarity counter 自测被抓。measured recall frames=1950;
+  三子路径 seconds share: type_scoring 79.31% / winner_scan 19.15% /
+  cluster_filter 1.53%。相似度调用/帧 early/mid/late =
+  70.389/201.705/345.538,late/early=4.908977;numpy 标为 candidate_for_2b,
+  但 2b 去留仍待 exact index 后用户裁定。
+- WALL-2a..5 待建:2a recall exact index / 2b numpy hot path(条件性) / 3 online O(1) 签名 /
   4 kernel perf watch / 5 并行+硬件对照。
 
 ## 开放缺口
