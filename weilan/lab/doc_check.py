@@ -54,7 +54,7 @@ ANCHOR_PATTERN = re.compile(
 )
 MODULE_PATTERN = re.compile(r"\bweilan(?:\.\w+)+\b")
 PATH_PATTERN = re.compile(
-    r"`((?:corpus|theory|legacy|logs|weilan)/[\w./\-]*)`"
+    r"`?((?:corpus|theory|legacy|logs|weilan|specs|微澜过程代码文件备份)/[\w./\-\u4e00-\u9fff]*)`?"
 )
 
 

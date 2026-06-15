@@ -328,6 +328,15 @@ e 复现门 / f 语料扩量,全绿)。通过线兑现:多义 5/10 → 9/10(批�
   share 0.512482 vs 0.067550;delta checksum early/mid/late =
   0.005008/0.003830/0.003869s;checkpoint trend late/early delta=1.168048 vs
   full=4.008360。run_all 26/26(506.3s)。
+- **WALL-1b-2b M4a 四锚 backend-level 化完成(2026-06-14)**:只重构
+  `frame_stream_m4a_check` 的观测口径,把 replay/resume/no-future-leak 与
+  scale divergence 从 raw-json 文件读取/文本 diff 改为 StorageBackend load 后的
+  semantic/type/stream 对象比较;引用审计也从 backend-loaded lineage /
+  recurrence_refs / type occurrences 走。新增 sqlite backend 同流双跑 smoke,不切
+  主链、不做 active window、不外部化。`frame_stream_m4a_check` PASS:四锚全绿,
+  sqlite_backend_smoke 绿,四个变异自测全抓(comparator_can_fail,
+  tamper_detected,ghost_reference_detected,backend_comparator_can_fail)。
+  `storage_delta_wall1b_check` PASS,`doc_check` PASS,run_all 26/26(594.3s)。
 - WALL-1b-2..5 待建:1b-2(stream 外部化 + active window,内存有界)/ 2 recall exact
   index / 3 online O(1) 签名 / 4 kernel perf watch / 5 并行+硬件对照。
 

@@ -13,7 +13,7 @@ LLM/嵌入可作感觉器官,永不替它思考。
 
 1. 读本文件(新会话自动加载)。
 2. `python -m weilan.lab.run_all` —— 全套回归,当前唯一主门禁
-   (21 套件,热缓存约 10 分钟、冷启约 13 分钟,网络无关)。
+   (当前 26 套件;最近热缓存 506.3s,网络无关)。
 3. 读 STATE.md;动工前对照 ROADMAP.md 与 DECISIONS.md。
 4. 不要从 legacy/ 或 logs/ 启动,除非任务就是考古。
 
@@ -25,7 +25,7 @@ LLM/嵌入可作感觉器官,永不替它思考。
 ```text
 weilan/                    本体(微澜的器官;禁止 import lab/legacy,机器强制)
   kernel/                  动力学权威(守恒竞争/压力/崩溃/重组);
-                           其长期边界见 kernel/KERNEL-PRINCIPLE-CONTRACT.md
+                           其长期边界见 weilan/kernel/KERNEL-PRINCIPLE-CONTRACT.md
   language_ingress/        语言入口:分词/词表/标记词表(含标点·疑问闭类)/
                            分布画像/角色规则/嵌入 provider(+持久缓存)
   semantic_competition/    竞争层:跨句复现 + 多步槽竞争
@@ -39,7 +39,7 @@ legacy/                    阁楼:旧代码与旧文档,勿 import,勿引用为�
 corpus/                    语料数据(受控考试+学习+真实切片,见 corpus/README.md)
 specs/                     工单与考前申报:站点设计/通过线/执行边界(ls 见清单)
 theory/                    理论文献(参考)
-logs/                      编年日志,logs/YYYYMMDD.md,只增
+logs/                      编年日志,logs/<YYYYMMDD>.md,只增
 ```
 
 ## 方法宪法(全程适用)
@@ -59,13 +59,15 @@ logs/                      编年日志,logs/YYYYMMDD.md,只增
 | STATE.md | 已测真相:能力数字、裁决、开放缺口 | 只写测量结果;数字与 lab 一致(doc_check 校验) |
 | ROADMAP.md | 目标形态、器官图、M1-M7、死刑线 | 计划可改;完成与否以 lab 为准,不以文档为准 |
 | DECISIONS.md | 裁决账本 | 只增不删;每条带日期与证据指针 |
+| AGENTS.md | 外聘执行者守则 | specs 范围、越权边界、交付格式;执行者必须遵守 |
 | logs/ | 编年过程记录 | 只增,按日;不作真理来源 |
 | theory/ | 理论参考 | 非规范;取件须经工程验证 |
 | corpus/README.md | 数据出处与构成 | 随数据走 |
 | specs/ | 工单与考前申报:站点设计、通过/降级线、参数申报、执行边界 | 实现前写明;修订必须留痕并指向 DECISIONS;完成事实归 STATE,裁决归 DECISIONS,不替代 lab |
 | legacy/README.md | 阁楼门牌与回收候选 | 勿 import |
 | REPOSITORY_TREE.md | 目录树快照 | 由提交流程自动生成,不许手改,不作真理来源 |
-| kernel/KERNEL-PRINCIPLE-CONTRACT.md | 内核长期边界契约 | 命名例外;改动等同改理论核心 |
+| weilan/kernel/KERNEL-PRINCIPLE-CONTRACT.md | 内核长期边界契约 | 命名例外;改动等同改理论核心 |
+| 微澜过程代码文件备份/ | 废弃开发线历史记录 | 非规范,勿引用为现状 |
 
 ## README 政策
 

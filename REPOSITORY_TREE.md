@@ -374,6 +374,7 @@ specs/
 ├── M6a_wall1_storage_design.md
 ├── M6a_wall1b15_checkpoint_cleanup_design.md
 ├── M6a_wall1b2a_lookback_probe_design.md
+├── M6a_wall1b2b_backend_four_anchors_design.md
 ├── M6a_wall1b_delta_stream_design.md
 ├── OBS-1_observatory.md
 ├── OBS-2_observatory_v1.md

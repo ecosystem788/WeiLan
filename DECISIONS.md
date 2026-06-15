@@ -414,7 +414,7 @@
   样本,免于回炉。词表扩 20 个探针词(纯切分);probe 入
   corpus/generalization_probe_m1/;检查入 run_all(现 9 套件)。
 
-## 2026-06-14
+## 2026-06-14（后续追加段,历史留痕）
 
 - **M6a-SCALE-PROBE-1 completed;M6b direct path blocked**。10k full run
   completed in 8004.6s;dashboard valid;RSS peak 1.33GB。Quality floor =
@@ -463,3 +463,16 @@
   `weilan/lab/storage_delta_wall1b_check.py`,
   `weilan/lab/storage_delta_perf_smoke.py`,
   `specs/M6a_wall1b15_checkpoint_cleanup_design.md`。
+- **WALL-1b-2b 裁定:M4a 四锚改 backend-level,只还 raw-json diff 旧债**。
+  M4a 检查的 replay/resume/no-future-leak/scale divergence 不再以
+  `semantic_store.json` / `stream_state.json` 文本为比较对象,统一改为
+  StorageBackend load 后的 semantic/type/stream 对象比较;scale divergence 的
+  stream_keys 也从 backend-loaded semantic records 取。引用审计改读
+  backend-loaded lineage / recurrence_refs / type occurrences。sqlite smoke 只做
+  `SqliteBackend(delta_enabled=True)` 同流双跑,不靠默认 json。验证:
+  `python -m weilan.lab.frame_stream_m4a_check` PASS,
+  `python -m weilan.lab.storage_delta_wall1b_check` PASS,
+  `python -m weilan.lab.run_all` 26/26(594.3s),
+  `python -m weilan.lab.doc_check` PASS。证据:
+  `weilan/lab/frame_stream_m4a_check.py`,
+  `specs/M6a_wall1b2b_backend_four_anchors_design.md`。

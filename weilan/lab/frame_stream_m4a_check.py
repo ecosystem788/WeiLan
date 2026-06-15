@@ -32,16 +32,17 @@ import json
 import shutil
 import subprocess
 import sys
+from dataclasses import replace
 from pathlib import Path
 from typing import Callable, Dict, List, Tuple
 
+import weilan.memory.storage_backend as sb
 from weilan.lab.eval_20_8d import load_items
 from weilan.language_ingress.embedding_provider import default_provider
 from weilan.memory.deposition import deposit_winners
 from weilan.memory.store import (
     DEFAULT_STORE_PATH,
     StoreIntegrityError,
-    load_type_store,
 )
 from weilan.runtime.scheduler import (
     SEMANTIC_STORE_NAME,
@@ -53,7 +54,6 @@ from weilan.semantic_competition.slot_competition import run_corpus_competitions
 
 LEARNING_CORPUS = Path("corpus") / "learning_276_m3f" / "corpus.json"
 WORK_ROOT = DEFAULT_STORE_PATH.parent / "selftest_m4a_streams"
-STORE_FILES = (SEMANTIC_STORE_NAME, TYPE_STORE_NAME, STREAM_STATE_NAME)
 
 
 class CheckFailure(Exception):
@@ -76,13 +76,19 @@ def fresh_dir(name: str) -> Path:
     return directory
 
 
-def stream_into(name: str, texts, provider, finalize: bool = True) -> Path:
+def stream_into(name: str, texts, provider, finalize: bool = True, backend=None) -> Path:
     directory = fresh_dir(name)
-    scheduler = FrameStreamScheduler(directory, provider=provider)
-    for text in texts:
-        scheduler.step(text)
-    if finalize:
-        scheduler.finalize()
+    if backend is not None:
+        sb.set_backend(backend)
+    try:
+        scheduler = FrameStreamScheduler(directory, provider=provider)
+        for text in texts:
+            scheduler.step(text)
+        if finalize:
+            scheduler.finalize()
+    finally:
+        if backend is not None:
+            sb.set_backend("json")
     return directory
 
 
@@ -93,22 +99,37 @@ def snapshot(directory: Path, name: str) -> Path:
     return target
 
 
-def store_texts(directory: Path) -> Dict[str, str]:
-    contents = {}
-    for filename in STORE_FILES:
-        path = directory / filename
-        contents[filename] = (
-            path.read_text(encoding="utf-8") if path.exists() else "<absent>"
-        )
-    return contents
+def backend_loads(directory: Path, backend=None):
+    backend = backend or sb.get_backend()
+    return (
+        backend.load_store(directory / SEMANTIC_STORE_NAME),
+        backend.load_type_store(directory / TYPE_STORE_NAME),
+        backend.load_stream_state(directory / STREAM_STATE_NAME),
+    )
+
+
+def loads_equal(left, right) -> Tuple[bool, str]:
+    if left[0] != right[0]:
+        return False, "semantic"
+    if left[1][0] != right[1][0]:
+        return False, "type records"
+    if left[1][1] != right[1][1]:
+        return False, "instance_of relations"
+    if left[1][2] != right[1][2]:
+        return False, "member occurrences"
+    if left[2][0] != right[2][0]:
+        return False, "stream cursor"
+    if left[2][1] != right[2][1]:
+        return False, "texts"
+    if left[2][2] != right[2][2]:
+        return False, "token_layers"
+    if left[2][3] != right[2][3]:
+        return False, "recurrence_refs"
+    return True, ""
 
 
 def dirs_equal(a: Path, b: Path) -> Tuple[bool, str]:
-    left, right = store_texts(a), store_texts(b)
-    for filename in STORE_FILES:
-        if left[filename] != right[filename]:
-            return False, filename
-    return True, ""
+    return loads_equal(backend_loads(a), backend_loads(b))
 
 
 # ---------------------------------------------------------------------------
@@ -156,38 +177,34 @@ def check_resume_equivalence(texts, provider) -> None:
         raise CheckFailure(f"one-shot and resumed streams diverged in {where}")
 
 
-def audit_references(directory: Path, allowed_sentence_ids) -> None:
+def audit_loaded_references(loads, allowed_sentence_ids) -> None:
     """Every stored reference must point into already-processed frames."""
 
-    semantic = json.loads(
-        (directory / SEMANTIC_STORE_NAME).read_text(encoding="utf-8")
-    )
-    for row in semantic["records"]:
-        for entry in row["lineage"]:
-            sid = entry[0].split(":")[1]
+    semantic, type_load, stream = loads
+    for record in semantic.values():
+        for entry in record.lineage:
+            sid = entry.sentence_ref.split(":")[1]
             if sid not in allowed_sentence_ids:
                 raise CheckFailure(
-                    f"lineage points outside processed frames: {entry[0]}"
+                    f"lineage points outside processed frames: {entry.sentence_ref}"
                 )
-    state = json.loads(
-        (directory / STREAM_STATE_NAME).read_text(encoding="utf-8")
-    )
-    for row in state["recurrence"]:
-        for ref in row["refs"]:
+    for refs in stream[3].values():
+        for ref in refs:
             sid = ref.split(":")[1]
             if sid not in allowed_sentence_ids:
                 raise CheckFailure(
                     f"recurrence points outside processed frames: {ref}"
                 )
-    type_path = directory / TYPE_STORE_NAME
-    if type_path.exists():
-        _, _, occurrences = load_type_store(type_path)
-        for ref in occurrences:
-            sid = ref.split(":")[1]
-            if sid not in allowed_sentence_ids:
-                raise CheckFailure(
-                    f"type occurrence outside processed frames: {ref}"
-                )
+    for ref in type_load[2]:
+        sid = ref.split(":")[1]
+        if sid not in allowed_sentence_ids:
+            raise CheckFailure(
+                f"type occurrence outside processed frames: {ref}"
+            )
+
+
+def audit_references(directory: Path, allowed_sentence_ids) -> None:
+    audit_loaded_references(backend_loads(directory), allowed_sentence_ids)
 
 
 def check_no_future_leakage(texts, provider) -> None:
@@ -228,10 +245,8 @@ def check_no_future_leakage(texts, provider) -> None:
 def check_scale_divergence(provider) -> Tuple[int, int, int]:
     texts = exam_texts() + learning_texts()
     directory = stream_into("scale_318", texts, provider)
-    semantic = json.loads(
-        (directory / SEMANTIC_STORE_NAME).read_text(encoding="utf-8")
-    )
-    stream_keys = {tuple(row["content_key"]) for row in semantic["records"]}
+    semantic = backend_loads(directory)[0]
+    stream_keys = {tuple(list(key[:3]) + [bool(key[3])]) for key in semantic}
 
     batch_run = run_corpus_competitions(texts)
     batch_results = tuple(
@@ -279,29 +294,51 @@ def selftest_tamper_detected(texts, provider) -> None:
     )
     try:
         FrameStreamScheduler(directory, provider=provider)
-    except StoreIntegrityError:
+    except (StoreIntegrityError, sb.StorageIntegrityError):
         return
     raise CheckFailure("scheduler resumed from a tampered stream state")
 
 
 def selftest_ghost_reference_detected() -> None:
     directory = WORK_ROOT / "leak_a_at_prefix"
-    ghost_dir = snapshot(directory, "mut_ghost")
-    state_path = ghost_dir / STREAM_STATE_NAME
-    document = json.loads(state_path.read_text(encoding="utf-8"))
-    document["recurrence"].append(
-        {"key": ["agent_of", "幽灵", "句", False],
-         "refs": ["sentence:s99:幽灵句"]}
+    original = backend_loads(directory)
+    recurrence_refs = dict(original[2][3])
+    recurrence_refs[("agent_of", "ghost", "sentence", False)] = (
+        "sentence:s99:ghost",
     )
-    state_path.write_text(
-        json.dumps(document, ensure_ascii=False), encoding="utf-8"
-    )
+    ghost_stream = (original[2][0], original[2][1], original[2][2], recurrence_refs)
+    ghost_loads = (original[0], original[1], ghost_stream)
     allowed = {f"s{i:02d}" for i in range(21)}
     try:
-        audit_references(ghost_dir, allowed)
+        audit_loaded_references(ghost_loads, allowed)
     except CheckFailure:
         return
     raise CheckFailure("reference audit accepted a ghost future frame")
+
+
+def selftest_backend_comparator_can_fail(texts, provider) -> None:
+    directory = stream_into("mut_backend_cmp", texts[:12], provider)
+    original = backend_loads(directory)
+    records = dict(original[0])
+    key = next(iter(records))
+    records[key] = replace(records[key], strength=records[key].strength + 1.0)
+    mutated = (records, original[1], original[2])
+    equal, _ = loads_equal(original, mutated)
+    if equal:
+        raise CheckFailure("backend comparator accepted a semantic field mutation")
+
+
+def check_sqlite_backend_smoke(texts, provider) -> None:
+    backend_a = sb.SqliteBackend(delta_enabled=True)
+    backend_b = sb.SqliteBackend(delta_enabled=True)
+    dir_a = stream_into("sqlite_smoke_a", texts[:12], provider, backend=backend_a)
+    dir_b = stream_into("sqlite_smoke_b", texts[:12], provider, backend=backend_b)
+    equal, where = loads_equal(
+        backend_loads(dir_a, backend_a),
+        backend_loads(dir_b, backend_b),
+    )
+    if not equal:
+        raise CheckFailure(f"sqlite backend smoke diverged in {where}")
 
 
 # ---------------------------------------------------------------------------
@@ -336,6 +373,7 @@ def main() -> int:
     run_check("replay_determinism", lambda: check_replay_determinism(texts, provider))
     run_check("resume_equivalence", lambda: check_resume_equivalence(texts, provider))
     run_check("no_future_leakage", lambda: check_no_future_leakage(texts, provider))
+    run_check("sqlite_backend_smoke", lambda: check_sqlite_backend_smoke(texts, provider))
 
     def scale() -> None:
         only_stream, only_batch, shared = check_scale_divergence(provider)
@@ -357,6 +395,7 @@ def main() -> int:
         ("comparator_can_fail", lambda: selftest_comparator_can_fail(texts, provider)),
         ("tamper_detected", lambda: selftest_tamper_detected(texts, provider)),
         ("ghost_reference_detected", selftest_ghost_reference_detected),
+        ("backend_comparator_can_fail", lambda: selftest_backend_comparator_can_fail(texts, provider)),
     )
     for name, selftest in selftests:
         try:
