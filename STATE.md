@@ -337,8 +337,19 @@ e 复现门 / f 语料扩量,全绿)。通过线兑现:多义 5/10 → 9/10(批�
   sqlite_backend_smoke 绿,四个变异自测全抓(comparator_can_fail,
   tamper_detected,ghost_reference_detected,backend_comparator_can_fail)。
   `storage_delta_wall1b_check` PASS,`doc_check` PASS,run_all 26/26(594.3s)。
-- WALL-1b-2..5 待建:1b-2(stream 外部化 + active window,内存有界)/ 2 recall exact
-  index / 3 online O(1) 签名 / 4 kernel perf watch / 5 并行+硬件对照。
+- **WALL-1b-2c texts/token_layers active window 完成(2026-06-14)**:
+  `ACTIVE_WINDOW_FRAMES = PERSIST_INTERVAL = 10`,不另加 safety margin;仅 sqlite
+  backend 启用 active window,JSON 保持全历史退路。新增 frame query/iter 接口且
+  `load_stream_state` 仍完整读;active scheduler 运行时只保留最近 W 帧,global/local
+  index 分离,老帧由 SQLite query 取回。cold resume 不全量装入 RAM,而是 iter 全历史
+  replay 重建 `_profiles`/`_online`,只装最后 W 帧。`wall1b2c_active_window_check`
+  PASS:65 帧流 full-history sqlite baseline vs active one-shot vs active cold resume
+  backend loads 逐位等价;成熟窗口满足 cursor>W 且 len(texts)=len(token_layers)=W;
+  sqlite-only 启用被验证;三变异全抓(old-frame query disabled,full-history resident
+  lists,missing dirty frame_rows)。M4a 四锚、storage_delta_wall1b、doc_check 仍绿;
+  run_all 27/27(601.5s)。recurrence_refs 外部化未完成,留 1b-2d。
+- WALL-1b-2d..5 待建:1b-2d(recurrence 外部化)/ 2 recall exact index /
+  3 online O(1) 签名 / 4 kernel perf watch / 5 并行+硬件对照。
 
 ## 开放缺口
 

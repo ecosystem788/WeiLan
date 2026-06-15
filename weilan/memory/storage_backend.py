@@ -221,14 +221,19 @@ def _semantic_dirty_keys(dirty) -> Optional[set]:
     return set(dirty)
 
 
-def _stream_dirty_parts(dirty) -> Optional[Tuple[set, set]]:
+def _stream_dirty_parts(dirty) -> Optional[Tuple[set, set, dict, bool]]:
     if dirty is None:
         return None
     if isinstance(dirty, dict):
         frames = set(dirty.get("frame_indices", dirty.get("frames", ())))
         recurrence_refs = set(dirty.get("recurrence_refs", ()))
-        return frames, recurrence_refs
-    return set(), set()
+        frame_rows = {
+            int(k): (v[0], tuple(v[1]))
+            for k, v in dict(dirty.get("frame_rows", {})).items()
+        }
+        active_window = bool(dirty.get("active_window", False))
+        return frames, recurrence_refs, frame_rows, active_window
+    return set(), set(), {}, False
 
 
 class _DeltaUnavailable(Exception):
@@ -265,6 +270,27 @@ class JsonBackend:
     def load_stream_state(self, path):
         from weilan.memory import store
         return store._json_load_stream_state(path)
+
+    def iter_stream_frames(self, path):
+        cursor, texts, token_layers, _ = self.load_stream_state(path)
+        for idx, (text, tokens) in enumerate(zip(texts, token_layers)):
+            yield idx, text, tokens
+
+    def load_stream_frame(self, path, idx: int):
+        _, texts, token_layers, _ = self.load_stream_state(path)
+        if idx < 0 or idx >= len(texts):
+            raise KeyError(f"stream frame not found: {idx}")
+        return idx, texts[idx], token_layers[idx]
+
+    def load_stream_window(self, path, start_idx: int):
+        return tuple(
+            frame for frame in self.iter_stream_frames(path)
+            if frame[0] >= int(start_idx)
+        )
+
+    def load_stream_cursor_recurrence(self, path):
+        cursor, _texts, _token_layers, recurrence_refs = self.load_stream_state(path)
+        return cursor, recurrence_refs
 
 
 # ---------------------------------------------------------------------------
@@ -772,6 +798,9 @@ class SqliteBackend:
                     cursor, texts, token_layers, recurrence_refs, path, dirty_parts
                 )
             except Exception:
+                active_window = dirty_parts[3]
+                if active_window and len(texts) != int(cursor):
+                    raise
                 return self._save_stream_state_full(
                     cursor, texts, token_layers, recurrence_refs, path,
                     mode="fallback_full",
@@ -845,7 +874,7 @@ class SqliteBackend:
     def _save_stream_state_delta(
         self, cursor, texts, token_layers, recurrence_refs, path, dirty_parts
     ):
-        frame_indices, dirty_recurrence_refs = dirty_parts
+        frame_indices, dirty_recurrence_refs, frame_rows, active_window = dirty_parts
         conn = self._connect(path)
         try:
             if not _table_exists(conn, "frames"):
@@ -855,19 +884,27 @@ class SqliteBackend:
             recurrence_manifest = _read_manifest(conn, "stream_meta", "recurrence")
             frame_upserts = 0
             for idx in sorted(frame_indices):
-                if idx < 0 or idx >= len(texts):
-                    continue
+                if idx in frame_rows:
+                    text, tokens = frame_rows[idx]
+                elif active_window:
+                    raise StorageIntegrityError(
+                        f"active window dirty frame missing row: {idx}"
+                    )
+                else:
+                    if idx < 0 or idx >= len(texts):
+                        continue
+                    text, tokens = texts[idx], token_layers[idx]
                 existed = conn.execute(
                     "SELECT 1 FROM frames WHERE idx=?", (idx,)
                 ).fetchone()
                 if not existed:
                     _manifest_add(frames_manifest, _frame_key_payload(idx))
-                tokens_json = json.dumps(list(token_layers[idx]), ensure_ascii=False)
+                tokens_json = json.dumps(list(tokens), ensure_ascii=False)
                 conn.execute(
                     "INSERT OR REPLACE INTO frames VALUES(?,?,?,?)",
                     (
-                        idx, texts[idx], tokens_json,
-                        _frame_row_hash(idx, texts[idx], token_layers[idx]),
+                        idx, text, tokens_json,
+                        _frame_row_hash(idx, text, tokens),
                     ),
                 )
                 frame_upserts += 1
@@ -896,6 +933,10 @@ class SqliteBackend:
             _write_manifest(conn, "stream_meta", "recurrence", recurrence_manifest)
             meta_upserts = 3
             if self.full_checksum_per_checkpoint:
+                if active_window:
+                    raise StorageIntegrityError(
+                        "active window cannot run full stream checksum checkpoint"
+                    )
                 item_rows, recur_rows = _stream_checksum_rows(
                     texts, token_layers, recurrence_refs
                 )
@@ -982,6 +1023,110 @@ class SqliteBackend:
         finally:
             conn.close()
 
+    def iter_stream_frames(self, path):
+        db = self._db(path)
+        if not db.exists():
+            return
+        conn = self._connect(path)
+        try:
+            if not _table_exists(conn, "frames"):
+                return
+            self._ensure_stream_schema(conn)
+            has_manifest = _maybe_read_manifest(conn, "stream_meta", "frames") is not None
+            for idx, text, tokens, row_hash in conn.execute(
+                "SELECT idx,text,tokens,row_hash FROM frames ORDER BY idx"
+            ):
+                parsed_tokens = tuple(json.loads(tokens))
+                if has_manifest and row_hash != _frame_row_hash(idx, text, parsed_tokens):
+                    raise StorageIntegrityError("sqlite frame row_hash mismatch")
+                yield int(idx), text, parsed_tokens
+        finally:
+            conn.close()
+
+    def load_stream_frame(self, path, idx: int):
+        db = self._db(path)
+        if not db.exists():
+            raise KeyError(f"stream frame not found: {idx}")
+        conn = self._connect(path)
+        try:
+            if not _table_exists(conn, "frames"):
+                raise KeyError(f"stream frame not found: {idx}")
+            self._ensure_stream_schema(conn)
+            row = conn.execute(
+                "SELECT idx,text,tokens,row_hash FROM frames WHERE idx=?",
+                (int(idx),),
+            ).fetchone()
+            if not row:
+                raise KeyError(f"stream frame not found: {idx}")
+            frame_idx, text, tokens, row_hash = row
+            parsed_tokens = tuple(json.loads(tokens))
+            if row_hash != _frame_row_hash(frame_idx, text, parsed_tokens):
+                raise StorageIntegrityError("sqlite frame row_hash mismatch")
+            return int(frame_idx), text, parsed_tokens
+        finally:
+            conn.close()
+
+    def load_stream_window(self, path, start_idx: int):
+        db = self._db(path)
+        if not db.exists():
+            return ()
+        conn = self._connect(path)
+        try:
+            if not _table_exists(conn, "frames"):
+                return ()
+            self._ensure_stream_schema(conn)
+            out = []
+            for idx, text, tokens, row_hash in conn.execute(
+                "SELECT idx,text,tokens,row_hash FROM frames"
+                " WHERE idx>=? ORDER BY idx",
+                (int(start_idx),),
+            ):
+                parsed_tokens = tuple(json.loads(tokens))
+                if row_hash != _frame_row_hash(idx, text, parsed_tokens):
+                    raise StorageIntegrityError("sqlite frame row_hash mismatch")
+                out.append((int(idx), text, parsed_tokens))
+            return tuple(out)
+        finally:
+            conn.close()
+
+    def load_stream_cursor_recurrence(self, path):
+        db = self._db(path)
+        if not db.exists():
+            return 0, {}
+        conn = self._connect(path)
+        try:
+            if not _table_exists(conn, "frames"):
+                return 0, {}
+            self._ensure_stream_schema(conn)
+            recurrence_stored_manifest = _maybe_read_manifest(
+                conn, "stream_meta", "recurrence"
+            )
+            has_manifest = recurrence_stored_manifest is not None
+            recurrence_manifest = _manifest_empty()
+            refs: Dict[ContentKey, set] = {}
+            for role, src, tgt, neg, ref, row_hash in conn.execute(
+                "SELECT role,src,tgt,neg,ref,row_hash FROM recurrence"
+                " ORDER BY role,src,tgt,neg,ref"
+            ):
+                if has_manifest and row_hash != _recurrence_row_hash(
+                    role, src, tgt, neg, ref
+                ):
+                    raise StorageIntegrityError("sqlite recurrence row_hash mismatch")
+                _manifest_add(
+                    recurrence_manifest,
+                    _recurrence_key_payload(role, src, tgt, neg, ref),
+                )
+                refs.setdefault((role, src, tgt, bool(neg)), set()).add(ref)
+            if has_manifest:
+                _assert_manifest(
+                    recurrence_manifest, recurrence_stored_manifest, "recurrence"
+                )
+            row = conn.execute("SELECT v FROM stream_meta WHERE k='cursor'").fetchone()
+            cursor = int(row[0]) if row else 0
+            return cursor, refs
+        finally:
+            conn.close()
+
 
 # ---------------------------------------------------------------------------
 # Dual backend — shadow: write both, read primary (JSON).
@@ -1021,6 +1166,18 @@ class DualBackend:
 
     def load_stream_state(self, path):
         return self.primary.load_stream_state(path)
+
+    def iter_stream_frames(self, path):
+        return self.primary.iter_stream_frames(path)
+
+    def load_stream_frame(self, path, idx: int):
+        return self.primary.load_stream_frame(path, idx)
+
+    def load_stream_window(self, path, start_idx: int):
+        return self.primary.load_stream_window(path, start_idx)
+
+    def load_stream_cursor_recurrence(self, path):
+        return self.primary.load_stream_cursor_recurrence(path)
 
 
 _BACKENDS = {"json": JsonBackend, "sqlite": SqliteBackend, "dual": DualBackend}

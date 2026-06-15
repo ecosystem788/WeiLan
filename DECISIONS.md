@@ -476,3 +476,21 @@
   `python -m weilan.lab.doc_check` PASS。证据:
   `weilan/lab/frame_stream_m4a_check.py`,
   `specs/M6a_wall1b2b_backend_four_anchors_design.md`。
+- **WALL-1b-2c 裁定:texts/token_layers 外部化 + active window,只做 sqlite
+  active 目标**。W 取现有工程节律:`ACTIVE_WINDOW_FRAMES = PERSIST_INTERVAL = 10`;
+  证据口径为 observed_max_depth_resident=0,minimum_floor=PERSIST_INTERVAL,不另加
+  safety margin。JSON backend 保持全历史退路;`load_stream_state` 默认完整语义
+  不改,新增 query/iter 接口供 active scheduler 使用。全局 index 与窗口局部 index
+  分离,active cold resume 不得全量 load 后裁剪。实现后 `wall1b2c_active_window_check`
+  PASS:full sqlite / active sqlite / active cold resume 三路 backend loads 等价,
+  成熟窗口 cursor>W 且 len(texts)=W,old-frame query / window bound / dirty frame_rows
+  三变异全抓。验证:`python -m weilan.lab.wall1b2c_active_window_check` PASS,
+  `python -m weilan.lab.frame_stream_m4a_check` PASS,
+  `python -m weilan.lab.storage_delta_wall1b_check` PASS,
+  `python -m weilan.lab.run_all` 27/27(601.5s),
+  `python -m weilan.lab.doc_check` PASS。证据:
+  `weilan/runtime/scheduler.py`,
+  `weilan/memory/storage_backend.py`,
+  `weilan/memory/store.py`,
+  `weilan/lab/wall1b2c_active_window_check.py`,
+  `specs/M6a_wall1b2c_active_window_design.md`。

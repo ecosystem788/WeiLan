@@ -39,6 +39,7 @@ CHECKS = (
     "weilan.lab.profile_drift_m6a_check",
     "weilan.lab.storage_backend_wall1a_check",
     "weilan.lab.storage_delta_wall1b_check",
+    "weilan.lab.wall1b2c_active_window_check",
 )
 
 

@@ -1,6 +1,6 @@
 # M6a-PERF-WALL-1b-2b 设计(M4a 四锚 backend-level 化)
 
-状态:**考前申报(2026-06-14,待过目;先于代码)**。
+状态:**完成(2026-06-14;已实现并验收)**。
 归属:WALL-1b-2 的**第二小步**。承
 specs/M6a_wall1b_delta_stream_design.md 的 WALL-1b-2 节,接
 specs/M6a_wall1b2a_lookback_probe_design.md 的路线拆分。
@@ -138,6 +138,14 @@ StorageBackend schema;不改 scheduler 持久化语义;不新增 W、minimum_flo
 - `STATE.md`:追加 WALL-1b-2b 已测事实。
 - `DECISIONS.md`:追加 WALL-1b-2b 裁定与证据。
 - `logs/20260614.md`:追加当日实现与验证记录。
+- `CLAUDE.md`:文档现实校准;补 AGENTS.md 职责、修正 kernel contract 路径、
+  标明 `微澜过程代码文件备份/` 为非规范历史,不改变运行事实。
+- `ROADMAP.md`:文档现实校准;修正器官图中 M3/M4/M5 已建状态,不新增能力结论。
+- `weilan/lab/doc_check.py`:文档现实校准;扩展路径声明检查,并把 STATE verdict
+  校验降成本为 `EXPECTED_VERDICT` 常量比对。STATE 数字守门不变:LOO 仍实时
+  重算,完整 verdict 现实校验仍由 `ablation_20_8e_check` 守住。
+- `微澜过程代码文件备份/开发历史.md`:文档现实校准;标明该目录非规范、勿引用为现状。
+- `REPOSITORY_TREE.md`:自动生成目录树刷新;机器输出,不作真理来源。
 
 ### run_all 输出尾部
 

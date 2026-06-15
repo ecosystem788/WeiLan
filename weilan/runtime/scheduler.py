@@ -45,6 +45,9 @@ from weilan.memory.deposition import (
     recall_eligible,
 )
 from weilan.memory.store import (
+    iter_stream_frames,
+    load_stream_cursor_recurrence,
+    load_stream_frame,
     load_store,
     load_stream_state,
     load_type_store,
@@ -52,6 +55,7 @@ from weilan.memory.store import (
     save_stream_state,
     save_type_store,
 )
+import weilan.memory.storage_backend as storage_backend
 from weilan.memory.online_type import OnlineTypeFormer
 from weilan.memory.type_clusters import INSTANCE_OF_RELATION_TYPE, TypeOccurrence
 from weilan.memory.working_frame import RecallAssignment, build_working_frame
@@ -85,6 +89,7 @@ RECALL_SUPPORT_CAP = 0.15
 # the final state is bit-identical (frame steps are pure functions of
 # prior state).
 PERSIST_INTERVAL = 10
+ACTIVE_WINDOW_FRAMES = PERSIST_INTERVAL
 
 SEMANTIC_STORE_NAME = "semantic_store.json"
 TYPE_STORE_NAME = "type_store.json"
@@ -111,6 +116,7 @@ class FrameStreamScheduler:
         store_dir: Path,
         provider: Optional[SentenceEmbeddingProvider] = None,
         recall_supports_enabled: bool = True,
+        active_window_frames: Optional[int] = None,
     ) -> None:
         # ``recall_supports_enabled`` is an exam/mutation seam (like the
         # recurrence_cap override in run_slot_competition): real streams
@@ -118,12 +124,28 @@ class FrameStreamScheduler:
         self.store_dir = Path(store_dir)
         self._provider = provider
         self.recall_supports_enabled = recall_supports_enabled
-        cursor, texts, token_layers, recurrence_refs = load_stream_state(
-            self.store_dir / STREAM_STATE_NAME
-        )
-        self.cursor = cursor
-        self.texts: List[str] = texts
-        self.token_layers: List[Tuple[str, ...]] = token_layers
+        self.active_window_frames = active_window_frames
+        self._active_window_enabled = active_window_frames is not None
+        if self._active_window_enabled:
+            if storage_backend.get_backend().kind != "sqlite":
+                raise ValueError("active window is only supported by sqlite backend")
+            if active_window_frames <= 0:
+                raise ValueError("active_window_frames must be positive")
+            cursor, recurrence_refs = load_stream_cursor_recurrence(
+                self.store_dir / STREAM_STATE_NAME
+            )
+            self.cursor = cursor
+            self.window_start = max(0, cursor - active_window_frames)
+            self.texts: List[str] = []
+            self.token_layers: List[Tuple[str, ...]] = []
+        else:
+            cursor, texts, token_layers, recurrence_refs = load_stream_state(
+                self.store_dir / STREAM_STATE_NAME
+            )
+            self.cursor = cursor
+            self.window_start = 0
+            self.texts: List[str] = texts
+            self.token_layers: List[Tuple[str, ...]] = token_layers
         self.recurrence_refs: Dict = recurrence_refs
         self.records = load_store(self.store_dir / SEMANTIC_STORE_NAME)
         self.type_records, _, self.member_occurrences = load_type_store(
@@ -137,8 +159,15 @@ class FrameStreamScheduler:
         self._after_predicative: Dict[str, int] = {}
         self._after_nominal: Dict[str, int] = {}
         self._profiles: Dict[str, WordDistributionProfile] = {}
-        for layer in self.token_layers:
-            self._advance_profiles(layer)
+        if self._active_window_enabled:
+            for idx, text, layer in iter_stream_frames(self.store_dir / STREAM_STATE_NAME):
+                self._advance_profiles(layer)
+                if idx >= self.window_start:
+                    self.texts.append(text)
+                    self.token_layers.append(layer)
+        else:
+            for layer in self.token_layers:
+                self._advance_profiles(layer)
         # TYPE-FORMATION-ONLINE-ADOPT: type formation is now online — each
         # frame's occurrences are ingested into a streaming former (near
         # linear), replacing the O(k^2-k^3) batch recluster. The former is
@@ -148,11 +177,16 @@ class FrameStreamScheduler:
         # so resume stays bit-for-bit. recluster() degrades to a snapshot of
         # records into the type_store the recall path reads.
         self._online = OnlineTypeFormer(self.provider())
-        for layer_index, layer in enumerate(self.token_layers):
-            self._ingest_online(layer_index, self.texts[layer_index], layer)
+        if self._active_window_enabled:
+            for layer_index, text, layer in iter_stream_frames(self.store_dir / STREAM_STATE_NAME):
+                self._ingest_online(layer_index, text, layer)
+        else:
+            for layer_index, layer in enumerate(self.token_layers):
+                self._ingest_online(layer_index, self.texts[layer_index], layer)
         self._dirty_semantic_keys = set()
         self._dirty_frame_indices = set()
         self._dirty_recurrence_refs = set()
+        self._dirty_frame_rows = {}
 
     def _advance_profiles(self, tokens) -> None:
         touched = set()
@@ -177,6 +211,36 @@ class FrameStreamScheduler:
                 after_predicative_count=self._after_predicative.get(word, 0),
                 after_nominal_intro_count=self._after_nominal.get(word, 0),
             )
+
+    def _window_local_index(self, global_idx: int) -> Optional[int]:
+        local_idx = int(global_idx) - self.window_start
+        if 0 <= local_idx < len(self.texts):
+            return local_idx
+        return None
+
+    def _frame_text(self, global_idx: int) -> str:
+        local_idx = self._window_local_index(global_idx)
+        if local_idx is not None:
+            return self.texts[local_idx]
+        if not self._active_window_enabled:
+            return self.texts[global_idx]
+        return load_stream_frame(self.store_dir / STREAM_STATE_NAME, global_idx)[1]
+
+    def _frame_tokens(self, global_idx: int) -> Tuple[str, ...]:
+        local_idx = self._window_local_index(global_idx)
+        if local_idx is not None:
+            return self.token_layers[local_idx]
+        if not self._active_window_enabled:
+            return self.token_layers[global_idx]
+        return load_stream_frame(self.store_dir / STREAM_STATE_NAME, global_idx)[2]
+
+    def _trim_active_window(self) -> None:
+        if not self._active_window_enabled:
+            return
+        while len(self.texts) > self.active_window_frames:
+            self.texts.pop(0)
+            self.token_layers.pop(0)
+            self.window_start += 1
 
     def provider(self) -> SentenceEmbeddingProvider:
         if self._provider is None:
@@ -252,6 +316,7 @@ class FrameStreamScheduler:
         self.texts.append(text)
         self.token_layers.append(tokens)
         self._dirty_frame_indices.add(index)
+        self._dirty_frame_rows[index] = (text, tokens)
         self._advance_profiles(tokens)
         candidates = generate_role_candidates(
             sentence_index=index, text=text, profiles=self._profiles
@@ -294,6 +359,7 @@ class FrameStreamScheduler:
         self._ingest_online(index, text, tokens)
 
         self.cursor += 1
+        self._trim_active_window()
         if self.cursor % PERSIST_INTERVAL == 0:
             self._persist()
         reclustered = False
@@ -351,7 +417,7 @@ class FrameStreamScheduler:
                             occurrence_ref=ref,
                             surface=surface,
                             sentence_index=i,
-                            sentence_text=self.texts[i],
+                            sentence_text=self._frame_text(i),
                             context_tokens=ctx,
                         )
                     )
@@ -396,6 +462,9 @@ class FrameStreamScheduler:
             "frame_indices": set(self._dirty_frame_indices),
             "recurrence_refs": set(self._dirty_recurrence_refs),
         }
+        if self._active_window_enabled:
+            stream_dirty["active_window"] = True
+            stream_dirty["frame_rows"] = dict(self._dirty_frame_rows)
         save_store(
             self.records,
             self.store_dir / SEMANTIC_STORE_NAME,
@@ -412,10 +481,12 @@ class FrameStreamScheduler:
         self._dirty_semantic_keys.clear()
         self._dirty_frame_indices.clear()
         self._dirty_recurrence_refs.clear()
+        self._dirty_frame_rows.clear()
 
 
 __all__ = [
     "PERSIST_INTERVAL",
+    "ACTIVE_WINDOW_FRAMES",
     "RECALL_SUPPORT_CAP",
     "RECLUSTER_INTERVAL",
     "SCHEDULER_VERSION",

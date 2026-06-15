@@ -449,6 +449,26 @@ def load_stream_state(path):
     return get_backend().load_stream_state(path)
 
 
+def iter_stream_frames(path):
+    from weilan.memory.storage_backend import get_backend
+    return get_backend().iter_stream_frames(path)
+
+
+def load_stream_frame(path, idx: int):
+    from weilan.memory.storage_backend import get_backend
+    return get_backend().load_stream_frame(path, idx)
+
+
+def load_stream_window(path, start_idx: int):
+    from weilan.memory.storage_backend import get_backend
+    return get_backend().load_stream_window(path, start_idx)
+
+
+def load_stream_cursor_recurrence(path):
+    from weilan.memory.storage_backend import get_backend
+    return get_backend().load_stream_cursor_recurrence(path)
+
+
 __all__ = [
     "DEFAULT_STORE_PATH",
     "DEFAULT_TYPE_STORE_PATH",
@@ -459,7 +479,11 @@ __all__ = [
     "StoreIntegrityError",
     "load_online_type_store",
     "load_store",
+    "iter_stream_frames",
+    "load_stream_cursor_recurrence",
+    "load_stream_frame",
     "load_stream_state",
+    "load_stream_window",
     "load_type_store",
     "save_online_type_store",
     "save_store",
