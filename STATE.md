@@ -1,7 +1,8 @@
 # STATE — 已测真相
 
-最后验证:2026-06-14,`python -m weilan.lab.run_all` 28/28 绿(830.5s 热缓存)。
-本文件只记录测量结果;就绪与否问 lab,不问本文件。
+最后验证:2026-06-14,`python -m weilan.lab.run_all --all` 28/28 绿(830.5s 热缓存)。
+回归网已分层(快层 24 默认 / `--all` 全网 28;只增不减但分层,见 DECISIONS);
+日常跑快层,提交/推送前跑全网。本文件只记录测量结果;就绪与否问 lab,不问本文件。
 
 **当前进度**:M1–M5 全站通过(工程站完成,牌桌见各节);CORPUS-2 真实
 语料已入库并预注册涌现预言。**M6a 规模探针已完成,10k 质量地板失败,
@@ -356,8 +357,8 @@ e 复现门 / f 语料扩量,全绿)。通过线兑现:多义 5/10 → 9/10(批�
   eligibility 仍按 distinct source lineage,不改复现门语义、不改 type_store。
   `wall1b2d_recurrence_externalization_check` PASS:65 帧 full-memory sqlite baseline
   vs recurrence-externalized one-shot vs externalized cold resume backend loads 逐位等价;
-  cold resume 不加载全量 recurrence_refs;四变异全抓(query empty,same-source
-  self-prove,missing dirty recurrence,tampered recurrence row)。2c/M4a/storage_delta/
+  cold resume 不加载全量 recurrence_refs;五变异全抓(query empty,same-source
+  self-prove,bad lineage_source_count,missing dirty recurrence,tampered recurrence row)。2c/M4a/storage_delta/
   doc_check 均绿;run_all 28/28(830.5s)。
 - WALL-2..5 待建:2 recall exact index / 3 online O(1) 签名 /
   4 kernel perf watch / 5 并行+硬件对照。

@@ -107,6 +107,8 @@ kernel / online_type。
 - query-by-key 返回空 refs 时,包含 recurrence 支持的流必须与 baseline 不等价或
   检查失败;证明检查咬到 query 路径。
 - distinct-source query 改成 win_count / 总 refs count 时,同源重放必须被抓。
+- externalized 模式下 `lineage_source_count` 退化成 win_count / 总 lineage count 时,
+  同源重复 lineage 必须被抓。
 - 漏写 dirty recurrence ref 时,baseline 等价或冷读比较必须失败。
 - 人工篡改 recurrence / lineage 行后,冷读或专项 audit 必须失败。
 
@@ -145,7 +147,7 @@ recurrence 通过 backend query-by-key / lineage query 计算;语义逐位等价
 - `weilan/runtime/scheduler.py`:新增 `recurrence_externalized` 模式;默认关闭;
   sqlite-only;`_recurrence_table(candidates)` 候选感知,只 query 当前候选 keys;
   externalized 模式下 `self.recurrence_refs` 只保留 pending delta,checkpoint 后清空。
-- `weilan/lab/wall1b2d_recurrence_externalization_check.py`:新增 2d 专项检查与四变异。
+- `weilan/lab/wall1b2d_recurrence_externalization_check.py`:新增 2d 专项检查与五变异。
 - `weilan/lab/run_all.py`:新增 2d check 入回归网(27→28)。
 - `specs/M6a_wall1b2d_recurrence_externalization_design.md`:补用户建议、完成记录与验收输出。
 - `STATE.md`:追加 WALL-1b-2d 已测事实。
@@ -172,6 +174,7 @@ RESULT: PASS (28/28 suites green, 830.5s)
 [check] externalized_requires_sqlite: PASS
 [self-test] query_by_key_has_teeth: PASS (bad input rejected)
 [self-test] same_source_does_not_self_prove: PASS (bad input rejected)
+[self-test] externalized_same_source_lineage_query_has_teeth: PASS (bad input rejected)
 [self-test] missing_dirty_recurrence_detected: PASS (bad input rejected)
 [self-test] recurrence_tamper_detected: PASS (bad input rejected)
 RESULT: PASS - recurrence refs are query-backed and backend-equivalent

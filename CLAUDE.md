@@ -12,8 +12,9 @@ LLM/嵌入可作感觉器官,永不替它思考。
 ## 启动协议
 
 1. 读本文件(新会话自动加载)。
-2. `python -m weilan.lab.run_all` —— 全套回归,当前唯一主门禁
-   (当前 26 套件;最近热缓存 506.3s,网络无关)。
+2. `python -m weilan.lab.run_all` —— 日常快网(快层 24 套件,网络无关);
+   **提交/推送前必跑 `python -m weilan.lab.run_all --all`**(全网 28 套件,
+   主门禁,最近热缓存 830.5s)。回归网只增不减但分层(DECISIONS 2026-06-14)。
 3. 读 STATE.md;动工前对照 ROADMAP.md 与 DECISIONS.md。
 4. 不要从 legacy/ 或 logs/ 启动,除非任务就是考古。
 

@@ -499,6 +499,8 @@
   模式下 scheduler 不全量加载 `recurrence_refs`,只保留 pending delta。pending
   delta 维持"过去帧 +1"语义:当前帧比赛后才写入,不自证。semantic records 不在
   本站外部化;recall eligibility 仍按 distinct-source lineage,不得改为 win_count。
+  变异自测包含恶意 `lineage_source_count -> 2`,防止 externalized 路径退化为
+  win_count / 总 lineage count。
   recurrence query 防篡改口径:命中行 row_hash 保护,集合级由 cold read/manifest
   保护。验证:`python -m weilan.lab.wall1b2d_recurrence_externalization_check` PASS,
   `python -m weilan.lab.wall1b2c_active_window_check` PASS,
@@ -511,3 +513,12 @@
   `weilan/memory/store.py`,
   `weilan/lab/wall1b2d_recurrence_externalization_check.py`,
   `specs/M6a_wall1b2d_recurrence_externalization_design.md`。
+- **REGRESSION-TIER-1 裁定:回归网只增不减但分层(2026-06-14)**。run_all 增至 28
+  套件后热缓存约 830s,日常迭代过长。兑现预注册的"回归网只增不减但分层"
+  (M6B-GATE-POLICY):`run_all` 默认只跑快层(24 能力/语义/边界套件);4 个存储
+  基建套件(storage_backend_wall1a / storage_delta_wall1b / wall1b2c_active_window /
+  wall1b2d_recurrence_externalization)归性能层,`--perf` 单跑;**全网
+  `run_all --all` = 快层+性能层,提交/推送前必跑(主门禁)**。套件 union
+  (CHECKS = FAST_CHECKS + PERF_CHECKS)只增不减、无删除;`--list` 看分层构成。
+  快层较全网省约 177s(存储层耗时)。墙钟根治(并行 runner)留后续 probe,
+  本裁定只做零风险分层,不改任何 check 逻辑。证据:`weilan/lab/run_all.py`。

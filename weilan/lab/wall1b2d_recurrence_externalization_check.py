@@ -55,6 +55,11 @@ class DroppingRecurrenceBackend(sb.SqliteBackend):
         )
 
 
+class BadLineageCountBackend(sb.SqliteBackend):
+    def lineage_source_count(self, path, content_key) -> int:
+        return 2
+
+
 def fresh_dir(root: Path, name: str) -> Path:
     path = root / name
     shutil.rmtree(path, ignore_errors=True)
@@ -169,6 +174,7 @@ def check_externalized_requires_sqlite(root: Path, provider) -> None:
 
 def recurrence_candidate():
     return SimpleNamespace(
+        candidate_id="mut:same_source",
         role_type="agent_of",
         source_term="小猫",
         target_term="追",
@@ -248,6 +254,50 @@ def selftest_same_source_does_not_self_prove(provider) -> None:
         raise CheckFailure("same-source lineage produced recall support")
 
 
+def selftest_externalized_same_source_lineage_query_has_teeth(root: Path, provider) -> None:
+    key = ("agent_of", "小猫", "追", False)
+    record = DepositionRecord(
+        record_id="rec:test",
+        content_key=key,
+        strength=2.0,
+        win_count=2,
+        lineage=(
+            LineageEntry("sentence:s00:a", "agent", 1.0),
+            LineageEntry("sentence:s00:a", "agent", 1.0),
+        ),
+    )
+    directory = fresh_dir(root, "mut_bad_lineage_count")
+    scheduler = object.__new__(FrameStreamScheduler)
+    scheduler.store_dir = directory
+    scheduler.recall_supports_enabled = True
+    scheduler.records = {key: record}
+    scheduler.recurrence_externalized = True
+
+    good_backend = sb.SqliteBackend(delta_enabled=True)
+    sb.set_backend(good_backend)
+    try:
+        good = FrameStreamScheduler._recall_supports(
+            scheduler,
+            (recurrence_candidate(),),
+        )
+    finally:
+        sb.set_backend("json")
+    if good:
+        raise CheckFailure("correct lineage query let same-source lineage self-prove")
+
+    bad_backend = BadLineageCountBackend(delta_enabled=True)
+    sb.set_backend(bad_backend)
+    try:
+        bad = FrameStreamScheduler._recall_supports(
+            scheduler,
+            (recurrence_candidate(),),
+        )
+    finally:
+        sb.set_backend("json")
+    if not bad:
+        raise CheckFailure("bad lineage_source_count did not change recall support")
+
+
 def selftest_missing_dirty_recurrence_detected(root: Path, provider, stream_texts) -> None:
     full_dir = fresh_dir(root, "mut_drop_full")
     drop_dir = fresh_dir(root, "mut_drop_recurrence")
@@ -309,6 +359,7 @@ def main() -> int:
     selftests = (
         ("query_by_key_has_teeth", lambda: selftest_query_by_key_has_teeth(root, provider)),
         ("same_source_does_not_self_prove", lambda: selftest_same_source_does_not_self_prove(provider)),
+        ("externalized_same_source_lineage_query_has_teeth", lambda: selftest_externalized_same_source_lineage_query_has_teeth(root, provider)),
         ("missing_dirty_recurrence_detected", lambda: selftest_missing_dirty_recurrence_detected(root, provider, stream_texts)),
         ("recurrence_tamper_detected", lambda: selftest_recurrence_tamper_detected(root)),
     )
