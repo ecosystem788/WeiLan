@@ -1,11 +1,12 @@
-"""M5c verifier: read-only noise-probe over M4c's persisted real-stream.
+"""M5c verifier: read-only noise-probe over M4c's real-stream cold snapshot.
 
 M4c (real_stream_m4c_check) streams 1,000 Leipzig news sentences + the
 first 42 exam sentences and PERSISTS that cold-pass state as a snapshot
-before the replay strengthens controlled facts. This check reads that
-snapshot read-only and never streams — so the 1000-sentence life is paid
-exactly once across the regression net. If the snapshot is absent it
-refuses with a clear message to run M4c first, rather than re-streaming.
+before the replay strengthens controlled facts. This check prefers that
+shared snapshot, but if it is absent (for example under parallel run_all where
+M5c can start before M4c finishes), it builds the same cold-pass life in a
+private temp directory and reads that. The check never depends on run order and
+never writes M4c's shared snapshot.
 
 The verdict-item-2 question (deferred OOV discount): does real-corpus
 noise mislead question answering? The 22 declared M5a/M5b questions are
@@ -24,12 +25,15 @@ What is verified, and how each check can fail:
 3. trigger_stats — verdict-2 evidence measured (gate-passing noise tuples
    and same-slot competition); self-test: empty stats rejected.
 
-Run (after M4c has produced the snapshot):
+Run:
 
     python -m weilan.lab.noise_probe_m5c_check
 """
 
+import shutil
 import sys
+import tempfile
+from pathlib import Path
 from typing import Callable, Dict, List
 
 from weilan.lab.noise_probe_m5c import (
@@ -46,24 +50,57 @@ from weilan.lab.real_stream_m4c_check import (
     slice_texts,
 )
 from weilan.language_ingress.distribution_profile import build_profiles
+from weilan.language_ingress.embedding_provider import default_provider
 from weilan.memory.store import load_store, load_stream_state
-from weilan.runtime.scheduler import SEMANTIC_STORE_NAME, STREAM_STATE_NAME
+from weilan.runtime.scheduler import (
+    SEMANTIC_STORE_NAME,
+    STREAM_STATE_NAME,
+    FrameStreamScheduler,
+)
 
 
-def load_snapshot():
-    store_path = SNAPSHOT_DIR / SEMANTIC_STORE_NAME
-    state_path = SNAPSHOT_DIR / STREAM_STATE_NAME
+def expected_frames() -> int:
+    return len(slice_texts()) + len(load_items())
+
+
+def load_snapshot_from(directory: Path):
+    store_path = directory / SEMANTIC_STORE_NAME
+    state_path = directory / STREAM_STATE_NAME
     if not store_path.exists() or not state_path.exists():
         return None
     records = load_store(store_path)
     cursor, texts, token_layers, _ = load_stream_state(state_path)
-    expected = len(slice_texts()) + len(load_items())
+    expected = expected_frames()
     if cursor != expected or len(texts) != expected:
         raise CheckFailure(
             f"snapshot has {cursor}/{len(texts)} frames, expected {expected}"
         )
     profiles = build_profiles(tuple(token_layers))
     return records, profiles, cursor
+
+
+def build_private_cold_snapshot() -> Path:
+    root = Path(tempfile.mkdtemp(prefix="m5c_noise_snapshot_"))
+    provider = default_provider()
+    scheduler = FrameStreamScheduler(root, provider=provider)
+    for text in slice_texts():
+        scheduler.step(text)
+    for item in load_items():
+        scheduler.step(item.text)
+    scheduler.flush()
+    return root
+
+
+def load_snapshot():
+    loaded = load_snapshot_from(SNAPSHOT_DIR)
+    if loaded is not None:
+        return loaded, "shared", None
+    private_dir = build_private_cold_snapshot()
+    loaded = load_snapshot_from(private_dir)
+    if loaded is None:
+        shutil.rmtree(private_dir, ignore_errors=True)
+        raise CheckFailure("private cold snapshot generation produced no snapshot")
+    return loaded, "private", private_dir
 
 
 def selftest_guard_can_fail(records: Dict, profiles: Dict) -> None:
@@ -89,19 +126,17 @@ def main() -> int:
         sys.stdout.reconfigure(encoding="utf-8")
 
     print("== M5c noise-probe check (read-only over M4c snapshot) ==")
+    private_dir = None
     try:
-        loaded = load_snapshot()
+        loaded, source, private_dir = load_snapshot()
     except CheckFailure as failure:
         print(f"RESULT: FAIL — {failure}")
         return 1
-    if loaded is None:
-        print(
-            f"RESULT: FAIL — no real-stream snapshot at {SNAPSHOT_DIR};"
-            f" run `python -m weilan.lab.real_stream_m4c_check` first"
-        )
-        return 1
     records, profiles, cursor = loaded
-    print(f"[snapshot] {len(records)} records loaded read-only at {cursor} frames")
+    print(
+        f"[snapshot] {len(records)} records loaded read-only at {cursor} frames"
+        f" source={source}"
+    )
 
     exam_texts = {item.text for item in load_items()}
     failures: List[str] = []
@@ -164,7 +199,11 @@ def main() -> int:
     print()
     if failures:
         print(f"RESULT: FAIL ({len(failures)} problems)")
+        if private_dir is not None:
+            shutil.rmtree(private_dir, ignore_errors=True)
         return 1
+    if private_dir is not None:
+        shutil.rmtree(private_dir, ignore_errors=True)
     print(
         "RESULT: PASS — noise does not mislead the mouth; the recurrence"
         " gate holds question answering, verdict-2 evidence on record"

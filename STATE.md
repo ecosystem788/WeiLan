@@ -1,6 +1,6 @@
 # STATE — 已测真相
 
-最后验证:2026-06-15,`python -m weilan.lab.run_all --all` 29/29 绿(645.5s 热缓存)。
+最后验证:2026-06-15,`python -m weilan.lab.run_all --all --jobs 4` 29/29 绿(504.6s 热缓存)。
 回归网已分层(快层 25 默认 / `--all` 全网 29;只增不减但分层,见 DECISIONS);
 日常跑快层,提交/推送前跑全网。本文件只记录测量结果;就绪与否问 lab,不问本文件。
 
@@ -375,7 +375,8 @@ e 复现门 / f 语料扩量,全绿)。通过线兑现:多义 5/10 → 9/10(批�
   scan 计数下降且 similarity_calls 不变;四变异全抓(missing surface bucket,
   missing winner bucket,dirty eligible update,order/dedup)。2k probe after index:
   winner_scan 19.15%→0.34%,cluster_filter 1.53%→0.49%,type_scoring 99.17%;
-  similarity calls/frame 仍 70.389/201.705/345.538。run_all --all 29/29。
+  similarity calls/frame 仍 70.389/201.705/345.538。补修 noise_probe 并行快照依赖后,
+  run_all --all --jobs 4 29/29。
 - WALL-2b..5 待建:2b numpy hot path(条件性,待用户裁) / 3 online O(1) 签名 /
   4 kernel perf watch / 5 并行+硬件对照。
 

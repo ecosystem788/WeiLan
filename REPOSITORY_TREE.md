@@ -325,6 +325,7 @@ logs/
 ├── 20260612.md
 ├── 20260613.md
 ├── 20260614.md
+├── 20260615.md
 ├── m6a_floor_diag.txt
 ├── m6a_probe_full_run.txt
 ├── m6a_profdrift_10k.txt
@@ -360,7 +361,8 @@ memory_store/
 ├── selftest_type_store.json
 ├── semantic_store.json
 ├── type_store.json
-└── wall1b2a_lookback.json
+├── wall1b2a_lookback.json
+└── wall2_recall_cost.json
 specs/
 ├── CORPUS-2_real_corpus_program.md
 ├── M2_arbitration_design.md
@@ -380,6 +382,7 @@ specs/
 ├── M6a_wall1b2d_recurrence_externalization_design.md
 ├── M6a_wall1b_delta_stream_design.md
 ├── M6a_wall2_recall_index_design.md
+├── M6a_wall2a_recall_exact_index_design.md
 ├── OBS-1_observatory.md
 ├── OBS-2_observatory_v1.md
 ├── OBS-3_observatory_m3.md
@@ -455,7 +458,9 @@ weilan/
 │   ├── type_clusters_m3c_check.py
 │   ├── wall1b2a_lookback_probe.py
 │   ├── wall1b2c_active_window_check.py
-│   └── wall1b2d_recurrence_externalization_check.py
+│   ├── wall1b2d_recurrence_externalization_check.py
+│   ├── wall2_recall_cost_probe.py
+│   └── wall2a_recall_exact_index_check.py
 ├── language_ingress/
 │   ├── __init__.py
 │   ├── distribution_profile.py

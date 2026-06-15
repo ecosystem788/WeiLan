@@ -166,8 +166,9 @@ PASS    36.2s  weilan.lab.wall1b2d_recurrence_externalization_check
 RESULT: PASS (29/29 suites green [25 fast + 4 perf], 645.5s)
 ```
 
-说明:`python -m weilan.lab.run_all --all --jobs 4` 曾因既有顺序依赖失败
-(`noise_probe_m5c_check` 早于 `real_stream_m4c_check` 快照生成),随后串行全网通过。
+说明:2a 后发现 `noise_probe_m5c_check` 对 `real_stream_m4c_check` 共享快照有
+并行顺序依赖;已修复为缺共享快照时生成私有 cold snapshot,随后
+`python -m weilan.lab.run_all --all --jobs 4` 通过。
 
 ### 变异演练输出
 
@@ -195,6 +196,7 @@ python -m weilan.lab.frame_stream_m4a_check            PASS
 python -m weilan.lab.wall2_recall_cost_probe --frames 120 PASS
 python -m weilan.lab.wall2_recall_cost_probe           PASS
 python -m weilan.lab.doc_check                         PASS
+python -m weilan.lab.noise_probe_m5c_check             PASS (shared/private snapshot)
 ```
 
 `python -m weilan.lab.wall2_recall_cost_probe` after index:

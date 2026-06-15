@@ -575,3 +575,11 @@
   `weilan/memory/working_frame.py`,`weilan/runtime/scheduler.py`,
   `weilan/lab/wall2a_recall_exact_index_check.py`,
   `specs/M6a_wall2a_recall_exact_index_design.md`。
+- **RUN-ALL-PARALLEL-2 裁定:noise_probe 不再依赖 M4c 副产物顺序(2026-06-15)**。
+  `noise_probe_m5c_check` 原先缺 `memory_store/m4c_real_cold_snapshot` 即失败,
+  在 `run_all --all --jobs 4` 中可能先于 `real_stream_m4c_check` 启动而误红。
+  修复:优先读取共享 cold snapshot;若缺失,在私有 temp 目录生成同口径 1000 news +
+  42 exam cold-pass snapshot 并只读检查,不写 M4c 共享副产物,避免并行写冲突。
+  M5c 判据不变。验证:缺共享快照路径 PASS(source=private),共享路径 PASS(source=shared),
+  `python -m weilan.lab.run_all --all --jobs 4` 29/29(504.6s)。证据:
+  `weilan/lab/noise_probe_m5c_check.py`,`weilan/lab/run_all.py`。
