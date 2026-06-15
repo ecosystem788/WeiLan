@@ -359,7 +359,8 @@ memory_store/
 ├── selftest_store.json
 ├── selftest_type_store.json
 ├── semantic_store.json
-└── type_store.json
+├── type_store.json
+└── wall1b2a_lookback.json
 specs/
 ├── CORPUS-2_real_corpus_program.md
 ├── M2_arbitration_design.md
@@ -372,6 +373,7 @@ specs/
 ├── M6a_scale_probe_design.md
 ├── M6a_wall1_storage_design.md
 ├── M6a_wall1b15_checkpoint_cleanup_design.md
+├── M6a_wall1b2a_lookback_probe_design.md
 ├── M6a_wall1b_delta_stream_design.md
 ├── OBS-1_observatory.md
 ├── OBS-2_observatory_v1.md
@@ -444,7 +446,8 @@ weilan/
 │   ├── storage_backend_wall1a_check.py
 │   ├── storage_delta_perf_smoke.py
 │   ├── storage_delta_wall1b_check.py
-│   └── type_clusters_m3c_check.py
+│   ├── type_clusters_m3c_check.py
+│   └── wall1b2a_lookback_probe.py
 ├── language_ingress/
 │   ├── __init__.py
 │   ├── distribution_profile.py
