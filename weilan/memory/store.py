@@ -469,6 +469,26 @@ def load_stream_cursor_recurrence(path):
     return get_backend().load_stream_cursor_recurrence(path)
 
 
+def load_stream_cursor(path):
+    from weilan.memory.storage_backend import get_backend
+    return get_backend().load_stream_cursor(path)
+
+
+def load_recurrence_refs(path, content_key):
+    from weilan.memory.storage_backend import get_backend
+    return get_backend().load_recurrence_refs(path, content_key)
+
+
+def recurrence_count(path, content_key):
+    from weilan.memory.storage_backend import get_backend
+    return get_backend().recurrence_count(path, content_key)
+
+
+def lineage_source_count(path, content_key):
+    from weilan.memory.storage_backend import get_backend
+    return get_backend().lineage_source_count(path, content_key)
+
+
 __all__ = [
     "DEFAULT_STORE_PATH",
     "DEFAULT_TYPE_STORE_PATH",
@@ -478,13 +498,17 @@ __all__ = [
     "TYPE_STORE_VERSION",
     "StoreIntegrityError",
     "load_online_type_store",
+    "lineage_source_count",
     "load_store",
+    "load_recurrence_refs",
+    "load_stream_cursor",
     "iter_stream_frames",
     "load_stream_cursor_recurrence",
     "load_stream_frame",
     "load_stream_state",
     "load_stream_window",
     "load_type_store",
+    "recurrence_count",
     "save_online_type_store",
     "save_store",
     "save_stream_state",

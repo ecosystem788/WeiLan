@@ -46,11 +46,14 @@ from weilan.memory.deposition import (
 )
 from weilan.memory.store import (
     iter_stream_frames,
+    lineage_source_count,
     load_stream_cursor_recurrence,
+    load_stream_cursor,
     load_stream_frame,
     load_store,
     load_stream_state,
     load_type_store,
+    recurrence_count,
     save_store,
     save_stream_state,
     save_type_store,
@@ -117,6 +120,7 @@ class FrameStreamScheduler:
         provider: Optional[SentenceEmbeddingProvider] = None,
         recall_supports_enabled: bool = True,
         active_window_frames: Optional[int] = None,
+        recurrence_externalized: bool = False,
     ) -> None:
         # ``recall_supports_enabled`` is an exam/mutation seam (like the
         # recurrence_cap override in run_slot_competition): real streams
@@ -125,28 +129,43 @@ class FrameStreamScheduler:
         self._provider = provider
         self.recall_supports_enabled = recall_supports_enabled
         self.active_window_frames = active_window_frames
+        self.recurrence_externalized = recurrence_externalized
         self._active_window_enabled = active_window_frames is not None
+        if self.recurrence_externalized and storage_backend.get_backend().kind != "sqlite":
+            raise ValueError("recurrence externalization is only supported by sqlite backend")
         if self._active_window_enabled:
             if storage_backend.get_backend().kind != "sqlite":
                 raise ValueError("active window is only supported by sqlite backend")
             if active_window_frames <= 0:
                 raise ValueError("active_window_frames must be positive")
-            cursor, recurrence_refs = load_stream_cursor_recurrence(
-                self.store_dir / STREAM_STATE_NAME
-            )
+            if self.recurrence_externalized:
+                cursor = load_stream_cursor(self.store_dir / STREAM_STATE_NAME)
+                recurrence_refs = {}
+            else:
+                cursor, recurrence_refs = load_stream_cursor_recurrence(
+                    self.store_dir / STREAM_STATE_NAME
+                )
             self.cursor = cursor
             self.window_start = max(0, cursor - active_window_frames)
             self.texts: List[str] = []
             self.token_layers: List[Tuple[str, ...]] = []
         else:
-            cursor, texts, token_layers, recurrence_refs = load_stream_state(
-                self.store_dir / STREAM_STATE_NAME
-            )
+            if self.recurrence_externalized:
+                cursor = load_stream_cursor(self.store_dir / STREAM_STATE_NAME)
+                frames = tuple(iter_stream_frames(self.store_dir / STREAM_STATE_NAME))
+                texts = [text for _idx, text, _tokens in frames]
+                token_layers = [tokens for _idx, _text, tokens in frames]
+                recurrence_refs = {}
+            else:
+                cursor, texts, token_layers, recurrence_refs = load_stream_state(
+                    self.store_dir / STREAM_STATE_NAME
+                )
             self.cursor = cursor
             self.window_start = 0
             self.texts: List[str] = texts
             self.token_layers: List[Tuple[str, ...]] = token_layers
         self.recurrence_refs: Dict = recurrence_refs
+        self._pending_recurrence_refs: Dict = self.recurrence_refs if self.recurrence_externalized else {}
         self.records = load_store(self.store_dir / SEMANTIC_STORE_NAME)
         self.type_records, _, self.member_occurrences = load_type_store(
             self.store_dir / TYPE_STORE_NAME
@@ -247,11 +266,27 @@ class FrameStreamScheduler:
             self._provider = default_provider()
         return self._provider
 
-    def _recurrence_table(self) -> Dict:
+    def _candidate_keys(self, candidates) -> set:
+        return {
+            candidate_content_key(candidate)
+            for candidate in candidates
+            if candidate.role_type != "unknown_or_defer"
+        }
+
+    def _recurrence_table(self, candidates) -> Dict:
         # +1 keeps recurrence_support's (count - 1) semantics: the support
         # a candidate sees equals the number of EARLIER sentences that
         # produced its tuple — corroboration by the past, never by itself.
-        return {key: len(refs) + 1 for key, refs in self.recurrence_refs.items()}
+        table = {}
+        for key in sorted(self._candidate_keys(candidates)):
+            if self.recurrence_externalized:
+                count = recurrence_count(self.store_dir / STREAM_STATE_NAME, key)
+                count += len(self._pending_recurrence_refs.get(key, set()))
+            else:
+                count = len(self.recurrence_refs.get(key, set()))
+            if count:
+                table[key] = count + 1
+        return table
 
     def _recall_supports(self, candidates) -> Dict[str, float]:
         """Winner-tuple recall channel (M4b): a candidate whose content
@@ -265,11 +300,20 @@ class FrameStreamScheduler:
             if candidate.role_type == "unknown_or_defer":
                 continue
             record = self.records.get(candidate_content_key(candidate))
-            if record is None or not recall_eligible(record):
+            if record is None:
+                continue
+            source_count = distinct_source_count(record)
+            if self.recurrence_externalized:
+                persisted_count = lineage_source_count(
+                    self.store_dir / SEMANTIC_STORE_NAME,
+                    record.content_key,
+                )
+                source_count = max(source_count, persisted_count)
+            if source_count < 2:
                 continue
             scale = min(
                 1.0,
-                (distinct_source_count(record) - 1) / (SATURATION_COUNT - 1),
+                (source_count - 1) / (SATURATION_COUNT - 1),
             )
             if scale > 0.0:
                 supports[candidate.candidate_id] = round(
@@ -321,7 +365,7 @@ class FrameStreamScheduler:
         candidates = generate_role_candidates(
             sentence_index=index, text=text, profiles=self._profiles
         )
-        table = self._recurrence_table()
+        table = self._recurrence_table(candidates)
         assignments = self._recall_assignments(text, f"f{index:02d}")
         supports = self._recall_supports(candidates)
 
@@ -350,7 +394,10 @@ class FrameStreamScheduler:
             if candidate.pattern_evidence < STRONG_EVIDENCE_FLOOR:
                 continue
             key = candidate_content_key(candidate)
-            refs = self.recurrence_refs.setdefault(key, set())
+            if self.recurrence_externalized:
+                refs = self._pending_recurrence_refs.setdefault(key, set())
+            else:
+                refs = self.recurrence_refs.setdefault(key, set())
             before_ref_count = len(refs)
             refs.add(candidate.sentence_ref)
             if len(refs) != before_ref_count:
@@ -482,6 +529,8 @@ class FrameStreamScheduler:
         self._dirty_frame_indices.clear()
         self._dirty_recurrence_refs.clear()
         self._dirty_frame_rows.clear()
+        if self.recurrence_externalized:
+            self._pending_recurrence_refs.clear()
 
 
 __all__ = [

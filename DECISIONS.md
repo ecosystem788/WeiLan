@@ -494,3 +494,20 @@
   `weilan/memory/store.py`,
   `weilan/lab/wall1b2c_active_window_check.py`,
   `specs/M6a_wall1b2c_active_window_design.md`。
+- **WALL-1b-2d 裁定:recurrence_refs 外部化,不改复现门语义**。
+  `_recurrence_table(candidates)` 改为候选感知,只 query 当前候选 keys;externalized
+  模式下 scheduler 不全量加载 `recurrence_refs`,只保留 pending delta。pending
+  delta 维持"过去帧 +1"语义:当前帧比赛后才写入,不自证。semantic records 不在
+  本站外部化;recall eligibility 仍按 distinct-source lineage,不得改为 win_count。
+  recurrence query 防篡改口径:命中行 row_hash 保护,集合级由 cold read/manifest
+  保护。验证:`python -m weilan.lab.wall1b2d_recurrence_externalization_check` PASS,
+  `python -m weilan.lab.wall1b2c_active_window_check` PASS,
+  `python -m weilan.lab.frame_stream_m4a_check` PASS,
+  `python -m weilan.lab.storage_delta_wall1b_check` PASS,
+  `python -m weilan.lab.run_all` 28/28(830.5s),
+  `python -m weilan.lab.doc_check` PASS。证据:
+  `weilan/runtime/scheduler.py`,
+  `weilan/memory/storage_backend.py`,
+  `weilan/memory/store.py`,
+  `weilan/lab/wall1b2d_recurrence_externalization_check.py`,
+  `specs/M6a_wall1b2d_recurrence_externalization_design.md`。

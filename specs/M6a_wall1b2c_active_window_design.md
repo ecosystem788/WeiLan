@@ -168,7 +168,7 @@ type 形成算法或校准参数。
 - `weilan/runtime/scheduler.py`:新增 `ACTIVE_WINDOW_FRAMES = PERSIST_INTERVAL`
   与 sqlite-only active window 模式;默认关闭,默认主链行为不变;active cold resume
   用 iter replay 重建 `_profiles` / `_online`,只保留最后 W 帧。
-- `weilan/lab/wall1b2c_active_window_check.py`:新增 1b-2c 专项检查与三变异自测。
+- `weilan/lab/wall1b2c_active_window_check.py`:新增 1b-2c 专项检查与四变异自测。
 - `weilan/lab/run_all.py`:新增 1b-2c check 入回归网(26→27)。
 - `specs/M6a_wall1b2c_active_window_design.md`:补用户裁定、完成记录与验收输出。
 - `STATE.md`:追加 WALL-1b-2c 已测事实。
@@ -179,11 +179,11 @@ type 形成算法或校准参数。
 
 ```text
 PASS     0.4s  weilan.lab.profile_drift_m6a_check
-PASS    22.2s  weilan.lab.storage_backend_wall1a_check
-PASS    24.4s  weilan.lab.storage_delta_wall1b_check
-PASS    22.0s  weilan.lab.wall1b2c_active_window_check
+PASS    17.5s  weilan.lab.storage_backend_wall1a_check
+PASS    20.1s  weilan.lab.storage_delta_wall1b_check
+PASS    19.8s  weilan.lab.wall1b2c_active_window_check
 
-RESULT: PASS (27/27 suites green, 601.5s)
+RESULT: PASS (27/27 suites green, 516.1s)
 ```
 
 ### 变异演练输出
@@ -253,3 +253,12 @@ recurrence_refs 仍全量常驻,留 1b-2d;本次只完成 texts/token_layers act
 - `weilan/lab/wall1b2c_active_window_check.py`:新增
   `iter_manifest_delete_detected` 变异,删除 `frames` 一行后 active cold resume 必须
   被 iterator manifest 校验拒绝。
+
+复验:
+
+```text
+[self-test] iter_manifest_delete_detected: PASS (bad input rejected)
+RESULT: PASS - sqlite active window is bounded and backend-equivalent
+
+RESULT: PASS (27/27 suites green, 516.1s)
+```

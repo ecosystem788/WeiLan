@@ -292,6 +292,23 @@ class JsonBackend:
         cursor, _texts, _token_layers, recurrence_refs = self.load_stream_state(path)
         return cursor, recurrence_refs
 
+    def load_stream_cursor(self, path):
+        return self.load_stream_state(path)[0]
+
+    def load_recurrence_refs(self, path, content_key):
+        _cursor, _texts, _token_layers, recurrence_refs = self.load_stream_state(path)
+        return set(recurrence_refs.get(content_key, set()))
+
+    def recurrence_count(self, path, content_key) -> int:
+        return len(self.load_recurrence_refs(path, content_key))
+
+    def lineage_source_count(self, path, content_key) -> int:
+        records = self.load_store(path)
+        record = records.get(content_key)
+        if record is None:
+            return 0
+        return len({entry.sentence_ref for entry in record.lineage})
+
 
 # ---------------------------------------------------------------------------
 # SQLite backend — single .db, relational main fields, deterministic reads.
@@ -1134,6 +1151,74 @@ class SqliteBackend:
         finally:
             conn.close()
 
+    def load_stream_cursor(self, path):
+        db = self._db(path)
+        if not db.exists():
+            return 0
+        conn = self._connect(path)
+        try:
+            if not _table_exists(conn, "frames"):
+                return 0
+            self._ensure_stream_schema(conn)
+            row = conn.execute("SELECT v FROM stream_meta WHERE k='cursor'").fetchone()
+            return int(row[0]) if row else 0
+        finally:
+            conn.close()
+
+    def load_recurrence_refs(self, path, content_key):
+        db = self._db(path)
+        if not db.exists():
+            return set()
+        role, src, tgt, neg = content_key[0], content_key[1], content_key[2], 1 if content_key[3] else 0
+        conn = self._connect(path)
+        try:
+            if not _table_exists(conn, "recurrence"):
+                return set()
+            self._ensure_stream_schema(conn)
+            refs = set()
+            for ref, row_hash in conn.execute(
+                "SELECT ref,row_hash FROM recurrence"
+                " WHERE role=? AND src=? AND tgt=? AND neg=?"
+                " ORDER BY ref",
+                (role, src, tgt, neg),
+            ):
+                if row_hash != _recurrence_row_hash(role, src, tgt, neg, ref):
+                    raise StorageIntegrityError("sqlite recurrence row_hash mismatch")
+                refs.add(ref)
+            return refs
+        finally:
+            conn.close()
+
+    def recurrence_count(self, path, content_key) -> int:
+        return len(self.load_recurrence_refs(path, content_key))
+
+    def lineage_source_count(self, path, content_key) -> int:
+        db = self._db(path)
+        if not db.exists():
+            return 0
+        role, src, tgt, neg = content_key[0], content_key[1], content_key[2], 1 if content_key[3] else 0
+        conn = self._connect(path)
+        try:
+            if not _table_exists(conn, "lineage"):
+                return 0
+            self._ensure_semantic_schema(conn)
+            refs = set()
+            for seq, sentence_ref, slot_key, margin, row_hash in conn.execute(
+                "SELECT seq,sentence_ref,slot_key,margin,row_hash FROM lineage"
+                " WHERE role=? AND src=? AND tgt=? AND neg=?"
+                " ORDER BY seq",
+                (role, src, tgt, neg),
+            ):
+                expected_hash = _lineage_row_hash(
+                    role, src, tgt, neg, seq, sentence_ref, slot_key, margin
+                )
+                if row_hash != expected_hash:
+                    raise StorageIntegrityError("sqlite lineage row_hash mismatch")
+                refs.add(sentence_ref)
+            return len(refs)
+        finally:
+            conn.close()
+
 
 # ---------------------------------------------------------------------------
 # Dual backend — shadow: write both, read primary (JSON).
@@ -1185,6 +1270,18 @@ class DualBackend:
 
     def load_stream_cursor_recurrence(self, path):
         return self.primary.load_stream_cursor_recurrence(path)
+
+    def load_stream_cursor(self, path):
+        return self.primary.load_stream_cursor(path)
+
+    def load_recurrence_refs(self, path, content_key):
+        return self.primary.load_recurrence_refs(path, content_key)
+
+    def recurrence_count(self, path, content_key) -> int:
+        return self.primary.recurrence_count(path, content_key)
+
+    def lineage_source_count(self, path, content_key) -> int:
+        return self.primary.lineage_source_count(path, content_key)
 
 
 _BACKENDS = {"json": JsonBackend, "sqlite": SqliteBackend, "dual": DualBackend}

@@ -1,6 +1,6 @@
 # STATE — 已测真相
 
-最后验证:2026-06-14,`python -m weilan.lab.run_all` 26/26 绿(506.3s 热缓存)。
+最后验证:2026-06-14,`python -m weilan.lab.run_all` 28/28 绿(830.5s 热缓存)。
 本文件只记录测量结果;就绪与否问 lab,不问本文件。
 
 **当前进度**:M1–M5 全站通过(工程站完成,牌桌见各节);CORPUS-2 真实
@@ -348,8 +348,19 @@ e 复现门 / f 语料扩量,全绿)。通过线兑现:多义 5/10 → 9/10(批�
   sqlite-only 启用被验证;三变异全抓(old-frame query disabled,full-history resident
   lists,missing dirty frame_rows)。M4a 四锚、storage_delta_wall1b、doc_check 仍绿;
   run_all 27/27(601.5s)。recurrence_refs 外部化未完成,留 1b-2d。
-- WALL-1b-2d..5 待建:1b-2d(recurrence 外部化)/ 2 recall exact index /
-  3 online O(1) 签名 / 4 kernel perf watch / 5 并行+硬件对照。
+- **WALL-1b-2d recurrence_refs 外部化完成(2026-06-14)**:仅 sqlite backend
+  启用;默认主链不变。scheduler 不再全量常驻 recurrence_refs,externalized 模式
+  只保留 pending delta;`_recurrence_table(candidates)` 改候选感知,只 query 当前
+  候选 content_key 的 backend recurrence count + pending。当前帧比赛后才写入
+  pending/dirty,保持过去帧 +1 语义,不自证。semantic records 不外部化,recall
+  eligibility 仍按 distinct source lineage,不改复现门语义、不改 type_store。
+  `wall1b2d_recurrence_externalization_check` PASS:65 帧 full-memory sqlite baseline
+  vs recurrence-externalized one-shot vs externalized cold resume backend loads 逐位等价;
+  cold resume 不加载全量 recurrence_refs;四变异全抓(query empty,same-source
+  self-prove,missing dirty recurrence,tampered recurrence row)。2c/M4a/storage_delta/
+  doc_check 均绿;run_all 28/28(830.5s)。
+- WALL-2..5 待建:2 recall exact index / 3 online O(1) 签名 /
+  4 kernel perf watch / 5 并行+硬件对照。
 
 ## 开放缺口
 
