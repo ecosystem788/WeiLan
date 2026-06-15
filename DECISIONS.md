@@ -540,3 +540,9 @@
   Codex 执行时由项目方明确指其读 CLAUDE.md 启动(关键在指令,不在自动加载入口)。
   既有 specs 里"守 AGENTS.md"的历史指针视为指向 CLAUDE 执行守则,不追溯重写。
   证据:`CLAUDE.md` 执行守则 + 文档契约表。
+- **WALL-2-DECOMP 裁定:recall 墙分三步,probe → exact index → numpy(2026-06-14)**。
+  WALL-1 拆完 store/内存墙后,recall O(k²)(SCALE-PROBE 10k=2443s)是当前最大算法墙。
+  裁定多步而非一刀:exact index(精确、逐位一致、拆墙)与 numpy 批量(近似、1e-6 容差、
+  常数提速)是两种等价制度——混一刀则等价对比分不清漏桶 bug 与浮点;且 index 必做拆墙、
+  numpy 条件性(打分仍热才做)。故 probe 瞄准 → 2a 精确 index → 2b 按需 numpy。
+  证据:`specs/M6a_wall2_recall_index_design.md`。

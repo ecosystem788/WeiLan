@@ -1,0 +1,90 @@
+# M6a-PERF-WALL-2 设计(recall exact index + numpy hot path)
+
+状态:**考前申报(2026-06-14,用户裁定多步。先于运行)**。
+归属:M6a-PERF-WALL 第三墙(WALL-0 画像、WALL-1 store/内存墙已拆)。总纲
+specs/M6a_perf_wall_design.md。本墙拆 **recall 的 O(k²) 相似度墙**:只缩候选 + 批量算,
+**不改召回语义、不碰 kernel / role_rules / 沉积 / 复现门 / online 算法**。
+
+## 问题(SCALE-PROBE 实测)
+
+10k recall 两两相似度累计 **2443s,O(k²)**,高频簇随规模必爆——WALL-1 拆完 store 墙后
+的当前最大算法墙。读 scheduler / working_frame,recall 路径有三处随规模涨:
+
+1. **类型召回打分**:`recall_type_assignment` 对匹配 surface 的每个簇的每个 member 算
+   embedding 相似度——嵌入重,主嫌。
+2. **胜者元组召回**:`recall_winner_records` 按 term 扫全 `deposition_records`——O(N)/帧。
+3. **簇过滤**:按 surface 扫全 `type_records`——O(types)/帧。
+
+## 为什么多步(用户裁定,2026-06-14)
+
+两种改动是两种等价制度,**不能并一刀**:
+
+| 子改动 | 性质 | 等价证明 | 必要性 |
+|---|---|---|---|
+| **exact index**(分桶取有界候选) | 精确 | 召回结果与全库扫**逐位一致** | **拆墙**(O(k²)→有界) |
+| **numpy 批量相似度** | 近似(浮点) | 与纯 Python **1e-6 容差** | 常数提速,**条件性** |
+
+混一刀则等价对比糊:结果变了分不清是 index 漏桶(bug)还是 numpy 浮点(预期)。故先把
+index 证成逐位精确,再加 numpy 带容差,顺序不可反。且 **index 是必做拆墙,numpy 可能
+省掉**(拆完 index 墙若已平则不做)——别为一个可能不需要的常数优化绑架拆墙那刀。
+
+## 三步
+
+- **WALL-2-probe(测先于建)**:recall 成本拆解。考前申报见下(本站第一刀,本文件即工单)。
+- **WALL-2a(exact index,逐位精确)**:确定性分桶(surface / role / content_key /
+  type_id / source_count)取有界候选,召回结果与全库扫逐位一致。**probe 后另行申报**。
+- **WALL-2b(numpy hot path,容差,条件性)**:有界候选批量相似度,与纯 Python 1e-6
+  容差,缺 numpy 降级纯 Python。**仅当 probe / 2a 实测打分仍热才做;probe 后另行申报**。
+
+## 共享红线(承总纲)
+
+- 召回结果与全库扫**逐位一致**(2a;exact index 只缩候选不改语义);numpy 路径**1e-6
+  容差证书**(2b)。
+- **近似不偷可复算**(红线 6):不上 ANN / HNSW;主链结果须可由精确路径复算。
+- 缺 numpy 降级纯 Python(红线 2),降级路径同测。
+- 不碰 kernel / role_rules / 沉积 / 复现门 / online 算法(器官换代只动 recall 取数与
+  打分实现)。
+- run_all 不退;每步带变异(漏桶 / 容差越界必被抓)。外推只排序不报绝对秒数(红线 7)。
+
+---
+
+## WALL-2-probe 工单(考前申报;本站第一刀;守 CLAUDE 执行守则)
+
+### 范围(只此,不多做)
+
+只测 recall 成本结构。**不改** recall、**不建** index、**不入** run_all(诊断站,类
+WALL-0 compute_profile / wall1b2a lookback probe)。不碰语义 / kernel / 沉积 / 复现门。
+
+### 要回答
+
+1. recall 总时间在三子路径(类型召回打分 / 胜者元组扫 / 簇过滤)如何分布。
+2. 每帧候选规模:匹配 surface 的簇数、member 数、按 term 命中的 deposition 记录数——
+   随 N(early / mid / late)怎么涨。
+3. embedding 相似度调用次数/帧 随 N 的斜率(确认 O(k²) 来源在打分)。
+4. 哪段值得 numpy(打分内层是否浮点密集且可批量),给 2b 一个去/留判断。
+
+### 怎么测
+
+- 真实 Leipzig 流(默认 2k,`--frames` 可调);复用 WALL-0 cProfile 口径分类 recall
+  自时间,并 instrument 三子路径的调用计数 + 候选规模(只读拦截,语义不变,带"包装
+  前后真实流 records/stream/type 冷读逐位一致"自证)。
+- 输出 `memory_store/wall2_recall_cost.json` + 控制台摘要:三子路径 seconds 占比、
+  候选规模 early/mid/late、相似度调用斜率、numpy 建议。
+
+### 通过线(诊断站:问得到答案 + 探针有牙)
+
+1. 三子路径耗时占比 + 候选规模随 N 斜率,非空,四问各有答案。
+2. **变异自证**:人为放大一个子路径调用计数(或错置计数)探针必抓;否则空洞。
+3. 包装语义零位移:真实流 records / stream / type 冷读逐位一致(只读拦截不改值)。
+4. 确定性:同流同种子同输出。
+5. 落 json + 摘要,供 2a 定分桶键、2b 定去留。
+
+### 不做(刀口)
+
+不建 index、不改 recall、不入 run_all;不在本步定 2a 分桶细节或 2b 实现(probe 后申报)。
+
+### 待拍(probe 后,用户裁)
+
+1. 2a 分桶键集合(surface / role / content_key / type_id / source_count 取哪些)。
+2. 2b 是否做(打分实测是否仍热)。
+3. index 常驻 RAM 还是落 sqlite(与 WALL-1 后端、type_store 内存残洞一并看)。
