@@ -39,11 +39,13 @@ index 证成逐位精确,再加 numpy 带容差,顺序不可反。且 **index �
   99.17% 满足条件门;定性收窄为**常数刀**(只批量化逐 member cosine,不解决 O(member)
   增长)。考前申报见 `specs/M6a_wall2b_numpy_hot_path_design.md`,裁决见 DECISIONS 2026-06-15。
 - **WALL-2c(member-explosion,动语义,另立)**:recall 改打 cluster centroid,
-  O(member)→O(cluster)。WALL-2c3 实测 recall 为当前 #1 墙。分 **shadow→adopt 两段**
-  (房规:WALL-1a 即影子先行):2c-shadow 只读对照 centroid vs member-avg、量化偏移,
-  不切主链;够干净再 2c-adopt 切主链。**贴身护栏 = M3d(8/10)+ M4b(4/4+2)**——
-  recall assignment 是观测输出、不喂竞争/沉积,故沉积/30-36/M5 结构性绝缘(shadow 实证
-  逐位不变),30/36 是外层网非主看门狗。考前申报见 `specs/M6a_wall2c_shadow_design.md`。
+  O(member)→O(cluster)。WALL-2c3 实测 recall 为当前 #1 墙。分 **shadow→adopt-gate-review→
+  adopt 三段**(房规:WALL-1a 即影子先行):2c-shadow 只读对照 centroid vs member-avg、
+  量化偏移(已完成,`requires_flip_review=True`);**2c-adopt-gate-review 四段门禁判 V1 生死**
+  (centroid O(1)/resume 试杀 + consumer poison 牙 + M3d/M4b positive control + 迁移矩阵);
+  够干净再 2c-adopt 切主链。**贴身护栏 = M3d(8/10)+ M4b(4/4+2)**——recall assignment 是观测
+  输出、不喂竞争/沉积,故沉积/30-36/M5 结构性绝缘(shadow 实证逐位不变),30/36 是外层网非主
+  看门狗。考前申报见 `specs/M6a_wall2c_shadow_design.md`、`specs/M6a_wall2c_adopt_gate_review_design.md`。
 
 ## 共享红线(承总纲)
 

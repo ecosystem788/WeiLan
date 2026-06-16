@@ -388,6 +388,7 @@ specs/
 ├── M6a_wall2a_recall_exact_index_design.md
 ├── M6a_wall2b_numpy_hot_path_design.md
 ├── M6a_wall2c3_current_wall_probe_design.md
+├── M6a_wall2c_adopt_gate_review_design.md
 ├── M6a_wall2c_shadow_design.md
 ├── OBS-1_observatory.md
 ├── OBS-2_observatory_v1.md

@@ -684,3 +684,25 @@
   不干净,下一候选应为 V2(top-k 精查 / centroid shortlist + exact refine / symbolic
   代表),而非强行 adopt。证据:`memory_store/wall2c_shadow.json`,
   `weilan/lab/wall2c_shadow_check.py`,`specs/M6a_wall2c_shadow_design.md`。
+- **WALL-2c-adopt-gate-review 立站:收窄为只判 V1 生死,不预建 V2/hybrid 账(2026-06-15)**。
+  承 shadow(`requires_flip_review=True`)。讨论中一度把下一步设计成 rank-cost-review 五本账
+  (V1 语义 + V2 等价 + V1/V2 成本 + hybrid 兜底全路线总账),裁定收窄:那是为"V1 万一不行"
+  预建器官,违宪法二;**ONLINE-2 先例(红了才建,regroup 未提交即回退)**为据。V2/hybrid 降级
+  **待触发**,V1 真倒下才开 `WALL-2c-v2-hybrid-review`。**结构=一个工单内部四段(三步测试 +
+  一步裁决),不拆四版本**:第 0 步 centroid O(1)/resume 试杀(先验性能动机,拿不到 former
+  centroid 或冷读不一致即出局,最便宜);第 1 步 backend poison(投毒 assignments 后三库逐位
+  不变 → 解耦从代码审计**升为投毒证明**);第 2 步 M3d/M4b positive control(同一毒必须令消费
+  测试变红 → 毒真 + 消费者边界被测,注入点须为 M3d/M4b 实际读取点否则假绿);第 3 步迁移矩阵
+  (逐题 member-avg→centroid,**重点拆解 M3d 8→9 那一分**是纯赚还是救一道+暗坏一道,M4b
+  strong/nonfail 有无暗迁移)。**关键口径:adopt 门第四项认"可解释"不认"分更高"——M3d 9/10
+  是红旗不是绿灯;最坏结局不是 V1 死,是靠没解释的 9/10 蒙混过门(PROFILE-DRIFT-1 温床:规模下
+  净分看不出的隐藏腐蚀)**。路线:四段全过→写 `WALL-2c-adopt`;第 0 不过→无性能动机停;第 1/2
+  不过→consumer boundary 不闭合停;第 3 不过→即使 9/10 也不 adopt → 转 `WALL-2c-v2-hybrid-review`。
+  三句措辞入账(原样):`semantic_zero_displacement PASS proves shadow instrumentation has no
+  side effect; it does not prove centroid V1 is semantically correct.` / `Assignment flips are
+  harmless only under the current consumer boundary. If future readout/output/self-observation
+  consumes FrameResult.assignments, this gate must be reopened.` / `Consumer boundary is guarded
+  by poison tests: backend poison must keep deposition/type/stream loads unchanged, while M3d/M4b
+  positive control must fail.` 诊断站,不切主链、不入 run_all。**先落申报,后实现。**证据:
+  `specs/M6a_wall2c_adopt_gate_review_design.md`、`specs/M6a_wall2_recall_index_design.md`
+  (母纲 WALL-2c 改三段)。
