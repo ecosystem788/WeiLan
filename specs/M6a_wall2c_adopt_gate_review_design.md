@@ -168,4 +168,56 @@ deposition/type/stream loads unchanged, while M3d/M4b positive control must fail
 2. 任一段不过 → 立 `WALL-2c-v2-hybrid-review`(per-k 等价-成本曲线 + winner/nonwinner
    pair 分账 + hybrid 边界兜底);本站不预付其账。
 
-## 交付记录(实现后补)
+## 交付记录(2026-06-15)
+
+### 改动文件清单
+
+- `weilan/lab/wall2c_adopt_gate_review_check.py`:新增四段门禁诊断(不入 run_all)。
+  **same-channel poison** 注入点 = `working_frame.recall_type_assignment`(流 / M3d / M4b
+  共享通道,一处 patch 三处毒到);段0 centroid O(1) 可达 + **type_record→former centroid
+  映射牙**(missing=0)+ resume 逐位;段1 两种毒三库 backend-load 逐位不变;段2 原生
+  `recall_loo_scoring`/`scheduler.step` 在同一 poison 下变红;段3 member-avg→centroid
+  迁移矩阵。verdict 三字段 `machine_gate_passed`/`explainability_required`/`eligible_after_review`。
+- `memory_store/wall2c_adopt_gate_review.json`:默认 500 帧输出(gitignored)。
+- 本 spec 交付记录;`STATE.md`/`DECISIONS.md`/`logs/20260615.md` 补测量与裁决。
+
+### run 命令与摘要(诊断站,不入 run_all)
+
+`python -u -m weilan.lab.wall2c_adopt_gate_review_check`(默认 500 帧,**单独跑**)PASS:
+段0 missing=0/1305、resume 逐位;段1 abstain/scramble 三库逐位不变;段2 same-channel
+M3d transfer 7→0、M4b strong 4→0;段3 member-avg 8→centroid 9/8、transfer flips=2、
+M4b 4/4→4/4。`machine_gate_passed=True`、`explainability_required=True`、
+`eligible_after_review=False`。两颗牙绿。raw 输出归 logs。
+
+**运行特性(教训)**:诊断站常驻 sentence-transformers 模型(~几百 MB);**勿与其他常驻
+模型的进程并发**——16GB 下并发跑曾触发 OOM,进程被杀、输出 buffer 丢失,表现为"僵尸
+task"(墙钟假象,非真在算)。单独跑数分钟完成。段2 原生 `recall_loo_scoring`×2 是
+same-channel 严格性的代价(比影子重算重)。
+
+### 变异演练输出
+
+- `positive_control_tooth`:把 same-channel poison 的 M3d transfer 伪报为存活 → 段2 检查必抓。
+- `migration_tooth`:错置 centroid_score → 迁移一致性必抓。
+- 段0 mapping kill:伪造 member_ref 必被判 missing(`fake_missing=1`)。
+- 段0 resume kill:扰动 resume centroid 一位 → 逐位比较必红。
+
+### 核心发现:8→9 不是纯赚,藏 centroid 大簇偏向暗坏
+
+段3 迁移矩阵拆解 M3d member-avg 8→centroid 9 的净 +1,两个 transfer flip 方向相反:
+
+- **poly_fruit_002(水果义)**:member-avg 0.437 弃权(被个别成员平均拖低),centroid 0.505
+  跨 0.46 救回 → **+1 真赚**(structural 未兜底)。
+- **perturb_type_apple_company(公司义)**:member-avg 正确归公司簇(苹果:1,0.481),centroid
+  误归水果簇(苹果:0,0.555,**far-boundary 非近边界**)→ **翻坏**,但 structural 兜底未掉分。
+
+两题同机制:**centroid 系统性抬高大簇(水果 苹果:0)的分**(0.505>0.437、0.555>0.481)。
+水果义题救回、公司义题抢错,一体两面;与真实流(shadow)130 个 assign→异簇 疑似同源
+(centroid 把边界 case 拉向更大簇)。受控世界 structural 兜底未掉 M3d 分,真实流无兜底。
+
+### 未决问题(adopt 裁决,用户拍板)
+
+四段硬门全过,但 `eligible_after_review=False`:门第四项"翻转可解释"一审即出问题——
+perturb_type_apple_company 是 **far-boundary 清晰义项乱翻**(centroid 自信翻错,非近边界
+敏感翻转),命中本 spec adopt 门槛④否决条件"非清晰义项乱翻"。**推荐:不直接 adopt V1**,
+转 `WALL-2c-v2-hybrid-review`(或先做"真实流 130 assign→异簇 是否即大簇偏向"的轻验证再定)。
+最终由用户拍板。

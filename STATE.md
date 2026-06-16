@@ -406,6 +406,14 @@ e 复现门 / f 语料扩量,全绿)。通过线兑现:多义 5/10 → 9/10(批�
   m3d/m4b/semantic_zero 均达标,但 **requires_flip_review=True**;2c-shadow 只证明
   centroid 候选值得进入翻转审查,不等于可直接 adopt。
   WALL-3 / 4 kernel perf watch / 5 并行+硬件对照待建。
+- **WALL-2c-adopt-gate-review 完成(2026-06-15,诊断不入 run_all,未切主链)**:四段门禁
+  (centroid O(1)/resume 试杀 + consumer poison + same-channel positive control + 迁移矩阵)
+  判 V1 是否够格 adopt。默认 500 帧 PASS:段0 type_record→centroid 映射 missing=0/1305、
+  resume 逐位;段1 abstain/scramble 两毒三库逐位不变(解耦投毒证明);段2 同一 poison 令
+  原生 M3d transfer 7→0、M4b strong 4→0(消费者敏感性证实);段3 M3d member-avg 8→centroid
+  9、M4b 4/4→4/4。`machine_gate_passed=True` 但 **`eligible_after_review=False`**:段3
+  迁移矩阵显 8→9 含一个 centroid 大簇偏向暗坏(perturb_type_apple_company,far-boundary
+  清晰义项乱翻,被 structural 兜底未掉分),V1 不获直接 adopt 绿灯,裁决见 DECISIONS。
 
 ## 开放缺口
 

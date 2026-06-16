@@ -706,3 +706,22 @@
   positive control must fail.` 诊断站,不切主链、不入 run_all。**先落申报,后实现。**证据:
   `specs/M6a_wall2c_adopt_gate_review_design.md`、`specs/M6a_wall2_recall_index_design.md`
   (母纲 WALL-2c 改三段)。
+- **WALL-2c-adopt-gate-review 完成:四段硬门全过,但 V1 不获直接 adopt——centroid 大簇
+  偏向暗坏(2026-06-15)**。实现 `wall2c_adopt_gate_review_check`(诊断不入 run_all,主链
+  一字不动)。**same-channel poison** 注入 `working_frame.recall_type_assignment`(流/M3d/M4b
+  共享通道),默认 500 帧 PASS:段0 centroid O(1) 可达 + type_record→centroid 映射 missing=
+  0/1305 + resume 逐位(V1 性能动机可兑现,former vector_sum/count 已维护);段1 abstain/
+  scramble 两毒后三库 backend-load 逐位不变(**解耦从代码审计升为投毒证明**);段2 同一
+  poison 令原生 `recall_loo_scoring`/`scheduler.step` 变红(M3d transfer 7→0、M4b strong
+  4→0,**毒真 + 消费者边界被测**);段3 迁移矩阵 member-avg 8→centroid 9。两颗牙绿。
+  **裁决性发现**:8→9 净 +1 不是纯赚——迁移矩阵拆出两个反向 transfer flip:水果义
+  poly_fruit_002 真救回(member-avg 0.437 弃权→centroid 0.505),公司义 perturb_type_apple_
+  company **翻坏**(member-avg 正确归公司簇→centroid 误归水果簇,0.555 far-boundary,仅
+  structural 兜底未掉分)。同机制:**centroid 系统性抬高大簇(水果)分**,一体两面;与真实
+  流 130 assign→异簇 疑似同源。**据此 V1 不获直接 adopt 绿灯**(`eligible_after_review=
+  False`):该暗坏是 **far-boundary 清晰义项乱翻**,命中 shadow 预注册 adopt 门槛④否决条件
+  "非清晰义项乱翻"。**推荐转 `WALL-2c-v2-hybrid-review`**(或先轻验"真实流 130 异簇是否
+  即大簇偏向")。最终 adopt/v2 由用户拍板。三建议(same-channel / type_record→centroid
+  映射牙 / verdict 三字段口径)由用户复盘补强,均已实现。并发 OOM 教训(诊断站勿与常驻模型
+  进程并发)入 logs。证据:`memory_store/wall2c_adopt_gate_review.json`、
+  `weilan/lab/wall2c_adopt_gate_review_check.py`、`specs/M6a_wall2c_adopt_gate_review_design.md`。
