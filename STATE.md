@@ -414,6 +414,13 @@ e 复现门 / f 语料扩量,全绿)。通过线兑现:多义 5/10 → 9/10(批�
   9、M4b 4/4→4/4。`machine_gate_passed=True` 但 **`eligible_after_review=False`**:段3
   迁移矩阵显 8→9 含一个 centroid 大簇偏向暗坏(perturb_type_apple_company,far-boundary
   清晰义项乱翻,被 structural 兜底未掉分),V1 不获直接 adopt 绿灯,裁决见 DECISIONS。
+- **WALL-2c-v2-hybrid-review 完成(2026-06-15,诊断不入 run_all,未切主链)**:真实流(2k)翻转
+  归因,A=assign→异簇(n=129)走 member-avg winner 在 centroid 的 rank,B=abstain→assign(n=335)
+  走 threshold_gap。两反预期:① gate-review 的 far-boundary 暗坏是少数派——129 个 A 仅 15.5%
+  far-boundary、84.5% near-boundary(大簇偏向坐实:96.9% 翻向更大簇,但多为边界不自信翻),
+  机器裁决 `hybrid_candidate`(winner-rank top3=82.9%/top5=94.6%);② 翻转几乎全落噪声 surface
+  (受控词 A=1/B=4),recall assignment 无消费者故 V1 真实能力面近乎无害(诚实标注:部分因
+  Leipzig 不碰受控词,同 M5c 口径)。adopt 裁决重开(三路 adopt / hybrid / V2),见 DECISIONS。
 
 ## 开放缺口
 

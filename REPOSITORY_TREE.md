@@ -365,7 +365,8 @@ memory_store/
 ├── wall2_recall_cost.json
 ├── wall2c3_geography.json
 ├── wall2c_adopt_gate_review.json
-└── wall2c_shadow.json
+├── wall2c_shadow.json
+└── wall2c_v2_hybrid_review.json
 specs/
 ├── CORPUS-2_real_corpus_program.md
 ├── M2_arbitration_design.md
@@ -388,8 +389,10 @@ specs/
 ├── M6a_wall2a_recall_exact_index_design.md
 ├── M6a_wall2b_numpy_hot_path_design.md
 ├── M6a_wall2c3_current_wall_probe_design.md
+├── M6a_wall2c_adopt_design.md
 ├── M6a_wall2c_adopt_gate_review_design.md
 ├── M6a_wall2c_shadow_design.md
+├── M6a_wall2c_v2_hybrid_review_design.md
 ├── OBS-1_observatory.md
 ├── OBS-2_observatory_v1.md
 ├── OBS-3_observatory_m3.md
@@ -471,7 +474,8 @@ weilan/
 │   ├── wall2b_numpy_hot_path_check.py
 │   ├── wall2c3_current_wall_probe.py
 │   ├── wall2c_adopt_gate_review_check.py
-│   └── wall2c_shadow_check.py
+│   ├── wall2c_shadow_check.py
+│   └── wall2c_v2_hybrid_review_check.py
 ├── language_ingress/
 │   ├── __init__.py
 │   ├── distribution_profile.py

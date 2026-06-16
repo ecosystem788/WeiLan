@@ -725,3 +725,45 @@
   映射牙 / verdict 三字段口径)由用户复盘补强,均已实现。并发 OOM 教训(诊断站勿与常驻模型
   进程并发)入 logs。证据:`memory_store/wall2c_adopt_gate_review.json`、
   `weilan/lab/wall2c_adopt_gate_review_check.py`、`specs/M6a_wall2c_adopt_gate_review_design.md`。
+- **WALL-2c-v2-hybrid-review 立站:真实流翻转归因定 v2 形态,far-boundary 暗坏指向 V2 shortlist
+  (2026-06-15)**。承 gate-review(V1 不获直接 adopt)。只读归因(复用 shadow 真实流,零重跑流):
+  对 130 `assign→异簇` + 337 `abstain→assign` 采四量——簇大小方向(坐实大簇偏向)/ member-avg
+  winner 在 centroid 排序的 rank(定 V2 shortlist 的 k)/ near-far boundary(定 hybrid 可行性)/
+  surface 后果分层(受控词 vs 噪声)。**硬约束**:gate-review 暗坏是 far-boundary,**hybrid 近边界
+  兜底罩不住 far-boundary 暗坏**;故若真实流翻坏多为 far-boundary 大簇偏向 → 指向 **V2(centroid
+  shortlist top-k + exact member-avg refine)**:winner 在 shortlist 内则对 winner 簇逐位等价、
+  救回暗坏,非 winner 簇被 shortlist 拆掉(房规干净,不赌语义)。三路裁决:V2 / hybrid / 推翻同源。
+  不实现 V2 主链、不入 run_all、不切主链、不做 per-k 全成本曲线(留 v2-adopt)。先落申报,后实现。
+  证据:`specs/M6a_wall2c_v2_hybrid_review_design.md`、`specs/M6a_wall2_recall_index_design.md`
+  (母纲 WALL-2c 三段→四段)。
+- **WALL-2c-v2-hybrid-review 完成:机器裁决 hybrid,但 surface 后果揭示 V1 真实面近乎无害,
+  adopt 决策重开(2026-06-15)**。实现 `wall2c_v2_hybrid_review_check`(诊断不入 run_all,只读,
+  复用 shadow per-cluster 打分自组装 rank)。默认 2k PASS:A=assign→异簇 n=129、B=abstain→assign
+  n=335,A/B 分采(B 无 winner 不入 rank,走 threshold_gap),rank 牙分子域。**两反预期**:① **gate-
+  review 的 far-boundary 暗坏是少数派**——129 A 仅 15.5% far-boundary、84.5% near-boundary;大簇
+  偏向坐实(96.9% 翻向更大簇)但多为边界不自信翻,故机器裁决 `hybrid_candidate`(near-boundary
+  兜底正好罩 84.5%;winner-rank top3=82.9%/top5=94.6%,V2 要 k=5 才够,偏重);② **翻转几乎全落
+  噪声 surface**——受控词 A=1/B=4,余皆 Leipzig 噪声;recall assignment 不进三库(gate-review
+  投毒牙已证)故噪声翻转无消费者,**V1 真实能力面近乎无害**(诚实标注:部分因 Leipzig 不碰受控词,
+  同 M5c 口径;受控词大量出现的压力测试属 M6)。**裁决:adopt 决策重开,三路待用户拍板**——
+  A. adopt V1(后果论:几乎只翻无人读噪声,受控面 M3d 9/M4b 4/4 已过)/ B. hybrid(centroid +
+  near-boundary 兜底,罩 84.5%,比 A 保守)/ C. V2 shortlist(top-5 覆盖 94.6%,k 偏大、成本待
+  v2-adopt per-k 证)。推荐先在 A/B 间定。三建议(A/B 分类、rank 牙分子域、裁决降级不承诺拆墙)
+  已并入 spec。证据:`memory_store/wall2c_v2_hybrid_review.json`、
+  `weilan/lab/wall2c_v2_hybrid_review_check.py`、`specs/M6a_wall2c_v2_hybrid_review_design.md`。
+- **WALL-2c-adopt 立站:用户裁 A——V1 centroid 切主链(2026-06-15)**。承 v2-hybrid-review(翻坏几乎
+  全落无消费者噪声 surface、V1 真实面近乎无害)。用户在 adopt/hybrid/V2 三路裁 **A:adopt V1**——
+  B/C 罩的 84.5% near 翻坏几乎全是无害噪声,为之建双路径/shortlist 属过度设计;V1 拆 embedding 墙
+  最彻底。**口径钉死**:这是当前 consumer boundary 下的**性能优先**裁决,**非 centroid 语义优于
+  member-avg** 的理论结论;历史链条不漂——gate-review 机器门过但 `eligible_after_review=False`
+  未直接 eligible,是 v2-review 归因真实流风险落无消费者噪声后用户才裁 A。**切主链方案**:`recall_type_assignment` embedding 聚合 member-avg → centroid(零新参数,
+  shadow 预注册公式);**centroid 持久化进 type_store**(recall 独立函数冷启只读 type_store,不读活
+  former;recluster 落每簇 vector_sum/count,确定性 + 冷读 + 防篡改);保留 member-avg 精确复算 seam
+  (红线 6)。**诚实范围**:V1 公式 symbolic 项仍精确 avg-jaccard(遍历 member),只拆 embedding 侧
+  (WALL-2c3 实测大头);jaccard 残留 adopt 后 probe,成瓶颈再立 symbolic 签名站,本站不假装全拆。
+  **最强护栏(均入 run_all)**:M3d≥8/M4b 4/4+2/30-36 逐题不变/M5 22 题不变/sem-stream 两库零位移/
+  type_store 仅加 centroid 且冷读一致/真实流 0/5k/10k 30/36/member-avg seam 逐位。**重开门约定
+  立约**:assignment 当前无消费者故噪声翻转无害;将来 readout/output/自观察消费
+  `FrameResult.assignments` 须复审本 adopt,投毒牙留回归网作哨兵。不碰 kernel/role_rules/沉积/
+  复现门/竞争/online 聚类算法。先落申报,后实现。证据:`specs/M6a_wall2c_adopt_design.md`、
+  `specs/M6a_wall2_recall_index_design.md`(母纲四段补 adopt)。
