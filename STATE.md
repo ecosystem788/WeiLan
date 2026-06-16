@@ -397,7 +397,7 @@ e 复现门 / f 语料扩量,全绿)。通过线兑现:多义 5/10 → 9/10(批�
   type_store recluster 周期全写(已知暂缓项)。**Q3 实测反预期:online centroid 侧
   51.2s ≫ jaccard 12.6s(jaccard 仅占 online 6%)——online 墙非符号 jaccard。**
   自证(零位移 / 确定性 / 双变异牙)全绿。2c/3 顺序与 WALL-3 重框见 DECISIONS。
-- **WALL-2c-shadow 完成(2026-06-16,诊断不入 run_all,未切主链)**:新增
+- **WALL-2c-shadow 完成(2026-06-15,诊断不入 run_all,未切主链)**:新增
   `wall2c_shadow_check`,影子比较 current member-avg vs centroid V1(centroid cosine +
   精确 avg-jaccard,零新参数)。默认 2k PASS:centroid 下 M3d LOO **9/10**(线 8/10),
   M4b **4/4 strong / 4 nonfail**,三库 backend-load 零位移,确定性与两变异牙全绿。

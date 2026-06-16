@@ -326,7 +326,6 @@ logs/
 ├── 20260613.md
 ├── 20260614.md
 ├── 20260615.md
-├── 20260616.md
 ├── m6a_floor_diag.txt
 ├── m6a_probe_full_run.txt
 ├── m6a_profdrift_10k.txt
@@ -365,6 +364,7 @@ memory_store/
 ├── wall1b2a_lookback.json
 ├── wall2_recall_cost.json
 ├── wall2c3_geography.json
+├── wall2c_adopt_gate_review.json
 └── wall2c_shadow.json
 specs/
 ├── CORPUS-2_real_corpus_program.md
@@ -470,6 +470,7 @@ weilan/
 │   ├── wall2a_recall_exact_index_check.py
 │   ├── wall2b_numpy_hot_path_check.py
 │   ├── wall2c3_current_wall_probe.py
+│   ├── wall2c_adopt_gate_review_check.py
 │   └── wall2c_shadow_check.py
 ├── language_ingress/
 │   ├── __init__.py

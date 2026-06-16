@@ -671,7 +671,7 @@
   过度设计**。**预注册 adopt 门槛**:M3d≥8/10 + M4b 4/4+2 + 三库逐位不变 + 翻转可解释,四者
   全达才切主链。详单 `specs/M6a_wall2c_shadow_design.md`。先落申报,后实现。
 - **WALL-2c-shadow 完成裁决:centroid V1 通过硬门但不能直接 adopt,须先翻转审查
-  (2026-06-16)**。实现 `wall2c_shadow_check`(诊断不入 run_all,主链一字不动):
+  (2026-06-15)**。实现 `wall2c_shadow_check`(诊断不入 run_all,主链一字不动):
   scheduler recall 点只读影子计算 centroid V1,返回原 assignments 不变;同时复算 M3d/M4b
   与 Leipzig 2k 偏移。默认 2k PASS:**M3d centroid LOO 9/10**(线 8/10),
   **M4b centroid 4/4 strong / 4 nonfail**,三库 backend-load 逐位等价(沉积/类型/流

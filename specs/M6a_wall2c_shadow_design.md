@@ -117,7 +117,7 @@ V2),或判定 centroid 在本尺度尚不可替 member-avg,如实记录。
 3. centroid 是否提为 online 与 recall **共享**簇代表——**等 WALL-3 online churn 细分探针**
    测清 online 真正需要代表携带什么,再定共享形;**本站不为 online 的想象过度设计**。
 
-## 交付记录(2026-06-16,Codex)
+## 交付记录(2026-06-15,Codex)
 
 ### 改动文件清单
 
@@ -126,7 +126,7 @@ V2),或判定 centroid 在本尺度尚不可替 member-avg,如实记录。
   Leipzig 前缀 shadow instrumentation、三库零位移、确定性与两颗变异牙。
 - `memory_store/wall2c_shadow.json`:默认 2k shadow 诊断输出(gitignored)。
 - `specs/M6a_wall2c_shadow_design.md`:补交付记录。
-- `STATE.md`、`DECISIONS.md`、`logs/20260616.md`:补测量事实与裁决记录。
+- `STATE.md`、`DECISIONS.md`、`logs/20260615.md`:补测量事实与裁决记录。
 
 ### run 命令与摘要(诊断站,不入 run_all)
 
