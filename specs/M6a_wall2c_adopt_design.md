@@ -116,4 +116,53 @@ gate-review 段0 证明 former 的 `vector_sum/count` O(1) 可达且 resume 逐�
 2. WALL-3(online centroid/向量算术 churn)按 WALL-2c3 重框推进。
 3. 重开门哨兵长驻:任何将来消费 `FrameResult.assignments` 的输出/自观察层,触发本 adopt 复审。
 
-## 交付记录(实现后补)
+## 交付记录(2026-06-15)
+
+### 改动文件清单
+
+第一步(centroid 持久化,行为零变化):
+- `weilan/memory/type_clusters.py`:`TypeClusterRecord` +`centroid` 字段(默认 `()`)。
+- `weilan/memory/online_type.py`:`records()` 填 `centroid=cluster.centroid()`(vector_sum/count)。
+- `weilan/memory/store.py`:json save/load type_store 序列化 centroid。
+- `weilan/memory/storage_backend.py`:sqlite types 表 +`centroid` 列 + save/load + checksum 含它。
+
+第二步(切 recall 语义):
+- `weilan/memory/working_frame.py`:`recall_type_assignment` 加 centroid 路径(embedding 对 centroid
+  一次 cosine、symbolic mean-jaccard 仍遍历 member)+ `use_member_avg` seam;import cosine 等。
+- `weilan/runtime/scheduler.py`:`recall_use_member_avg` seam(默认 centroid),传 build_working_frame。
+
+配套 + 护栏:
+- `weilan/lab/wall2_recall_cost_probe.py`:instrument 透传新参数 + 复刻 centroid 路径(拆墙观测)。
+- `weilan/lab/wall2c_adopt_check.py`:新增护栏;`weilan/lab/run_all.py`:fast 层加它(26→27)。
+
+### run 命令与摘要
+
+`wall2c_adopt_check`(默认 200 帧)PASS:m3d_centroid_floor **9/8**、three_store_zero_disp PASS、
+centroid_truly_cut PASS(13/1034 differ)、member_avg_seam_exact PASS、tamper_centroid_caught PASS、
+clone_would_not_be_cut PASS。`run_all --all --jobs 4` **31/31**(27 fast + 4 perf,660.6s)。两步
+各自先单独 run_all --all 30/30 验等价(① 持久化零变化、② 切语义不破现有)。
+
+### 变异演练输出
+
+- `tamper_centroid_caught`:篡改 sqlite type_store 的 centroid 行 → 冷读 type-store checksum 抓。
+- `clone_would_not_be_cut`:若 centroid assignment == member-avg(白切)→ centroid_truly_cut 必红;
+  实测 live differs 13,证真切了语义。
+
+### 实现要点 + 诚实范围
+
+- centroid 持久化进 type_store(recall 冷启只读、不读活 former);online 路径填、batch 路径空
+  (M3d/M4b 护栏现算)。online centroid(vector_sum/count)与现算(member 向量均值)同序逐位等价。
+- **只拆 embedding 侧**:V1 公式 symbolic 仍精确 avg-jaccard(遍历 member),embedding 对 centroid
+  O(1)。拆墙观测(`wall2_recall_cost_probe`):centroid embedding similarity_calls 从 member 数降到
+  1/cluster;jaccard 残留待 probe,成瓶颈再立 symbolic 签名站——不假装全拆。
+- **三库零位移实证**:切 recall 动语义(13 assignment 翻)但 sem/stream/type 三库 backend-load 逐位
+  不变(assignment 不进库、former 聚类不依赖 assignment)——解耦从架构论断变实测。
+- 过程修:wall2a 因 probe instrument wrapper 未透传新参数(TypeError,子进程 GBK traceback 被 utf-8
+  解码成 UnicodeDecodeError 表象)红,补透传 + centroid 路径。
+
+### 未决问题(待拍)
+
+1. symbolic jaccard 残留若成新瓶颈 → symbolic 有界签名站。
+2. WALL-3(online centroid/向量算术 churn)按 WALL-2c3 重框。
+3. M6 受控词大量出现的压力测试(诚实保留:受控词翻转少部分因 Leipzig 不碰受控词,同 M5c 口径)。
+4. 重开门哨兵长驻:将来消费 `FrameResult.assignments` 的输出/自观察层触发本 adopt 复审。

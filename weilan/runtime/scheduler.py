@@ -127,6 +127,7 @@ class FrameStreamScheduler:
         active_window_frames: Optional[int] = None,
         recurrence_externalized: bool = False,
         recall_index_enabled: bool = True,
+        recall_use_member_avg: bool = False,
     ) -> None:
         # ``recall_supports_enabled`` is an exam/mutation seam (like the
         # recurrence_cap override in run_slot_competition): real streams
@@ -137,6 +138,10 @@ class FrameStreamScheduler:
         self.active_window_frames = active_window_frames
         self.recurrence_externalized = recurrence_externalized
         self.recall_index_enabled = recall_index_enabled
+        # WALL-2c-adopt: main recall scores against the persisted centroid (V1)
+        # by default; this seam (True) forces the exact member-avg path for the
+        # adopt equivalence check and for any future re-review.
+        self.recall_use_member_avg = recall_use_member_avg
         self._active_window_enabled = active_window_frames is not None
         if self.recurrence_externalized and storage_backend.get_backend().kind != "sqlite":
             raise ValueError("recurrence externalization is only supported by sqlite backend")
@@ -353,6 +358,7 @@ class FrameStreamScheduler:
             winner_index=(
                 self._winner_recall_index if self.recall_index_enabled else None
             ),
+            recall_use_member_avg=self.recall_use_member_avg,
         )
         return frame.assignments
 

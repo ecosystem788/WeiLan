@@ -19,7 +19,7 @@ calibration constants declared in type_clusters — nothing new is tuned here.
 from dataclasses import dataclass
 from typing import Dict, Optional, Sequence, Tuple
 
-from weilan.language_ingress.embedding_provider import SentenceEmbeddingProvider
+from weilan.language_ingress.embedding_provider import SentenceEmbeddingProvider, cosine
 from weilan.language_ingress.marker_lexicon import is_marker
 from weilan.language_ingress.tokenizer import tokenize
 from weilan.memory.deposition import DepositionRecord, recall_eligible
@@ -28,6 +28,9 @@ from weilan.memory.type_clusters import (
     INSTANCE_OF_RELATION_TYPE,
     TypeClusterRecord,
     TypeOccurrence,
+    W_EMBEDDING,
+    W_SYMBOLIC,
+    _jaccard,
     occurrence_similarities_to_members,
 )
 from weilan.semantic_competition.recurrence import ContentKey
@@ -151,6 +154,7 @@ def recall_type_assignment(
     provider: SentenceEmbeddingProvider,
     threshold: float = AVG_LINK_THRESHOLD,
     use_numpy: bool = True,
+    use_member_avg: bool = False,
 ) -> RecallAssignment:
     """Assign one occurrence to a stored type, or abstain.
 
@@ -168,10 +172,22 @@ def recall_type_assignment(
         ]
         if not members:
             continue
-        sims = occurrence_similarities_to_members(
-            occurrence, members, provider, use_numpy=use_numpy
-        )
-        scored.append((sum(sims) / len(sims), record.type_id))
+        if record.centroid and not use_member_avg:
+            # WALL-2c-adopt V1: embedding scored once against the persisted
+            # centroid (O(1), no per-member re-embed); symbolic stays the exact
+            # average jaccard over members (only the embedding wall is cut).
+            occ_vec = provider.vector(occurrence.sentence_text)
+            emb = max(0.0, cosine(occ_vec, record.centroid))
+            sym = sum(
+                _jaccard(occurrence.context_tokens, m.context_tokens) for m in members
+            ) / len(members)
+            score = W_EMBEDDING * emb + W_SYMBOLIC * sym
+        else:
+            sims = occurrence_similarities_to_members(
+                occurrence, members, provider, use_numpy=use_numpy
+            )
+            score = sum(sims) / len(sims)
+        scored.append((score, record.type_id))
 
     if not scored:
         return RecallAssignment(
@@ -259,6 +275,7 @@ def build_working_frame(
     type_index: Optional[TypeRecallIndex] = None,
     winner_index: Optional[WinnerRecallIndex] = None,
     recall_use_numpy: bool = True,
+    recall_use_member_avg: bool = False,
 ) -> WorkingFrame:
     """Assemble the co-presence set for one sentence, from stores alone."""
 
@@ -281,6 +298,7 @@ def build_working_frame(
             provider,
             threshold,
             use_numpy=recall_use_numpy,
+            use_member_avg=recall_use_member_avg,
         )
         for occurrence in occurrences
     )

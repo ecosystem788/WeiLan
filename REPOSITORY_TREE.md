@@ -473,6 +473,7 @@ weilan/
 │   ├── wall2a_recall_exact_index_check.py
 │   ├── wall2b_numpy_hot_path_check.py
 │   ├── wall2c3_current_wall_probe.py
+│   ├── wall2c_adopt_check.py
 │   ├── wall2c_adopt_gate_review_check.py
 │   ├── wall2c_shadow_check.py
 │   └── wall2c_v2_hybrid_review_check.py

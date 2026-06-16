@@ -219,6 +219,7 @@ class OnlineTypeFormer:
                         member_refs=tuple(cluster.member_refs),
                         member_count=cluster.count,
                         mean_internal_similarity=internal,
+                        centroid=cluster.centroid(),
                     )
                 )
         return tuple(out)

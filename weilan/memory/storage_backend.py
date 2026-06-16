@@ -649,7 +649,7 @@ class SqliteBackend:
             """
             CREATE TABLE IF NOT EXISTS types(
               type_id TEXT PRIMARY KEY, surface TEXT, member_count INTEGER,
-              mean_internal_similarity REAL, member_refs TEXT);
+              mean_internal_similarity REAL, member_refs TEXT, centroid TEXT);
             CREATE TABLE IF NOT EXISTS occurrences(
               occurrence_ref TEXT PRIMARY KEY, surface TEXT,
               sentence_index INTEGER, sentence_text TEXT, context_tokens TEXT);
@@ -676,14 +676,16 @@ class SqliteBackend:
             tps, rels, occs = [], [], []
             for r in sorted(records, key=lambda r: r.type_id):
                 conn.execute(
-                    "INSERT OR REPLACE INTO types VALUES(?,?,?,?,?)",
+                    "INSERT OR REPLACE INTO types VALUES(?,?,?,?,?,?)",
                     (r.type_id, r.surface, r.member_count, r.mean_internal_similarity,
-                     json.dumps(list(r.member_refs), ensure_ascii=False)),
+                     json.dumps(list(r.member_refs), ensure_ascii=False),
+                     json.dumps(list(r.centroid), ensure_ascii=False)),
                 )
                 tps.append({"type_id": r.type_id, "surface": r.surface,
                             "member_refs": list(r.member_refs),
                             "member_count": r.member_count,
-                            "mean_internal_similarity": r.mean_internal_similarity})
+                            "mean_internal_similarity": r.mean_internal_similarity,
+                            "centroid": list(r.centroid)})
             for rel in sorted(relations, key=lambda rel: rel.relation_id):
                 conn.execute(
                     "INSERT OR REPLACE INTO relations VALUES(?,?,?,?,?,?)",
@@ -738,9 +740,10 @@ class SqliteBackend:
                     member_refs=tuple(json.loads(member_refs)),
                     member_count=member_count,
                     mean_internal_similarity=mean_sim,
+                    centroid=tuple(json.loads(centroid)) if centroid else (),
                 )
-                for type_id, surface, member_count, mean_sim, member_refs in conn.execute(
-                    "SELECT type_id,surface,member_count,mean_internal_similarity,member_refs"
+                for type_id, surface, member_count, mean_sim, member_refs, centroid in conn.execute(
+                    "SELECT type_id,surface,member_count,mean_internal_similarity,member_refs,centroid"
                     " FROM types ORDER BY type_id"
                 )
             )
@@ -772,7 +775,8 @@ class SqliteBackend:
             tps = [{"type_id": r.type_id, "surface": r.surface,
                     "member_refs": list(r.member_refs),
                     "member_count": r.member_count,
-                    "mean_internal_similarity": r.mean_internal_similarity}
+                    "mean_internal_similarity": r.mean_internal_similarity,
+                    "centroid": list(r.centroid)}
                    for r in records]
             rels = [{"relation_id": rel.relation_id,
                      "relation_type": rel.relation_type,

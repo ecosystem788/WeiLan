@@ -53,6 +53,7 @@ FAST_CHECKS = (
     "weilan.lab.recall_m3d_check",
     "weilan.lab.wall2a_recall_exact_index_check",
     "weilan.lab.wall2b_numpy_hot_path_check",
+    "weilan.lab.wall2c_adopt_check",
     "weilan.lab.reinforcement_m3e_check",
     "weilan.lab.corpus_expansion_m3f_check",
     "weilan.lab.frame_stream_m4a_check",

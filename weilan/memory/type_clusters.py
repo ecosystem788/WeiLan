@@ -72,6 +72,11 @@ class TypeClusterRecord:
     member_refs: Tuple[str, ...]
     member_count: int
     mean_internal_similarity: float
+    # WALL-2c-adopt: persisted cluster centroid (mean member vector) so recall
+    # can score against it in O(1) without re-embedding members. Empty for the
+    # batch path (M3c/M3d/M4b score centroid on the fly); the online path
+    # (scheduler recluster) fills it from OnlineCluster.vector_sum/count.
+    centroid: Tuple[float, ...] = ()
 
 
 def collect_surface_occurrences(

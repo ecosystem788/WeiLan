@@ -123,6 +123,7 @@ def _instrumented_recall_type_assignment(
     member_occurrences,
     provider,
     threshold=AVG_LINK_THRESHOLD,
+    use_member_avg=False,
 ):
     started = time.perf_counter()
     try:
@@ -136,12 +137,30 @@ def _instrumented_recall_type_assignment(
             meters.bump("member_candidates", len(members))
             if not members:
                 continue
-            sims = wf.occurrence_similarities_to_members(
-                occurrence, members, provider
-            )
-            meters.bump("member_pairs", len(members))
-            meters.bump("similarity_calls", len(members))
-            scored.append((sum(sims) / len(sims), record.type_id))
+            if record.centroid and not use_member_avg:
+                # WALL-2c-adopt: embedding scored once against the centroid
+                # (O(1)), symbolic jaccard still per member. embedding
+                # similarity_calls drop from member count to one-per-cluster —
+                # the wall being cut.
+                emb = max(
+                    0.0,
+                    wf.cosine(provider.vector(occurrence.sentence_text), record.centroid),
+                )
+                sym = sum(
+                    wf._jaccard(occurrence.context_tokens, m.context_tokens)
+                    for m in members
+                ) / len(members)
+                score = wf.W_EMBEDDING * emb + wf.W_SYMBOLIC * sym
+                meters.bump("member_pairs", len(members))
+                meters.bump("similarity_calls", 1)
+            else:
+                sims = wf.occurrence_similarities_to_members(
+                    occurrence, members, provider
+                )
+                score = sum(sims) / len(sims)
+                meters.bump("member_pairs", len(members))
+                meters.bump("similarity_calls", len(members))
+            scored.append((score, record.type_id))
 
         if not scored:
             return wf.RecallAssignment(
@@ -228,7 +247,8 @@ def _instrumented_recall_winner_records(
 def _instrumented_build_working_frame(meters: RecallCostMeters, text, sentence_ref, type_records,
                                       member_occurrences, deposition_records, provider,
                                       threshold=AVG_LINK_THRESHOLD,
-                                      type_index=None, winner_index=None):
+                                      type_index=None, winner_index=None,
+                                      recall_use_numpy=True, recall_use_member_avg=False):
     with meters.frame(text, sentence_ref):
         occurrences = wf.sentence_occurrences(text, sentence_ref)
         meters.bump("occurrences", len(occurrences))
@@ -258,6 +278,7 @@ def _instrumented_build_working_frame(meters: RecallCostMeters, text, sentence_r
                 member_occurrences,
                 provider,
                 threshold,
+                use_member_avg=recall_use_member_avg,
             )
             for occurrence in occurrences
         )

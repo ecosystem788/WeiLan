@@ -46,8 +46,9 @@ index 证成逐位精确,再加 numpy 带容差,顺序不可反。且 **index �
   硬门全过但 `eligible_after_review=False`,段3 抓到 far-boundary 大簇偏向暗坏);**2c-v2-hybrid-
   review 真实流归因定 v2 形态**(已完成:实测反预期——far-boundary 暗坏是少数派、翻坏 84.5%
   near-boundary 且几乎全落无消费者噪声 surface,V1 真实面近乎无害);**2c-adopt:V1 centroid 切
-  主链**(用户裁 A,embedding 项 O(member)→O(cluster)、centroid 持久化进 type_store、symbolic
-  jaccard 残留待 probe,带最强护栏 + 重开门哨兵)。**贴身护栏 = M3d(8/10)+ M4b(4/4+2)**——recall
+  主链**(用户裁 A,**已完成 31/31**:embedding 项 O(member)→O(cluster)、centroid 持久化进
+  type_store、symbolic jaccard 残留待 probe,wall2c_adopt_check 护栏入 run_all 实证三库零位移、
+  m3d 9/8、member-avg seam;**WALL-2c 系列收官**)。**贴身护栏 = M3d(8/10)+ M4b(4/4+2)**——recall
   assignment 是观测输出、不喂竞争/沉积,故沉积/30-36/M5 结构性绝缘(shadow 实证逐位不变),30/36
   是外层网非主看门狗。考前申报见 `specs/M6a_wall2c_shadow_design.md`、
   `specs/M6a_wall2c_adopt_gate_review_design.md`、`specs/M6a_wall2c_v2_hybrid_review_design.md`、

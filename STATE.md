@@ -421,6 +421,15 @@ e 复现门 / f 语料扩量,全绿)。通过线兑现:多义 5/10 → 9/10(批�
   机器裁决 `hybrid_candidate`(winner-rank top3=82.9%/top5=94.6%);② 翻转几乎全落噪声 surface
   (受控词 A=1/B=4),recall assignment 无消费者故 V1 真实能力面近乎无害(诚实标注:部分因
   Leipzig 不碰受控词,同 M5c 口径)。adopt 裁决重开(三路 adopt / hybrid / V2),见 DECISIONS。
+- **WALL-2c-adopt 完成(2026-06-15,切主链)**:V1 centroid 切 recall 主链(用户裁 A)。
+  `recall_type_assignment` embedding 聚合 member-avg→centroid、centroid 持久化进 type_store
+  (recall 冷启只读、不读活 former)、保留 member-avg seam。**只拆 embedding 侧**(symbolic
+  avg-jaccard 仍遍历 member,残留待 probe)。护栏 wall2c_adopt_check 入 run_all fast 层:
+  m3d_centroid_floor 9/8、**三库零位移 PASS(切 recall 动语义 13/1034 翻但 sem/stream/type
+  backend-load 逐位不变)**、centroid 真切 PASS、member-avg seam 逐位、篡改 centroid 抓。
+  `run_all --all` **31/31**(27 fast + 4 perf)。口径钉死:当前 consumer boundary 下性能优先
+  裁决、非语义优越;重开门约定立约(将来消费 assignment 须复审),见 DECISIONS。
+  **WALL-2c 系列(shadow→gate-review→v2-hybrid-review→adopt)收官。**
 
 ## 开放缺口
 

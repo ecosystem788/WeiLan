@@ -767,3 +767,19 @@
   `FrameResult.assignments` 须复审本 adopt,投毒牙留回归网作哨兵。不碰 kernel/role_rules/沉积/
   复现门/竞争/online 聚类算法。先落申报,后实现。证据:`specs/M6a_wall2c_adopt_design.md`、
   `specs/M6a_wall2_recall_index_design.md`(母纲四段补 adopt)。
+- **WALL-2c-adopt 完成:V1 centroid 切 recall 主链,31/31(2026-06-15)**。两步落地:① centroid
+  持久化(`TypeClusterRecord` +centroid 字段、online `records()` 填、json/sqlite 序列化 + checksum;
+  第一步单独 `run_all --all` 30/30 证行为零变化);② recall 切 centroid(`working_frame.recall_type_assignment`
+  embedding 对 centroid O(1)、symbolic mean-jaccard 仍遍历 member;`scheduler.recall_use_member_avg`
+  seam;第二步单独 30/30)。护栏 `wall2c_adopt_check` 入 run_all fast 层:m3d_centroid_floor 9/8、
+  **三库零位移 PASS(切 recall 动语义 13/1034 assignment 翻但 sem/stream/type backend-load 逐位
+  不变——解耦从架构论断变实测)**、centroid_truly_cut PASS、member-avg seam 逐位、篡改 centroid 被
+  type-store checksum 抓。`run_all --all` **31/31**(27 fast + 4 perf,660.6s)。**诚实范围**:只拆
+  embedding member-explosion(centroid O(1)),symbolic jaccard 残留遍历 member、待 probe,成瓶颈
+  再立 symbolic 签名站——不假装全拆。**口径钉死(立约)**:当前 consumer boundary 下性能优先裁决、
+  非 centroid 语义优于 member-avg;将来 readout/output/自观察消费 `FrameResult.assignments` 须复审
+  本 adopt,投毒牙(gate-review)留回归网作哨兵。过程修:wall2a 因 probe instrument wrapper 未透传
+  新参数红(非语义,已补 + centroid 路径)。证据:`weilan/memory/{type_clusters,online_type,store,
+  storage_backend,working_frame}.py`、`weilan/runtime/scheduler.py`、`weilan/lab/{wall2c_adopt_check,
+  wall2_recall_cost_probe,run_all}.py`、`specs/M6a_wall2c_adopt_design.md`。**WALL-2c 系列
+  (shadow→gate-review→v2-hybrid-review→adopt)收官。**

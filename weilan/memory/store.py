@@ -140,6 +140,7 @@ def _json_save_type_store(
                 "member_refs": list(r.member_refs),
                 "member_count": r.member_count,
                 "mean_internal_similarity": r.mean_internal_similarity,
+                "centroid": list(r.centroid),
             }
             for r in sorted(records, key=lambda r: r.type_id)
         ],
@@ -212,6 +213,7 @@ def _json_load_type_store(path: Path = DEFAULT_TYPE_STORE_PATH):
             member_refs=tuple(row["member_refs"]),
             member_count=int(row["member_count"]),
             mean_internal_similarity=float(row["mean_internal_similarity"]),
+            centroid=tuple(row.get("centroid", ())),
         )
         for row in types
     )
