@@ -57,6 +57,11 @@ class ProbeFailure(Exception):
 class RecallCostMeters:
     def __init__(self) -> None:
         self.seconds: Dict[str, float] = {name: 0.0 for name in SUBPATHS}
+        # WALL-2c-adopt symbolic-residual split: of type_scoring, how much is the
+        # centroid embedding cosine vs the per-member jaccard (the residual V1
+        # did NOT cut). Populated only on the centroid path.
+        self.seconds["type_scoring_embedding"] = 0.0
+        self.seconds["type_scoring_jaccard"] = 0.0
         self.counts: Dict[str, int] = {
             "frames": 0,
             "occurrences": 0,
@@ -142,14 +147,18 @@ def _instrumented_recall_type_assignment(
                 # (O(1)), symbolic jaccard still per member. embedding
                 # similarity_calls drop from member count to one-per-cluster —
                 # the wall being cut.
+                e0 = time.perf_counter()
                 emb = max(
                     0.0,
                     wf.cosine(provider.vector(occurrence.sentence_text), record.centroid),
                 )
+                meters.add_seconds("type_scoring_embedding", time.perf_counter() - e0)
+                j0 = time.perf_counter()
                 sym = sum(
                     wf._jaccard(occurrence.context_tokens, m.context_tokens)
                     for m in members
                 ) / len(members)
+                meters.add_seconds("type_scoring_jaccard", time.perf_counter() - j0)
                 score = wf.W_EMBEDDING * emb + wf.W_SYMBOLIC * sym
                 meters.bump("member_pairs", len(members))
                 meters.bump("similarity_calls", 1)
@@ -424,6 +433,10 @@ def build_report(frames: int, provider_kind: str, meters: RecallCostMeters,
             "total_measured_subpaths": round(total_seconds, 6),
             "subpath_seconds": phase_seconds,
             "subpath_share": phase_share,
+            "type_scoring_split": {
+                "embedding": round(meters.seconds.get("type_scoring_embedding", 0.0), 6),
+                "jaccard": round(meters.seconds.get("type_scoring_jaccard", 0.0), 6),
+            },
         },
         "counts": dict(sorted(meters.counts.items())),
         "candidate_scale": scale,
@@ -498,9 +511,12 @@ def check_count_consistency(report: dict) -> None:
             "member_pairs does not match member_candidates: "
             f"{counts['member_pairs']} vs {counts['member_candidates']}"
         )
-    if counts["similarity_calls"] != counts["member_pairs"]:
+    # WALL-2c-adopt: under the centroid path embedding is scored once per cluster,
+    # so similarity_calls (embedding) <= member_pairs (per-member jaccard); they
+    # are equal only on the member-avg path. The cut shows up as this inequality.
+    if counts["similarity_calls"] > counts["member_pairs"]:
         raise ProbeFailure(
-            "similarity_calls compatibility alias does not match member_pairs: "
+            "embedding similarity_calls exceed member_pairs: "
             f"{counts['similarity_calls']} vs {counts['member_pairs']}"
         )
     frame_sum = sum(row["member_pairs"] for row in report["_frame_rows"])
@@ -646,6 +662,15 @@ def main(argv=None) -> int:
                 sec = seconds["subpath_seconds"][name]
                 share = seconds["subpath_share"][name]
                 print(f"  {name:<15} {sec:9.4f}s  {share:6.2%}")
+            split = seconds.get("type_scoring_split", {})
+            emb_s = split.get("embedding", 0.0)
+            jac_s = split.get("jaccard", 0.0)
+            ts_s = seconds["subpath_seconds"].get("type_scoring", 0.0)
+            print(
+                f"  type_scoring split (centroid): embedding {emb_s:.4f}s | "
+                f"jaccard {jac_s:.4f}s (jaccard/type_scoring "
+                f"{(jac_s / ts_s if ts_s else 0.0):.1%})"
+            )
             print("-- early/mid/late member pairs per frame --")
             sim = public_report["member_pairs"]
             print(

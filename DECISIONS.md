@@ -783,3 +783,16 @@
   storage_backend,working_frame}.py`、`weilan/runtime/scheduler.py`、`weilan/lab/{wall2c_adopt_check,
   wall2_recall_cost_probe,run_all}.py`、`specs/M6a_wall2c_adopt_design.md`。**WALL-2c 系列
   (shadow→gate-review→v2-hybrid-review→adopt)收官。**
+- **WALL-2c-adopt 后 symbolic 残留 probe:jaccard 非墙(5.1%),不立 symbolic 站,转 WALL-3
+  (2026-06-15)**。`wall2_recall_cost_probe` 加 embedding/jaccard 分离计时,2k centroid 主链
+  type_scoring split **embedding 22.69s / jaccard 1.32s(jaccard 仅 5.1%;500 帧同口径 4.6%)**——
+  symbolic avg-jaccard 残留极小、**未浮成 recall 主墙,不立 symbolic bounded signature 站**。
+  embedding 仍大头但 centroid 在 2k 只拆 ~22%(type_scoring 25.6s vs member-avg 基线 32.4s),因
+  **2k 下 matched clusters 63/161/254 ≈ member_pairs 70/202/346**(高频簇 member-explosion 未充分
+  显现,5k/10k+ 才爆;centroid 拆墙价值在规模化兑现,符合拆 member-explosion 初衷)。recall 残留主热
+  是 embedding(centroid cosine,向量算术),与 WALL-2c3 实测 online 主墙(centroid 51s)同源。
+  **裁决:转 WALL-3 online/recall vector churn**(按 WALL-2c3 重框:online centroid/384 维向量算术 +
+  簇数,弃符号签名优先)。顺带修 probe counter_consistency(centroid 下 similarity_calls(embedding/
+  cluster)≤ member_pairs(jaccard/member),旧检查假设相等过时——不等式正是拆墙体现)+ split 入
+  report。probe PASS(2k + 500)。证据:`memory_store/wall2_recall_cost.json`、
+  `weilan/lab/wall2_recall_cost_probe.py`。
