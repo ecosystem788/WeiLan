@@ -40,6 +40,12 @@ run_all 24/24)。继续小修小补"像拿牙签修水坝"。下一步是把"能
 - **WALL-3 — online symbol O(1) / context signature**。高频簇上下文比较从
   O(member) → O(1) 摘要(确定性 context counter / top feature / centroid context);
   新 occurrence 只比簇摘要,必要时小范围精查。**不急 MinHash-LSH**。
+  **(2026-06-15 修订留痕:上述"symbol O(1) / context signature"框架被 WALL-2c3
+  probe 部分证伪——symbolic jaccard 仅占 online 6%,非主墙;已测主成分是 centroid
+  embedding(comparison 数 superlinear),另约 70% online 成本未细分(384 维向量
+  churn / centroid 重建 / vector_sum 更新)。WALL-3 重框:先发 online churn 细分探针,
+  再定 centroid cache / mutable accumulator / bounded signature / top-k,弃"符号签名
+  优先"。原文留痕。见 DECISIONS 2026-06-15、specs/M6a_wall2c3_current_wall_probe_design.md。)**
 - **WALL-4 — audit-light + kernel perf watch**。规模下审计只留聚合 + 异常样本
   (小规模仍完整);kernel 加 perf watch(每千句 slot / step / 均时 / 候选分布)。
   **kernel 先监控不开刀**;前三墙拆后若占比浮上来再 PERF-1b。
@@ -102,6 +108,8 @@ sqlite-first ≠ sqlite-replace-now:先让它在影子里活一轮证清白,再�
 - **WALL-3**:高频簇聚类结果与全 member jaccard 在容差内等价(确定性签名则逐位);
   高频簇成本不再超线性(SCALE-PROBE 复测 online 每千句成本转平)。变异:签名碰撞
   导致错并/漏并必被审计抓。
+  **(2026-06-15:本通过线随 WALL-3 重框待改——WALL-2c3 probe 实测 online 主墙非
+  member jaccard;见上 WALL-3 修订留痕。)**
 - **WALL-4**:大规模审计轻量化(聚合+异常样本)不丢小规模完整性;kernel perf watch
   指标入观测;若前三墙拆后 kernel 每千句占比 > 50% 或外推超阈,触发 PERF-1b。
   变异:审计漏记异常样本必被自测抓。

@@ -397,6 +397,14 @@ e 复现门 / f 语料扩量,全绿)。通过线兑现:多义 5/10 → 9/10(批�
   type_store recluster 周期全写(已知暂缓项)。**Q3 实测反预期:online centroid 侧
   51.2s ≫ jaccard 12.6s(jaccard 仅占 online 6%)——online 墙非符号 jaccard。**
   自证(零位移 / 确定性 / 双变异牙)全绿。2c/3 顺序与 WALL-3 重框见 DECISIONS。
+- **WALL-2c-shadow 完成(2026-06-16,诊断不入 run_all,未切主链)**:新增
+  `wall2c_shadow_check`,影子比较 current member-avg vs centroid V1(centroid cosine +
+  精确 avg-jaccard,零新参数)。默认 2k PASS:centroid 下 M3d LOO **9/10**(线 8/10),
+  M4b **4/4 strong / 4 nonfail**,三库 backend-load 零位移,确定性与两变异牙全绿。
+  偏移:total assignments=13,716;same_type=13,249;abstain→assign=337;assign→异簇=130;
+  score delta mean=0.004606631,p95=0.039570428,max=0.142470591。Adopt gate preview:
+  m3d/m4b/semantic_zero 均达标,但 **requires_flip_review=True**;2c-shadow 只证明
+  centroid 候选值得进入翻转审查,不等于可直接 adopt。
   WALL-3 / 4 kernel perf watch / 5 并行+硬件对照待建。
 
 ## 开放缺口

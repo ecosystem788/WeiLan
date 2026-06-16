@@ -657,3 +657,30 @@
   可共享/持久原语,顺带为 online 探路),再 WALL-3 按本探针重框为"online centroid/向量算术 +
   簇数",弃"符号签名"。证据:`memory_store/wall2c3_geography.json`、
   `weilan/lab/wall2c3_current_wall_probe.py`、`specs/M6a_wall2c3_current_wall_probe_design.md`。
+- **WALL-2c-shadow 立站:recall→centroid 影子先行,贴身护栏=M3d/M4b、沉积 30-36 结构性绝缘
+  (2026-06-15)**。WALL-2c3 定 recall 为 #1 墙后,2c 拆 member-explosion = 改打 cluster
+  centroid(O(member)→O(cluster)),属动 recall 语义。按房规(WALL-1a 影子先行)分
+  shadow→adopt:**2c-shadow 只读对照**——同份 members 上同时算 member-avg(现行)与候选
+  **V1(centroid cosine + 精确 avg-jaccard,零新参数,只换嵌入聚合)**,量化偏移(翻转分类 /
+  分差分布 / 近边界翻转)+ centroid 下复算 M3d/M4b,不切主链。**承重核实**:scheduler.step
+  里 `assignments` 只进 FrameResult、不喂竞争(喂竞争的是纯符号 `supports`),故 2c 爆炸半径
+  **只在 M3d(8/10)+ M4b(4/4+2)两张观测卷,沉积/竞争/30-36/M5 结构性绝缘**(shadow 须实证
+  三库逐位不变)——比上轮"强 30/36 护栏"更准,30/36 是外层网非主看门狗(母纲 WALL-2c bullet
+  已同步校准)。symbolic 有界签名暂缓(WALL-2c3 证符号侧是支流);centroid 持久 vs 读活
+  former、是否提为 online 共享代表(等 WALL-3 churn 探针)留 adopt/待拍,**不为 online 想象
+  过度设计**。**预注册 adopt 门槛**:M3d≥8/10 + M4b 4/4+2 + 三库逐位不变 + 翻转可解释,四者
+  全达才切主链。详单 `specs/M6a_wall2c_shadow_design.md`。先落申报,后实现。
+- **WALL-2c-shadow 完成裁决:centroid V1 通过硬门但不能直接 adopt,须先翻转审查
+  (2026-06-16)**。实现 `wall2c_shadow_check`(诊断不入 run_all,主链一字不动):
+  scheduler recall 点只读影子计算 centroid V1,返回原 assignments 不变;同时复算 M3d/M4b
+  与 Leipzig 2k 偏移。默认 2k PASS:**M3d centroid LOO 9/10**(线 8/10),
+  **M4b centroid 4/4 strong / 4 nonfail**,三库 backend-load 逐位等价(沉积/类型/流
+  绝缘实证),确定性 PASS,两变异牙 PASS(clone scorer / flip count tamper)。偏移事实:
+  13,716 assignments 中 same_type=13,249,abstain→assign=337,assign→异簇=130;
+  score delta mean=0.004606631,p95=0.039570428,max=0.142470591;Leipzig 子集
+  13,671 assignments 中翻转 464,near-boundary flips=335。裁决:centroid V1 值得进入
+  WALL-2c-adopt 前审查,但 **requires_flip_review=True**,尤其 `assign_to_other=130`
+  必须确认是否集中于标点/噪声 surface 而非清晰义项乱翻;未审前不得切主链。若翻转
+  不干净,下一候选应为 V2(top-k 精查 / centroid shortlist + exact refine / symbolic
+  代表),而非强行 adopt。证据:`memory_store/wall2c_shadow.json`,
+  `weilan/lab/wall2c_shadow_check.py`,`specs/M6a_wall2c_shadow_design.md`。
