@@ -388,7 +388,16 @@ e 复现门 / f 语料扩量,全绿)。通过线兑现:多义 5/10 → 9/10(批�
   member pairs/frame 仍 70.389/201.705/345.538(late/early=4.908977)。
   结论:2b 常数刀完成,member-explosion 复杂度墙仍登记为 WALL-2c(recall→centroid,
   动语义,另立强护栏)。
-  WALL-3 online O(1) 签名 / 4 kernel perf watch / 5 并行+硬件对照待建。
+- **WALL-2c3 地形复测完成(2026-06-15,诊断不入 run_all)**:在 WALL-1 配置
+  (sqlite delta + active window + recurrence externalized;默认 JSON 会测到 WALL-1 前的
+  store 墙)下 1k/2k/5k 实测。**@5k 当前墙排序 recall 225.6s > online 208.7s >
+  store 156.7s > kernel 90.2s**(前三 per-1k superlinear,kernel linear);旧 10k
+  (JSON 全量写)为 store 3161 > recall 2443 > online 925 > kernel 238。WALL-1 把
+  store 挤下榜首、RSS/句 528k→100k 递减(内存封顶);store 残余 superlinear =
+  type_store recluster 周期全写(已知暂缓项)。**Q3 实测反预期:online centroid 侧
+  51.2s ≫ jaccard 12.6s(jaccard 仅占 online 6%)——online 墙非符号 jaccard。**
+  自证(零位移 / 确定性 / 双变异牙)全绿。2c/3 顺序与 WALL-3 重框见 DECISIONS。
+  WALL-3 / 4 kernel perf watch / 5 并行+硬件对照待建。
 
 ## 开放缺口
 

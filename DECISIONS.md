@@ -622,3 +622,38 @@
   `weilan/memory/type_clusters.py`,`weilan/memory/working_frame.py`,
   `weilan/lab/wall2b_numpy_hot_path_check.py`,
   `specs/M6a_wall2b_numpy_hot_path_design.md`。
+- **WALL-2c3 地形复测立站:复测先于结构刀(2026-06-15)**。WALL-2b 核验干净(commit
+  7ed216f 改动范围未越禁区,`wall2b_numpy_hot_path_check` 复跑首手 PASS,762/501 pairs,
+  承重"跳 norm"牙用非归一化 provider 真翻簇)。但 2b 实测仅削 ~10%,反证 recall 热不在
+  浮点 cosine 而在 member 数 + symbolic jaccard + 对象开销。**下一步不直接进 WALL-2c/3**:
+  SCALE-PROBE 的 10k 地形(store 3161 / recall 2443 / online 925)是 WALL-1/2 之前的,
+  已过期——只表病灶类型,不表当前杠杆;在过期地形上盲建违"测到墙再动",且 2b 刚演示
+  直觉判热点能差一个量级。**裁定先立定向复测探针**(诊断,不入 run_all):宏观地形
+  **复用 SCALE-PROBE 跑 1k/2k/5k**(同口径可比,不重造 phase timing)+ 复用
+  `wall2_recall_cost_probe` 取 recall member_pairs 斜率 + **新增 online symbolic-jaccard
+  vs centroid-embedding 拆分**,答三问(当前最大墙 / 2c 触发是否仍在 / WALL-3 触发是否
+  仍在)定 2c-vs-3 顺序;带房规自证(零位移 + 确定性 + 空探针变异牙),加 RSS 采样验
+  WALL-1 内存封顶,quality 只读不重考。**2c 与 WALL-3 同原语**(bounded cluster
+  signature:centroid 已有 + 新增 symbolic context 签名),倾向合一站防 recall 打分器与
+  online 归簇器两套簇代表漂移(Codex 框架,采纳);2c 属语义改写,护栏=shadow scoring +
+  翻转清单 + 30/36 + 容差证书,留 2c 申报。详单
+  `specs/M6a_wall2c3_current_wall_probe_design.md`。先落申报,后实现。
+- **WALL-2c3 地形复测结果:WALL-1 把 store 挤下榜首,recall/online 成新双峰;Q3 反预期
+  ——online 墙不在符号 jaccard(2026-06-15)**。探针 `wall2c3_current_wall_probe`(诊断,
+  不入 run_all)在 **WALL-1 配置(sqlite delta + active window + recurrence externalized)**
+  下跑 1k/2k/5k——关键:默认 JSON 会测到 WALL-1 前的 store 墙,故必须显式驱动 sqlite 配置。
+  自证全绿(零位移 / 确定性 / 两变异牙)。**@5k 当前墙排序**:recall 225.6s > online 208.7s
+  > store 156.7s > kernel 90.2s,前三 per-1k superlinear、kernel linear;**旧 10k(JSON 全量写)
+  为 store 3161 > recall 2443 > online 925 > kernel 238**。**裁决性事实**:① WALL-1 把 store
+  从 #1 挤到 #3(语义/流 delta 生效),RSS/句 528k→100k 递减(active window 封顶,内存墙关闭);
+  ② store 残余 superlinear = `type_store` recluster 周期全写(WALL-1b-1 明示暂缓项),非语义/流;
+  ③ recall #1 superlinear,member_pairs 4.9×(wall2),**WALL-2c 触发坐实**;④ **Q3 反预期**:
+  online 拆分 centroid 51.2s ≫ jaccard 12.6s(jaccard 仅占 online 总 208s 的 6%),且拆分只覆盖
+  online ~30%、其余 ~70% 为每帧 384 维向量 churn(centroid 重建 + vector_sum 更新);
+  centroid_comparisons 87k→1.74M superlinear。**故 WALL-3 不能再框为"symbolic O(1) 签名"**
+  ——online 墙在 centroid/384 维向量算术与簇数,符号 jaccard 是支流。**共享原语是 centroid
+  (非符号签名)**:recall 改打 centroid(2c)、online 已用但 comparison 数超线性涨。
+  **建议(顺序待用户裁)**:先 2c(recall→centroid,#1 墙,杠杆最清晰,且把 centroid 提为
+  可共享/持久原语,顺带为 online 探路),再 WALL-3 按本探针重框为"online centroid/向量算术 +
+  簇数",弃"符号签名"。证据:`memory_store/wall2c3_geography.json`、
+  `weilan/lab/wall2c3_current_wall_probe.py`、`specs/M6a_wall2c3_current_wall_probe_design.md`。
