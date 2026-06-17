@@ -859,3 +859,18 @@
   **裁决:WALL-3 结构刀收口**——拆掉 centroid 重建后,余下最大层是 per-cluster cosine(M6b 簇数,硬规则不拆),
   WALL-3 无下一刀结构墙;per-member jaccard 仍 symbolic 休眠候选。证据:`weilan/memory/online_type.py`、
   `weilan/lab/wall3b_centroid_cache_check.py`、spec 交付记录、`logs/20260616.md`。
+- **WALL-4a / post-3b-geography-watch 立站:后 3b 地形重排 + kernel/audit runtime watch,只测不改
+  (2026-06-16,用户授权设计)**。WALL-4 入口诊断站——母纲 WALL-4(audit-light + kernel watch)及其顺序
+  拍于拆墙前,WALL-1/2/3 改了成本结构、WALL-2c3 地形图过期,故先重排地形(测到墙再动,承 3a→3b 探针先行
+  纪律),**不直接开 audit-light / PERF-1b**。性质钉死:只测不改 / 不入 run_all / 不开 audit-light / 不开
+  PERF-1b / 不减 cosine / 不碰 M6b 簇数。复用 m6a_scale_probe 非侵入 instrument,1k/2k/5k WALL-1 配置真实流,
+  输出**六组账**:① 宏观相位地形(store/recall/online/kernel/provider/other 排序 + superlinear 分类,对照
+  WALL-2c3 旧序)② kernel watch(slot/step/均时/候选分布)③ **audit runtime≈0 确认账**(负证明:已 grep
+  实证 scheduler/memory 流路零 WIR-verify/guard/overmerge 调用;≈0 则 audit-light 挂起)④ store 残留
+  (type_store recluster 全写)⑤ recall 残留(symbolic member jaccard)⑥ online M6b 信号(cosine/cluster_count
+  = M6b 死刑线第一帧心电图,登记不裁)。**触发条件分两类(守红线 #7)**:kernel→PERF-1b 仅在【架构类】
+  per-1k superlinear 或内部结构爆炸;kernel linear 但致 M6b 实验跑不完属【可行性类】,记录另议、**不当架构墙**;
+  **仅占比上升不触发**(份额相对数,拆墙后机械升)。裁决路由:store 残→WALL-1c / recall member 残→WALL-2d /
+  cosine→移交 M6b 不拆 / kernel superlinear→PERF-1b / audit≈0→audit-light 挂起 / provider→WALL-5。尺度甲
+  (1k/2k/5k,模糊再补 10k seconds-only 单趟)。四变异牙(植入 runtime audit / 错分 linear / 漏计相位 / 确定性)。
+  先落申报,后实现。证据:`specs/M6a_wall4a_post3b_geography_watch_design.md`。

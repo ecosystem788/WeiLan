@@ -58,6 +58,12 @@ run_all 24/24)。继续小修小补"像拿牙签修水坝"。下一步是把"能
 - **WALL-4 — audit-light + kernel perf watch**。规模下审计只留聚合 + 异常样本
   (小规模仍完整);kernel 加 perf watch(每千句 slot / step / 均时 / 候选分布)。
   **kernel 先监控不开刀**;前三墙拆后若占比浮上来再 PERF-1b。
+  **(2026-06-16 重框:WALL-4 入口先做 WALL-4a / post-3b-geography-watch——WALL-1/2/3 改了地形、
+  WALL-2c3 旧图过期,先 1k/2k/5k 重排 store/recall/online/kernel/audit/provider 六相,kernel/audit 只
+  watch 不开刀;audit 经 grep 实证 scheduler/memory 流路零审计调用,缩成 runtime≈0 确认账、audit-light
+  默认挂起;kernel 触发拆架构类[superlinear]/ 可行性类[linear 但实验跑不完,不当架构墙],仅占比上升不触发。
+  下一刀按地形裁决路由[WALL-1c / WALL-2d / 移交 M6b / PERF-1b / audit-light / WALL-5]。见
+  specs/M6a_wall4a_post3b_geography_watch_design.md。)**
 - **WALL-5 — parallel probe harness / hardware contrast**。并行只在确定性安全处
   (独立 probe / floor 复查 / 分片 rebuild / 批嵌入);UHD620 向量批处理**对照实验**,
   不进主承诺。**多核要建立在可分片、可批量、可复现之上**。

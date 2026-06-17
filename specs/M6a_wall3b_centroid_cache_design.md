@@ -126,6 +126,11 @@ def absorb(self, vec):                           # 唯一改 vector_sum/count �
 - 新增 `weilan/lab/wall3b_centroid_cache_check.py` 入 run_all fast(wall2c_adopt 后,27→28 fast)。
 - 向后兼容确认:`save_online_type_store` 显式列 7 字段(不用 asdict)、`load_online_type_store` 按关键字构造,
   新默认字段不入盘、不破 online_type_t1_check 的 from_state resume。
+- 实现口径校正(对申报「怎么测」#1):考卷实际用**受控 42 句**(非 Leipzig)+ former `records()`(cached vs
+  uncached)逐位等价 + `from_state` resume;**未单独**做 Leipzig-scale / `type_store` backend-load centroid
+  比较——Leipzig 规模等价由 `real_stream_m4c`(缓存默认开,run_all 32/32)隐式覆盖;`type_store` centroid
+  等价由 `wall2c_adopt`(缓存开)覆盖(records() centroid 同源喂 type_store,逐位不变)。受控 42 含苹果
+  [17,3] 多簇,已充分压 centroid 缓存多质心路径。
 
 ### run_all 尾部(主门禁)
 
