@@ -447,11 +447,21 @@ e 复现门 / f 语料扩量,全绿)。通过线兑现:多义 5/10 → 9/10(批�
   **perf**:复跑 wall3a smoke,centroid_rebuild **0.4825s→0.0606s**(↓~8×)、`biggest_layer` 从 centroid
   翻转为 cosine(= M6b 信号、不拆);2k 预期 19.94s→~0.3s(hit_ratio 0.9825)。**WALL-3 结构刀到此为止**
   ——余下最大层 per-cluster cosine 是 M6b 簇数心电图,归 M6b 不拆。
+- **WALL-4a post-3b geography watch 完成(2026-06-16,诊断不入 run_all,只测不改)**:WALL-1/2/3 后地形
+  重排。**1k/2k 实测排序:store 167s ≫ recall 36 > kernel 32 > online 12(@2k,store 为次名 4.6×)**;
+  对照 WALL-2c3 旧序@5k(recall 225 > online 208 > store 156 > kernel 90)**彻底翻盘**——WALL-2c/3b 砍掉
+  recall/online 后,**store 的 type_store recluster 周期全写暴露成跑赢全场的超线性墙**(边际 per-1k 65→102);
+  kernel 边际反降(21→10.6)= linear、非墙。audit runtime≈0(static 无引用 + sentinel 0 双层)→ audit-light
+  挂起。M6b 心电图首帧:cluster_count 均值 11.06→11.63(基本平)、max 255→459。**裁决路由:store → WALL-1c
+  (type_store / recluster delta)**。5k 未达(本机随机杀单进程长跑 ~1.5–2.5k,非 OOM、偶发;路由由 1k/2k
+  决定,5k 翻不动)。smoke 全牙绿。详 DECISIONS、spec 交付记录。
 
 ## 开放缺口
 
-- M6b 规模墙:store / recall / online 满量程皆 O(N²)(见 M6a 节六票);M6b 优化前
-  不宜直进。(PROFILE-DRIFT-1 的质量地板退化已修复,见上;此处只余规模性能墙。)
+- M6b 规模墙:WALL-1/2/3 已拆 store(delta)/ recall(index+numpy+centroid)/ online(centroid cache);
+  WALL-4a 后 3b 重排实测(2k)**store 周期全写残留是当前跑赢全场超线性墙 → 下一站 WALL-1c**;recall/online
+  已大降、kernel linear、per-cluster cosine = 簇数归 M6b 不拆。M6b 优化前不宜直进。(PROFILE-DRIFT-1 质量
+  地板退化已修复。)
 - 输出边界:已有检索式嘴(M5),但尚无生成式复述/多轮对话层;答案仍以
   结构化读出和血统为中心。
 - OOV 零弃权:先天规则层对词表外内容词满信心做句法,噪声沉积

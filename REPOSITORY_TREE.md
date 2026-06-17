@@ -368,7 +368,8 @@ memory_store/
 ├── wall2c_adopt_gate_review.json
 ├── wall2c_shadow.json
 ├── wall2c_v2_hybrid_review.json
-└── wall3a_online_churn.json
+├── wall3a_online_churn.json
+└── wall4a_geography.json
 specs/
 ├── CORPUS-2_real_corpus_program.md
 ├── M2_arbitration_design.md
@@ -397,6 +398,7 @@ specs/
 ├── M6a_wall2c_v2_hybrid_review_design.md
 ├── M6a_wall3a_online_vector_churn_probe_design.md
 ├── M6a_wall3b_centroid_cache_design.md
+├── M6a_wall4a_post3b_geography_watch_design.md
 ├── OBS-1_observatory.md
 ├── OBS-2_observatory_v1.md
 ├── OBS-3_observatory_m3.md
@@ -482,7 +484,8 @@ weilan/
 │   ├── wall2c_shadow_check.py
 │   ├── wall2c_v2_hybrid_review_check.py
 │   ├── wall3a_online_churn_probe.py
-│   └── wall3b_centroid_cache_check.py
+│   ├── wall3b_centroid_cache_check.py
+│   └── wall4a_post3b_geography_watch.py
 ├── language_ingress/
 │   ├── __init__.py
 │   ├── distribution_profile.py

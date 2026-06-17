@@ -874,3 +874,17 @@
   cosine→移交 M6b 不拆 / kernel superlinear→PERF-1b / audit≈0→audit-light 挂起 / provider→WALL-5。尺度甲
   (1k/2k/5k,模糊再补 10k seconds-only 单趟)。四变异牙(植入 runtime audit / 错分 linear / 漏计相位 / 确定性)。
   先落申报,后实现。证据:`specs/M6a_wall4a_post3b_geography_watch_design.md`。
+- **WALL-4a post-3b geography watch 完成:地形翻盘,store recluster 全写是当前最大墙 → 路由 WALL-1c
+  (2026-06-16,诊断不入 run_all)**。新增 `weilan/lab/wall4a_post3b_geography_watch.py`(只读,复用
+  m6a_scale_probe instrument,WALL-1 配置;`--measure-only` 单趟 + 增量落盘加固本机长跑)。**1k/2k 实测排序:
+  store 167s ≫ recall 36 > kernel 32 > online 12(@2k,store 4.6× 次名);边际 per-1k:store 65→102
+  superlinear、kernel 21→10.6 降=linear、recall/online 轻**。对照 WALL-2c3 旧序@5k(recall 225 > online
+  208 > store 156 > kernel 90)**彻底翻盘**:WALL-2c/3b 砍掉 recall/online 后,store 的 type_store recluster
+  周期全写暴露成跑赢全场超线性墙。audit runtime≈0(static 无引用 + sentinel 0 双层负证明)→ **audit-light
+  挂起**;kernel linear 且非最大 → 可行性闸都不触发;per-cluster cosine = 簇数 → M6b 不拆。M6b 心电图首帧:
+  cluster_count 均值 11.06→11.63(基本平,好兆头)、max 255→459。**裁决:store 最大 + superlinear → 下一站
+  WALL-1c(type_store / recluster delta)**;决定性(store 4.6× 领先 + 边际超线性,5k 翻不动)。**5k 未达**:
+  本机 3 次随机杀单进程长跑 ~1.5–2.5k,**非 OOM**(实测内存<60%;m6a 此前单进程跑过 10k,判偶发非架构);
+  superlinear 按边际判(2 点累积均值会欠判),秒数跨趟抖~24%,按红线 #7 只认排序/类——结论稳。smoke 全牙绿
+  (五 check + 三牙)。证据:`memory_store/wall4a_geography.json`、`weilan/lab/wall4a_post3b_geography_watch.py`、
+  spec 交付记录、`logs/20260616.md`。

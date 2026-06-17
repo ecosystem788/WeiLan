@@ -43,13 +43,16 @@ finally 恢复,"organs are never edited")、`timed_slot`/`timed_step`(包 `run_s
    kernel_competition_seconds / kernel_step_seconds / slot_count / kernel_step_count
    seconds_per_slot / steps_per_slot / candidate_count_histogram / slot_count_per_1k
 
-3. audit runtime≈0 确认账(负证明,非主轴;给地板敲一下确认下面不空洞)
-   runtime_wir_verify_call_count        # 期望 0
+3. audit runtime≈0 确认账(负证明,非主轴;**静态扫描 + 运行时 sentinel 双层**——仅 monkeypatch 计数可能
+   因函数根本不在 runtime import graph 而"显空",两层合起来才硬)
+   static_refs_in_runtime_path = []     # AST 扫 scheduler / memory streaming / ingest / persist 源码,
+                                        #   确认不直接引用 WirVerifier / WirGuard / overmerge 入口
+   runtime_wir_verify_call_count        # sentinel 计数,期望 0
    runtime_guard_audit_call_count       # 期望 0
    runtime_overmerge_audit_call_count   # 期望 0
    audit_light_trigger = suspended
    范围:scheduler / memory streaming / online ingest / persistence path
-   裁决:≈0 → audit-light 挂起;若发现 runtime audit 调用 → 再测 seconds / per-1k / payload
+   裁决:静态无引用 且 runtime sentinel≈0 → audit-light 挂起;任一非空 → 再测 seconds / per-1k / payload
 
 4. store 残留(WALL-2c3 已登记 type_store recluster 周期全写为残余 superlinear)
    semantic/stream delta rows / type_store write seconds / recluster period
@@ -101,7 +104,8 @@ provider 成墙               → WALL-5 / provider cache
 
 ## 通过线(诊断站:问得到答案 + 有牙)
 
-1. 六组账非空(audit 账为负证明,期望全 0),各相 per-1k 斜率 + superlinear 分类出账,当前墙排序出账。
+1. 六组账均出账;**audit 账"非空"= 结构非空**(静态扫描结果 + runtime sentinel counter + trigger=suspended),
+   允许 count=0、非秒数非空。各相 per-1k 斜率 + superlinear 分类出账,当前墙排序出账。
 2. 关键对照:后 WALL-1/2/3 排序 vs WALL-2c3 旧序(recall 225.6 / online 208.7 / store 156.7 /
    kernel 90.2 @5k)——谁升谁降、谁仍 superlinear 出账。
 3. 路由表各支有数据支撑(贴标签:残留 / M6b / kernel / audit / provider)。
@@ -113,9 +117,11 @@ provider 成墙               → WALL-5 / provider cache
 - **确定性**:同流同种子,六组计数逐位一致(seconds 排除)。
 - **包装零位移**:instrument 前后聚类结果(records()/cluster_count trace)逐位不变(只读不改)。
 - **变异牙(四颗)**:
-  1. 人为植入一次 runtime WIR verify 调用 → audit≈0 确认账必红(证负证明有牙,不是空过)。
+  1. 人为在 scheduler 流路插入一次 audit **sentinel** 调用(不跑完整 WIR verifier,免把考试期器官塞进
+     runtime)→ audit≈0 确认账(static 或 runtime sentinel 任一)必红。
   2. 人为把一条 superlinear 序列喂 `classify_per_thousand` 标成 linear → 分类牙必红。
-  3. 人为漏计一相 seconds → 相位地形账不闭合 / 排序错乱被抓。
+  3. 人为漏计一**主**相位 → `missing_phase` / `ranking_sanity` 必红(抓"漏大账";**不**要求 accounted_seconds
+     严格等于 total_runtime——m6a 计时有嵌套/wrapper overhead,严格闭合会把探针做成脆瓷)。
   4. 同流同种子输出逐位一致(确定性牙)。
 
 ## 范围(只此)
@@ -138,4 +144,58 @@ provider 成墙               → WALL-5 / provider cache
 
 按裁决路由表选下一站(WALL-1c / WALL-2d / 移交 M6b / PERF-1b / 可行性闸另议 / audit-light / WALL-5)。
 
-## 交付记录(实现后补)
+## 交付记录(2026-06-16 实现并完成;诊断不入 run_all)
+
+### 改动清单
+
+- 新增 `weilan/lab/wall4a_post3b_geography_watch.py`:只读 instrument,复用 `m6a_scale_probe` 的
+  `instrument`/`timed_slot`/`timed_step`/`classify_per_thousand`(相位定义不漂),WALL-1 配置真实流;
+  六组账(macro geography / kernel watch / audit runtime≈0 双层负证明 / store 残留 / recall 残留 /
+  online M6b 信号)+ 三 check(report_nonvacuous / phase_accounting_sanity[软] / audit_confirmation)+
+  三牙(audit_sentinel / classify_mislabel / missing_phase)。不改聚类/算法/kernel/沉积/recall。
+- 加固(本机长跑随机被杀后):① `--measure-only`(跳过 smoke 已验的 zero/det 趟,measure 在干净进程跑)
+  ② `_write_partial`(每里程碑增量落盘,死也保住已达点)③ 每 500 帧进度打印。
+- audit 负证明双层(承用户建议):static AST 扫 scheduler/memory 流路无 WIR/guard/overmerge import +
+  runtime sentinel(WirVerifier.verify_* 调用计数);phase_accounting_sanity 软化(抓漏主相位,不要求
+  秒数严格闭合);kernel 触发拆架构类/可行性类。
+
+### probe RESULT(诊断站,RESULT 即此)
+
+- **smoke(100/200/300)全绿**:audit_static_refs=none;wrapper_semantic_zero_displacement / deterministic_counts /
+  report_nonvacuous / phase_accounting_sanity / audit_confirmation 五 check PASS;audit_sentinel /
+  classify_mislabel / missing_phase 三牙 PASS;RESULT: PASS。
+- **真实 1k/2k(measure-only,WALL-1 配置)**:地形重排实测——
+
+  ```text
+  相位 seconds          1k       2k     边际per-1k(1k→2k)   类
+  store               65.31   167.26    65 → 102           superlinear(跑赢全场)
+  recall              17.26    36.30    17 → 19            superlinear(轻)
+  kernel_competition  21.06    31.69    21 → 10.6(降)     linear(非墙)
+  online               5.26    12.18     5 → 7             superlinear(轻)
+  @2k 排序: store 167 ≫ recall 36 > kernel 32 > online 12  (store 为次名 4.6×)
+  对照 WALL-2c3 旧序@5k: recall 225 > online 208 > store 156 > kernel 90
+  audit: static_refs=none, sentinel=0 → suspended
+  M6b 信号: cluster_count 均值 11.06→11.63(基本平), max 255→459, new/absorb 0.88→0.84
+  ```
+
+- **裁决路由:store 最大 + superlinear → WALL-1c(type_store / recluster delta)。** 决定性(store 4.6× 领先
+  且边际超线性,5k 翻不动)。
+- **5k 未达**:本机 3 次随机杀单进程长跑于 ~1.5–2.5k,**非 OOM**(用户实测内存 <60%;m6a 此前跑过 10k,
+  判偶发非架构问题)。superlinear 按**边际**(65→102)判而非 3 点 classifier(2 点累积均值 1.28<1.5 会欠判);
+  路由立足边际 + 4.6× 压倒排序,结论稳。秒数跨趟抖 ~24%(机器态),按红线 #7 只认排序/类。
+- 数据落 `memory_store/wall4a_geography.json`(2 点 + 六组账 + 路由 + status);raw 转储归 `logs/20260616.md`。
+
+### 变异输出(三牙,smoke 实测全过)
+
+- `audit_sentinel_tooth`:植入一次 runtime WIR verify 调用 → audit 确认账必红(PASS:bad input rejected)。
+- `classify_mislabel_tooth`:superlinear 序列被标 linear → 分类牙必红(PASS)。
+- `missing_phase_tooth`:漏计一主相位 → phase_accounting_sanity 必红(PASS)。
+
+### 未决问题
+
+- **5k 第 3 点未取**:本机单进程长跑 ~1.5–2.5k 随机被杀(非 OOM,偶发)。补法(非阻断,路由已定):
+  独立终端跑 `--milestones 1000,2000,5000 --measure-only`(增量落盘,绕开后台工具),得手再回填本记录的
+  formal 3 点分类。
+- **下一站 = WALL-1c(type_store / recluster delta)**:store 周期全写是后 WALL-1/2/3 暴露的跑赢全场超线性墙。
+- audit-light 挂起(runtime≈0 锁定);recall symbolic member(WALL-2d)、provider(WALL-5)、kernel
+  可行性闸均未触发,登记备用。per-cluster cosine = 簇数仍归 M6b 不拆。
