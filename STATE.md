@@ -430,6 +430,15 @@ e 复现门 / f 语料扩量,全绿)。通过线兑现:多义 5/10 → 9/10(批�
   `run_all --all` **31/31**(27 fast + 4 perf)。口径钉死:当前 consumer boundary 下性能优先
   裁决、非语义优越;重开门约定立约(将来消费 assignment 须复审),见 DECISIONS。
   **WALL-2c 系列(shadow→gate-review→v2-hybrid-review→adopt)收官。**
+- **WALL-3a online vector churn probe 完成(2026-06-16,诊断不入 run_all,只读未切主链)**:
+  online ingest 成本拆三层账 + provider。**2k 三层 seconds:occ-无关 centroid 重建 19.94s ≫ occ-相关
+  per-cluster cosine 6.48s ≫ occ-相关 per-member jaccard 1.35s**;centroid `ideal_cache_hit_ratio`
+  **0.9825**(每次失效被重算 57.1×,98.2% 纯重复),smoke→2k hit_ratio 0.939→0.982、重复 16.4×→57.1×
+  (簇数涨,缓存价值规模化更扎实)。**裁决:biggest=occ-无关 centroid 重建 → 开 WALL-3b-centroid-cache**;
+  per-cluster cosine(322113=簇数)留 M6b 心电图不拆,per-member jaccard(415079)登记 symbolic 休眠
+  候选,provider.vector 线性归 provider。自证:smoke 全牙绿(零位移/确定性/三 check + 两篡改牙),
+  2k counts 跨进程两趟逐位一致。本机 3 趟串跑 2k 两次被 OS 杀,加 `--seconds-only` 单趟规模模式收口
+  (详 DECISIONS、spec 交付记录)。下一刀 WALL-3b-centroid-cache(occ-无关 centroid 缓存)。
 
 ## 开放缺口
 

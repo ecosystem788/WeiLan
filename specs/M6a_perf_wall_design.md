@@ -45,7 +45,12 @@ run_all 24/24)。继续小修小补"像拿牙签修水坝"。下一步是把"能
   embedding(comparison 数 superlinear),另约 70% online 成本未细分(384 维向量
   churn / centroid 重建 / vector_sum 更新)。WALL-3 重框:先发 online churn 细分探针,
   再定 centroid cache / mutable accumulator / bounded signature / top-k,弃"符号签名
-  优先"。原文留痕。见 DECISIONS 2026-06-15、specs/M6a_wall2c3_current_wall_probe_design.md。)**
+  优先"。原文留痕。见 DECISIONS 2026-06-15、specs/M6a_wall2c3_current_wall_probe_design.md。
+  **WALL-3a 已立站(2026-06-15)**:online churn 三层账 + provider——occ-无关 centroid/norm 重建
+  (WALL-3b-cache 候选)/ occ-相关 per-cluster cosine(= 簇数 = M6b 心电图,只标记不拆)/ occ-相关
+  per-member jaccard(簇内 member-explosion,symbolic 休眠候选)/ provider.vector(线性,归 provider)。
+  硬规则:可 cache occ-independent、将来可压 per-member,但不减/近似 per-cluster cosine(M6b 簇数)。
+  见 specs/M6a_wall3a_online_vector_churn_probe_design.md。)**
 - **WALL-4 — audit-light + kernel perf watch**。规模下审计只留聚合 + 异常样本
   (小规模仍完整);kernel 加 perf watch(每千句 slot / step / 均时 / 候选分布)。
   **kernel 先监控不开刀**;前三墙拆后若占比浮上来再 PERF-1b。

@@ -326,6 +326,7 @@ logs/
 ├── 20260613.md
 ├── 20260614.md
 ├── 20260615.md
+├── 20260616.md
 ├── m6a_floor_diag.txt
 ├── m6a_probe_full_run.txt
 ├── m6a_profdrift_10k.txt
@@ -366,7 +367,8 @@ memory_store/
 ├── wall2c3_geography.json
 ├── wall2c_adopt_gate_review.json
 ├── wall2c_shadow.json
-└── wall2c_v2_hybrid_review.json
+├── wall2c_v2_hybrid_review.json
+└── wall3a_online_churn.json
 specs/
 ├── CORPUS-2_real_corpus_program.md
 ├── M2_arbitration_design.md
@@ -393,6 +395,7 @@ specs/
 ├── M6a_wall2c_adopt_gate_review_design.md
 ├── M6a_wall2c_shadow_design.md
 ├── M6a_wall2c_v2_hybrid_review_design.md
+├── M6a_wall3a_online_vector_churn_probe_design.md
 ├── OBS-1_observatory.md
 ├── OBS-2_observatory_v1.md
 ├── OBS-3_observatory_m3.md
@@ -476,7 +479,8 @@ weilan/
 │   ├── wall2c_adopt_check.py
 │   ├── wall2c_adopt_gate_review_check.py
 │   ├── wall2c_shadow_check.py
-│   └── wall2c_v2_hybrid_review_check.py
+│   ├── wall2c_v2_hybrid_review_check.py
+│   └── wall3a_online_churn_probe.py
 ├── language_ingress/
 │   ├── __init__.py
 │   ├── distribution_profile.py

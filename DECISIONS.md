@@ -796,3 +796,35 @@
   cluster)≤ member_pairs(jaccard/member),旧检查假设相等过时——不等式正是拆墙体现)+ split 入
   report。probe PASS(2k + 500)。证据:`memory_store/wall2_recall_cost.json`、
   `weilan/lab/wall2_recall_cost_probe.py`。
+- **WALL-3a-online-vector-churn-probe 立站:online churn 三层账,WALL-3/M6b 边界钉死(2026-06-15)**。
+  承 WALL-2c3 重框(online #2 墙,弃符号签名优先)+ symbolic probe(符号两头非墙)。讨论收口判据从
+  "constant/pressure"精化为 **occ-无关/occ-相关,且 occ-相关再劈 cluster/member**(读 online_type:
+  `centroid()` occ-无关、cosine per-cluster、`_blended` jaccard per-member)。**三层账 + provider**:
+  ① occ-independent centroid/norm 重建(工程重复,大头则开 WALL-3b-centroid-cache);② occ-dependent
+  per-cluster cosine(= 簇数 = **M6b 结构数心电图,只标记不拆**);③ occ-dependent per-member jaccard
+  (簇内 member-explosion,非 M6b 簇数信号,登记 symbolic 休眠候选);④ provider.vector(per-occurrence
+  线性,归 provider/WALL-5,非结构刀)。**硬规则钉死**:`WALL-3 可缓存 occ-independent cluster state、
+  将来可压 per-member work,但不能减少/近似/跳过 per-cluster cosine comparisons(= M6b 观测的簇数)`
+  ——可擦发热螺丝,不能剪簇数心电图。**WALL-3 结构刀候选仅第①类(centroid cache)**。**symbolic 站
+  口径微调**:之前"不立"过死,准确为 **休眠候选**——jaccard recall 5%/online 6% 当前非墙(2k 簇内
+  member 小)、superlinear 规模化才涨,触发条件"per-member jaccard 实测成墙",拆它不碰簇数/M6b。
+  探针只读、不优化、不入 run_all、不碰簇数。先落申报,后实现。证据:
+  `specs/M6a_wall3a_online_vector_churn_probe_design.md`。
+- **WALL-3a online vector churn probe 完成:三层账坐实 centroid 重建是大头,开 WALL-3b-centroid-cache
+  (2026-06-16)**。只读 instrument(patch `OnlineCluster.centroid`/`centroid_similarities`/`_blended`/
+  `__init__`/`_assign_one`,复用 WALL-1 配置真实流,不改聚类、不入 run_all)。**2k 三层 seconds:occ-无关
+  centroid 重建 19.94s ≫ occ-相关 per-cluster cosine 6.48s ≫ occ-相关 per-member jaccard 1.35s**——
+  centroid 重建绝对大头。**ideal_cache_hit_ratio=0.9825**(每次 vector_sum 失效,centroid 被重算 57.1 次,
+  98.2% 纯重复);smoke(300)→2k:hit_ratio 0.9389→0.9825、重复 16.4×→57.1×(簇越多重复越狠,拆墙价值
+  规模化更扎实)。**四岔裁决**:① centroid 重建大头 → **开 WALL-3b-centroid-cache**(逐位等价 + 簇数
+  trace 不变);② per-cluster cosine(322113 比较 = 簇数 = M6b 心电图)只标记不拆;③ per-member jaccard
+  (415079,簇内 member,当前小)登记 symbolic 休眠候选;④ provider.vector per-occurrence 线性归 provider。
+  自证:smoke 全牙绿(zero_displacement/determinism/nonvacuous/centroid_requests_cover_cosine/
+  invalidation_partition + centroid_tamper/partition_tamper);2k counts 与独立另一趟逐位一致(跨进程
+  determinism:8212/469149/322113/415079/6886)。**过程裁决**:3 趟串跑 2k 本机两次被 OS 杀(无 traceback、
+  内存 <70%、Defender 实时扫 + C: 95% 满,疑跨趟 RAM 尖峰)→ 加 `--seconds-only` 单趟规模模式(correctness
+  三牙尺度无关、smoke 已证,满尺度只跑 1 趟取 seconds,zero_displacement/determinism 标 SKIP)。**恒真检查
+  记账**:`invalidation_partition` 在真实数据上恒真(`existing=assign−new` 反推,互斥单一真相源的正确后果),
+  牙在 `partition_tamper`;真正横向牙是 `centroid_requests≥cosine_comparisons`。证据:
+  `memory_store/wall3a_online_churn.json`(mode=seconds_only)、`weilan/lab/wall3a_online_churn_probe.py`、
+  spec 交付记录、`logs/20260616.md`。
