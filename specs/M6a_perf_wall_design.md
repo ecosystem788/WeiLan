@@ -51,6 +51,10 @@ run_all 24/24)。继续小修小补"像拿牙签修水坝"。下一步是把"能
   per-member jaccard(簇内 member-explosion,symbolic 休眠候选)/ provider.vector(线性,归 provider)。
   硬规则:可 cache occ-independent、将来可压 per-member,但不减/近似 per-cluster cosine(M6b 簇数)。
   见 specs/M6a_wall3a_online_vector_churn_probe_design.md。)**
+  **(WALL-3a 已完成 2026-06-16:2k 三层 seconds centroid 重建 19.94s ≫ cosine 6.48s ≫ jaccard 1.35s,
+  hit_ratio 0.9825[98.2% 重建纯重复]→ 裁决开 WALL-3b。**WALL-3b-centroid-cache 已立站 2026-06-16**:
+  occ-无关 centroid lazy memoize + 失效于变更,逐位等价[seam 关缓存对照]+ 簇数/cosine 比较数不变[M6b
+  心电图]+ 三变异牙,切主链入 run_all。见 specs/M6a_wall3b_centroid_cache_design.md。)**
 - **WALL-4 — audit-light + kernel perf watch**。规模下审计只留聚合 + 异常样本
   (小规模仍完整);kernel 加 perf watch(每千句 slot / step / 均时 / 候选分布)。
   **kernel 先监控不开刀**;前三墙拆后若占比浮上来再 PERF-1b。

@@ -1,7 +1,7 @@
 # STATE — 已测真相
 
-最后验证:2026-06-15,`python -m weilan.lab.run_all --all --jobs 4` 30/30 绿(414.1s 热缓存)。
-回归网已分层(快层 26 默认 / `--all` 全网 30;只增不减但分层,见 DECISIONS);
+最后验证:2026-06-16,`python -m weilan.lab.run_all --all` 32/32 绿(1195.5s 串行热缓存)。
+回归网已分层(快层 28 默认 / `--all` 全网 32;只增不减但分层,见 DECISIONS);
 日常跑快层,提交/推送前跑全网。本文件只记录测量结果;就绪与否问 lab,不问本文件。
 
 **当前进度**:M1–M5 全站通过(工程站完成,牌桌见各节);CORPUS-2 真实
@@ -439,6 +439,14 @@ e 复现门 / f 语料扩量,全绿)。通过线兑现:多义 5/10 → 9/10(批�
   候选,provider.vector 线性归 provider。自证:smoke 全牙绿(零位移/确定性/三 check + 两篡改牙),
   2k counts 跨进程两趟逐位一致。本机 3 趟串跑 2k 两次被 OS 杀,加 `--seconds-only` 单趟规模模式收口
   (详 DECISIONS、spec 交付记录)。下一刀 WALL-3b-centroid-cache(occ-无关 centroid 缓存)。
+- **WALL-3b centroid cache 完成(2026-06-16,切主链)**:`OnlineCluster.centroid()` lazy memoize +
+  `absorb` 失效,former `use_centroid_cache` seam(默认开)。**逐位等价**——`run_all --all` **32/32**
+  (28 fast + 4 perf,1195.5s),online_type_t1 / recall_loop_m4b / wall2c_adopt / real_stream_m4c 全绿,
+  缓存值与重算 bit-identical;新 `wall3b_centroid_cache_check` 入 fast(逐位等价 + cosine 比较数 /
+  cluster_count trace 不变 + 确定性 + 冷读 + 三变异牙)。**硬规则守住**:cosine 比较数(= M6b 簇数)未动。
+  **perf**:复跑 wall3a smoke,centroid_rebuild **0.4825s→0.0606s**(↓~8×)、`biggest_layer` 从 centroid
+  翻转为 cosine(= M6b 信号、不拆);2k 预期 19.94s→~0.3s(hit_ratio 0.9825)。**WALL-3 结构刀到此为止**
+  ——余下最大层 per-cluster cosine 是 M6b 簇数心电图,归 M6b 不拆。
 
 ## 开放缺口
 

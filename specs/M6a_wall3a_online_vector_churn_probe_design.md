@@ -168,6 +168,10 @@ provider:
 - 过程加固(本机 3 趟串跑 2k 两次被 OS 杀后):① `run_stream` 加 `label` 参数 + 每 500 帧进度打印
   (长跑可见、死亡可定位到帧);② `--seconds-only` 单趟规模模式——满尺度只跑 1 instrumented 趟取
   seconds,`zero_displacement`/`determinism` 标 SKIP(只读包装尺度无关、smoke 已证),report 加 `mode`。
+- 检查加固(2026-06-16,用户授权):`check_invalidation_partition` 加 `existing ≥ 0` 交叉护栏(sum
+  分支恒真,留作文档 + `partition_tamper` 牙)+ 新 `selftest_negative_existing_tamper`,接线入自测循环
+  (篡改牙 2→3)。上列 smoke/2k RESULT 系加固前实跑(2 牙);加固经纯函数测试验证(py_compile + check
+  真数据不误拒 + 直接拒 existing<0 + 3 牙全开火),check 逻辑 stream-无关故未重跑流。
 
 ### probe RESULT(诊断站不入 run_all,RESULT 即此)
 
@@ -187,15 +191,19 @@ provider:
   必红(PASS:bad input rejected)。
 - `partition_tamper`:把 new_cluster_creations +1 破坏 partition 和 → `check_invalidation_partition`
   必红(PASS:bad input rejected)。
+- `negative_existing_tamper`(2026-06-16 加固):partition 和保持自洽但令 existing=−1(new>assign)→
+  `check_invalidation_partition` 的 `existing ≥ 0` 交叉护栏必红(纯函数验证 PASS:bad input rejected)。
 
 ### 未决问题
 
-- **`invalidation_partition` 在真实数据上恒真**:`existing_updates = assign_one_calls − new_creations`
-  反推,故 `existing + new == invalidations` 必然成立——这是互斥口径(单一真相源 = assign_one_calls)的
-  正确后果,牙落在 `partition_tamper` 篡改自测;真正有横向牙的是 `centroid_requests ≥ cosine_comparisons`
-  (两独立计数器)。若要 partition 对 resume 误充 `__init__` 计数也有真牙,可加 `existing ≥ 0 /
-  new ≤ assign_one_calls` 两行护栏(本次未加:当前单趟连续 scheduler 不触发 cold-resume,`__init__`
-  仅在 `_assign_one` 内开簇)。
+- **`invalidation_partition` 的 sum 分支恒真,已补真护栏(2026-06-16,resolved)**:`existing = assign −
+  new` 反推,故 `existing + new == invalidations` 必然成立——互斥单一真相源(assign_one_calls)的正确
+  后果,留作文档 + `partition_tamper` 牙。**已加 `existing ≥ 0` 交叉护栏**:`new_creations`(__init__ patch)
+  不得超 `assign_one_calls`(_assign_one patch),两独立计数器的真交叉,catch cold-resume 经 `__init__`
+  在 `_assign_one` 外误充簇数;配 `selftest_negative_existing_tamper`。纯函数测试 PASS(check 真数据不误拒 +
+  直接拒 existing<0 + 两牙开火),check 逻辑 stream-无关未重跑流。另一横向牙 `centroid_requests ≥
+  cosine_comparisons` 仍在。当前单趟连续 scheduler 不触发 cold-resume(`__init__` 仅在 `_assign_one` 内
+  开簇),护栏为防御性、对未来 resume 化生效。
 - **本机长跑稳定性**:3 趟串跑 2k 两次被 OS 杀(无 traceback、内存 <70%、Defender 实时保护 ON、
   C: 95% 满,疑跨趟 RAM 尖峰 + AV 扫 checkpoint 写)。已用 `--seconds-only` 单趟规避;耐久解
   (清 C:/Defender 排除工作目录与 `%TEMP%\wall3a_*`)属环境侧,留用户。

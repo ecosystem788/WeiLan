@@ -55,7 +55,17 @@ _TIE_EPSILON = 1e-9
 
 @dataclass
 class OnlineCluster:
-    """One online sense cluster: a (sum, count) centroid plus members."""
+    """One online sense cluster: a (sum, count) centroid plus members.
+
+    ``centroid()`` is occ-independent — it depends only on ``(vector_sum,
+    count)``, which change solely when this cluster absorbs an occurrence.
+    WALL-3b memoizes it in ``_centroid`` (derived, never serialized, excluded
+    from equality) and invalidates on ``absorb``; ``cache_centroid`` is the
+    per-cluster seam (the former threads its ``use_centroid_cache``). The cache
+    is a pure memoization — the cached tuple is the SAME ``v/count`` division —
+    so cached and uncached centroids are bit-for-bit identical, and the number
+    of per-cluster cosine comparisons (the M6b cluster-count cardiogram) is
+    untouched."""
 
     cluster_id: str
     surface: str
@@ -64,9 +74,24 @@ class OnlineCluster:
     member_refs: List[str]
     member_contexts: List[Tuple[str, ...]]
     source_sentences: List[str]
+    cache_centroid: bool = field(default=True, compare=False, repr=False)
+    _centroid: Optional[Tuple[float, ...]] = field(default=None, compare=False, repr=False)
 
     def centroid(self) -> Tuple[float, ...]:
-        return tuple(v / self.count for v in self.vector_sum)
+        if not self.cache_centroid:
+            return tuple(v / self.count for v in self.vector_sum)
+        if self._centroid is None:
+            self._centroid = tuple(v / self.count for v in self.vector_sum)
+        return self._centroid
+
+    def absorb(self, vec: Tuple[float, ...]) -> None:
+        """Fold one occurrence's vector into the (sum, count) centroid and
+        invalidate the cached centroid. The sole post-creation mutator of
+        ``vector_sum``/``count`` — which is what keeps the cache correct."""
+
+        self.vector_sum = tuple(s + v for s, v in zip(self.vector_sum, vec))
+        self.count += 1
+        self._centroid = None
 
     @property
     def stable(self) -> bool:
@@ -110,6 +135,7 @@ class OnlineTypeFormer:
     threshold: float = AVG_LINK_THRESHOLD
     min_occurrences: int = MIN_OCCURRENCES
     use_numpy: bool = True
+    use_centroid_cache: bool = True
     clusters: Dict[str, List[OnlineCluster]] = field(default_factory=dict)
     _pending: Dict[str, List[TypeOccurrence]] = field(default_factory=dict)
     _seen: Dict[str, int] = field(default_factory=dict)
@@ -141,8 +167,7 @@ class OnlineTypeFormer:
             best_score, best_i = -1.0, -1
         if best_i >= 0 and best_score >= self.threshold:
             cluster = bucket[best_i]
-            cluster.vector_sum = tuple(s + v for s, v in zip(cluster.vector_sum, vec))
-            cluster.count += 1
+            cluster.absorb(vec)
             cluster.member_refs.append(occ.occurrence_ref)
             cluster.member_contexts.append(occ.context_tokens)
             cluster.source_sentences.append(occ.occurrence_ref.split(":")[1])
@@ -157,6 +182,7 @@ class OnlineTypeFormer:
                 member_refs=[occ.occurrence_ref],
                 member_contexts=[occ.context_tokens],
                 source_sentences=[occ.occurrence_ref.split(":")[1]],
+                cache_centroid=self.use_centroid_cache,
             )
         )
         return cluster_id
@@ -190,12 +216,20 @@ class OnlineTypeFormer:
         pending: Dict,
         seen: Dict,
         use_numpy: bool = True,
+        use_centroid_cache: bool = True,
     ) -> "OnlineTypeFormer":
-        """Rebuild a former from loaded store state (cold resume)."""
+        """Rebuild a former from loaded store state (cold resume). Loaded
+        clusters carry no live centroid cache; sync each to the seam and clear
+        the derived slot so the first centroid() recomputes."""
 
+        for bucket in clusters.values():
+            for cluster in bucket:
+                cluster.cache_centroid = use_centroid_cache
+                cluster._centroid = None
         return cls(
             provider=provider,
             use_numpy=use_numpy,
+            use_centroid_cache=use_centroid_cache,
             clusters=clusters,
             _pending=pending,
             _seen=seen,

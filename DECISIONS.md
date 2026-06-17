@@ -828,3 +828,34 @@
   牙在 `partition_tamper`;真正横向牙是 `centroid_requests≥cosine_comparisons`。证据:
   `memory_store/wall3a_online_churn.json`(mode=seconds_only)、`weilan/lab/wall3a_online_churn_probe.py`、
   spec 交付记录、`logs/20260616.md`。
+- **WALL-3a 检查加固:`invalidation_partition` 补 `existing ≥ 0` 真护栏(2026-06-16,用户授权)**。承上条
+  "partition sum 分支恒真"记账——加 `existing ≥ 0` 交叉护栏(`new_creations`[__init__] ≤ `assign_one_calls`
+  [_assign_one],两独立计数器真交叉,catch cold-resume 经 `__init__` 在 `_assign_one` 外误充簇数)+
+  `selftest_negative_existing_tamper`,自测牙 2→3。纯函数测试 PASS(check 真数据不误拒 + 直接拒 existing<0 +
+  3 牙开火);check 逻辑 stream-无关,2k seconds/counts/verdict 不变、未重跑流。证据:
+  `weilan/lab/wall3a_online_churn_probe.py`、spec 交付记录。
+- **WALL-3b-centroid-cache 立站:occ-无关 centroid lazy memoize,逐位等价 + 簇数不变(2026-06-16,用户授权)**。
+  承 WALL-3a 裁决(centroid 重建大头,98.2% 纯重复)。WALL-3 第一刀、**切主链**(`online_type.py` 本体)。
+  设计:`OnlineCluster` 加派生缓存 `_centroid`(失效于 `absorb` 改 `vector_sum/count`)+ `cache_centroid`
+  种子;`centroid()` 记忆化(命中 = 重算 bit-identical,memoize 非近似);former `use_centroid_cache` seam
+  默认开、关则每次重算(等价对照)。**硬规则承 WALL-3a**:只 memoize centroid 值,不减 / 近似 / 跳过
+  per-cluster cosine 比较(= 簇数 = M6b 心电图);type_store centroid 逐位不变(WALL-2c-adopt 不破);缓存
+  派生物不序列化、冷启重放重建。考卷 `wall3b_centroid_cache_check` 入 run_all fast:逐位等价(seam True/False
+  records + type_store centroid)+ cosine 比较数 / cluster_count trace 不变 + 确定性 + 冷读 + 三变异牙
+  (漏失效 / 扰动值 / 跳簇)。perf 作 demonstration(复跑 wall3a,centroid_requests 不变、rebuild seconds
+  大降,非门禁、不报绝对承诺)。先落申报,后实现(留实现站)。证据:
+  `specs/M6a_wall3b_centroid_cache_design.md`。
+- **WALL-3b centroid cache 完成:逐位等价切主链,32/32;WALL-3 结构刀收口(2026-06-16,用户授权实现)**。
+  `OnlineCluster` 加 `_centroid` lazy 缓存 + `absorb()`(创建后唯一 `vector_sum/count` 变更入口,改完即失效)+
+  `cache_centroid` 种子;`centroid()` 记忆化;former `use_centroid_cache=True` seam,`from_state` 同步种子至
+  载入簇。**逐位等价实证**:缓存值 = 重算同一浮点除法 bit-identical → `run_all --all` **32/32**(28 fast +
+  4 perf,1195.5s)整网不变(online_type_t1 / recall_loop_m4b / wall2c_adopt / real_stream_m4c / frame_stream_m4a
+  全绿);新 `wall3b_centroid_cache_check` 入 fast——逐位等价(seam True/False)+ cosine 比较数 / cluster_count
+  trace 不变 + 确定性 + 冷读(from_state resume)+ 三变异牙(stale_cache 漏失效 / wrong_centroid 扰动 /
+  dropped_comparison 跳簇)全抓。**硬规则守住**(承 WALL-3a):cosine 比较数 = 簇数 = M6b 心电图未动,缓存只
+  memoize centroid 值。**perf demonstration**(复跑 wall3a smoke):centroid_requests 不变(10950)、
+  centroid_rebuild **0.4825s→0.0606s**(↓~8×),`biggest_layer` 从 occ-无关 centroid 翻转为 per-cluster cosine
+  → routing "register M6b cluster-count signal (do not cut)";2k 预期 19.94s→~0.3s(hit_ratio 0.9825)。
+  **裁决:WALL-3 结构刀收口**——拆掉 centroid 重建后,余下最大层是 per-cluster cosine(M6b 簇数,硬规则不拆),
+  WALL-3 无下一刀结构墙;per-member jaccard 仍 symbolic 休眠候选。证据:`weilan/memory/online_type.py`、
+  `weilan/lab/wall3b_centroid_cache_check.py`、spec 交付记录、`logs/20260616.md`。

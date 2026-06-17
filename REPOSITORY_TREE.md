@@ -396,6 +396,7 @@ specs/
 ├── M6a_wall2c_shadow_design.md
 ├── M6a_wall2c_v2_hybrid_review_design.md
 ├── M6a_wall3a_online_vector_churn_probe_design.md
+├── M6a_wall3b_centroid_cache_design.md
 ├── OBS-1_observatory.md
 ├── OBS-2_observatory_v1.md
 ├── OBS-3_observatory_m3.md
@@ -480,7 +481,8 @@ weilan/
 │   ├── wall2c_adopt_gate_review_check.py
 │   ├── wall2c_shadow_check.py
 │   ├── wall2c_v2_hybrid_review_check.py
-│   └── wall3a_online_churn_probe.py
+│   ├── wall3a_online_churn_probe.py
+│   └── wall3b_centroid_cache_check.py
 ├── language_ingress/
 │   ├── __init__.py
 │   ├── distribution_profile.py
