@@ -979,3 +979,17 @@
   executemany/index/txn 固定开销。证据:`weilan/memory/storage_backend.py`、
   `weilan/lab/wall1f_type_store_row_diff_check.py`、
   `specs/M6a_wall1f_type_store_row_diff_design.md`、`logs/20260618.md`。
+- **WALL-1g probe 裁定:无安全 SQL write shape 胜过 surface rewrite,存储写形态路线收口
+  (2026-06-18,用户授权设计+实现;只测不改)**。用一次真实流 capture 41 个 @2k type-save snapshots,
+  A/B/C1/C2/E/D1/D2/index-clone 全重放同一事件,两次独立 capture+replay取中位。A surface rewrite
+  `73.24s`;B safe row-diff `100.55s`;C1 full-safe plan-only `89.26s`;C2 lower bound `53.40s`;
+  E TEMP set-based merge `73.35s`;D1 direct UPDATE `100.35s`;D2 changed delete+insert `101.55s`;
+  E 无次级索引 `72.40s`。C1-B 表明 SQL mutation只约 11.29s,C1-C2 表明 old content safety 税
+  `35.86s`(old canonical hash 23.53 + JSON decode 12.76;fetch约2.01、diff map约0.30)才是 row-diff
+  反慢主犯。D1/D2 均不胜B→非 conflict path;index clone仅约1.3%→非 index 主犯;E/A=1.002且两趟
+  跨 A 两侧→set merge 未越抖动带,且E只证 final set、不证 write-time old integrity。
+  裁定按预注册出口:**不开 WALL-1g 正刀,不继续 safe planner/set merge/index/transaction 小刀;
+  surface rewrite 默认保持,WALL-1f/1g 实验资产存档;停止磨 SQLite write shape,下一步先重排地形,
+  转 M6b 或 WALL-2d。** 证据:`weilan/lab/wall1g_sql_write_path_probe.py`、
+  `memory_store/wall1g_sql_write_path_probe.json`、
+  `specs/M6a_wall1g_sql_write_path_probe_design.md`、`logs/20260618.md`。

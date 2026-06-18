@@ -1,6 +1,6 @@
 # M6a-WALL-1g-PROBE 设计(type_store SQL write-path bottleneck probe)
 
-状态:**考前申报(2026-06-18;先于实现/运行,用户授权设计)**。
+状态:**probe 完成并裁决(2026-06-18;用户授权设计+实现)**。
 归属:WALL-1 存储家族 SQL 执行形态诊断站。由
 [WALL-1f 正刀实验](M6a_wall1f_type_store_row_diff_design.md) 的秒数闸失败路由而来:
 三表 row-level diff 在 @2k 将 logical row mutations 从 `481402` 降到 `144315`(约 70%),
@@ -449,8 +449,74 @@ A–F 主账、index clone、connect/commit 账齐;C1/C2 安全税可读;各臂 
 
 ### 改动清单
 
+- 新增 `weilan/lab/wall1g_sql_write_path_probe.py`,只读诊断、不入 run_all、不改 production 默认。
+- 一次真实流 capture type-save event snapshots,所有 A/B/C1/C2/E/D1/D2/index-clone 臂重放完全相同
+  的 41 个 @2k event;两次独立 capture+replay 后合并中位数,证据等级
+  `snapshot_replay_repeated`。
+- A 复刻 production surface rewrite:TEMP dirty/old-key tables + set-based DELETE +
+  Python 逐行 `INSERT OR REPLACE`。B 复刻 safe row-diff。C1/C2 为 full-safe/lower-bound plan-only。
+  E 为 TEMP target staging + SQL set-based DELETE/UPDATE/INSERT。D1 direct UPDATE,D2 changed
+  DELETE+INSERT。index clone 只移除四个 non-unique secondary indexes。
+- 分段账拆 connect/WAL/begin、old query/fetch/decode/hash、new materialize/hash、diff、TEMP stage、
+  三表 delete/update/insert、manifest、meta、commit/close;不复用混杂的 `type_store_checksum_s`。
+- 输出 `memory_store/wall1g_sql_write_path_probe.json`;含计时守恒、安全标签、config fingerprint、
+  final equivalence、非空 mutation、自证坏牙和预注册 routing。
+
 ### probe RESULT
+
+正式 @2k 两次 identical snapshot replay 中位数:
+
+```text
+arm                              median_s       repeat_s
+A surface rewrite                 73.236       73.349 / 73.122
+B safe row-diff                   100.553      101.953 / 99.154
+C1 full-safe plan-only             89.265       91.640 / 86.889
+C2 stored-hash lower bound         53.402       56.570 / 50.234
+E TEMP set-based merge             73.349       74.137 / 72.562
+D1 direct UPDATE                  100.352      100.241 / 100.463
+D2 changed DELETE+INSERT          101.545      101.225 / 101.866
+E without secondary indexes        72.402       73.411 / 71.392
+```
+
+关键分解:
+
+- `C1/B = 88.8%`:B 的大头在 SQL mutation 之前,不是 conflict path。
+- `C1-C2 = 35.86s`:old full-row JSON decode + canonical hash sanity 是最大新增税。
+  C1 内 old hash `23.53s` + decode `12.76s`;old fetch仅约 `2.01s`,Python map diff仅约 `0.30s`。
+- new target materialize+hash 本身约 `49–51s`,A/B/C/E/D 均共同承担,不是 B-A 差异主犯。
+- B-C1 SQL mutation tax 约 `11.29s`;D1/B ratio `0.998`,D2/B `1.010`:ON CONFLICT
+  不是可见主犯,DELETE+INSERT 也不胜。
+- E/A ratio `1.002`:set-based merge 两次跨过 A 两侧,中位与 A 只差 0.16%,处于抖动带,
+  **没有明显胜出**;且 E 仅 final-set correct,不证明 write-time old integrity。
+- index-clone/E ratio `0.987`:移除四个次级索引仅约 1.3%差距,不是当前主犯。
+- commit 是显著固定成本(A约 11.46s,E约 8.87s,B约 6.53s),但没有安全 SQL shape
+  越过 A;不允许降 WAL/FULL取巧。
+
+裁决:
+
+```text
+无安全 SQL shape 快于 surface rewrite;
+E diagnostic-only 与 A 处于重复抖动带;
+row-diff 反慢主因是 write-time old JSON decode + canonical sanity,
+不是 ON CONFLICT、次级索引或 Python diff map。
+```
+
+按预注册出口:**保持 surface rewrite 默认;WALL-1f/1g 存档收口;停止磨 SQLite write shape,
+重新排地形后转 M6b / WALL-2d。** 不开 WALL-1g 正刀。
 
 ### 变异输出
 
+- A/B/E/D1/D2 final type-store rows与 capture target逐位一致;C1/C2 plan counts与 B逐位一致。
+- C1/C2 plan-only 后由 baseline replay推进,其诊断 transaction不改 persistent DB。
+- C2 强制 `safety=lower_bound_only`;E 强制 `diagnostic_only=true` +
+  `missing_write_time_old_sanity`;缺标签坏牙必红。
+- 所有 mutation 臂 executed rows 非空;负 residual / 空 mutation / 错标签坏牙实际拒绝。
+- 每次连接均核 `journal_mode=wal`,`synchronous=FULL(2)`;index clone仅移除申报的四个次级索引。
+- 两次正式 replay结构计数完全一致:A physical rows 481165;B/C/E/D logical plan 144315。
+
 ### 未决问题
+
+- 当前不再开 safe planner / E set-merge 正刀:即使消除 old sanity,E 也未显著快于 A,缺少收益空间。
+- connection/WAL/commit 可在未来大尺度地形重新成为固定成本候选,但本轮无采用路线且不得降安全级。
+- 下一步先重排 post-WALL-1g geography,确认 store 是否仍值得继续拆;若仍第一但无安全 SQL路线,
+  接受 surface rewrite并转 M6b 科学门或 WALL-2d recall 残墙。

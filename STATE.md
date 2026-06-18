@@ -7,9 +7,9 @@
 **当前进度**:M1–M5 全站通过(工程站完成,牌桌见各节);CORPUS-2 真实
 语料已入库并预注册涌现预言。**M6a 规模探针已完成,10k 质量地板失败,
 M6b direct path blocked**;性能墙换代(M6a-PERF-WALL)进行中;
-WALL-1c→POST-WALL-1C 复测→WALL-1d(checksum manifest)均收官;WALL-1f 三表 row-level diff
-实验实现正确但秒数闸失败(2k 少写 70%、type save 反慢 28%),默认未切主链;下一站转 SQL write-path
-诊断;M7 自调节(开放研究)。下方"能力"表为 20.8d 基线
+WALL-1c→POST-WALL-1C 复测→WALL-1d(checksum manifest)均收官;WALL-1f row-diff 少写 70%但反慢,
+WALL-1g 两次 snapshot replay 又证无安全 SQL shape 胜过 surface rewrite;store 写形态刀收口,
+下一步重排地形转 M6b/WALL-2d;M7 自调节(开放研究)。下方"能力"表为 20.8d 基线
 (多义 5/10),其后各站记演进(多义经 M3c 升 9/10 等),勿把基线当现状。
 
 <!-- doc_check:loo_overall=30/36 verdict=kernel_weak_edge -->
@@ -493,13 +493,22 @@ e 复现门 / f 语料扩量,全绿)。通过线兑现:多义 5/10 → 9/10(批�
   (反慢 **28%**,秒数闸失败)。故 `type_row_diff_enabled` 默认 **False**,现有 surface rewrite 主链不动;
   row-diff 仅保留实验 seam。下一步转 SQL batch/transaction/index 诊断,不以行数替秒数宣胜。
   新考卷入 perf tier,全门禁 **35/35 PASS**。
+- **WALL-1g SQL write-path probe 完成(2026-06-18,诊断不入 run_all,未切主链)**:一次真实流生成
+  41 个 @2k type-save snapshots,A/B/C1/C2/E/D1/D2/index clone 重放同一事件,独立两趟取中位。
+  A surface rewrite `73.24s`;B safe row-diff `100.55s`;C1 full-safe plan-only `89.26s`,
+  C2 stored-hash lower bound `53.40s`;E TEMP set merge `73.35s`;D1 `100.35s`;D2 `101.55s`;
+  E 去四次级索引 `72.40s`。**主犯=old full-row decode+canonical sanity约 35.86s**
+  (hash 23.53 + decode 12.76),非 diff map(~0.30s)、ON CONFLICT(D1不胜)、index(仅~1.3%)。
+  E 与 A ratio 1.002、两趟跨 A 两侧,未越抖动带且缺 write-time old sanity。裁决:
+  **无安全 SQL shape 胜 A,不立 WALL-1g 正刀;surface rewrite 保持默认,WALL-1f/1g 存档收口,
+  停止磨 SQLite write shape,重排地形转 M6b/WALL-2d。**
 
 ## 开放缺口
 
 - M6b 规模墙:WALL-1/2/3 已拆 store(delta + occurrence reuse)/ recall(index+numpy+centroid)/
   online(centroid cache);**WALL-1d 已拆 checksum(manifest,@5k 314→185 退位为第二);store 仍第一墙
-  (~503s@5k,store/recall ~3.5x),主头 backend_write(301@5k superlinear);WALL-1f row-diff 已兑现
-  结构减写约 70%@2k但 elapsed 反慢 28%,未切主链,下一站需 SQL write-path probe**;
+  (~503s@5k,store/recall ~3.5x),主头 backend_write(301@5k superlinear);WALL-1f/1g 已证
+  row-diff 结构省写但无安全 SQL形态胜 surface rewrite,存储写形态路线收口,待重排地形**;
   recall 第二、kernel linear、per-cluster cosine = 簇数归 M6b 不拆。
 - 输出边界:已有检索式嘴(M5),但尚无生成式复述/多轮对话层;答案仍以
   结构化读出和血统为中心。
