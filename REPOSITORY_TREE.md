@@ -396,6 +396,7 @@ specs/
 ├── M6a_wall1b_delta_stream_design.md
 ├── M6a_wall1c_type_store_dirty_surface_delta_design.md
 ├── M6a_wall1d_type_checksum_manifest_design.md
+├── M6a_wall1f_type_store_row_diff_design.md
 ├── M6a_wall1f_write_amplification_probe_design.md
 ├── M6a_wall2_recall_index_design.md
 ├── M6a_wall2a_recall_exact_index_design.md

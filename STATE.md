@@ -1,14 +1,14 @@
 # STATE — 已测真相
 
-最后验证:2026-06-17,`python -m weilan.lab.run_all --all --jobs 4` 34/34 绿(431.7s)。
+最后验证:2026-06-18,`python -m weilan.lab.run_all --all --jobs 4` 34/34 绿(517.2s)。
 回归网已分层(快层 28 默认 / `--all` 全网 34;只增不减但分层,见 DECISIONS);
 日常跑快层,提交/推送前跑全网。本文件只记录测量结果;就绪与否问 lab,不问本文件。
 
 **当前进度**:M1–M5 全站通过(工程站完成,牌桌见各节);CORPUS-2 真实
 语料已入库并预注册涌现预言。**M6a 规模探针已完成,10k 质量地板失败,
 M6b direct path blocked**;性能墙换代(M6a-PERF-WALL)进行中;
-WALL-1c→POST-WALL-1C 复测→WALL-1d(checksum manifest)均收官;当前 store 主头转
-backend_write(superlinear)、下一刀 WALL-1f 立案;M7 自调节(开放研究)。下方"能力"表为 20.8d 基线
+WALL-1c→POST-WALL-1C 复测→WALL-1d(checksum manifest)均收官;WALL-1f probe 已裁定三表
+row-level diff 正刀并完成考前申报;当前待实现/验收;M7 自调节(开放研究)。下方"能力"表为 20.8d 基线
 (多义 5/10),其后各站记演进(多义经 M3c 升 9/10 等),勿把基线当现状。
 
 <!-- doc_check:loo_overall=30/36 verdict=kernel_weak_edge -->
