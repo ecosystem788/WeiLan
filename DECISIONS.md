@@ -925,3 +925,17 @@
   `run_all --all` 33/33。裁决:WALL-1c 收官,下一 store 候选仅 checksum→WALL-1d,须重新排地形后再开。
   证据:`weilan/lab/wall1c_type_store_delta_check.py`、`memory_store/wall1c_store_breakdown.json`、spec 交付记录、
   `logs/20260617.md`。
+- **POST-WALL-1C-GEOGRAPHY-1:WALL-1c 后地形重测(1k/2k/5k),checksum 5k 反超 write、出口 A 成立
+  (2026-06-17,用户授权设计+实现)**。复用 wall4a 六组账 + 加 store 内部细分(三层嵌套 instrument,不重造);
+  只读 probe,不入 run_all,只路由不开刀。实测(wall1c 主链,1k/2k/5k):主刀 B 验证成功——`_frame_text`
+  per-1k x1.48 全程 **linear**(5k 仍 116s)。store 仍跑赢全场(**633s@5k**,superlinear),占总 **72%** 且
+  优势扩大(store/recall 4.0→4.1→4.5x),较 1c 前 wall4a 降(x0.59@2k / x0.39@1k)。store 内 checksum 与
+  backend_write 同源双头(dirty-surface 整体重写随累积 member:write 写脏 surface 全行、checksum 全量重算),
+  **checksum 斜率最陡(per-1k x6.77 > write x5.18),2k→5k 间反超:@5k checksum 314.6 > write 286.7**。
+  裁决:**出口 A 成立**——checksum 多点确认 store 内第一 + superlinear → **WALL-1d(type checksum manifest,
+  row_hash+keys_xor)立案**;手法 WALL-1b-1.5 已在 semantic/stream 验证,硬约束 不削冷启一致 / 不放篡改 /
+  保 type·relation·occurrence 逐位等价(换算盘不关账本)。但 store 双头:WALL-1d 砍 checksum 后 write 286.7
+  仍 superlinear、为第二刀(更细 delta 有 WALL-1c 论证的 cluster-level 正确性风险:漏 type_id 重排/幽灵
+  relation,需新设计)。recall(139.5@5k superlinear,WALL-2d 备用)/online(头=簇数=M6b)/kernel(linear 非墙)/
+  audit(suspended)登记不动。证据:`weilan/lab/post_wall1c_geography_watch.py`、
+  `memory_store/post_wall1c_geography.json`、spec 交付记录、`logs/20260617.md`。

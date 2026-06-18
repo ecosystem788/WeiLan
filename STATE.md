@@ -460,12 +460,21 @@ e 复现门 / f 语料扩量,全绿)。通过线兑现:多义 5/10 → 9/10(批�
   保留。2k WALL-1 实流 `_frame_text` **896.3→40.1s**、type row mutations **830482→481402**、
   backend write **75.9→51.6s**;full/reuse/delta、resume、member-avg seam 逐位一致,七变异牙全抓。
   `run_all --all` **33/33**。当前 store 下一可疑项转为 type checksum(48.1s,见 WALL-1d 边界)。
+- **POST-WALL-1C-GEOGRAPHY-1 地形复测完成(2026-06-17,1k/2k/5k,诊断不入 run_all,只测不改)**:WALL-1c 后
+  六相 + store 内部细分重排(三层嵌套复用 wall4a/m6a/wall1c probe)。**store 仍第一墙(633s@5k superlinear),
+  占总 72% 且优势扩大(store/recall 4.0→4.5x),较 1c 前降(x0.59@2k / x0.39@1k)**;主刀 B 验证成功
+  (`_frame_text` per-1k x1.48 全程 linear)。**store 内 checksum 与 backend_write 同源双头(dirty-surface
+  整体重写随累积 member);checksum 斜率最陡(per-1k x6.77 > write x5.18),2k→5k 间反超——@5k checksum 314.6 >
+  write 286.7**。recall 第二(139.5@5k superlinear)、kernel linear、online 头=簇数=M6b、audit suspended。
+  **裁决:出口 A 成立 → WALL-1d(checksum manifest)立案;但 store 双头,WALL-1d 后 write 286.7 仍 superlinear
+  为第二刀**。详 DECISIONS、spec 交付记录。
 
 ## 开放缺口
 
 - M6b 规模墙:WALL-1/2/3 已拆 store(delta + occurrence reuse)/ recall(index+numpy+centroid)/
-  online(centroid cache);WALL-1c 后 store 主墙已砍,checksum 若再主导按 WALL-1d 另开;recall/online 已大降、
-  kernel linear、per-cluster cosine = 簇数归 M6b 不拆。需按新地形再排后进入 M6b。
+  online(centroid cache);**POST-WALL-1C 复测(1k/2k/5k,见上):store 仍第一墙(633s@5k,占总 72%、优势扩大),
+  内部 checksum 5k 反超 write 成双头,出口 A 成立 → WALL-1d(checksum manifest)立案,write 为第二刀**;
+  recall 第二、kernel linear、per-cluster cosine = 簇数归 M6b 不拆。
 - 输出边界:已有检索式嘴(M5),但尚无生成式复述/多轮对话层;答案仍以
   结构化读出和血统为中心。
 - OOV 零弃权:先天规则层对词表外内容词满信心做句法,噪声沉积

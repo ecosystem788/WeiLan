@@ -353,6 +353,7 @@ memory_store/
 ├── embedding_cache.json
 ├── m6a_scale_probe.json
 ├── parallel_runner_probe.json
+├── post_wall1c_geography.json
 ├── run_all_perf2.err.txt
 ├── run_all_perf2.out.txt
 ├── selftest_m3f_store.json
@@ -381,6 +382,7 @@ specs/
 ├── M5_speech_design.md
 ├── M6a_parallel_runner_design.md
 ├── M6a_perf_wall_design.md
+├── M6a_post_wall1c_geography_watch_design.md
 ├── M6a_profile_drift_design.md
 ├── M6a_scale_probe_design.md
 ├── M6a_wall1_storage_design.md
@@ -462,6 +464,7 @@ weilan/
 │   ├── overmerge_audit_20_8f.py
 │   ├── overmerge_audit_20_8f_check.py
 │   ├── parallel_runner_probe.py
+│   ├── post_wall1c_geography_watch.py
 │   ├── profile_drift_m6a_check.py
 │   ├── question_m5b_check.py
 │   ├── readout_m5a_check.py
