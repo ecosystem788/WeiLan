@@ -241,12 +241,18 @@ def rank_store_subcosts(largest: Dict) -> List[Tuple[str, float]]:
 
 
 def route_next(biggest: str, classes: Dict[str, str],
-               store_rank: List[Tuple[str, float]], store_classes: Dict[str, str]) -> str:
+               store_rank: List[Tuple[str, float]], store_classes: Dict[str, str],
+               milestones: List[int] = None) -> str:
     if biggest == "store":
         sub = store_rank[0][0]
         if sub == "type_store_checksum_s":
             c = store_classes.get("type_store_checksum_s")
             if c == "superlinear":
+                max_ms = max(milestones) if milestones else 0
+                if max_ms >= 5000:
+                    return ("出口 A 成立：checksum 已经 1k/2k/5k 多点确认为 store 内第一 + "
+                            "per-1k superlinear -> WALL-1d 立案 (row_hash+keys_xor manifest); "
+                            "硬约束: 不削冷启一致 / 不放篡改 / 保 type·relation·occurrence 逐位等价")
                 return ("出口 A: store 居首且 store 内 checksum 主导 + per-1k superlinear -> "
                         "补 5k 多点确认后开 WALL-1d (row_hash+keys_xor manifest); "
                         "硬约束: 不削冷启一致 / 不放篡改 / 保 type·relation·occurrence 逐位等价")
@@ -362,7 +368,7 @@ def build_report(milestones, provider_kind, points, zero_ok, determinism,
                 "note": "M6b cardiogram — per-cluster cosine = 簇数; logged, NEVER cut",
             },
         },
-        "routing": route_next(biggest, classes, store_rank, store_classes),
+        "routing": route_next(biggest, classes, store_rank, store_classes, milestones),
     }
 
 

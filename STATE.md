@@ -6,7 +6,10 @@
 
 **当前进度**:M1–M5 全站通过(工程站完成,牌桌见各节);CORPUS-2 真实
 语料已入库并预注册涌现预言。**M6a 规模探针已完成,10k 质量地板失败,
-M6b direct path blocked**;性能墙换代(M6a-PERF-WALL)进行中、WALL-1c 收官;M7 自调节(开放研究)。下方"能力"表为 20.8d 基线
+M6b direct path blocked**;性能墙换代(M6a-PERF-WALL)进行中;
+WALL-1c 收官后 POST-WALL-1C-GEOGRAPHY-1 已完成 1k/2k/5k 地形复测,
+裁决:store 仍第一墙,checksum 在 5k 反超 backend_write 并 superlinear,
+WALL-1d checksum manifest 立案;M7 自调节(开放研究)。下方"能力"表为 20.8d 基线
 (多义 5/10),其后各站记演进(多义经 M3c 升 9/10 等),勿把基线当现状。
 
 <!-- doc_check:loo_overall=30/36 verdict=kernel_weak_edge -->
