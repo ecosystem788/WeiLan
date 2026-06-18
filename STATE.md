@@ -1,12 +1,12 @@
 # STATE — 已测真相
 
-最后验证:2026-06-16,`python -m weilan.lab.run_all --all` 32/32 绿(1195.5s 串行热缓存)。
-回归网已分层(快层 28 默认 / `--all` 全网 32;只增不减但分层,见 DECISIONS);
+最后验证:2026-06-17,`python -m weilan.lab.run_all --all --jobs 4` 33/33 绿(427.0s)。
+回归网已分层(快层 28 默认 / `--all` 全网 33;只增不减但分层,见 DECISIONS);
 日常跑快层,提交/推送前跑全网。本文件只记录测量结果;就绪与否问 lab,不问本文件。
 
 **当前进度**:M1–M5 全站通过(工程站完成,牌桌见各节);CORPUS-2 真实
 语料已入库并预注册涌现预言。**M6a 规模探针已完成,10k 质量地板失败,
-M6b direct path blocked**;M7 自调节(开放研究)。下方"能力"表为 20.8d 基线
+M6b direct path blocked**;性能墙换代(M6a-PERF-WALL)进行中、WALL-1c 收官;M7 自调节(开放研究)。下方"能力"表为 20.8d 基线
 (多义 5/10),其后各站记演进(多义经 M3c 升 9/10 等),勿把基线当现状。
 
 <!-- doc_check:loo_overall=30/36 verdict=kernel_weak_edge -->
@@ -456,15 +456,15 @@ e 复现门 / f 语料扩量,全绿)。通过线兑现:多义 5/10 → 9/10(批�
   (type_store / recluster delta)**。5k 未达(本机随机杀单进程长跑 ~1.5–2.5k,非 OOM、偶发;路由由 1k/2k
   决定,5k 翻不动)。smoke 全牙绿。详 DECISIONS、spec 交付记录。
 - **WALL-1c occurrence reuse + dirty-surface delta 完成(2026-06-17,切主链)**:recluster 复用已持久化
-  occurrence，仅新增 member 回查旧帧；SQLite 按整 dirty surface 批量清旧/重插，JSON 全写与全量 checksum
+  occurrence,仅新增 member 回查旧帧;SQLite 按整 dirty surface 批量清旧/重插,JSON 全写与全量 checksum
   保留。2k WALL-1 实流 `_frame_text` **896.3→40.1s**、type row mutations **830482→481402**、
-  backend write **75.9→51.6s**；full/reuse/delta、resume、member-avg seam 逐位一致，七变异牙全抓。
-  `run_all --all` **33/33**。当前 store 下一可疑项转为 type checksum（48.1s，见 WALL-1d 边界）。
+  backend write **75.9→51.6s**;full/reuse/delta、resume、member-avg seam 逐位一致,七变异牙全抓。
+  `run_all --all` **33/33**。当前 store 下一可疑项转为 type checksum(48.1s,见 WALL-1d 边界)。
 
 ## 开放缺口
 
 - M6b 规模墙:WALL-1/2/3 已拆 store(delta + occurrence reuse)/ recall(index+numpy+centroid)/
-  online(centroid cache)；WALL-1c 后 store 主墙已砍，checksum 若再主导按 WALL-1d 另开；recall/online 已大降、
+  online(centroid cache);WALL-1c 后 store 主墙已砍,checksum 若再主导按 WALL-1d 另开;recall/online 已大降、
   kernel linear、per-cluster cosine = 簇数归 M6b 不拆。需按新地形再排后进入 M6b。
 - 输出边界:已有检索式嘴(M5),但尚无生成式复述/多轮对话层;答案仍以
   结构化读出和血统为中心。
