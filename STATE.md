@@ -476,13 +476,22 @@ e 复现门 / f 语料扩量,全绿)。通过线兑现:多义 5/10 → 9/10(批�
   wall1c 适配后全绿。**perf(mini-geography):checksum @5k 314.6→184.6(降 41%、省 130s)、@2k 48.6→32.5,
   退位为 store 内第二**;checksum 仍 superlinear(高频脏行 ≈ 高频全量,降幅结构性受限)。**store 主头转
   backend_write(301@5k superlinear)→ WALL-1f 立案**。`run_all --all` **34/34**。详 DECISIONS、spec 交付记录。
+- **WALL-1f write-amplification probe 完成(2026-06-18,诊断不入 run_all,只测不改)**:wrapper 在每次
+  type save 前直接读 SQLite raw rows(不走 `load_type_store`),old/new 分别按各自 type_id set 构 relation
+  scope,canonical 重算 row_hash 后逐 surface 做 row-level diff+A==B,再调用原 surface rewrite。smoke
+  零位移/确定性/scope/hash 两牙全绿。1k→2k 总 current rows `119129→481362`,三表 potential
+  `25407→144512`,潜在减写 `78.7%→70.0%`;occ 单表减写 `91.8%→95.2%`且 stability=1,但 occ-only
+  总减写仅 `31.8%→33.7%`、只覆盖 full savings `40%→48%`;type_id churn `15.1%→9.4%`,
+  relation churn `51.6%→70.5%`。**路由:另开 WALL-1f 正刀做三表 row-level diff**,不砍高频簇;
+  秒数收益须正刀后 mini-geography 实测,probe 不承诺。既有全门禁 **34/34 PASS**。
 
 ## 开放缺口
 
 - M6b 规模墙:WALL-1/2/3 已拆 store(delta + occurrence reuse)/ recall(index+numpy+centroid)/
   online(centroid cache);**WALL-1d 已拆 checksum(manifest,@5k 314→185 退位为第二);store 仍第一墙
-  (~503s@5k,store/recall ~3.5x),主头转 backend_write(301@5k superlinear)→ WALL-1f 立案(只改写入机制、
-  不砍高频簇)**;recall 第二、kernel linear、per-cluster cosine = 簇数归 M6b 不拆。
+  (~503s@5k,store/recall ~3.5x),主头 backend_write(301@5k superlinear);WALL-1f probe 已量得三表
+  row-level 潜在减写约 70%@2k并路由正刀(只改写入机制、不砍高频簇),正刀 spec/实现待开**;
+  recall 第二、kernel linear、per-cluster cosine = 簇数归 M6b 不拆。
 - 输出边界:已有检索式嘴(M5),但尚无生成式复述/多轮对话层;答案仍以
   结构化读出和血统为中心。
 - OOV 零弃权:先天规则层对词表外内容词满信心做句法,噪声沉积

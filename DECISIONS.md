@@ -953,3 +953,16 @@
   delta 有 WALL-1c 论证的正确性风险);store 仍显著第一未达 M6b 条件。`run_all --all` 34/34。证据:
   `weilan/lab/wall1d_type_checksum_manifest_check.py`、`memory_store/post_wall1c_geography.json`、
   spec 交付记录、`logs/20260617.md`。
+- **WALL-1f probe 裁定:三表 row-level diff 值得开正刀,不采用 occ-only 先行
+  (2026-06-18,用户授权实现;只测不改)**。probe 不经 `load_type_store`,save 前直接读 SQLite type/occ/rel
+  raw rows并 canonical 重算 stored row_hash;old/new relation scope 分别由 old/new type_id set 构造,
+  逐 surface outer diff 后 A==B,再调用原 surface rewrite。写量口径固定为 current=`old delete+new insert`,
+  potential=`upsert+insert+delete`,skip=0。1k→2k full potential reduction `78.67%→69.98%`;
+  occurrence 单表 `91.77%→95.18%`且 stability=1,但 occ-only 对总写量只减 `31.79%→33.72%`,
+  仅覆盖 full savings `40.41%→48.19%`,故不能用“风险最低”替代主要收益。types 仍可减 `68.18%@2k`,
+  relations 可减 `46.25%`;type_id identity churn 已降到 `9.36%`,虽 relation churn `70.49%`,row-level
+  最终行集 diff 可承受而 cluster-level 推断不可承受。裁定:**另开 WALL-1f 正刀为三表 row-level diff**;
+  manifest 与 mutation 同 transaction、old/new relation scope 双集合钉死;不改 type_id、不砍高频簇。
+  probe 只证结构写量,elapsed-time 必须正刀后 mini-geography 实测。证据:
+  `weilan/lab/wall1f_write_amplification_probe.py`、
+  `memory_store/wall1f_write_amplification.json`、spec 交付记录、`logs/20260618.md`。
