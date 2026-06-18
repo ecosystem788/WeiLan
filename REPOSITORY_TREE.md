@@ -368,6 +368,7 @@ memory_store/
 ├── wall1b2a_lookback.json
 ├── wall1c_store_breakdown.json
 ├── wall1f_write_amplification.json
+├── wall1g_sql_write_path_probe.json
 ├── wall2_recall_cost.json
 ├── wall2c3_geography.json
 ├── wall2c_adopt_gate_review.json
@@ -492,6 +493,7 @@ weilan/
 │   ├── wall1d_type_checksum_manifest_check.py
 │   ├── wall1f_type_store_row_diff_check.py
 │   ├── wall1f_write_amplification_probe.py
+│   ├── wall1g_sql_write_path_probe.py
 │   ├── wall2_recall_cost_probe.py
 │   ├── wall2a_recall_exact_index_check.py
 │   ├── wall2b_numpy_hot_path_check.py
