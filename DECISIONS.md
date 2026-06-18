@@ -888,3 +888,30 @@
   superlinear 按边际判(2 点累积均值会欠判),秒数跨趟抖~24%,按红线 #7 只认排序/类——结论稳。smoke 全牙绿
   (五 check + 三牙)。证据:`memory_store/wall4a_geography.json`、`weilan/lab/wall4a_post3b_geography_watch.py`、
   spec 交付记录、`logs/20260616.md`。
+- **WALL-1c 立站:type_store dirty-surface delta,probe-first(2026-06-16,用户授权设计)**。承 WALL-4a 路由
+  (store 全写是后 WALL-1/2/3 暴露的跑赢全场超线性墙)。WALL-1 存储家族第 3 刀。**已核代码事实**:
+  `SqliteBackend.save_type_store` 每 recluster `DELETE + 全量 INSERT + 全量 checksum`(O(store)/次);
+  types/occ/rel 无 row_hash;`records()` 按 (-count, first_ref) 重排 + `type_id=online:{surface}:{index}`;
+  `_ingest_online` 逐 surface ingest;recall 读 recluster 快照。**probe-first**:段1 store 内部拆账(type_store
+  全写 / checksum / semantic·stream delta / active-window 回查 / recluster 频率)现证主犯;段2 若确认 → SQLite
+  **dirty-surface delta**(scheduler 按 surface 标脏,backend 只重写脏 surface 的 types/occ/rel,JSON 全写不变,
+  fallback 全写)。**delta 粒度 = dirty surface 非 dirty cluster**(用户关键补充:单簇 delta 会漏 surface 内
+  type_id 重排致旧 relation / 幽灵 occurrence;surface 整体重写刚好罩住)。**checksum 第一刀全量安全模式 + 单独
+  计账**,成新墙再开 WALL-1d type checksum manifest(不在 1c 同改写入 + 校验)。**选 A 非 B**:不动
+  RECLUSTER_INTERVAL / recall 新鲜度(碰频率 = 碰语义时间结构)。逐位等价(冷读 full==delta 含 centroid /
+  checksum / 排序)入 run_all + 变异牙(漏删旧 relation/occurrence、单簇错粒度、type_id 重排、checksum mismatch
+  必红)。先落申报,后实现。证据:`specs/M6a_wall1c_type_store_dirty_surface_delta_design.md`。
+- **WALL-1c 段1 实测 → 靶心重定:真墙是 `_frame_text` 回查不变旧文本(896s),非 SQLite 写;主刀改
+  occurrence 复用(2026-06-16,probe-first 两轮,用户拍 B)**。段1 store 内部拆账(`wall1c_store_breakdown_probe`,
+  2k)实测:**type_store_frame_text_query 896.3s ≫ backend_write 75.9s > checksum 47.6s > pure_rebuild 6.9s**。
+  **推翻原假设**(SQLite 全写是主犯):写仅 76s、纯 Python 建账仅 6.9s;真墙 = recluster 每次给每个 member 建
+  occurrence 时 `sentence_text=_frame_text(i)` 回查老帧(active-window 外部化后走 sqlite),帧文本不变、重查纯
+  浪费(高频 surface 几乎每 recluster 全量重查 → O(k²))。**裁决(用户拍 B)**:主刀从"backend dirty-surface
+  delta"改为 **recluster occurrence 复用**——已持久化 ref 复用内存 `self.member_occurrences[ref]`、不调
+  `_frame_text`,只对新增 ref 补查;**不删 sentence_text、不弃 member-avg seam(=C,未来另开)、不把文本塞回
+  OnlineCluster**(免把 active-window 外部化掉的文本拉回内存)。dirty-surface delta write 降为**配刀**(砍 76s
+  写 + 非脏 checksum)。**dirty-skip 单独不够**:高频 surface 占多数 member 且几乎每 recluster 都脏 → 仍全量
+  重查;复用才对症(不重查不变数据,与频率分布无关)。验收用 counters(new_text_fetch ≪ member_total、
+  frame_text_query_s 大降、full vs reuse 逐位等价),不另 measure。WALL-1e(纯建账 6.9s)非墙不开。spec 已
+  整体重定靶。证据:`memory_store/wall1c_store_breakdown.json`、`weilan/lab/wall1c_store_breakdown_probe.py`、
+  spec 段1 实测结果。

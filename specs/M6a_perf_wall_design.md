@@ -64,6 +64,12 @@ run_all 24/24)。继续小修小补"像拿牙签修水坝"。下一步是把"能
   默认挂起;kernel 触发拆架构类[superlinear]/ 可行性类[linear 但实验跑不完,不当架构墙],仅占比上升不触发。
   下一刀按地形裁决路由[WALL-1c / WALL-2d / 移交 M6b / PERF-1b / audit-light / WALL-5]。见
   specs/M6a_wall4a_post3b_geography_watch_design.md。)**
+  **(2026-06-16:WALL-4a 路由 → WALL-1c。**段1 拆账两轮实测靶心重定**:store 真墙 = recluster 的
+  `_frame_text` 回查不变旧文本 **896s**(非 SQLite 写 76s、非纯建账 6.9s)。WALL-1c **主刀 = recluster
+  occurrence 复用**(已持久化 ref 复用 `member_occurrences`、不重查 `_frame_text`,只补新增 member),**配刀 =
+  dirty-surface delta write**(非单簇,罩 type_id 重排)。不删 sentence_text / 不弃 member-avg seam(=C,另开)/
+  不动 recluster 频率 / recall 新鲜度;checksum 全量安全模式(成墙 → WALL-1d);纯建账非墙(WALL-1e 不开)。
+  见 specs/M6a_wall1c_type_store_dirty_surface_delta_design.md。)**
 - **WALL-5 — parallel probe harness / hardware contrast**。并行只在确定性安全处
   (独立 probe / floor 复查 / 分片 rebuild / 批嵌入);UHD620 向量批处理**对照实验**,
   不进主承诺。**多核要建立在可分片、可批量、可复现之上**。

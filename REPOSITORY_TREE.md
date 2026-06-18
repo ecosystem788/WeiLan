@@ -363,6 +363,7 @@ memory_store/
 ├── semantic_store.json
 ├── type_store.json
 ├── wall1b2a_lookback.json
+├── wall1c_store_breakdown.json
 ├── wall2_recall_cost.json
 ├── wall2c3_geography.json
 ├── wall2c_adopt_gate_review.json
@@ -388,6 +389,7 @@ specs/
 ├── M6a_wall1b2c_active_window_design.md
 ├── M6a_wall1b2d_recurrence_externalization_design.md
 ├── M6a_wall1b_delta_stream_design.md
+├── M6a_wall1c_type_store_dirty_surface_delta_design.md
 ├── M6a_wall2_recall_index_design.md
 ├── M6a_wall2a_recall_exact_index_design.md
 ├── M6a_wall2b_numpy_hot_path_design.md
@@ -475,6 +477,7 @@ weilan/
 │   ├── wall1b2a_lookback_probe.py
 │   ├── wall1b2c_active_window_check.py
 │   ├── wall1b2d_recurrence_externalization_check.py
+│   ├── wall1c_store_breakdown_probe.py
 │   ├── wall2_recall_cost_probe.py
 │   ├── wall2a_recall_exact_index_check.py
 │   ├── wall2b_numpy_hot_path_check.py
