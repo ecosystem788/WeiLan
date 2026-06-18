@@ -398,6 +398,7 @@ specs/
 ├── M6a_wall1d_type_checksum_manifest_design.md
 ├── M6a_wall1f_type_store_row_diff_design.md
 ├── M6a_wall1f_write_amplification_probe_design.md
+├── M6a_wall1g_sql_write_path_probe_design.md
 ├── M6a_wall2_recall_index_design.md
 ├── M6a_wall2a_recall_exact_index_design.md
 ├── M6a_wall2b_numpy_hot_path_design.md

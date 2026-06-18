@@ -1,4 +1,4 @@
-# M6a-WALL-1f 设计(type_store 三表 row-level diff;切主链)
+# M6a-WALL-1f 设计(type_store 三表 row-level diff;实验 seam,未切主链)
 
 状态:**实验实现完成、性能闸未过、未切主链(2026-06-18;用户授权设计+实现)**。
 归属:WALL-1 存储家族写入层第 5 刀(1a SQLite / 1b delta / 1c occurrence reuse +
@@ -256,6 +256,11 @@ RECLUSTER_INTERVAL / recall 新鲜度 · 不砍、合并、压低高频簇(M6b �
 - manifest 内容哈希升级、稳定 type_id、relation schema 改造均不属本刀。
 
 ## 交付记录(实现后补)
+
+**实现结果**:row-level diff 正确性全绿(逐位一致 + 八变异牙),结构减写 70.0% 达标;
+但 elapsed-time 闸失败(type save 反慢 28%)。因此**本次不切主链**,`type_row_diff_enabled`
+默认保持 `False`,现有 surface rewrite 主链不动。**WALL-1f 不裁定完成**,下一站转 WALL-1g
+SQL batch / transaction / index probe,不以行数替秒数宣胜。
 
 ### 改动清单
 

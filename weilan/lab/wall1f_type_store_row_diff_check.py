@@ -1,7 +1,7 @@
 """WALL-1f verifier: type_store three-table row-level diff.
 
-The suite compares the new default row-diff path with the retained whole
-dirty-surface rewrite seam. It also proves the dangerous boundaries:
+The suite compares the experimental row-diff path with the retained whole
+dirty-surface rewrite default/seam. It also proves the dangerous boundaries:
 
 * unchanged rows issue no UPDATE/DELETE SQL;
 * old/new relation scopes are target-type based and independent;
