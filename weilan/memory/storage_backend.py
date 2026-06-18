@@ -236,6 +236,14 @@ def _stream_dirty_parts(dirty) -> Optional[Tuple[set, set, dict, bool]]:
     return set(), set(), {}, False
 
 
+def _type_dirty_surfaces(dirty) -> Optional[set]:
+    if dirty is None:
+        return None
+    if isinstance(dirty, dict):
+        return set(dirty.get("surfaces", dirty.get("dirty_surfaces", ())))
+    return set(dirty)
+
+
 class _DeltaUnavailable(Exception):
     """Internal signal: this database needs a full checkpoint first."""
 
@@ -255,7 +263,9 @@ class JsonBackend:
         from weilan.memory import store
         return store._json_load_store(path)
 
-    def save_type_store(self, records, relations, occurrences_by_surface, path):
+    def save_type_store(
+        self, records, relations, occurrences_by_surface, path, dirty=None
+    ):
         from weilan.memory import store
         return store._json_save_type_store(records, relations, occurrences_by_surface, path)
 
@@ -660,10 +670,68 @@ class SqliteBackend:
             CREATE TABLE IF NOT EXISTS type_meta(k TEXT PRIMARY KEY, v TEXT);
             CREATE INDEX IF NOT EXISTS types_surface ON types(surface);
             CREATE INDEX IF NOT EXISTS occ_surface ON occurrences(surface);
+            CREATE INDEX IF NOT EXISTS relations_source
+              ON relations(source_object_id);
+            CREATE INDEX IF NOT EXISTS relations_target
+              ON relations(target_object_id);
             """
         )
 
-    def save_type_store(self, records, relations, occurrences_by_surface, path):
+    def save_type_store(
+        self, records, relations, occurrences_by_surface, path, dirty=None
+    ):
+        dirty_surfaces = _type_dirty_surfaces(dirty)
+        if dirty_surfaces is not None and self.delta_enabled:
+            if not dirty_surfaces:
+                self._record_stats(
+                    "type",
+                    {
+                        "mode": "delta",
+                        "dirty_surfaces": 0,
+                        "type_upserts": 0,
+                        "type_deletes": 0,
+                        "relation_upserts": 0,
+                        "relation_deletes": 0,
+                        "occurrence_upserts": 0,
+                        "occurrence_deletes": 0,
+                        "meta_upserts": 0,
+                        "row_writes": 0,
+                    },
+                )
+                return self._db(path)
+            try:
+                return self._save_type_store_delta(
+                    records,
+                    relations,
+                    occurrences_by_surface,
+                    path,
+                    dirty_surfaces,
+                )
+            except Exception:
+                return self._save_type_store_full(
+                    records,
+                    relations,
+                    occurrences_by_surface,
+                    path,
+                    mode="fallback_full",
+                )
+        mode = "full_disabled" if dirty_surfaces is not None else "full"
+        return self._save_type_store_full(
+            records,
+            relations,
+            occurrences_by_surface,
+            path,
+            mode=mode,
+        )
+
+    def _save_type_store_full(
+        self,
+        records,
+        relations,
+        occurrences_by_surface,
+        path,
+        mode: str = "full",
+    ):
         flat_occ = sorted(
             (occ for members in occurrences_by_surface.values() for occ in members),
             key=lambda occ: occ.occurrence_ref,
@@ -671,6 +739,15 @@ class SqliteBackend:
         conn = self._connect(path)
         try:
             self._ensure_type_schema(conn)
+            type_deletes = int(
+                conn.execute("SELECT COUNT(*) FROM types").fetchone()[0]
+            )
+            occurrence_deletes = int(
+                conn.execute("SELECT COUNT(*) FROM occurrences").fetchone()[0]
+            )
+            relation_deletes = int(
+                conn.execute("SELECT COUNT(*) FROM relations").fetchone()[0]
+            )
             for t in ("types", "occurrences", "relations"):
                 conn.execute(f"DELETE FROM {t}")
             tps, rels, occs = [], [], []
@@ -714,12 +791,238 @@ class SqliteBackend:
             self._record_stats(
                 "type",
                 {
-                    "mode": "full",
+                    "mode": mode,
                     "type_upserts": len(records),
+                    "type_deletes": type_deletes,
                     "relation_upserts": len(relations),
+                    "relation_deletes": relation_deletes,
                     "occurrence_upserts": len(flat_occ),
+                    "occurrence_deletes": occurrence_deletes,
                     "meta_upserts": 1,
-                    "row_writes": len(records) + len(relations) + len(flat_occ) + 1,
+                    "row_writes": (
+                        len(records)
+                        + type_deletes
+                        + len(relations)
+                        + relation_deletes
+                        + len(flat_occ)
+                        + occurrence_deletes
+                        + 1
+                    ),
+                },
+            )
+        finally:
+            conn.close()
+        return self._db(path)
+
+    def _save_type_store_delta(
+        self,
+        records,
+        relations,
+        occurrences_by_surface,
+        path,
+        dirty_surfaces: set,
+    ):
+        flat_occ = sorted(
+            (
+                occ
+                for surface, members in occurrences_by_surface.items()
+                if surface in dirty_surfaces
+                for occ in members
+            ),
+            key=lambda occ: occ.occurrence_ref,
+        )
+        dirty_records = sorted(
+            (record for record in records if record.surface in dirty_surfaces),
+            key=lambda record: record.type_id,
+        )
+        dirty_type_ids = {record.type_id for record in dirty_records}
+        dirty_occurrence_refs = {occ.occurrence_ref for occ in flat_occ}
+        dirty_relations = sorted(
+            (
+                relation
+                for relation in relations
+                if relation.source_object_id in dirty_occurrence_refs
+                or relation.target_object_id in dirty_type_ids
+            ),
+            key=lambda relation: relation.relation_id,
+        )
+
+        conn = self._connect(path)
+        try:
+            if not _table_exists(conn, "types"):
+                raise _DeltaUnavailable()
+            self._ensure_type_schema(conn)
+
+            conn.execute(
+                "CREATE TEMP TABLE dirty_type_surfaces("
+                "surface TEXT PRIMARY KEY) WITHOUT ROWID"
+            )
+            conn.executemany(
+                "INSERT INTO dirty_type_surfaces VALUES(?)",
+                ((surface,) for surface in sorted(dirty_surfaces)),
+            )
+            conn.execute(
+                "CREATE TEMP TABLE dirty_old_occurrences("
+                "occurrence_ref TEXT PRIMARY KEY) WITHOUT ROWID"
+            )
+            conn.execute(
+                "INSERT INTO dirty_old_occurrences"
+                " SELECT occurrence_ref FROM occurrences"
+                " WHERE surface IN (SELECT surface FROM dirty_type_surfaces)"
+            )
+            conn.execute(
+                "CREATE TEMP TABLE dirty_old_types("
+                "type_id TEXT PRIMARY KEY) WITHOUT ROWID"
+            )
+            conn.execute(
+                "INSERT INTO dirty_old_types"
+                " SELECT type_id FROM types"
+                " WHERE surface IN (SELECT surface FROM dirty_type_surfaces)"
+            )
+            type_deletes = int(
+                conn.execute("SELECT COUNT(*) FROM dirty_old_types").fetchone()[0]
+            )
+            occurrence_deletes = int(
+                conn.execute(
+                    "SELECT COUNT(*) FROM dirty_old_occurrences"
+                ).fetchone()[0]
+            )
+            relation_deletes = int(
+                conn.execute(
+                    "SELECT COUNT(*) FROM relations"
+                    " WHERE source_object_id IN"
+                    " (SELECT occurrence_ref FROM dirty_old_occurrences)"
+                    " OR target_object_id IN"
+                    " (SELECT type_id FROM dirty_old_types)"
+                ).fetchone()[0]
+            )
+            conn.execute(
+                "DELETE FROM relations"
+                " WHERE source_object_id IN"
+                " (SELECT occurrence_ref FROM dirty_old_occurrences)"
+                " OR target_object_id IN"
+                " (SELECT type_id FROM dirty_old_types)"
+            )
+            conn.execute(
+                "DELETE FROM types"
+                " WHERE type_id IN (SELECT type_id FROM dirty_old_types)"
+            )
+            conn.execute(
+                "DELETE FROM occurrences"
+                " WHERE occurrence_ref IN"
+                " (SELECT occurrence_ref FROM dirty_old_occurrences)"
+            )
+
+            for record in dirty_records:
+                conn.execute(
+                    "INSERT OR REPLACE INTO types VALUES(?,?,?,?,?,?)",
+                    (
+                        record.type_id,
+                        record.surface,
+                        record.member_count,
+                        record.mean_internal_similarity,
+                        json.dumps(list(record.member_refs), ensure_ascii=False),
+                        json.dumps(list(record.centroid), ensure_ascii=False),
+                    ),
+                )
+            for relation in dirty_relations:
+                conn.execute(
+                    "INSERT OR REPLACE INTO relations VALUES(?,?,?,?,?,?)",
+                    (
+                        relation.relation_id,
+                        relation.relation_type,
+                        relation.source_object_id,
+                        relation.target_object_id,
+                        relation.strength,
+                        json.dumps(list(relation.evidence), ensure_ascii=False),
+                    ),
+                )
+            for occurrence in flat_occ:
+                conn.execute(
+                    "INSERT OR REPLACE INTO occurrences VALUES(?,?,?,?,?)",
+                    (
+                        occurrence.occurrence_ref,
+                        occurrence.surface,
+                        occurrence.sentence_index,
+                        occurrence.sentence_text,
+                        json.dumps(
+                            list(occurrence.context_tokens), ensure_ascii=False
+                        ),
+                    ),
+                )
+
+            all_occurrences = sorted(
+                (
+                    occurrence
+                    for members in occurrences_by_surface.values()
+                    for occurrence in members
+                ),
+                key=lambda occurrence: occurrence.occurrence_ref,
+            )
+            type_payload = [
+                {
+                    "type_id": record.type_id,
+                    "surface": record.surface,
+                    "member_refs": list(record.member_refs),
+                    "member_count": record.member_count,
+                    "mean_internal_similarity": record.mean_internal_similarity,
+                    "centroid": list(record.centroid),
+                }
+                for record in sorted(records, key=lambda record: record.type_id)
+            ]
+            relation_payload = [
+                {
+                    "relation_id": relation.relation_id,
+                    "relation_type": relation.relation_type,
+                    "source_object_id": relation.source_object_id,
+                    "target_object_id": relation.target_object_id,
+                    "strength": relation.strength,
+                    "evidence": list(relation.evidence),
+                }
+                for relation in sorted(
+                    relations, key=lambda relation: relation.relation_id
+                )
+            ]
+            occurrence_payload = [
+                {
+                    "occurrence_ref": occurrence.occurrence_ref,
+                    "surface": occurrence.surface,
+                    "sentence_index": occurrence.sentence_index,
+                    "sentence_text": occurrence.sentence_text,
+                    "context_tokens": list(occurrence.context_tokens),
+                }
+                for occurrence in all_occurrences
+            ]
+            conn.execute(
+                "INSERT OR REPLACE INTO type_meta VALUES('checksum', ?)",
+                (
+                    _canonical_checksum(
+                        type_payload + relation_payload + occurrence_payload
+                    ),
+                ),
+            )
+            conn.commit()
+            self._record_stats(
+                "type",
+                {
+                    "mode": "delta",
+                    "dirty_surfaces": len(dirty_surfaces),
+                    "type_upserts": len(dirty_records),
+                    "type_deletes": type_deletes,
+                    "relation_upserts": len(dirty_relations),
+                    "relation_deletes": relation_deletes,
+                    "occurrence_upserts": len(flat_occ),
+                    "occurrence_deletes": occurrence_deletes,
+                    "meta_upserts": 1,
+                    "row_writes": (
+                        len(dirty_records)
+                        + type_deletes
+                        + len(dirty_relations)
+                        + relation_deletes
+                        + len(flat_occ)
+                        + occurrence_deletes
+                        + 1
+                    ),
                 },
             )
         finally:
@@ -1243,9 +1546,23 @@ class DualBackend:
     def load_store(self, path):
         return self.primary.load_store(path)
 
-    def save_type_store(self, records, relations, occurrences_by_surface, path):
-        result = self.primary.save_type_store(records, relations, occurrences_by_surface, path)
-        self.shadow.save_type_store(records, relations, occurrences_by_surface, path)
+    def save_type_store(
+        self, records, relations, occurrences_by_surface, path, dirty=None
+    ):
+        result = self.primary.save_type_store(
+            records,
+            relations,
+            occurrences_by_surface,
+            path,
+            dirty=dirty,
+        )
+        self.shadow.save_type_store(
+            records,
+            relations,
+            occurrences_by_surface,
+            path,
+            dirty=dirty,
+        )
         return result
 
     def load_type_store(self, path):

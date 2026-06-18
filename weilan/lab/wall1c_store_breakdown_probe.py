@@ -46,6 +46,9 @@ def _new_meter() -> Dict[str, float]:
         "type_checksum_s": 0.0,
         "frame_text_recluster_s": 0.0,   # _frame_text active-window backend re-query, inside recluster
         "frame_text_calls": 0,
+        "type_row_writes": 0,
+        "type_full_equivalent_row_writes": 0,
+        "previous_type_rows": 0,
         "semantic_save_s": 0.0,
         "stream_save_s": 0.0,
     }
@@ -64,9 +67,21 @@ def instrument_store_breakdown(meter: Dict[str, float]):
     def timed_save_type(*a, **k):
         meter["type_save_calls"] += 1
         flag["in_type_save"] = True
+        current_rows = (
+            len(a[0])
+            + len(a[1])
+            + sum(len(members) for members in a[2].values())
+        )
+        meter["type_full_equivalent_row_writes"] += (
+            meter["previous_type_rows"] + current_rows + 1
+        )
+        meter["previous_type_rows"] = current_rows
         t = time.perf_counter()
         try:
-            return orig_save_type(*a, **k)
+            result = orig_save_type(*a, **k)
+            stats = sb_mod.get_backend().last_write_stats.get("type", {})
+            meter["type_row_writes"] += int(stats.get("row_writes", 0))
+            return result
         finally:
             meter["type_save_s"] += time.perf_counter() - t
             flag["in_type_save"] = False
@@ -143,6 +158,10 @@ def _derive(meter: Dict[str, float]) -> Dict[str, float]:
         "type_store_checksum_s": round(meter["type_checksum_s"], 3),
         "type_save_total_s": round(meter["type_save_s"], 3),
         "frame_text_calls": meter["frame_text_calls"],
+        "type_row_writes": meter["type_row_writes"],
+        "type_full_equivalent_row_writes": meter[
+            "type_full_equivalent_row_writes"
+        ],
         "semantic_save_s": round(meter["semantic_save_s"], 3),
         "stream_save_s": round(meter["stream_save_s"], 3),
         "recluster_count": meter["recluster_count"],
@@ -243,6 +262,12 @@ def main(argv=None) -> int:
         for k, v in ranking:
             print(f"  {k:<30} {v:9.3f}s")
         print(f"  recluster_count={largest['recluster_count']} type_save_total={largest['type_save_total_s']}s")
+        print(
+            "  type_row_writes="
+            f"{largest['type_row_writes']} "
+            "(full-equivalent="
+            f"{largest['type_full_equivalent_row_writes']})"
+        )
         print(f"-- verdict -> {verdict}")
         print(f"wrote {OUTPUT_PATH}")
     except Exception as exc:  # noqa: BLE001

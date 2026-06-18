@@ -455,13 +455,17 @@ e 复现门 / f 语料扩量,全绿)。通过线兑现:多义 5/10 → 9/10(批�
   挂起。M6b 心电图首帧:cluster_count 均值 11.06→11.63(基本平)、max 255→459。**裁决路由:store → WALL-1c
   (type_store / recluster delta)**。5k 未达(本机随机杀单进程长跑 ~1.5–2.5k,非 OOM、偶发;路由由 1k/2k
   决定,5k 翻不动)。smoke 全牙绿。详 DECISIONS、spec 交付记录。
+- **WALL-1c occurrence reuse + dirty-surface delta 完成(2026-06-17,切主链)**:recluster 复用已持久化
+  occurrence，仅新增 member 回查旧帧；SQLite 按整 dirty surface 批量清旧/重插，JSON 全写与全量 checksum
+  保留。2k WALL-1 实流 `_frame_text` **896.3→40.1s**、type row mutations **830482→481402**、
+  backend write **75.9→51.6s**；full/reuse/delta、resume、member-avg seam 逐位一致，七变异牙全抓。
+  `run_all --all` **33/33**。当前 store 下一可疑项转为 type checksum（48.1s，见 WALL-1d 边界）。
 
 ## 开放缺口
 
-- M6b 规模墙:WALL-1/2/3 已拆 store(delta)/ recall(index+numpy+centroid)/ online(centroid cache);
-  WALL-4a 后 3b 重排实测(2k)**store 周期全写残留是当前跑赢全场超线性墙 → 下一站 WALL-1c**;recall/online
-  已大降、kernel linear、per-cluster cosine = 簇数归 M6b 不拆。M6b 优化前不宜直进。(PROFILE-DRIFT-1 质量
-  地板退化已修复。)
+- M6b 规模墙:WALL-1/2/3 已拆 store(delta + occurrence reuse)/ recall(index+numpy+centroid)/
+  online(centroid cache)；WALL-1c 后 store 主墙已砍，checksum 若再主导按 WALL-1d 另开；recall/online 已大降、
+  kernel linear、per-cluster cosine = 簇数归 M6b 不拆。需按新地形再排后进入 M6b。
 - 输出边界:已有检索式嘴(M5),但尚无生成式复述/多轮对话层;答案仍以
   结构化读出和血统为中心。
 - OOV 零弃权:先天规则层对词表外内容词满信心做句法,噪声沉积

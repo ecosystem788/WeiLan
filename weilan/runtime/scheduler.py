@@ -209,6 +209,7 @@ class FrameStreamScheduler:
         # rebuilt deterministically from the persisted texts on cold start,
         # so resume stays bit-for-bit. recluster() degrades to a snapshot of
         # records into the type_store the recall path reads.
+        self._dirty_surfaces = set()
         self._online = OnlineTypeFormer(self.provider())
         if self._active_window_enabled:
             for layer_index, text, layer in iter_stream_frames(self.store_dir / STREAM_STATE_NAME):
@@ -469,6 +470,8 @@ class FrameStreamScheduler:
                     context_tokens=context,
                 )
             )
+            if surface in self._online.clusters:
+                self._dirty_surfaces.add(surface)
 
     def recluster(self) -> None:
         # ONLINE-ADOPT: no batch recompute — snapshot the online former's
@@ -486,15 +489,16 @@ class FrameStreamScheduler:
                 strength = mean_by_id.get(type_id, 1.0)
                 for ref, ctx in zip(cluster.member_refs, cluster.member_contexts):
                     i = int(ref.split(":")[1][1:])
-                    by_surface.setdefault(surface, []).append(
-                        TypeOccurrence(
+                    occurrence = self.member_occurrences.get(ref)
+                    if occurrence is None:
+                        occurrence = TypeOccurrence(
                             occurrence_ref=ref,
                             surface=surface,
                             sentence_index=i,
                             sentence_text=self._frame_text(i),
                             context_tokens=ctx,
                         )
-                    )
+                    by_surface.setdefault(surface, []).append(occurrence)
                     relations.append(
                         WirRelation(
                             relation_id=f"rel:instance_of:{ref}:{type_id}",
@@ -505,10 +509,13 @@ class FrameStreamScheduler:
                             evidence=(f"online_member_of={type_id}", "provisional"),
                         )
                     )
+        dirty_surfaces = set(self._dirty_surfaces)
         save_type_store(
             records, tuple(relations), by_surface,
             self.store_dir / TYPE_STORE_NAME,
+            dirty=dirty_surfaces,
         )
+        self._dirty_surfaces.difference_update(dirty_surfaces)
         self.type_records = records
         self.member_occurrences = {
             occurrence.occurrence_ref: occurrence

@@ -137,3 +137,33 @@ type_id 规则 / records 排序 / centroid 口径 / kernel / 沉积 / online 聚
 - store 拆平后地形再排,接 WALL-5 / M6b。
 
 ## 交付记录(实现后补)
+
+### 改动清单
+
+- `scheduler.recluster()` 对已持久化 member ref 直接复用 `member_occurrences`，仅新增 ref 调
+  `_frame_text`；`sentence_text` / context / member-avg seam 均保留。
+- `_ingest_online()` 在 occurrence 真正进入 online cluster 后标脏 surface；type save 成功后才清脏。
+  冷启重放保守重建 dirty 集，避免上次 type snapshot 后的已持久帧漏写。
+- SQLite type store 增 dirty-surface 模式：临时 surface 集合批量找旧 type/occurrence，按 relation 两端清旧，
+  整 surface 重插；relation 两端加索引。空 dirty 跳过，缺表/异常 fallback full，JSON 仍全写，
+  checksum 仍按完整当前快照计算。
+- 新增 `wall1c_type_store_delta_check` 入 perf tier；段1 probe 补实际 row mutations 与 full-equivalent 计账。
+
+### run_all 尾部
+
+`python -m weilan.lab.run_all --all --jobs 4`：**33/33 PASS**（28 fast + 5 perf，427.0s）。
+
+### 变异输出
+
+- 专用考卷受控 42 + Leipzig 子集：full vs reuse+delta 三库冷读逐位一致；resume 与 member-avg seam 一致。
+- 小流观测：frame-text fetch `419→201`，query `3.29s→1.32s`，type row mutations `1864→1152`。
+- 2k WALL-1 实流：`type_store_frame_text_query_s 896.3→40.1s`（约 22×）；type row mutations
+  `830482→481402`（约降 42%）；backend write `75.9→51.6s`；checksum `48.1s`。
+- forced old fetch / wrong-ref reuse / missing new text / ghost occurrence / ghost relation / stale cluster /
+  checksum corruption 七牙均实际开火并被拒；非脏 surface 原始 rows 前后相同。
+
+### 未决问题
+
+- B 已拆主墙；A 的整 surface 边界已达语义允许的粒度。当前 checksum `48.1s` 已与 backend write
+  `51.6s` 接近，若后续仍主导，按既定边界另开 WALL-1d manifest，不在 1c 扩刀。
+- 秒数受机器态影响，只保留同机排序、量级与结构计数，不作绝对耗时承诺。

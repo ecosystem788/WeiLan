@@ -327,6 +327,7 @@ logs/
 ├── 20260614.md
 ├── 20260615.md
 ├── 20260616.md
+├── 20260617.md
 ├── m6a_floor_diag.txt
 ├── m6a_probe_full_run.txt
 ├── m6a_profdrift_10k.txt
@@ -478,6 +479,7 @@ weilan/
 │   ├── wall1b2c_active_window_check.py
 │   ├── wall1b2d_recurrence_externalization_check.py
 │   ├── wall1c_store_breakdown_probe.py
+│   ├── wall1c_type_store_delta_check.py
 │   ├── wall2_recall_cost_probe.py
 │   ├── wall2a_recall_exact_index_check.py
 │   ├── wall2b_numpy_hot_path_check.py

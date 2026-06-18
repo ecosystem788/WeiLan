@@ -915,3 +915,13 @@
   frame_text_query_s 大降、full vs reuse 逐位等价),不另 measure。WALL-1e(纯建账 6.9s)非墙不开。spec 已
   整体重定靶。证据:`memory_store/wall1c_store_breakdown.json`、`weilan/lab/wall1c_store_breakdown_probe.py`、
   spec 段1 实测结果。
+- **WALL-1c 完成:先 B occurrence reuse、再 A dirty-surface delta，主墙拆除(2026-06-17,用户授权实现)**。
+  B 按 ref 复用 scheduler 已冷读的 `TypeOccurrence`，仅新增 member 调 `_frame_text`，不把文本塞回
+  `OnlineCluster`；A 在 online ingest 真入簇后标脏，SQLite 用临时 dirty surface 集合批量删除旧 type/occ，
+  relation 按 source/target 两端清理并整 surface 重插，成功后才清脏；缺表/异常 fallback full，JSON 与全量
+  checksum 不变。逐 surface SQL 初版虽正确但 relation 反复扫描使 backend write 仍 71.4s，收口为集合式删除 +
+  relation 两端索引后降至 51.6s。2k 同机实测 `_frame_text` 896.3→40.1s、row mutations
+  830482→481402；full/reuse/delta、resume、member-avg seam 逐位，非脏 rows 不动，七变异牙全抓；
+  `run_all --all` 33/33。裁决:WALL-1c 收官，下一 store 候选仅 checksum→WALL-1d，须重新排地形后再开。
+  证据:`weilan/lab/wall1c_type_store_delta_check.py`、`memory_store/wall1c_store_breakdown.json`、spec 交付记录、
+  `logs/20260617.md`。

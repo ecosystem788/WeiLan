@@ -429,9 +429,32 @@ def load_store(path=DEFAULT_STORE_PATH):
     return get_backend().load_store(path)
 
 
-def save_type_store(records, relations, occurrences_by_surface, path=DEFAULT_TYPE_STORE_PATH):
+def save_type_store(
+    records,
+    relations,
+    occurrences_by_surface,
+    path=DEFAULT_TYPE_STORE_PATH,
+    dirty=None,
+):
+    import inspect
+
     from weilan.memory.storage_backend import get_backend
-    return get_backend().save_type_store(records, relations, occurrences_by_surface, path)
+    save = get_backend().save_type_store
+    parameters = inspect.signature(save).parameters.values()
+    supports_dirty = any(
+        parameter.name == "dirty"
+        or parameter.kind == inspect.Parameter.VAR_KEYWORD
+        for parameter in parameters
+    )
+    if not supports_dirty:
+        return save(records, relations, occurrences_by_surface, path)
+    return save(
+        records,
+        relations,
+        occurrences_by_surface,
+        path,
+        dirty=dirty,
+    )
 
 
 def load_type_store(path=DEFAULT_TYPE_STORE_PATH):
