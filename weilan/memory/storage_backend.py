@@ -1139,8 +1139,26 @@ class SqliteBackend:
                 table: _maybe_read_manifest(conn, "type_meta", table)
                 for table in ("types", "relations", "occurrences")
             }
-            manifest_mode = manifest_stored["types"] is not None
-            row_hash_col = ",row_hash" if manifest_mode else ""
+            manifests_present = all(v is not None for v in manifest_stored.values())
+            manifests_absent = all(v is None for v in manifest_stored.values())
+            stored_checksum_row = conn.execute(
+                "SELECT v FROM type_meta WHERE k='checksum'"
+            ).fetchone()
+            if manifests_present:
+                mode = "manifest"
+            elif manifests_absent and stored_checksum_row is not None:
+                mode = "legacy"
+            elif manifests_absent:
+                raise StorageIntegrityError(
+                    "sqlite type store has no manifests and no checksum: "
+                    "integrity metadata fully absent, refusing naked read"
+                )
+            else:
+                raise StorageIntegrityError(
+                    "sqlite type store has partial manifests: "
+                    "integrity metadata incomplete, refusing load"
+                )
+            row_hash_col = ",row_hash" if mode == "manifest" else ""
             types_actual = _manifest_empty()
             rel_actual = _manifest_empty()
             occ_actual = _manifest_empty()
@@ -1153,7 +1171,7 @@ class SqliteBackend:
                 type_id, surface, member_count, mean_sim, member_refs, centroid = row[:6]
                 member_refs_list = json.loads(member_refs)
                 centroid_list = json.loads(centroid) if centroid else []
-                if manifest_mode:
+                if mode == "manifest":
                     if row[6] != _type_row_hash(type_id, surface, member_count, mean_sim,
                                                 member_refs_list, centroid_list):
                         raise StorageIntegrityError("sqlite types row_hash mismatch")
@@ -1173,7 +1191,7 @@ class SqliteBackend:
             ):
                 rid, rtype, src, tgt, strength, evidence = row[:6]
                 evidence_list = json.loads(evidence)
-                if manifest_mode:
+                if mode == "manifest":
                     if row[6] != _rel_row_hash(rid, rtype, src, tgt, strength, evidence_list):
                         raise StorageIntegrityError("sqlite relations row_hash mismatch")
                     _manifest_add(rel_actual, _rel_key_payload(rid))
@@ -1192,7 +1210,7 @@ class SqliteBackend:
             ):
                 oref, surface, sidx, stext, ctx = row[:5]
                 context_tokens = json.loads(ctx)
-                if manifest_mode:
+                if mode == "manifest":
                     if row[5] != _occ_row_hash(oref, surface, sidx, stext, context_tokens):
                         raise StorageIntegrityError("sqlite occurrences row_hash mismatch")
                     _manifest_add(occ_actual, _occ_key_payload(oref))
@@ -1204,24 +1222,22 @@ class SqliteBackend:
                              "sentence_index": sidx, "sentence_text": stext,
                              "context_tokens": list(context_tokens)})
 
-            tps = [{"type_id": r.type_id, "surface": r.surface,
-                    "member_refs": list(r.member_refs),
-                    "member_count": r.member_count,
-                    "mean_internal_similarity": r.mean_internal_similarity,
-                    "centroid": list(r.centroid)}
-                   for r in records]
-            rels = [{"relation_id": rel.relation_id,
-                     "relation_type": rel.relation_type,
-                     "source_object_id": rel.source_object_id,
-                     "target_object_id": rel.target_object_id,
-                     "strength": rel.strength, "evidence": list(rel.evidence)}
-                    for rel in relations]
-            stored = conn.execute(
-                "SELECT v FROM type_meta WHERE k='checksum'"
-            ).fetchone()
-            if stored and stored[0] != _canonical_checksum(tps + rels + occs):
-                raise StorageIntegrityError("sqlite type checksum mismatch")
-            if manifest_mode:
+            if mode == "legacy":
+                tps = [{"type_id": r.type_id, "surface": r.surface,
+                        "member_refs": list(r.member_refs),
+                        "member_count": r.member_count,
+                        "mean_internal_similarity": r.mean_internal_similarity,
+                        "centroid": list(r.centroid)}
+                       for r in records]
+                rels = [{"relation_id": rel.relation_id,
+                         "relation_type": rel.relation_type,
+                         "source_object_id": rel.source_object_id,
+                         "target_object_id": rel.target_object_id,
+                         "strength": rel.strength, "evidence": list(rel.evidence)}
+                        for rel in relations]
+                if stored_checksum_row[0] != _canonical_checksum(tps + rels + occs):
+                    raise StorageIntegrityError("sqlite type checksum mismatch")
+            else:
                 _assert_manifest(types_actual, manifest_stored["types"], "types")
                 _assert_manifest(rel_actual, manifest_stored["relations"], "relations")
                 _assert_manifest(occ_actual, manifest_stored["occurrences"], "occurrences")

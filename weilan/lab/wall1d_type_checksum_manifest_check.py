@@ -14,8 +14,12 @@ maintained incrementally on the dirty-surface write path. This check holds it to
      ghost_insert -> row_count     (② set; inserted row carries a CORRECT row_hash so ① passes)
      row_delete   -> row_count     (②)
      key_swap     -> keys_xor      (② delete+insert keeps count, swaps the key)
-5. Fallback: a store with no manifest (pre-1d) still loads, and a dirty save
-   over it falls back to a full rebuild instead of crashing.
+5. Integrity metadata guard: load_type_store 拒绝裸读。
+     三张 manifest 全在 -> manifest mode(逐行 row_hash + manifest 双校验)
+     三张 manifest 全不在 + checksum 在 -> legacy fallback(全量 checksum 校验)
+     三张 manifest 全不在 + checksum 不在 -> StorageIntegrityError(拒绝裸读)
+     部分 manifest -> StorageIntegrityError(拒绝半套账本)
+6. Fallback: legacy store (有 checksum 无 manifest) 可加载,dirty save 回退全量重建。
 
 Run:
     python -m weilan.lab.wall1d_type_checksum_manifest_check
@@ -175,25 +179,48 @@ def selftest_tamper(manifest_dir: Path, mutation: str) -> None:
     raise CheckFailure(f"{mutation} loaded without integrity rejection")
 
 
-def check_fallback(root: Path, provider) -> None:
-    directory = fresh_dir(root, "fallback")
+def check_legacy_with_checksum(root: Path, provider) -> None:
+    """Tooth: legacy_no_manifest_with_checksum.
+    A pre-1d store has full 'checksum' but no per-table manifests. Load must
+    succeed (legacy checksum path). A dirty save over it must fallback-full
+    and rebuild manifests."""
+    directory = fresh_dir(root, "legacy_checksum")
     backend = sb.SqliteBackend(delta_enabled=True)
     run_stream(directory, backend, tuple(item.text for item in load_items()), provider)
     before = backend.load_type_store(directory / TYPE_STORE_NAME)
 
-    # Simulate a pre-1d store: strip the manifests. A subsequent dirty save must
-    # not crash — _read_manifest raises _DeltaUnavailable -> fallback full rebuild.
+    # Simulate a pre-1d store: inject a full checksum, then strip manifests.
+    records, relations, occ = before
+    tps = [{"type_id": r.type_id, "surface": r.surface,
+            "member_refs": list(r.member_refs),
+            "member_count": r.member_count,
+            "mean_internal_similarity": r.mean_internal_similarity,
+            "centroid": list(r.centroid)}
+           for r in records]
+    rels = [{"relation_id": rel.relation_id,
+             "relation_type": rel.relation_type,
+             "source_object_id": rel.source_object_id,
+             "target_object_id": rel.target_object_id,
+             "strength": rel.strength, "evidence": list(rel.evidence)}
+            for rel in relations]
+    occs = [{"occurrence_ref": o.occurrence_ref, "surface": o.surface,
+             "sentence_index": o.sentence_index,
+             "sentence_text": o.sentence_text,
+             "context_tokens": list(o.context_tokens)}
+            for o in occ.values()]
+    full_checksum = sb._canonical_checksum(tps + rels + occs)
+
     db = backend._db(directory / TYPE_STORE_NAME)
     conn = sqlite3.connect(str(db))
     conn.execute("DELETE FROM type_meta WHERE k LIKE 'manifest:%'")
+    conn.execute("INSERT OR REPLACE INTO type_meta VALUES('checksum', ?)",
+                 (full_checksum,))
     conn.commit()
     conn.close()
-    # load with no manifest still works (manifest_mode False -> checksum path; none
-    # present here, so it simply returns the data).
+    # legacy mode: checksum present, no manifests -> load via checksum verify.
     if backend.load_type_store(directory / TYPE_STORE_NAME) != before:
-        raise CheckFailure("load over a manifest-less store changed the data")
+        raise CheckFailure("load over a legacy (checksum-only) store changed the data")
 
-    records, relations, occ = before
     occ_by_surface: Dict[str, list] = {}
     for occurrence in occ.values():
         occ_by_surface.setdefault(occurrence.surface, []).append(occurrence)
@@ -212,6 +239,46 @@ def check_fallback(root: Path, provider) -> None:
         raise CheckFailure("fallback-full rebuild changed the store")
     if "manifest:types" not in type_meta_keys(backend, directory):
         raise CheckFailure("fallback-full did not rebuild manifests")
+
+
+def check_stripped_manifest_no_checksum(root: Path, provider, manifest_dir: Path) -> None:
+    """Tooth: stripped_manifest_without_checksum.
+    A manifest-mode DB (no full checksum) has its manifests deleted. Load must
+    raise StorageIntegrityError — naked read is not allowed. Partial manifest
+    deletion must also be rejected."""
+    # --- All manifests gone, no checksum -> StorageIntegrityError ---
+    target_full = root / "w1d_stripped_full"
+    shutil.rmtree(target_full, ignore_errors=True)
+    target_full.mkdir(parents=True)
+    shutil.copy2(manifest_dir / "store.db", target_full / "store.db")
+    conn = sqlite3.connect(str(target_full / "store.db"))
+    conn.execute("DELETE FROM type_meta WHERE k LIKE 'manifest:%'")
+    conn.commit()
+    conn.close()
+    try:
+        sb.SqliteBackend().load_type_store(target_full / TYPE_STORE_NAME)
+    except sb.StorageIntegrityError:
+        pass
+    else:
+        raise CheckFailure("stripped manifests (no checksum) loaded without rejection")
+    shutil.rmtree(target_full, ignore_errors=True)
+
+    # --- Partial manifest (only 'types' kept) -> StorageIntegrityError ---
+    target_partial = root / "w1d_stripped_partial"
+    shutil.rmtree(target_partial, ignore_errors=True)
+    target_partial.mkdir(parents=True)
+    shutil.copy2(manifest_dir / "store.db", target_partial / "store.db")
+    conn = sqlite3.connect(str(target_partial / "store.db"))
+    conn.execute("DELETE FROM type_meta WHERE k IN ('manifest:relations', 'manifest:occurrences')")
+    conn.commit()
+    conn.close()
+    try:
+        sb.SqliteBackend().load_type_store(target_partial / TYPE_STORE_NAME)
+    except sb.StorageIntegrityError:
+        pass
+    else:
+        raise CheckFailure("partial manifests loaded without rejection")
+    shutil.rmtree(target_partial, ignore_errors=True)
 
 
 def main() -> int:
@@ -238,7 +305,12 @@ def main() -> int:
             "resume_bit_equal",
             lambda: check_resume_bit_equal(root, provider, bit["texts"], bit["expected"]),
         )
-    run_check("fallback_no_manifest", lambda: check_fallback(root, provider))
+    run_check("legacy_no_manifest_with_checksum",
+              lambda: check_legacy_with_checksum(root, provider))
+    if bit is not None:
+        run_check("stripped_manifest_without_checksum",
+                  lambda: check_stripped_manifest_no_checksum(
+                      root, provider, bit["manifest_dir"]))
 
     if bit is not None:
         manifest_dir = bit["manifest_dir"]
