@@ -1,6 +1,6 @@
 # M6a-WALL-1f 设计(type_store 三表 row-level diff;切主链)
 
-状态:**考前申报(2026-06-18;先于实现/运行,用户授权设计)**。
+状态:**实验实现完成、性能闸未过、未切主链(2026-06-18;用户授权设计+实现)**。
 归属:WALL-1 存储家族写入层第 5 刀(1a SQLite / 1b delta / 1c occurrence reuse +
 dirty-surface / 1d checksum manifest / 1f row-level write)。
 由 [WALL-1f probe](M6a_wall1f_write_amplification_probe_design.md) 出口裁决而来:
@@ -13,7 +13,7 @@ occ-only 只减总量 33.72%、只覆盖 full savings 48.19%,不足以先行。
 ## 性质(钉死)
 
 ```text
-切主链 · SQLite type_store 三表 row-level diff · JSON / full-save 不变 ·
+候选正刀 · SQLite type_store 三表 row-level diff · JSON / full-save 不变 ·
 按主键 + canonical row_hash 做 skip/upsert/insert/delete ·
 三表 mutation + 三 manifest 同一 transaction 原子提交 ·
 旧 surface rewrite 保留 seam 作 A/B 对照与显式退路 ·
@@ -123,6 +123,9 @@ insert:  _manifest_add(new key)
 delete:  _manifest_remove(old key)
 ```
 
+**same-PK upsert 时 manifest 不承担内容证明**:同 key 的 remove+add 对 row_count/keys_xor 净效应为零;
+新内容完整性只由新 canonical `row_hash` 写入及冷读逐行重算承担,不得把 manifest 不变解释为内容未变。
+
 以下必须位于**同一 transaction**:
 
 ```text
@@ -141,10 +144,13 @@ COMMIT
 
 - 保留现有整 surface rewrite 为 `_save_type_store_surface_rewrite`(命名可按实现整理),通过
   `type_row_diff_enabled=False` seam 显式启用,用于 A/B、回滚和 full-checksum 退路测试。
-- 默认 `SqliteBackend(delta_enabled=True)` 必须启用 row-level diff。
+- 通过结构闸与秒数闸后,默认 `SqliteBackend(delta_enabled=True)` 才启用 row-level diff;
+  **本次实测秒数闸失败,当前默认保持 `type_row_diff_enabled=False` surface rewrite**。
 - 缺表、旧库无 manifest等**能力缺失**可抛 `_DeltaUnavailable` 并 fallback full rebuild。
 - canonical row_hash mismatch、partial manifest、negative manifest、SQL constraint、A≠B 等
   **完整性/实现错误不得 fallback full 覆盖**,必须 rollback 并向上抛。
+- fallback 只处理能力缺失;凡一致性可疑、账本不完整、canonical sanity 失败均 **fail-closed**,
+  不得借 full rewrite 自愈或洗掉现场。
 - JSON backend、`delta_enabled=False` full save、首次建库保持现状。
 
 ## stats 与可观测口径
@@ -194,6 +200,9 @@ reduction 分母。probe 的 `potential` 在正刀后变为 `actual`,两者应�
 
 考卷必须证明会失败:至少显式运行 bad scope、污染 hash、skip 被写、transaction 半提交四颗反例。
 
+**A==B 属于考卷/debug 牙,不默认进入 production runtime 热路径**。runtime 依靠同一套 canonical diff
+构造、事务原子性与冷读完整性校验;仅 debug/test seam 可开启逐 save 的完整 A==B 重演。
+
 ## 性能验收(结构闸 + 秒数闸)
 
 ### 结构闸
@@ -207,6 +216,8 @@ reduction 分母。probe 的 `potential` 在正刀后变为 `actual`,两者应�
 
 - 同机、同流、同 provider cache 状态做 row-diff vs surface-rewrite paired A/B;只报告 ratio/排序与抖动,
   不报绝对秒承诺。
+- paired A/B 只切换 `type_row_diff_enabled`;语料、种子、provider/cache 状态、active window、
+  recurrence externalization、recluster 周期、checksum 模式及其余 scheduler/backend 配置必须同口径。
 - `type_store_backend_write_s` 必须明确低于 surface-rewrite seam且超出当次重复测量抖动带。
 - 切主链后复跑 `post_wall1c_geography_watch --measure-only --milestones 1000,2000`
   (机器允许再补 5k),重排 store 内部与全场地形。
@@ -248,10 +259,63 @@ RECLUSTER_INTERVAL / recall 新鲜度 · 不砍、合并、压低高频簇(M6b �
 
 ### 改动清单
 
+- `weilan/memory/storage_backend.py`:
+  - `SqliteBackend` 增 `type_row_diff_enabled` / `type_row_diff_debug_equivalence` seam;默认因秒数闸失败保持
+    `False`。现有整 surface delta 保留为 `_save_type_store_surface_rewrite`;实验路径为
+    `_save_type_store_row_diff`。
+  - row-diff 在 `BEGIN IMMEDIATE` 内直接读 dirty surface raw type/occ rows,old relation 只按 old
+    type_id set、new relation 只按 new type_id set;逐旧行 canonical 重算 stored row_hash。
+  - 三表主键+row_hash diff;skip 不发 SQL;upsert 使用 `ON CONFLICT DO UPDATE` 非 REPLACE;
+    mutation + 三 manifest + meta 单 transaction。same-PK manifest 净不变,内容只由 row_hash 证明。
+  - fallback 从 catch-all 收窄为仅 `_DeltaUnavailable`;partial manifest / row_hash mismatch / SQL /
+    debug A==B 等均 rollback + fail-closed。
+  - stats 增三表 old/new/skip/upsert/insert/delete/current/actual/reduction + mutation fingerprint;
+    保留既有兼容字段。
+- 新增 `weilan/lab/wall1f_type_store_row_diff_check.py` 入 perf tier:row-diff vs rewrite 逐位、resume、
+  debug A==B、真 skip trigger、type_id 重排、relation 双 scope 坏牙、hash 污染 fail-closed、
+  late-failure rollback、legacy fallback/partial manifest、非脏隔离、确定性。
+- `weilan/lab/run_all.py`:perf tier +1。
+
 ### run_all 尾部
+
+`python -m weilan.lab.run_all --all --jobs 4` → **35/35 PASS**
+(28 fast + 7 perf,474.1s)。新增 WALL-1f 考卷 66.3s;既有 wall1c/wall1d 同网全绿。
 
 ### 结构与性能 RESULT
 
+- 受控+Leipzig 小流考卷:row-diff 与 surface rewrite 三库逐位一致;结构 rows `952→618`(减 35.1%),
+  小流固定开销下 type-save ratio 约 1.4–1.6(只作牙,不作规模裁决)。
+- 正式 2k paired A/B(同流、同 provider/cache、同 scheduler/backend 配置,**只切
+  `type_row_diff_enabled`**):
+
+  ```text
+                         surface rewrite      row diff
+  type row mutations          481402            144315
+  current surface rows            -             481165
+  structural reduction            -              70.00%
+  type save seconds             83.13             106.51
+  elapsed ratio                    1.00              1.28
+  ```
+
+- 结构闸兑现:actual `144315` 与 probe potential `144512` 同量且差异仅 0.14%(运行细节/终帧口径);
+  mutation reduction 70.0% ≥ 50%,三表均实际参与。
+- **秒数闸失败**:row-diff 虽少写 70%,但 raw-row 读取、JSON decode、canonical hash 与逐行 SQL
+  固定/计算开销使 type save 反慢约 28%。按预注册出口:**不切主链,默认留 surface rewrite;
+  转 SQL batch / transaction / index probe**。不复跑 post-wall1c geography,因为候选未获切主资格。
+
 ### 变异输出
 
+- 真 skip:不变 occurrence 安装 UPDATE/DELETE abort trigger,row-diff 通过、surface rewrite 被咬红。
+- relation 双 scope:external source + target type_id 重排,正确路径清旧换新;故意丢 old target scope 时
+  debug A==B 必红。
+- stored row_hash 污染:dirty save 抛 `StorageIntegrityError`,raw DB 原样,无 fallback 洗证据。
+- transaction late failure:rows/meta 已执行但 commit 前注错,rollback 后三表+manifest逐位等前态且冷读绿。
+- legacy 全缺 manifest + checksum 可 fallback full;partial manifest 必 fail-closed。
+
 ### 未决问题
+
+- 下一站应单独申报 SQL write-path probe,定位 row-diff 反慢来自:
+  raw canonical sanity、Python/JSON materialization、per-row executemany、index maintenance、transaction
+  固定开销中的哪一层。不得在 WALL-1f 内继续试刀。
+- row-diff 代码与考卷作为实验 seam 保留,默认关闭;未来 SQL probe 若能越过秒数闸可复用,但再次切主链前
+  必须重跑 paired 2k + mini-geography。

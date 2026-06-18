@@ -966,3 +966,16 @@
   probe 只证结构写量,elapsed-time 必须正刀后 mini-geography 实测。证据:
   `weilan/lab/wall1f_write_amplification_probe.py`、
   `memory_store/wall1f_write_amplification.json`、spec 交付记录、`logs/20260618.md`。
+- **WALL-1f 正刀实验裁定:结构闸过、秒数闸败,不切主链,转 SQL write-path probe
+  (2026-06-18,用户授权实现)**。三表 row-level diff 已按 spec 落地:raw old canonical sanity;
+  old/new relation 分别按各自 target type_id set;skip 不写、upsert 非 REPLACE;rows + 三 manifest 同一
+  `BEGIN IMMEDIATE` transaction;same-PK manifest 不作内容证明;A==B 仅 debug;fallback 仅能力缺失,
+  consistency 一律 rollback/fail-closed。专用 perf 考卷逐位/resume/skip trigger/type_id 重排/
+  relation scope 坏牙/hash 污染/late rollback/legacy-vs-partial manifest/非脏/确定性全绿。
+  正式 2k paired A/B 只切 `type_row_diff_enabled`:mutations `481402→144315`(减 70.0%,probe 预测兑现),
+  但 type-save `83.13→106.51s`(反慢 28%)。裁定依预注册出口:**默认 seam 保持 False,现有
+  surface rewrite 主链不动;row-diff 代码+考卷保留为实验资产;不跑切后 geography、不宣布 WALL-1f
+  性能成功**。下一站另开 SQL batch/transaction/index probe,拆 raw sanity/JSON materialization/
+  executemany/index/txn 固定开销。证据:`weilan/memory/storage_backend.py`、
+  `weilan/lab/wall1f_type_store_row_diff_check.py`、
+  `specs/M6a_wall1f_type_store_row_diff_design.md`、`logs/20260618.md`。

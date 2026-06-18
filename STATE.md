@@ -1,14 +1,15 @@
 # STATE — 已测真相
 
-最后验证:2026-06-18,`python -m weilan.lab.run_all --all --jobs 4` 34/34 绿(517.2s)。
-回归网已分层(快层 28 默认 / `--all` 全网 34;只增不减但分层,见 DECISIONS);
+最后验证:2026-06-18,`python -m weilan.lab.run_all --all --jobs 4` 35/35 绿(474.1s)。
+回归网已分层(快层 28 默认 / `--all` 全网 35;只增不减但分层,见 DECISIONS);
 日常跑快层,提交/推送前跑全网。本文件只记录测量结果;就绪与否问 lab,不问本文件。
 
 **当前进度**:M1–M5 全站通过(工程站完成,牌桌见各节);CORPUS-2 真实
 语料已入库并预注册涌现预言。**M6a 规模探针已完成,10k 质量地板失败,
 M6b direct path blocked**;性能墙换代(M6a-PERF-WALL)进行中;
-WALL-1c→POST-WALL-1C 复测→WALL-1d(checksum manifest)均收官;WALL-1f probe 已裁定三表
-row-level diff 正刀并完成考前申报;当前待实现/验收;M7 自调节(开放研究)。下方"能力"表为 20.8d 基线
+WALL-1c→POST-WALL-1C 复测→WALL-1d(checksum manifest)均收官;WALL-1f 三表 row-level diff
+实验实现正确但秒数闸失败(2k 少写 70%、type save 反慢 28%),默认未切主链;下一站转 SQL write-path
+诊断;M7 自调节(开放研究)。下方"能力"表为 20.8d 基线
 (多义 5/10),其后各站记演进(多义经 M3c 升 9/10 等),勿把基线当现状。
 
 <!-- doc_check:loo_overall=30/36 verdict=kernel_weak_edge -->
@@ -484,13 +485,21 @@ e 复现门 / f 语料扩量,全绿)。通过线兑现:多义 5/10 → 9/10(批�
   总减写仅 `31.8%→33.7%`、只覆盖 full savings `40%→48%`;type_id churn `15.1%→9.4%`,
   relation churn `51.6%→70.5%`。**路由:另开 WALL-1f 正刀做三表 row-level diff**,不砍高频簇;
   秒数收益须正刀后 mini-geography 实测,probe 不承诺。既有全门禁 **34/34 PASS**。
+- **WALL-1f 三表 row-level diff 实验实现完成但未切主链(2026-06-18)**:raw old row canonical
+  sanity、old/new relation target-type 双 scope、skip/upsert/insert/delete、三 manifest 同 transaction、
+  capability-only fallback + consistency fail-closed 均落地;专用 perf 考卷覆盖逐位/resume/真 skip/
+  type_id 重排/scope/hash/rollback/fallback/非脏/确定性并全绿。2k paired 只切 seam:
+  mutations `481402→144315`(减 **70.0%**,结构闸过),但 type-save `83.1→106.5s`
+  (反慢 **28%**,秒数闸失败)。故 `type_row_diff_enabled` 默认 **False**,现有 surface rewrite 主链不动;
+  row-diff 仅保留实验 seam。下一步转 SQL batch/transaction/index 诊断,不以行数替秒数宣胜。
+  新考卷入 perf tier,全门禁 **35/35 PASS**。
 
 ## 开放缺口
 
 - M6b 规模墙:WALL-1/2/3 已拆 store(delta + occurrence reuse)/ recall(index+numpy+centroid)/
   online(centroid cache);**WALL-1d 已拆 checksum(manifest,@5k 314→185 退位为第二);store 仍第一墙
-  (~503s@5k,store/recall ~3.5x),主头 backend_write(301@5k superlinear);WALL-1f probe 已量得三表
-  row-level 潜在减写约 70%@2k并路由正刀(只改写入机制、不砍高频簇),正刀 spec/实现待开**;
+  (~503s@5k,store/recall ~3.5x),主头 backend_write(301@5k superlinear);WALL-1f row-diff 已兑现
+  结构减写约 70%@2k但 elapsed 反慢 28%,未切主链,下一站需 SQL write-path probe**;
   recall 第二、kernel linear、per-cluster cosine = 簇数归 M6b 不拆。
 - 输出边界:已有检索式嘴(M5),但尚无生成式复述/多轮对话层;答案仍以
   结构化读出和血统为中心。

@@ -80,6 +80,7 @@ PERF_CHECKS = (
     "weilan.lab.wall1b2d_recurrence_externalization_check",
     "weilan.lab.wall1c_type_store_delta_check",
     "weilan.lab.wall1d_type_checksum_manifest_check",
+    "weilan.lab.wall1f_type_store_row_diff_check",
 )
 
 # The full net — only grows, never shrinks. Tooling that wants every suite

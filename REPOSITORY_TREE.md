@@ -489,6 +489,7 @@ weilan/
 │   ├── wall1c_store_breakdown_probe.py
 │   ├── wall1c_type_store_delta_check.py
 │   ├── wall1d_type_checksum_manifest_check.py
+│   ├── wall1f_type_store_row_diff_check.py
 │   ├── wall1f_write_amplification_probe.py
 │   ├── wall2_recall_cost_probe.py
 │   ├── wall2a_recall_exact_index_check.py

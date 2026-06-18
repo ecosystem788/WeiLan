@@ -362,11 +362,19 @@ class SqliteBackend:
     kind = "sqlite"
 
     def __init__(
-        self, delta_enabled: bool = True, full_checksum_per_checkpoint: bool = False
+        self,
+        delta_enabled: bool = True,
+        full_checksum_per_checkpoint: bool = False,
+        type_row_diff_enabled: bool = False,
+        type_row_diff_debug_equivalence: bool = False,
     ):
         self.delta_enabled = delta_enabled
         self.full_checksum_per_checkpoint = (
             full_checksum_per_checkpoint or not delta_enabled
+        )
+        self.type_row_diff_enabled = bool(type_row_diff_enabled)
+        self.type_row_diff_debug_equivalence = bool(
+            type_row_diff_debug_equivalence
         )
         self.last_write_stats: Dict[str, dict] = {}
         self.write_history: List[dict] = []
@@ -744,7 +752,7 @@ class SqliteBackend:
                     path,
                     dirty_surfaces,
                 )
-            except Exception:
+            except _DeltaUnavailable:
                 return self._save_type_store_full(
                     records,
                     relations,
@@ -877,6 +885,437 @@ class SqliteBackend:
         path,
         dirty_surfaces: set,
     ):
+        if self.type_row_diff_enabled:
+            return self._save_type_store_row_diff(
+                records,
+                relations,
+                occurrences_by_surface,
+                path,
+                dirty_surfaces,
+            )
+        return self._save_type_store_surface_rewrite(
+            records,
+            relations,
+            occurrences_by_surface,
+            path,
+            dirty_surfaces,
+        )
+
+    def _read_type_manifests_for_delta(
+        self, conn: sqlite3.Connection
+    ) -> Dict[str, dict]:
+        manifests = {
+            table: _maybe_read_manifest(conn, "type_meta", table)
+            for table in ("types", "occurrences", "relations")
+        }
+        present = [value is not None for value in manifests.values()]
+        if not any(present):
+            raise _DeltaUnavailable()
+        if not all(present):
+            raise StorageIntegrityError(
+                "sqlite type store has partial manifests: "
+                "delta write refuses an incomplete integrity ledger"
+            )
+        return manifests
+
+    @staticmethod
+    def _type_row_diff_counts(old_rows: dict, new_rows: dict) -> Tuple[dict, dict]:
+        operations = {"skip": [], "upsert": [], "insert": [], "delete": []}
+        for key in sorted(old_rows.keys() | new_rows.keys()):
+            old = old_rows.get(key)
+            new = new_rows.get(key)
+            if old is None:
+                operations["insert"].append(key)
+            elif new is None:
+                operations["delete"].append(key)
+            elif old[-1] == new[-1]:
+                operations["skip"].append(key)
+            else:
+                operations["upsert"].append(key)
+        current = len(old_rows) + len(new_rows)
+        actual = (
+            len(operations["upsert"])
+            + len(operations["insert"])
+            + len(operations["delete"])
+        )
+        counts = {
+            "old_rows": len(old_rows),
+            "new_rows": len(new_rows),
+            "skip": len(operations["skip"]),
+            "upsert": len(operations["upsert"]),
+            "insert": len(operations["insert"]),
+            "delete": len(operations["delete"]),
+            "current_dirty_surface_write_rows": current,
+            "row_level_actual_write_rows": actual,
+            "write_reduction_ratio": (
+                (current - actual) / current if current else 0.0
+            ),
+        }
+        return counts, operations
+
+    @staticmethod
+    def _type_checksum_payload(records, relations, occurrences_by_surface) -> list:
+        all_occurrences = sorted(
+            (
+                occurrence
+                for members in occurrences_by_surface.values()
+                for occurrence in members
+            ),
+            key=lambda occurrence: occurrence.occurrence_ref,
+        )
+        type_payload = [
+            {
+                "type_id": record.type_id,
+                "surface": record.surface,
+                "member_refs": list(record.member_refs),
+                "member_count": record.member_count,
+                "mean_internal_similarity": record.mean_internal_similarity,
+                "centroid": list(record.centroid),
+            }
+            for record in sorted(records, key=lambda record: record.type_id)
+        ]
+        relation_payload = [
+            {
+                "relation_id": relation.relation_id,
+                "relation_type": relation.relation_type,
+                "source_object_id": relation.source_object_id,
+                "target_object_id": relation.target_object_id,
+                "strength": relation.strength,
+                "evidence": list(relation.evidence),
+            }
+            for relation in sorted(relations, key=lambda relation: relation.relation_id)
+        ]
+        occurrence_payload = [
+            {
+                "occurrence_ref": occurrence.occurrence_ref,
+                "surface": occurrence.surface,
+                "sentence_index": occurrence.sentence_index,
+                "sentence_text": occurrence.sentence_text,
+                "context_tokens": list(occurrence.context_tokens),
+            }
+            for occurrence in all_occurrences
+        ]
+        return type_payload + relation_payload + occurrence_payload
+
+    def _read_type_row_diff_old(
+        self, conn: sqlite3.Connection, dirty_surfaces: set
+    ) -> Dict[str, dict]:
+        surfaces = tuple(sorted(dirty_surfaces))
+        placeholders = ",".join("?" for _ in surfaces)
+        old = {"types": {}, "occurrences": {}, "relations": {}}
+        for row in conn.execute(
+            "SELECT type_id,surface,member_count,mean_internal_similarity,"
+            "member_refs,centroid,row_hash FROM types "
+            f"WHERE surface IN ({placeholders})",
+            surfaces,
+        ):
+            type_id, surface, count, mean_sim, refs, centroid, stored_hash = row
+            refs_value = json.loads(refs)
+            centroid_value = json.loads(centroid) if centroid else []
+            expected = _type_row_hash(
+                type_id, surface, count, mean_sim, refs_value, centroid_value
+            )
+            if stored_hash != expected:
+                raise StorageIntegrityError("sqlite types row_hash mismatch")
+            old["types"][type_id] = row
+        for row in conn.execute(
+            "SELECT occurrence_ref,surface,sentence_index,sentence_text,"
+            "context_tokens,row_hash FROM occurrences "
+            f"WHERE surface IN ({placeholders})",
+            surfaces,
+        ):
+            occurrence_ref, surface, sidx, text, tokens, stored_hash = row
+            tokens_value = json.loads(tokens)
+            expected = _occ_row_hash(
+                occurrence_ref, surface, sidx, text, tokens_value
+            )
+            if stored_hash != expected:
+                raise StorageIntegrityError("sqlite occurrences row_hash mismatch")
+            old["occurrences"][occurrence_ref] = row
+        old_type_ids = tuple(sorted(old["types"]))
+        if old_type_ids:
+            type_placeholders = ",".join("?" for _ in old_type_ids)
+            relation_rows = conn.execute(
+                "SELECT relation_id,relation_type,source_object_id,"
+                "target_object_id,strength,evidence,row_hash FROM relations "
+                f"WHERE target_object_id IN ({type_placeholders})",
+                old_type_ids,
+            )
+            for row in relation_rows:
+                rid, rtype, source, target, strength, evidence, stored_hash = row
+                evidence_value = json.loads(evidence)
+                expected = _rel_row_hash(
+                    rid, rtype, source, target, strength, evidence_value
+                )
+                if stored_hash != expected:
+                    raise StorageIntegrityError("sqlite relations row_hash mismatch")
+                old["relations"][rid] = row
+        return old
+
+    @staticmethod
+    def _build_type_row_diff_new(
+        records, relations, occurrences_by_surface, dirty_surfaces: set
+    ) -> Dict[str, dict]:
+        new = {"types": {}, "occurrences": {}, "relations": {}}
+        for record in sorted(records, key=lambda item: item.type_id):
+            if record.surface not in dirty_surfaces:
+                continue
+            row_hash = _type_row_hash(
+                record.type_id,
+                record.surface,
+                record.member_count,
+                record.mean_internal_similarity,
+                record.member_refs,
+                record.centroid,
+            )
+            new["types"][record.type_id] = (
+                record.type_id,
+                record.surface,
+                record.member_count,
+                record.mean_internal_similarity,
+                json.dumps(list(record.member_refs), ensure_ascii=False),
+                json.dumps(list(record.centroid), ensure_ascii=False),
+                row_hash,
+            )
+        for surface in sorted(dirty_surfaces):
+            for occurrence in sorted(
+                occurrences_by_surface.get(surface, ()),
+                key=lambda item: item.occurrence_ref,
+            ):
+                row_hash = _occ_row_hash(
+                    occurrence.occurrence_ref,
+                    occurrence.surface,
+                    occurrence.sentence_index,
+                    occurrence.sentence_text,
+                    occurrence.context_tokens,
+                )
+                new["occurrences"][occurrence.occurrence_ref] = (
+                    occurrence.occurrence_ref,
+                    occurrence.surface,
+                    occurrence.sentence_index,
+                    occurrence.sentence_text,
+                    json.dumps(
+                        list(occurrence.context_tokens), ensure_ascii=False
+                    ),
+                    row_hash,
+                )
+        new_type_ids = set(new["types"])
+        for relation in sorted(relations, key=lambda item: item.relation_id):
+            if relation.target_object_id not in new_type_ids:
+                continue
+            row_hash = _rel_row_hash(
+                relation.relation_id,
+                relation.relation_type,
+                relation.source_object_id,
+                relation.target_object_id,
+                relation.strength,
+                relation.evidence,
+            )
+            new["relations"][relation.relation_id] = (
+                relation.relation_id,
+                relation.relation_type,
+                relation.source_object_id,
+                relation.target_object_id,
+                relation.strength,
+                json.dumps(list(relation.evidence), ensure_ascii=False),
+                row_hash,
+            )
+        return new
+
+    def _assert_type_row_diff_equivalence(
+        self,
+        conn: sqlite3.Connection,
+        dirty_surfaces: set,
+        expected: Dict[str, dict],
+    ) -> None:
+        actual = self._read_type_row_diff_old(conn, dirty_surfaces)
+        for table in ("types", "occurrences", "relations"):
+            actual_hashes = {
+                key: row[-1] for key, row in actual[table].items()
+            }
+            expected_hashes = {
+                key: row[-1] for key, row in expected[table].items()
+            }
+            if actual_hashes != expected_hashes:
+                raise StorageIntegrityError(
+                    f"sqlite {table} row-diff debug equivalence mismatch"
+                )
+
+    def _save_type_store_row_diff(
+        self,
+        records,
+        relations,
+        occurrences_by_surface,
+        path,
+        dirty_surfaces: set,
+    ):
+        conn = self._connect(path)
+        try:
+            if not _table_exists(conn, "types"):
+                raise _DeltaUnavailable()
+            self._ensure_type_schema(conn)
+            conn.execute("BEGIN IMMEDIATE")
+            manifests = self._read_type_manifests_for_delta(conn)
+            old = self._read_type_row_diff_old(conn, dirty_surfaces)
+            new = self._build_type_row_diff_new(
+                records, relations, occurrences_by_surface, dirty_surfaces
+            )
+            counts = {}
+            operations = {}
+            for table in ("types", "occurrences", "relations"):
+                counts[table], operations[table] = self._type_row_diff_counts(
+                    old[table], new[table]
+                )
+
+            key_payloads = {
+                "types": _type_key_payload,
+                "occurrences": _occ_key_payload,
+                "relations": _rel_key_payload,
+            }
+            for table in ("types", "occurrences", "relations"):
+                manifest = manifests[table]
+                for key in operations[table]["delete"]:
+                    _manifest_remove(manifest, key_payloads[table](key))
+                for key in operations[table]["upsert"]:
+                    _manifest_remove(manifest, key_payloads[table](key))
+                    _manifest_add(manifest, key_payloads[table](key))
+                for key in operations[table]["insert"]:
+                    _manifest_add(manifest, key_payloads[table](key))
+
+            conn.executemany(
+                "DELETE FROM relations WHERE relation_id=?",
+                ((key,) for key in operations["relations"]["delete"]),
+            )
+            conn.executemany(
+                "DELETE FROM types WHERE type_id=?",
+                ((key,) for key in operations["types"]["delete"]),
+            )
+            conn.executemany(
+                "DELETE FROM occurrences WHERE occurrence_ref=?",
+                ((key,) for key in operations["occurrences"]["delete"]),
+            )
+
+            type_write_keys = sorted(
+                operations["types"]["upsert"] + operations["types"]["insert"]
+            )
+            occurrence_write_keys = sorted(
+                operations["occurrences"]["upsert"]
+                + operations["occurrences"]["insert"]
+            )
+            relation_write_keys = sorted(
+                operations["relations"]["upsert"]
+                + operations["relations"]["insert"]
+            )
+            conn.executemany(
+                "INSERT INTO types(type_id,surface,member_count,"
+                "mean_internal_similarity,member_refs,centroid,row_hash)"
+                " VALUES(?,?,?,?,?,?,?)"
+                " ON CONFLICT(type_id) DO UPDATE SET"
+                " surface=excluded.surface,"
+                " member_count=excluded.member_count,"
+                " mean_internal_similarity=excluded.mean_internal_similarity,"
+                " member_refs=excluded.member_refs,"
+                " centroid=excluded.centroid,"
+                " row_hash=excluded.row_hash",
+                (new["types"][key] for key in type_write_keys),
+            )
+            conn.executemany(
+                "INSERT INTO occurrences(occurrence_ref,surface,sentence_index,"
+                "sentence_text,context_tokens,row_hash) VALUES(?,?,?,?,?,?)"
+                " ON CONFLICT(occurrence_ref) DO UPDATE SET"
+                " surface=excluded.surface,"
+                " sentence_index=excluded.sentence_index,"
+                " sentence_text=excluded.sentence_text,"
+                " context_tokens=excluded.context_tokens,"
+                " row_hash=excluded.row_hash",
+                (new["occurrences"][key] for key in occurrence_write_keys),
+            )
+            conn.executemany(
+                "INSERT INTO relations(relation_id,relation_type,"
+                "source_object_id,target_object_id,strength,evidence,row_hash)"
+                " VALUES(?,?,?,?,?,?,?)"
+                " ON CONFLICT(relation_id) DO UPDATE SET"
+                " relation_type=excluded.relation_type,"
+                " source_object_id=excluded.source_object_id,"
+                " target_object_id=excluded.target_object_id,"
+                " strength=excluded.strength,"
+                " evidence=excluded.evidence,"
+                " row_hash=excluded.row_hash",
+                (new["relations"][key] for key in relation_write_keys),
+            )
+
+            for table in ("types", "relations", "occurrences"):
+                _write_manifest(conn, "type_meta", table, manifests[table])
+            if self.full_checksum_per_checkpoint:
+                conn.execute(
+                    "INSERT OR REPLACE INTO type_meta VALUES('checksum', ?)",
+                    (
+                        _canonical_checksum(
+                            self._type_checksum_payload(
+                                records, relations, occurrences_by_surface
+                            )
+                        ),
+                    ),
+                )
+            else:
+                conn.execute("DELETE FROM type_meta WHERE k='checksum'")
+            if self.type_row_diff_debug_equivalence:
+                self._assert_type_row_diff_equivalence(
+                    conn, dirty_surfaces, new
+                )
+            conn.commit()
+            meta_upserts = 3 + (1 if self.full_checksum_per_checkpoint else 0)
+            actual_rows = sum(
+                counts[table]["row_level_actual_write_rows"]
+                for table in ("types", "occurrences", "relations")
+            )
+            self._record_stats(
+                "type",
+                {
+                    "mode": "delta",
+                    "delta_strategy": "row_diff",
+                    "dirty_surfaces": len(dirty_surfaces),
+                    "tables": counts,
+                    "type_upserts": counts["types"]["upsert"]
+                    + counts["types"]["insert"],
+                    "type_deletes": counts["types"]["delete"],
+                    "relation_upserts": counts["relations"]["upsert"]
+                    + counts["relations"]["insert"],
+                    "relation_deletes": counts["relations"]["delete"],
+                    "occurrence_upserts": counts["occurrences"]["upsert"]
+                    + counts["occurrences"]["insert"],
+                    "occurrence_deletes": counts["occurrences"]["delete"],
+                    "current_dirty_surface_write_rows": sum(
+                        counts[table]["current_dirty_surface_write_rows"]
+                        for table in ("types", "occurrences", "relations")
+                    ),
+                    "row_level_actual_write_rows": actual_rows,
+                    "meta_upserts": meta_upserts,
+                    "row_writes": actual_rows + meta_upserts,
+                    "mutation_fingerprint": {
+                        table: {
+                            name: list(operations[table][name])
+                            for name in ("upsert", "insert", "delete")
+                        }
+                        for table in ("types", "occurrences", "relations")
+                    },
+                },
+            )
+        except Exception:
+            conn.rollback()
+            raise
+        finally:
+            conn.close()
+        return self._db(path)
+
+    def _save_type_store_surface_rewrite(
+        self,
+        records,
+        relations,
+        occurrences_by_surface,
+        path,
+        dirty_surfaces: set,
+    ):
         flat_occ = sorted(
             (
                 occ
@@ -891,13 +1330,11 @@ class SqliteBackend:
             key=lambda record: record.type_id,
         )
         dirty_type_ids = {record.type_id for record in dirty_records}
-        dirty_occurrence_refs = {occ.occurrence_ref for occ in flat_occ}
         dirty_relations = sorted(
             (
                 relation
                 for relation in relations
-                if relation.source_object_id in dirty_occurrence_refs
-                or relation.target_object_id in dirty_type_ids
+                if relation.target_object_id in dirty_type_ids
             ),
             key=lambda relation: relation.relation_id,
         )
@@ -907,12 +1344,14 @@ class SqliteBackend:
             if not _table_exists(conn, "types"):
                 raise _DeltaUnavailable()
             self._ensure_type_schema(conn)
+            conn.execute("BEGIN IMMEDIATE")
             # WALL-1d: incremental manifests (raises _DeltaUnavailable on a
             # pre-1d store with no manifest -> save_type_store falls back to full,
             # which rebuilds them). keys_xor is key-level; content rides on row_hash.
-            types_manifest = _read_manifest(conn, "type_meta", "types")
-            occ_manifest = _read_manifest(conn, "type_meta", "occurrences")
-            rel_manifest = _read_manifest(conn, "type_meta", "relations")
+            manifests = self._read_type_manifests_for_delta(conn)
+            types_manifest = manifests["types"]
+            occ_manifest = manifests["occurrences"]
+            rel_manifest = manifests["relations"]
 
             conn.execute(
                 "CREATE TEMP TABLE dirty_type_surfaces("
@@ -947,9 +1386,7 @@ class SqliteBackend:
             conn.execute(
                 "INSERT INTO dirty_old_relations"
                 " SELECT relation_id FROM relations"
-                " WHERE source_object_id IN"
-                " (SELECT occurrence_ref FROM dirty_old_occurrences)"
-                " OR target_object_id IN"
+                " WHERE target_object_id IN"
                 " (SELECT type_id FROM dirty_old_types)"
             )
             type_deletes = int(
@@ -1100,6 +1537,7 @@ class SqliteBackend:
                 "type",
                 {
                     "mode": "delta",
+                    "delta_strategy": "surface_rewrite",
                     "dirty_surfaces": len(dirty_surfaces),
                     "type_upserts": len(dirty_records),
                     "type_deletes": type_deletes,
@@ -1119,6 +1557,9 @@ class SqliteBackend:
                     ),
                 },
             )
+        except Exception:
+            conn.rollback()
+            raise
         finally:
             conn.close()
         return self._db(path)
