@@ -393,6 +393,7 @@ specs/
 ├── M6a_wall1b2d_recurrence_externalization_design.md
 ├── M6a_wall1b_delta_stream_design.md
 ├── M6a_wall1c_type_store_dirty_surface_delta_design.md
+├── M6a_wall1d_type_checksum_manifest_design.md
 ├── M6a_wall2_recall_index_design.md
 ├── M6a_wall2a_recall_exact_index_design.md
 ├── M6a_wall2b_numpy_hot_path_design.md
@@ -483,6 +484,7 @@ weilan/
 │   ├── wall1b2d_recurrence_externalization_check.py
 │   ├── wall1c_store_breakdown_probe.py
 │   ├── wall1c_type_store_delta_check.py
+│   ├── wall1d_type_checksum_manifest_check.py
 │   ├── wall2_recall_cost_probe.py
 │   ├── wall2a_recall_exact_index_check.py
 │   ├── wall2b_numpy_hot_path_check.py

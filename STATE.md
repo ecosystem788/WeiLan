@@ -1,15 +1,14 @@
 # STATE — 已测真相
 
-最后验证:2026-06-17,`python -m weilan.lab.run_all --all --jobs 4` 33/33 绿(427.0s)。
-回归网已分层(快层 28 默认 / `--all` 全网 33;只增不减但分层,见 DECISIONS);
+最后验证:2026-06-17,`python -m weilan.lab.run_all --all --jobs 4` 34/34 绿(431.7s)。
+回归网已分层(快层 28 默认 / `--all` 全网 34;只增不减但分层,见 DECISIONS);
 日常跑快层,提交/推送前跑全网。本文件只记录测量结果;就绪与否问 lab,不问本文件。
 
 **当前进度**:M1–M5 全站通过(工程站完成,牌桌见各节);CORPUS-2 真实
 语料已入库并预注册涌现预言。**M6a 规模探针已完成,10k 质量地板失败,
 M6b direct path blocked**;性能墙换代(M6a-PERF-WALL)进行中;
-WALL-1c 收官后 POST-WALL-1C-GEOGRAPHY-1 已完成 1k/2k/5k 地形复测,
-裁决:store 仍第一墙,checksum 在 5k 反超 backend_write 并 superlinear,
-WALL-1d checksum manifest 立案;M7 自调节(开放研究)。下方"能力"表为 20.8d 基线
+WALL-1c→POST-WALL-1C 复测→WALL-1d(checksum manifest)均收官;当前 store 主头转
+backend_write(superlinear)、下一刀 WALL-1f 立案;M7 自调节(开放研究)。下方"能力"表为 20.8d 基线
 (多义 5/10),其后各站记演进(多义经 M3c 升 9/10 等),勿把基线当现状。
 
 <!-- doc_check:loo_overall=30/36 verdict=kernel_weak_edge -->
@@ -471,13 +470,19 @@ e 复现门 / f 语料扩量,全绿)。通过线兑现:多义 5/10 → 9/10(批�
   write 286.7**。recall 第二(139.5@5k superlinear)、kernel linear、online 头=簇数=M6b、audit suspended。
   **裁决:出口 A 成立 → WALL-1d(checksum manifest)立案;但 store 双头,WALL-1d 后 write 286.7 仍 superlinear
   为第二刀**。详 DECISIONS、spec 交付记录。
+- **WALL-1d type_store checksum manifest 完成(2026-06-17,切主链)**:type 三表加 row_hash 列 + per-table
+  manifest(row_count + keys_xor),delta 增量维护、manifest 模式跳过 O(全量)checksum;load 两层强校验
+  (逐行 row_hash① + manifest②),旧库降级走 checksum。逐位等价 + resume + fallback + 四牙(隔离两层)全绿,
+  wall1c 适配后全绿。**perf(mini-geography):checksum @5k 314.6→184.6(降 41%、省 130s)、@2k 48.6→32.5,
+  退位为 store 内第二**;checksum 仍 superlinear(高频脏行 ≈ 高频全量,降幅结构性受限)。**store 主头转
+  backend_write(301@5k superlinear)→ WALL-1f 立案**。`run_all --all` **34/34**。详 DECISIONS、spec 交付记录。
 
 ## 开放缺口
 
 - M6b 规模墙:WALL-1/2/3 已拆 store(delta + occurrence reuse)/ recall(index+numpy+centroid)/
-  online(centroid cache);**POST-WALL-1C 复测(1k/2k/5k,见上):store 仍第一墙(633s@5k,占总 72%、优势扩大),
-  内部 checksum 5k 反超 write 成双头,出口 A 成立 → WALL-1d(checksum manifest)立案,write 为第二刀**;
-  recall 第二、kernel linear、per-cluster cosine = 簇数归 M6b 不拆。
+  online(centroid cache);**WALL-1d 已拆 checksum(manifest,@5k 314→185 退位为第二);store 仍第一墙
+  (~503s@5k,store/recall ~3.5x),主头转 backend_write(301@5k superlinear)→ WALL-1f 立案(只改写入机制、
+  不砍高频簇)**;recall 第二、kernel linear、per-cluster cosine = 簇数归 M6b 不拆。
 - 输出边界:已有检索式嘴(M5),但尚无生成式复述/多轮对话层;答案仍以
   结构化读出和血统为中心。
 - OOV 零弃权:先天规则层对词表外内容词满信心做句法,噪声沉积

@@ -939,3 +939,17 @@
   relation,需新设计)。recall(139.5@5k superlinear,WALL-2d 备用)/online(头=簇数=M6b)/kernel(linear 非墙)/
   audit(suspended)登记不动。证据:`weilan/lab/post_wall1c_geography_watch.py`、
   `memory_store/post_wall1c_geography.json`、spec 交付记录、`logs/20260617.md`。
+- **WALL-1d 完成:type_store checksum 全量→row_hash manifest 增量,checksum 退位、store 主头转 write
+  (2026-06-17,用户授权设计+实现)**。type 三表加 row_hash 列 + per-table manifest(row_count + keys_xor,
+  复用 1b-1.5);delta 从临时表旧 pk `_manifest_remove`、新行 `_manifest_add`,manifest 模式跳过 O(全量)
+  payload + checksum;load 两层强校验(逐行 row_hash① 内容 + 重建 manifest② 集合,keys_xor 仅键级、内容只由
+  row_hash 承担),旧库无 manifest 降级走 checksum,缺 manifest delta → fallback full 重建。新 `wall1d` 考卷
+  入 run_all(逐位等价 full-path vs delta-path + resume + fallback + 四牙隔离两层);连带适配 wall1c tamper
+  牙(6/7 列 + checksum→field_tamper)。**perf(mini-geography):checksum @5k 314.6→184.6(降 41%、省 130s)、
+  @2k 48.6→32.5,从 store 内居首/双头退为第二;store @5k 约 633→503 仍第一(store/recall ~3.5x)**。
+  **checksum 仍 superlinear**:高频 surface 几乎每 recluster 都脏,脏行 ≈ 高频全量,manifest 省的是非脏低频
+  部分(故 33–41% 非 90%,与 spec"不承诺转 linear"一致)。裁决:**WALL-1d 收官(安全算盘增量化+退位);store
+  主头转 backend_write(301@5k superlinear)→ WALL-1f 立案**(只改写入机制、不砍高频簇=M6b 观测对象,更细
+  delta 有 WALL-1c 论证的正确性风险);store 仍显著第一未达 M6b 条件。`run_all --all` 34/34。证据:
+  `weilan/lab/wall1d_type_checksum_manifest_check.py`、`memory_store/post_wall1c_geography.json`、
+  spec 交付记录、`logs/20260617.md`。

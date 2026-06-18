@@ -183,6 +183,40 @@ def _recurrence_row_hash(role, src, tgt, neg, ref) -> str:
     return _canonical_checksum(_recurrence_key_payload(role, src, tgt, neg, ref))
 
 
+# --- type_store row hashes / key payloads (WALL-1d) ---
+# key_payload = primary key (drives keys_xor: insert/delete/key-swap); row_hash =
+# full row content (per-row recompute on load catches field tampering). Two
+# layers: keys_xor is key-level only, content integrity rides on row_hash.
+def _type_key_payload(type_id) -> list:
+    return [type_id]
+
+
+def _type_row_hash(type_id, surface, member_count, mean_sim, member_refs, centroid) -> str:
+    return _canonical_checksum(
+        [type_id, surface, member_count, mean_sim, list(member_refs), list(centroid)]
+    )
+
+
+def _occ_key_payload(occurrence_ref) -> list:
+    return [occurrence_ref]
+
+
+def _occ_row_hash(occurrence_ref, surface, sentence_index, sentence_text, context_tokens) -> str:
+    return _canonical_checksum(
+        [occurrence_ref, surface, sentence_index, sentence_text, list(context_tokens)]
+    )
+
+
+def _rel_key_payload(relation_id) -> list:
+    return [relation_id]
+
+
+def _rel_row_hash(relation_id, relation_type, source, target, strength, evidence) -> str:
+    return _canonical_checksum(
+        [relation_id, relation_type, source, target, strength, list(evidence)]
+    )
+
+
 def _semantic_checksum_rows(records: Dict[ContentKey, DepositionRecord]) -> list:
     rows = []
     for key in sorted(records):
@@ -676,6 +710,9 @@ class SqliteBackend:
               ON relations(target_object_id);
             """
         )
+        _ensure_column(conn, "types", "row_hash", "TEXT")
+        _ensure_column(conn, "occurrences", "row_hash", "TEXT")
+        _ensure_column(conn, "relations", "row_hash", "TEXT")
 
     def save_type_store(
         self, records, relations, occurrences_by_surface, path, dirty=None
@@ -751,13 +788,19 @@ class SqliteBackend:
             for t in ("types", "occurrences", "relations"):
                 conn.execute(f"DELETE FROM {t}")
             tps, rels, occs = [], [], []
+            types_manifest = _manifest_empty()
+            rel_manifest = _manifest_empty()
+            occ_manifest = _manifest_empty()
             for r in sorted(records, key=lambda r: r.type_id):
                 conn.execute(
-                    "INSERT OR REPLACE INTO types VALUES(?,?,?,?,?,?)",
+                    "INSERT OR REPLACE INTO types VALUES(?,?,?,?,?,?,?)",
                     (r.type_id, r.surface, r.member_count, r.mean_internal_similarity,
                      json.dumps(list(r.member_refs), ensure_ascii=False),
-                     json.dumps(list(r.centroid), ensure_ascii=False)),
+                     json.dumps(list(r.centroid), ensure_ascii=False),
+                     _type_row_hash(r.type_id, r.surface, r.member_count,
+                                    r.mean_internal_similarity, r.member_refs, r.centroid)),
                 )
+                _manifest_add(types_manifest, _type_key_payload(r.type_id))
                 tps.append({"type_id": r.type_id, "surface": r.surface,
                             "member_refs": list(r.member_refs),
                             "member_count": r.member_count,
@@ -765,11 +808,14 @@ class SqliteBackend:
                             "centroid": list(r.centroid)})
             for rel in sorted(relations, key=lambda rel: rel.relation_id):
                 conn.execute(
-                    "INSERT OR REPLACE INTO relations VALUES(?,?,?,?,?,?)",
+                    "INSERT OR REPLACE INTO relations VALUES(?,?,?,?,?,?,?)",
                     (rel.relation_id, rel.relation_type, rel.source_object_id,
                      rel.target_object_id, rel.strength,
-                     json.dumps(list(rel.evidence), ensure_ascii=False)),
+                     json.dumps(list(rel.evidence), ensure_ascii=False),
+                     _rel_row_hash(rel.relation_id, rel.relation_type, rel.source_object_id,
+                                   rel.target_object_id, rel.strength, rel.evidence)),
                 )
+                _manifest_add(rel_manifest, _rel_key_payload(rel.relation_id))
                 rels.append({"relation_id": rel.relation_id,
                              "relation_type": rel.relation_type,
                              "source_object_id": rel.source_object_id,
@@ -777,16 +823,25 @@ class SqliteBackend:
                              "strength": rel.strength, "evidence": list(rel.evidence)})
             for occ in flat_occ:
                 conn.execute(
-                    "INSERT OR REPLACE INTO occurrences VALUES(?,?,?,?,?)",
+                    "INSERT OR REPLACE INTO occurrences VALUES(?,?,?,?,?,?)",
                     (occ.occurrence_ref, occ.surface, occ.sentence_index,
-                     occ.sentence_text, json.dumps(list(occ.context_tokens), ensure_ascii=False)),
+                     occ.sentence_text, json.dumps(list(occ.context_tokens), ensure_ascii=False),
+                     _occ_row_hash(occ.occurrence_ref, occ.surface, occ.sentence_index,
+                                   occ.sentence_text, occ.context_tokens)),
                 )
+                _manifest_add(occ_manifest, _occ_key_payload(occ.occurrence_ref))
                 occs.append({"occurrence_ref": occ.occurrence_ref, "surface": occ.surface,
                              "sentence_index": occ.sentence_index,
                              "sentence_text": occ.sentence_text,
                              "context_tokens": list(occ.context_tokens)})
-            conn.execute("INSERT OR REPLACE INTO type_meta VALUES('checksum', ?)",
-                         (_canonical_checksum(tps + rels + occs),))
+            _write_manifest(conn, "type_meta", "types", types_manifest)
+            _write_manifest(conn, "type_meta", "relations", rel_manifest)
+            _write_manifest(conn, "type_meta", "occurrences", occ_manifest)
+            if self.full_checksum_per_checkpoint:
+                conn.execute("INSERT OR REPLACE INTO type_meta VALUES('checksum', ?)",
+                             (_canonical_checksum(tps + rels + occs),))
+            else:
+                conn.execute("DELETE FROM type_meta WHERE k='checksum'")
             conn.commit()
             self._record_stats(
                 "type",
@@ -852,6 +907,12 @@ class SqliteBackend:
             if not _table_exists(conn, "types"):
                 raise _DeltaUnavailable()
             self._ensure_type_schema(conn)
+            # WALL-1d: incremental manifests (raises _DeltaUnavailable on a
+            # pre-1d store with no manifest -> save_type_store falls back to full,
+            # which rebuilds them). keys_xor is key-level; content rides on row_hash.
+            types_manifest = _read_manifest(conn, "type_meta", "types")
+            occ_manifest = _read_manifest(conn, "type_meta", "occurrences")
+            rel_manifest = _read_manifest(conn, "type_meta", "relations")
 
             conn.execute(
                 "CREATE TEMP TABLE dirty_type_surfaces("
@@ -879,6 +940,18 @@ class SqliteBackend:
                 " SELECT type_id FROM types"
                 " WHERE surface IN (SELECT surface FROM dirty_type_surfaces)"
             )
+            conn.execute(
+                "CREATE TEMP TABLE dirty_old_relations("
+                "relation_id TEXT PRIMARY KEY) WITHOUT ROWID"
+            )
+            conn.execute(
+                "INSERT INTO dirty_old_relations"
+                " SELECT relation_id FROM relations"
+                " WHERE source_object_id IN"
+                " (SELECT occurrence_ref FROM dirty_old_occurrences)"
+                " OR target_object_id IN"
+                " (SELECT type_id FROM dirty_old_types)"
+            )
             type_deletes = int(
                 conn.execute("SELECT COUNT(*) FROM dirty_old_types").fetchone()[0]
             )
@@ -888,20 +961,21 @@ class SqliteBackend:
                 ).fetchone()[0]
             )
             relation_deletes = int(
-                conn.execute(
-                    "SELECT COUNT(*) FROM relations"
-                    " WHERE source_object_id IN"
-                    " (SELECT occurrence_ref FROM dirty_old_occurrences)"
-                    " OR target_object_id IN"
-                    " (SELECT type_id FROM dirty_old_types)"
-                ).fetchone()[0]
+                conn.execute("SELECT COUNT(*) FROM dirty_old_relations").fetchone()[0]
             )
+            for (old_type_id,) in conn.execute("SELECT type_id FROM dirty_old_types"):
+                _manifest_remove(types_manifest, _type_key_payload(old_type_id))
+            for (old_ref,) in conn.execute(
+                "SELECT occurrence_ref FROM dirty_old_occurrences"
+            ):
+                _manifest_remove(occ_manifest, _occ_key_payload(old_ref))
+            for (old_rel_id,) in conn.execute(
+                "SELECT relation_id FROM dirty_old_relations"
+            ):
+                _manifest_remove(rel_manifest, _rel_key_payload(old_rel_id))
             conn.execute(
                 "DELETE FROM relations"
-                " WHERE source_object_id IN"
-                " (SELECT occurrence_ref FROM dirty_old_occurrences)"
-                " OR target_object_id IN"
-                " (SELECT type_id FROM dirty_old_types)"
+                " WHERE relation_id IN (SELECT relation_id FROM dirty_old_relations)"
             )
             conn.execute(
                 "DELETE FROM types"
@@ -915,7 +989,7 @@ class SqliteBackend:
 
             for record in dirty_records:
                 conn.execute(
-                    "INSERT OR REPLACE INTO types VALUES(?,?,?,?,?,?)",
+                    "INSERT OR REPLACE INTO types VALUES(?,?,?,?,?,?,?)",
                     (
                         record.type_id,
                         record.surface,
@@ -923,11 +997,15 @@ class SqliteBackend:
                         record.mean_internal_similarity,
                         json.dumps(list(record.member_refs), ensure_ascii=False),
                         json.dumps(list(record.centroid), ensure_ascii=False),
+                        _type_row_hash(record.type_id, record.surface, record.member_count,
+                                       record.mean_internal_similarity, record.member_refs,
+                                       record.centroid),
                     ),
                 )
+                _manifest_add(types_manifest, _type_key_payload(record.type_id))
             for relation in dirty_relations:
                 conn.execute(
-                    "INSERT OR REPLACE INTO relations VALUES(?,?,?,?,?,?)",
+                    "INSERT OR REPLACE INTO relations VALUES(?,?,?,?,?,?,?)",
                     (
                         relation.relation_id,
                         relation.relation_type,
@@ -935,11 +1013,15 @@ class SqliteBackend:
                         relation.target_object_id,
                         relation.strength,
                         json.dumps(list(relation.evidence), ensure_ascii=False),
+                        _rel_row_hash(relation.relation_id, relation.relation_type,
+                                      relation.source_object_id, relation.target_object_id,
+                                      relation.strength, relation.evidence),
                     ),
                 )
+                _manifest_add(rel_manifest, _rel_key_payload(relation.relation_id))
             for occurrence in flat_occ:
                 conn.execute(
-                    "INSERT OR REPLACE INTO occurrences VALUES(?,?,?,?,?)",
+                    "INSERT OR REPLACE INTO occurrences VALUES(?,?,?,?,?,?)",
                     (
                         occurrence.occurrence_ref,
                         occurrence.surface,
@@ -948,59 +1030,71 @@ class SqliteBackend:
                         json.dumps(
                             list(occurrence.context_tokens), ensure_ascii=False
                         ),
+                        _occ_row_hash(occurrence.occurrence_ref, occurrence.surface,
+                                      occurrence.sentence_index, occurrence.sentence_text,
+                                      occurrence.context_tokens),
                     ),
                 )
+                _manifest_add(occ_manifest, _occ_key_payload(occurrence.occurrence_ref))
 
-            all_occurrences = sorted(
-                (
-                    occurrence
-                    for members in occurrences_by_surface.values()
-                    for occurrence in members
-                ),
-                key=lambda occurrence: occurrence.occurrence_ref,
-            )
-            type_payload = [
-                {
-                    "type_id": record.type_id,
-                    "surface": record.surface,
-                    "member_refs": list(record.member_refs),
-                    "member_count": record.member_count,
-                    "mean_internal_similarity": record.mean_internal_similarity,
-                    "centroid": list(record.centroid),
-                }
-                for record in sorted(records, key=lambda record: record.type_id)
-            ]
-            relation_payload = [
-                {
-                    "relation_id": relation.relation_id,
-                    "relation_type": relation.relation_type,
-                    "source_object_id": relation.source_object_id,
-                    "target_object_id": relation.target_object_id,
-                    "strength": relation.strength,
-                    "evidence": list(relation.evidence),
-                }
-                for relation in sorted(
-                    relations, key=lambda relation: relation.relation_id
-                )
-            ]
-            occurrence_payload = [
-                {
-                    "occurrence_ref": occurrence.occurrence_ref,
-                    "surface": occurrence.surface,
-                    "sentence_index": occurrence.sentence_index,
-                    "sentence_text": occurrence.sentence_text,
-                    "context_tokens": list(occurrence.context_tokens),
-                }
-                for occurrence in all_occurrences
-            ]
-            conn.execute(
-                "INSERT OR REPLACE INTO type_meta VALUES('checksum', ?)",
-                (
-                    _canonical_checksum(
-                        type_payload + relation_payload + occurrence_payload
+            _write_manifest(conn, "type_meta", "types", types_manifest)
+            _write_manifest(conn, "type_meta", "relations", rel_manifest)
+            _write_manifest(conn, "type_meta", "occurrences", occ_manifest)
+            if self.full_checksum_per_checkpoint:
+                #退路全量 checksum: 仅此模式才付 O(全量) payload 代价。默认 manifest
+                # 模式跳过这段 —— 这正是 WALL-1d 砍掉的 O(全量)/recluster checksum 墙。
+                all_occurrences = sorted(
+                    (
+                        occurrence
+                        for members in occurrences_by_surface.values()
+                        for occurrence in members
                     ),
-                ),
-            )
+                    key=lambda occurrence: occurrence.occurrence_ref,
+                )
+                type_payload = [
+                    {
+                        "type_id": record.type_id,
+                        "surface": record.surface,
+                        "member_refs": list(record.member_refs),
+                        "member_count": record.member_count,
+                        "mean_internal_similarity": record.mean_internal_similarity,
+                        "centroid": list(record.centroid),
+                    }
+                    for record in sorted(records, key=lambda record: record.type_id)
+                ]
+                relation_payload = [
+                    {
+                        "relation_id": relation.relation_id,
+                        "relation_type": relation.relation_type,
+                        "source_object_id": relation.source_object_id,
+                        "target_object_id": relation.target_object_id,
+                        "strength": relation.strength,
+                        "evidence": list(relation.evidence),
+                    }
+                    for relation in sorted(
+                        relations, key=lambda relation: relation.relation_id
+                    )
+                ]
+                occurrence_payload = [
+                    {
+                        "occurrence_ref": occurrence.occurrence_ref,
+                        "surface": occurrence.surface,
+                        "sentence_index": occurrence.sentence_index,
+                        "sentence_text": occurrence.sentence_text,
+                        "context_tokens": list(occurrence.context_tokens),
+                    }
+                    for occurrence in all_occurrences
+                ]
+                conn.execute(
+                    "INSERT OR REPLACE INTO type_meta VALUES('checksum', ?)",
+                    (
+                        _canonical_checksum(
+                            type_payload + relation_payload + occurrence_payload
+                        ),
+                    ),
+                )
+            else:
+                conn.execute("DELETE FROM type_meta WHERE k='checksum'")
             conn.commit()
             self._record_stats(
                 "type",
@@ -1037,37 +1131,71 @@ class SqliteBackend:
         try:
             if not _table_exists(conn, "types"):
                 return (), (), {}
-            records = tuple(
-                TypeClusterRecord(
+            # WALL-1d two-layer verify: ① per-row row_hash recompute (content)
+            # ② rebuilt manifest vs stored (set: insert/delete/key-swap). A
+            # pre-1d store has no manifest -> manifest_mode False, falls back to
+            # the full 'checksum' compare (and has no row_hash column to read).
+            manifest_stored = {
+                table: _maybe_read_manifest(conn, "type_meta", table)
+                for table in ("types", "relations", "occurrences")
+            }
+            manifest_mode = manifest_stored["types"] is not None
+            row_hash_col = ",row_hash" if manifest_mode else ""
+            types_actual = _manifest_empty()
+            rel_actual = _manifest_empty()
+            occ_actual = _manifest_empty()
+
+            records_list = []
+            for row in conn.execute(
+                "SELECT type_id,surface,member_count,mean_internal_similarity,"
+                "member_refs,centroid" + row_hash_col + " FROM types ORDER BY type_id"
+            ):
+                type_id, surface, member_count, mean_sim, member_refs, centroid = row[:6]
+                member_refs_list = json.loads(member_refs)
+                centroid_list = json.loads(centroid) if centroid else []
+                if manifest_mode:
+                    if row[6] != _type_row_hash(type_id, surface, member_count, mean_sim,
+                                                member_refs_list, centroid_list):
+                        raise StorageIntegrityError("sqlite types row_hash mismatch")
+                    _manifest_add(types_actual, _type_key_payload(type_id))
+                records_list.append(TypeClusterRecord(
                     type_id=type_id, surface=surface,
-                    member_refs=tuple(json.loads(member_refs)),
-                    member_count=member_count,
+                    member_refs=tuple(member_refs_list), member_count=member_count,
                     mean_internal_similarity=mean_sim,
-                    centroid=tuple(json.loads(centroid)) if centroid else (),
-                )
-                for type_id, surface, member_count, mean_sim, member_refs, centroid in conn.execute(
-                    "SELECT type_id,surface,member_count,mean_internal_similarity,member_refs,centroid"
-                    " FROM types ORDER BY type_id"
-                )
-            )
-            relations = tuple(
-                WirRelation(
+                    centroid=tuple(centroid_list) if centroid else (),
+                ))
+            records = tuple(records_list)
+
+            relations_list = []
+            for row in conn.execute(
+                "SELECT relation_id,relation_type,source_object_id,target_object_id,"
+                "strength,evidence" + row_hash_col + " FROM relations ORDER BY relation_id"
+            ):
+                rid, rtype, src, tgt, strength, evidence = row[:6]
+                evidence_list = json.loads(evidence)
+                if manifest_mode:
+                    if row[6] != _rel_row_hash(rid, rtype, src, tgt, strength, evidence_list):
+                        raise StorageIntegrityError("sqlite relations row_hash mismatch")
+                    _manifest_add(rel_actual, _rel_key_payload(rid))
+                relations_list.append(WirRelation(
                     relation_id=rid, relation_type=rtype,
                     source_object_id=src, target_object_id=tgt,
-                    strength=strength, evidence=tuple(json.loads(evidence)),
-                )
-                for rid, rtype, src, tgt, strength, evidence in conn.execute(
-                    "SELECT relation_id,relation_type,source_object_id,target_object_id,"
-                    "strength,evidence FROM relations ORDER BY relation_id"
-                )
-            )
+                    strength=strength, evidence=tuple(evidence_list),
+                ))
+            relations = tuple(relations_list)
+
             occ_by_ref = {}
             occs = []
-            for oref, surface, sidx, stext, ctx in conn.execute(
-                "SELECT occurrence_ref,surface,sentence_index,sentence_text,context_tokens"
-                " FROM occurrences ORDER BY occurrence_ref"
+            for row in conn.execute(
+                "SELECT occurrence_ref,surface,sentence_index,sentence_text,"
+                "context_tokens" + row_hash_col + " FROM occurrences ORDER BY occurrence_ref"
             ):
+                oref, surface, sidx, stext, ctx = row[:5]
                 context_tokens = json.loads(ctx)
+                if manifest_mode:
+                    if row[5] != _occ_row_hash(oref, surface, sidx, stext, context_tokens):
+                        raise StorageIntegrityError("sqlite occurrences row_hash mismatch")
+                    _manifest_add(occ_actual, _occ_key_payload(oref))
                 occ_by_ref[oref] = TypeOccurrence(
                     occurrence_ref=oref, surface=surface, sentence_index=sidx,
                     sentence_text=stext, context_tokens=tuple(context_tokens),
@@ -1075,6 +1203,7 @@ class SqliteBackend:
                 occs.append({"occurrence_ref": oref, "surface": surface,
                              "sentence_index": sidx, "sentence_text": stext,
                              "context_tokens": list(context_tokens)})
+
             tps = [{"type_id": r.type_id, "surface": r.surface,
                     "member_refs": list(r.member_refs),
                     "member_count": r.member_count,
@@ -1092,6 +1221,10 @@ class SqliteBackend:
             ).fetchone()
             if stored and stored[0] != _canonical_checksum(tps + rels + occs):
                 raise StorageIntegrityError("sqlite type checksum mismatch")
+            if manifest_mode:
+                _assert_manifest(types_actual, manifest_stored["types"], "types")
+                _assert_manifest(rel_actual, manifest_stored["relations"], "relations")
+                _assert_manifest(occ_actual, manifest_stored["occurrences"], "occurrences")
             return records, relations, occ_by_ref
         finally:
             conn.close()

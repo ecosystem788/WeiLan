@@ -471,14 +471,18 @@ def selftest_sqlite_tamper(surface_result: Dict, mutation: str) -> None:
     target.mkdir(parents=True, exist_ok=True)
     shutil.copy2(source / "store.db", target / "store.db")
     conn = sqlite3.connect(str(target / "store.db"))
+    # WALL-1d: type_store gained a row_hash column per table (6/7 cols) and moved
+    # from a full 'checksum' to row_hash manifests. Ghost rows carry a bogus
+    # row_hash (caught by load layer ①); field_tamper edits content without
+    # touching row_hash (also ①; the full 'checksum' key no longer exists).
     if mutation == "ghost_occurrence":
         conn.execute(
-            "INSERT INTO occurrences VALUES(?,?,?,?,?)",
-            ("occ:s99:苹果", "苹果", 99, "幽灵苹果。", "[]"),
+            "INSERT INTO occurrences VALUES(?,?,?,?,?,?)",
+            ("occ:s99:苹果", "苹果", 99, "幽灵苹果。", "[]", "x"),
         )
     elif mutation == "ghost_relation":
         conn.execute(
-            "INSERT INTO relations VALUES(?,?,?,?,?,?)",
+            "INSERT INTO relations VALUES(?,?,?,?,?,?,?)",
             (
                 "rel:ghost",
                 INSTANCE_OF_RELATION_TYPE,
@@ -486,15 +490,20 @@ def selftest_sqlite_tamper(surface_result: Dict, mutation: str) -> None:
                 "online:苹果:0",
                 1.0,
                 "[]",
+                "x",
             ),
         )
     elif mutation == "stale_cluster":
         conn.execute(
-            "INSERT INTO types VALUES(?,?,?,?,?,?)",
-            ("online:苹果:9", "苹果", 1, 1.0, '["occ:s03:苹果"]', "[]"),
+            "INSERT INTO types VALUES(?,?,?,?,?,?,?)",
+            ("online:苹果:9", "苹果", 1, 1.0, '["occ:s03:苹果"]', "[]", "x"),
         )
-    elif mutation == "checksum":
-        conn.execute("UPDATE type_meta SET v='bad' WHERE k='checksum'")
+    elif mutation == "field_tamper":
+        conn.execute(
+            "UPDATE occurrences SET sentence_text='篡改内容'"
+            " WHERE occurrence_ref=(SELECT occurrence_ref FROM occurrences"
+            " ORDER BY occurrence_ref LIMIT 1)"
+        )
     else:
         conn.close()
         raise CheckFailure(f"unknown mutation: {mutation}")
@@ -505,7 +514,7 @@ def selftest_sqlite_tamper(surface_result: Dict, mutation: str) -> None:
     except sb.StorageIntegrityError:
         shutil.rmtree(target, ignore_errors=True)
         return
-    raise CheckFailure(f"{mutation} loaded without checksum rejection")
+    raise CheckFailure(f"{mutation} loaded without integrity rejection")
 
 
 def main() -> int:
@@ -575,7 +584,7 @@ def main() -> int:
                 "ghost_occurrence",
                 "ghost_relation",
                 "stale_cluster",
-                "checksum",
+                "field_tamper",
             )
         )
     for name, action in selftests:
