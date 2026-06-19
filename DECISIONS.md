@@ -993,3 +993,27 @@
   转 M6b 或 WALL-2d。** 证据:`weilan/lab/wall1g_sql_write_path_probe.py`、
   `memory_store/wall1g_sql_write_path_probe.json`、
   `specs/M6a_wall1g_sql_write_path_probe_design.md`、`logs/20260618.md`。
+
+## 2026-06-19
+
+- **M6b-ENTRY-1 高频层入场探针完成 + 10k baseline(用户授权设计;诊断不入 run_all;M6b 第一个真实科学点)**。
+  由 WALL-1g 收口路由(store 残余 O(N²) 由科学结果而非工程小刀决定是否继续拆),对齐 CORPUS-2 达峰-坍缩-收敛
+  预言。**10k official baseline 四件事 PASS**:cohort 50 内容词零污染、候选≥20、floor 30/36、
+  marker_null_sentinel passed;per_occ baseline 0.68236(趋势锚)。设计多轮共定:cohort 资格三层(is_marker +
+  Unicode 标点 + 预注册语法闭类 V1_PRE10K,**只排结构闭类、不挑内容词、不确定默认保留、fingerprint 冻结、
+  10k 后不得追加**)、四面板、churn 三口径(L1 用 first-member-ref 锚避 type_id 排名翻涌)、verdict checkpoint/
+  official 子序列(≤30k 不判 collapse_confirmed)。
+  **四处关键纠偏(均可证伪现场)**:① 只排 is_marker 不够——真实 Zipf 顶部是标点+虚词(is_marker 仅 63 词,漏
+  `，？我也和于个`),smoke 实测假阳性 positive_signal,升级资格三层 + V1_PRE10K;② marker_null_sentinel 经代码
+  实证 marker 零进 type_store(`_ingest_online` is_marker continue),从"测 marker store pain"降为"守 is_marker
+  契约"的 null 护栏;③ resume 在里程碑间被杀续不上(work_store 每帧 persist 领先里程碑),放宽 cursor 校验为
+  ≥ 最后完成里程碑;④ 长跑被杀根因经 Codex 实测=进程绑 agent 会话(非 OS/OOM,无崩溃/OOM 日志、PID 存活),
+  解法 WMI 脱离会话启动器(`specs/M6b_entry1_detached_launcher_design.md`)+ checkpoint 切片。
+  **性能(用户激活"感觉还很慢")**:probe 默认 json backend 全量写 O(N²),根本没用 WALL-1 store 优化(它们 sqlite-
+  only);切 sqlite backend 启用 delta + occurrence reuse + checksum manifest(**非 active window**——入场尺度内存
+  可接受 + active 与母体 floor clone `texts[index]` 冲突),smoke 200/350/500 逐位等价 json 证 backend 切换不洗
+  口径。10k 仅 sqlite 结果(json 那趟被会话回收杀、未到 official),正确性靠 smoke 等价 + WALL-1 架构"逐位等价"
+  红线,不假称有 10k 的 json 直接对照。下一步 30k/100k 趋势(churn 首判要第 3 official 点)。证据:
+  `specs/M6b_entry1_high_freq_collapse_probe_design.md`、`specs/M6b_entry1_detached_launcher_design.md`、
+  `weilan/lab/m6b_entry1_probe.py`、`weilan/lab/m6b_entry1_detached_launcher.py`、
+  `memory_store/m6b_entry1_probe.json`、`logs/20260619.md`。

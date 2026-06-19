@@ -8,8 +8,11 @@
 语料已入库并预注册涌现预言。**M6a 规模探针已完成,10k 质量地板失败,
 M6b direct path blocked**;性能墙换代(M6a-PERF-WALL)进行中;
 WALL-1c→POST-WALL-1C 复测→WALL-1d(checksum manifest)均收官;WALL-1f row-diff 少写 70%但反慢,
-WALL-1g 两次 snapshot replay 又证无安全 SQL shape 胜过 surface rewrite;store 写形态刀收口,
-下一步重排地形转 M6b/WALL-2d;M7 自调节(开放研究)。下方"能力"表为 20.8d 基线
+WALL-1g 两次 snapshot replay 又证无安全 SQL shape 胜过 surface rewrite;store 写形态刀收口。
+**M6b-ENTRY-1 高频层入场探针完成 + 10k baseline**(sqlite WALL-1 backend、逐位等价 json、脱离会话 exit 0):
+cohort 资格三层(marker/标点/V1_PRE10K 闭类)锁 50 内容词,10k official 四件事 PASS
+(cohort 干净 / 候选 50≥20 / floor 30/36 / marker_null_sentinel passed),per_occ baseline 0.68236;30k/100k 趋势待跑。
+M7 自调节(开放研究)。下方"能力"表为 20.8d 基线
 (多义 5/10),其后各站记演进(多义经 M3c 升 9/10 等),勿把基线当现状。
 
 <!-- doc_check:loo_overall=30/36 verdict=kernel_weak_edge -->
@@ -502,6 +505,22 @@ e 复现门 / f 语料扩量,全绿)。通过线兑现:多义 5/10 → 9/10(批�
   E 与 A ratio 1.002、两趟跨 A 两侧,未越抖动带且缺 write-time old sanity。裁决:
   **无安全 SQL shape 胜 A,不立 WALL-1g 正刀;surface rewrite 保持默认,WALL-1f/1g 存档收口,
   停止磨 SQLite write shape,重排地形转 M6b/WALL-2d。**
+
+## M6b-ENTRY-1 高频层入场探针(2026-06-19,诊断不入 run_all,只测不改)
+
+**10k official baseline 完成**(sqlite WALL-1 backend,脱离会话 exit 0)。资格三层(is_marker + Unicode 标点 +
+预注册语法闭类 `PROBE_LOCAL_CLOSED_CLASS_V1_PRE10K`,只排结构闭类、不挑内容词、不确定默认保留、fingerprint
+冻结)锁 top-50 non-structural surface;四面板(主 cohort lexical-candidate / structural_exclusion_audit /
+marker_null_sentinel 护栏 / rank_band_all)+ churn 三口径(L1 first-member-ref 锚避 type_id 排名翻涌 / L2 raw
+persisted row / L3 window write)+ verdict checkpoint(2k/5k 救命绳)/official(10k 锁正式 cohort)子序列,≤30k 不判
+collapse_confirmed。**10k 四件事 PASS**:cohort top-20 零标点/闭类、候选 50≥20、floor 30/36 held、
+marker_null_sentinel passed;verdict inconclusive_baseline_only;`cohort types=4580 members=6712 per_occ=0.68236`
+(趋势锚:smoke 500 句 0.94→10k 0.68)。14 self-test(两矛盾曲线 + 污染牙 + 候选不足 + fingerprint + checkpoint-only)
+全绿。**关键纠偏**(裁决见 DECISIONS):只排 is_marker 不够(真实 Zipf 顶部是标点+虚词,smoke 抓假阳性)→资格三层 +
+V1_PRE10K 闭类;marker_null_sentinel 降为"守 is_marker 不进 type_store 契约";default json 全量写 O(N²) 是慢/被杀
+放大器→切 sqlite WALL-1(delta+occurrence reuse+checksum manifest,非 active window,smoke 逐位等价证不洗口径);
+长跑被杀根因=进程绑 agent 会话(非 OS/OOM)→WMI 脱离会话启动器(另单)+ checkpoint 切片 + resume。
+30k/100k 趋势点待跑(churn 首判要第 3 official 点)。详 specs/M6b_entry1_high_freq_collapse_probe_design.md。
 
 ## 开放缺口
 
