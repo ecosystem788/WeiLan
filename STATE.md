@@ -11,7 +11,8 @@ WALL-1c→POST-WALL-1C 复测→WALL-1d(checksum manifest)均收官;WALL-1f row-
 WALL-1g 两次 snapshot replay 又证无安全 SQL shape 胜过 surface rewrite;store 写形态刀收口。
 **M6b-ENTRY-1 高频层入场探针完成 + 10k baseline**(sqlite WALL-1 backend、逐位等价 json、脱离会话 exit 0):
 cohort 资格三层(marker/标点/V1_PRE10K 闭类)锁 50 内容词,10k official 四件事 PASS
-(cohort 干净 / 候选 50≥20 / floor 30/36 / marker_null_sentinel passed),per_occ baseline 0.68236;30k/100k 趋势待跑。
+(cohort 干净 / 候选 50≥20 / floor 30/36 / marker_null_sentinel passed),per_occ baseline 0.68236;30k official=quality_corruption(floor 27/36)但 content_forecast 副审计显**域词收敛
+苗头**(per_occ→0.535、A 域锚 0.421<B 泛化 0.504、内容预测逐词印证);store ~N^1.5、100k 不可行。
 M7 自调节(开放研究)。下方"能力"表为 20.8d 基线
 (多义 5/10),其后各站记演进(多义经 M3c 升 9/10 等),勿把基线当现状。
 
@@ -520,7 +521,13 @@ marker_null_sentinel passed;verdict inconclusive_baseline_only;`cohort types=458
 V1_PRE10K 闭类;marker_null_sentinel 降为"守 is_marker 不进 type_store 契约";default json 全量写 O(N²) 是慢/被杀
 放大器→切 sqlite WALL-1(delta+occurrence reuse+checksum manifest,非 active window,smoke 逐位等价证不洗口径);
 长跑被杀根因=进程绑 agent 会话(非 OS/OOM)→WMI 脱离会话启动器(另单)+ checkpoint 切片 + resume。
-30k/100k 趋势点待跑(churn 首判要第 3 official 点)。详 specs/M6b_entry1_high_freq_collapse_probe_design.md。
+**30k official 已跑(2026-06-19)**:verdict=quality_corruption_blocks_interpretation(**floor 27/36<30**,真实流
+腐蚀受控判断,PROFILE-DRIFT 类);但 content_forecast 副审计(预注册、不进 verdict)显**域词收敛苗头**——per_occ
+0.682→0.535、24 词全降、类均 **A 域锚 0.421 < C 0.488 < B 泛化 0.504**(预测被逐词印证:记者 0.187/中国 0.195
+强收敛,泛词慢但不碎裂)。caveat:floor 破 confound + symbolic context 污染(收敛靠 embedding)+ L1 birth 1.39、
+opos=1(churn 真趋势要 100k)。**规模实测**:store ~N^1.5(10k→30k 13298s=3.7h、比预估温和)、RSS peak 3.46GB;
+**100k 仍不可行**(store ~50×→天级)、坍缩救内存不救时间(收回"坍缩救 store"说)。
+详 specs/M6b_entry1_high_freq_collapse_probe_design.md content_forecast/规模节、DECISIONS。
 
 ## 开放缺口
 

@@ -1017,3 +1017,37 @@
   `specs/M6b_entry1_high_freq_collapse_probe_design.md`、`specs/M6b_entry1_detached_launcher_design.md`、
   `weilan/lab/m6b_entry1_probe.py`、`weilan/lab/m6b_entry1_detached_launcher.py`、
   `memory_store/m6b_entry1_probe.json`、`logs/20260619.md`。
+- **M6b store O(N²) 耗时约束实测 + 两个论点收回(2026-06-19;语料扫描 + 10k 实测)**。10k sqlite 跑 81 分钟,
+  store backend_write(5k→10k 窗口)`3092s` 占 ~63%。机制:每 50 帧 recluster 整 dirty surface 删旧重插,高频
+  surface 的 occurrence(member)随语料线性涨(实扫 cohort-50 member 10k=6836→30k=20911,×3.06),每次写 O(N) ×
+  N/50 次 = **O(N²),与 type 坍缩无关**。**收回两处前说**:① "sqlite 比 json 快一个数量级"——实测 81min vs
+  m6a json 133min,仅 **1.65×**(store 只占总时间一部分,delta 优化它但 backend_write 仍 superlinear);
+  ② "高频层坍缩 → store member 封顶 → store 自愈"(WALL-1g 收口 + 转 M6b 多处说过)——**错**:store 写 occurrence、
+  member 不随坍缩封顶,故坍缩只救**内存**(former cluster 数 → 384 质心,sublinear ~gated)、**不救时间**
+  (store occurrence 写 O(N²))。外推 30k ~6–10h、100k 天级;**M6b 真趋势要 100k(第 3 official),当前
+  FrameStreamScheduler 全帧流(写 type_store 给 recall)架构走不到**——store O(N²) 即 WALL-1g 已证拆不动的墙。
+  方向(未决,不在本站做):M6b 观测不需 type_store 写(store 为下游 recall),可另开绕过 store 的观测探针,
+  须证与全帧流口径一致。证据:`logs/20260619.md`、`memory_store/m6b_entry1_probe.json`(10k store_write_s=3092)、
+  `specs/M6b_entry1_high_freq_collapse_probe_design.md` 预估节。
+- **M6b-ENTRY content_forecast_audit 预注册 + symbolic context 污染发现(2026-06-19;用户共定;落 spec 两节)**。
+  ① **content_forecast_audit**:预注册只读副审计——只用 raw corpus 内容邻居统计,**30k 机制结果前冻结(防作弊
+  封条)**;按 top 邻居分 A 域锚词(记者/市场/公司/中国/年/天/后)/ B 泛化枢纽(人/说/好/没有/到/来/去/看/多/大/最/
+  做/想)/ C 中间(问题/知道/现在/如何)三类,30k 后用现有 `cohort.per_surface` 的 per-word per_occ(type/member)
+  按四象限对照(A 易→收敛=正向;A 易→碎裂=承压;B 难→碎裂=内容复杂非失败;B 难→强收敛=过度合并警惕);**不进
+  verdict、不改 cohort/闭类/信号通路、分类冻结不改、不新写探针**。② **symbolic_context_pollution**:symbolic
+  聚类 context 用 `not is_marker`,而 `，？""我他` 不在 is_marker(63 词)、污染 context,**0.3 symbolic overlap
+  区分度被稀释、收敛靠 0.7 embedding 扛**——per_occ 0.68 上限部分源于此。**红线:不在 M6b-ENTRY-1 修**(改
+  `_ingest_online`/is_marker/closed-class/symbolic weight = 换实验、10k/30k 无法对照);登记后续机制站候选(动
+  信号通路须另立 spec + 证不破 M1–M5)。证据:`specs/M6b_entry1_high_freq_collapse_probe_design.md` 两节、
+  `logs/20260619.md`。
+- **M6b-ENTRY-1 30k official 趋势点实测(2026-06-19;sqlite 脱离会话 exit 0)**。verdict=
+  **quality_corruption_blocks_interpretation**(floor 10k 30/36 → 30k **27/36<30**,真实流大尺度腐蚀受控判断,
+  PROFILE-DRIFT 类,verdict 正确阻断、不洗绿)。但 **content_forecast 副审计(预注册、不进 verdict)被实测印证**:
+  per_occ 10k 0.682→30k **0.535**,24 个 cohort 词 per-word per_occ **全部下降**,类均 **A 域锚 0.421 < C 中间
+  0.488 < B 泛化 0.504**,完全符合预注册分层(记者 0.187/中国 0.195 强收敛=域词正向证据;泛词到 0.612/最 0.658
+  收敛慢但不碎裂=内容复杂非失败);**无 A 碎裂(承压)、无 B 过度合并**。**记为"域词收敛苗头",非坍缩裁决**,因三
+  caveat:① floor 破 confound;② symbolic context 污染(收敛靠 embedding 单眼);③ L1 birth=1.39(新簇仍大量开出)、
+  30k opos=1 churn 趋势要 100k。**规模实测**:store 10k→30k 13298s=3.7h,指数 **~N^1.5(<预估 N²)**、比预估温和,
+  但 100k 仍不可行(~50×→天级);RSS peak 3.46GB(内存非瓶颈)。下一步:查 floor 27/36 哪几题失分(归因)。证据:
+  `memory_store/m6b_entry1_probe.json`、`specs/M6b_entry1_high_freq_collapse_probe_design.md`(content_forecast/
+  规模节实测)、`logs/20260619.md`。

@@ -7,32 +7,43 @@ skeleton (one continuous scheduler life over nested-prefix Leipzig milestones,
 partial checkpoint, Zipf provenance, quality floor) and swaps the six perf
 tickets for a high-frequency-layer peak/collapse cardiogram.
 
-What it looks for (declared before any run):
+Four panels (declared before any run):
 
-  * locked_cohort_non_marker (MAIN verdict): top-K non-marker surfaces locked at
-    the first milestone; tracked thereafter (no moving goalposts).
-  * churn three layers on the cohort:
-      L1 identity-normalized long churn (theory): new-cluster birth rate by
-         first-member-ref anchor + anchored growth + anchored rank stability
-         (rank stability only assists).
-      L2 raw persisted row churn (store pain): actual type/relation/occurrence
-         row changes (接 WALL-1f/1g row-level).
-      L3 window write churn (write pain source): per-window dirty rows written.
-  * marker_null_sentinel (GUARD, never in verdict): marker is dropped by
-    is_marker before the online former, so it never reaches type_store. The
-    sentinel asserts that contract every milestone — a leak is red, not signal.
+  * locked_cohort_lexical_candidate (MAIN verdict): top-K surfaces passing the
+    three-layer eligibility filter (is_marker + Unicode punctuation + pre-
+    registered grammatical closed class PROBE_LOCAL_CLOSED_CLASS_V1_PRE10K) —
+    excludes structural closed class ONLY, never selects content words. Locked at
+    the official lock milestone (10k); tracked thereafter (no moving goalposts).
+  * structural_exclusion_audit: the high-freq structural surfaces excluded, by
+    reason (background, never in verdict).
+  * marker_null_sentinel (GUARD, never in verdict): is_marker drops markers
+    before the online former, so they never reach type_store; the sentinel
+    asserts that contract every milestone — a leak is red, not signal.
   * rank_band_all: current-scale cross-section (assists; opposite direction to
     cohort => inconclusive).
 
-Verdicts are deliberately soft at entry scale (no collapse_confirmed):
-  10k single point -> inconclusive_baseline_only;
-  >=30k trend -> positive_signal[/_with_store_relief] | death_shape_pressure |
-                 quality_corruption_blocks_interpretation | inconclusive.
+churn three layers on the cohort:
+  L1 identity-normalized long churn (theory): new-cluster birth rate by
+     first-member-ref anchor + anchored growth + anchored rank stability (assist).
+  L2 raw persisted row churn (store pain): actual type/relation/occurrence row
+     changes (接 WALL-1f/1g row-level).
+  L3 window write churn (write pain source): per-window dirty rows written.
 
-Run:
-    python -u -m weilan.lab.m6b_entry1_probe --smoke
-    python -u -m weilan.lab.m6b_entry1_probe                 # 10k first run
-    python -u -m weilan.lab.m6b_entry1_probe --milestones 10000,30000
+Verdicts (deliberately soft at entry scale; no collapse_confirmed):
+  2k/5k checkpoint slices -> inconclusive_checkpoint_only (life-saving rope +
+     provisional cohort; never a verdict);
+  10k first official -> inconclusive_baseline_only (locks cohort + baseline);
+  >=30k official trend -> positive_signal[/_with_store_relief] | death_shape_pressure
+     | quality_corruption_blocks_interpretation | inconclusive;
+  resume across a between-milestone cursor -> inconclusive_resume_gap (the trend
+     denominator changed; no trend verdict for that interval).
+churn trend needs the 3rd official point (100k). store backend defaults to sqlite
+(WALL-1 write path); run detached to survive agent-session recycling.
+
+Run (detached, via the launcher — avoids agent-session kill):
+    python -m weilan.lab.m6b_entry1_detached_launcher --milestones 2000,5000,10000
+    python -m weilan.lab.m6b_entry1_detached_launcher --milestones 2000,5000,10000,30000
+    python -u -m weilan.lab.m6b_entry1_probe --smoke      # machine/teeth check
 """
 
 import copy
@@ -55,6 +66,7 @@ from weilan.lab.m6a_scale_probe import (
     committed_1k_texts,
     is_real_zipf,
     leipzig_stream,
+    process_rss_sample,
     score_replay_floor,
     uniform_synthetic_slice,
 )
@@ -603,6 +615,12 @@ def decide_point_verdict(points: List[Dict], index: int, cohort_size: int = TOP_
         # 2k/5k checkpoint slices: life-saving rope + provisional observation,
         # NEVER a verdict (cohort isn't officially locked until 10k).
         return "inconclusive_checkpoint_only"
+    if point.get("resume_gap"):
+        # This official interval's churn baseline is a between-milestone resume
+        # cursor (work_store persists per-frame, leading the last milestone), NOT
+        # the previous official milestone — the trend denominator silently
+        # shortened. No trend verdict for this interval.
+        return "inconclusive_resume_gap"
     if cohort_size < TOP_SUBSET:
         return "inconclusive_insufficient_lexical_candidates"
     # official points form their own subsequence; trend is computed among them.
@@ -834,6 +852,23 @@ def selftest_checkpoint_only_not_verdict() -> None:
         raise ProbeError("3rd official trend point misclassified")
 
 
+def selftest_resume_gap_not_trend() -> None:
+    # An official point tainted by a between-milestone resume gap must NOT emit a
+    # trend verdict — its churn baseline is the gap cursor, not the prior official.
+    pts = [
+        _synthetic_point(0.40, None, 300, True, member=1000, official=True),
+        _synthetic_point(0.34, 0.40, 200, True, member=1100, official=True),
+        _synthetic_point(0.30, 0.20, 120, True, member=1200, official=True),
+    ]
+    if decide_point_verdict(pts, 2, cohort_size=50) not in (
+        "positive_signal", "positive_signal_with_store_relief"
+    ):
+        raise ProbeError("sanity: gap-free positive curve is not positive")
+    pts[2]["resume_gap"] = {"detected": True, "from_milestone": 10000, "to_cursor": 24000}
+    if decide_point_verdict(pts, 2, cohort_size=50) != "inconclusive_resume_gap":
+        raise ProbeError("resume-gap official not downgraded from a positive trend")
+
+
 def _resume_fingerprints_match(partial: Dict) -> bool:
     """A resume may only continue under the SAME cohort filter + closed class."""
 
@@ -871,6 +906,7 @@ SELFTESTS = (
     ("closed_class_fingerprint", selftest_closed_class_fingerprint),
     ("resume_fingerprint_teeth", selftest_resume_fingerprint_teeth),
     ("checkpoint_only_not_verdict", selftest_checkpoint_only_not_verdict),
+    ("resume_gap_not_trend", selftest_resume_gap_not_trend),
 )
 
 
@@ -902,6 +938,7 @@ def run_probe(
     prev_rows: Optional[Dict] = None
     streamed: List[str] = []
     start_cursor = 0
+    gap_pending: Optional[Dict] = None
 
     if resume:
         partial = _load_partial_for_resume(milestones)
@@ -935,6 +972,22 @@ def run_probe(
         if cohort:
             prev_struct = cohort_cluster_structure(scheduler, cohort)
             prev_rows = persisted_cohort_rows(type_path, cohort)
+        # resume-gap guard: work_store persists per-frame and may LEAD the last
+        # completed milestone. If so, the next official interval's churn baseline
+        # is this between-milestone cursor, not the prior official milestone — the
+        # trend denominator silently shortened. Tag the next official point so its
+        # verdict downgrades to inconclusive_resume_gap (never a silent trend).
+        if start_cursor > max(completed):
+            gap_pending = {
+                "detected": True,
+                "from_milestone": max(completed),
+                "to_cursor": start_cursor,
+            }
+            print(
+                f"resume GAP: work_store cursor {start_cursor} > last milestone "
+                f"{max(completed)}; next official verdict -> inconclusive_resume_gap",
+                flush=True,
+            )
         print(f"resumed at cursor={start_cursor}, completed={completed}", flush=True)
     else:
         shutil.rmtree(work_dir, ignore_errors=True)
@@ -969,6 +1022,9 @@ def run_probe(
                     done, scheduler, type_path, cohort, markers_for_point,
                     prev_struct, prev_rows, write_meter, official=is_official,
                 )
+                if is_official and gap_pending is not None:
+                    point["resume_gap"] = gap_pending
+                    gap_pending = None  # only the FIRST resume official is tainted
                 points.append(point)
                 point["verdict"] = decide_point_verdict(
                     points, len(points) - 1, cohort_size=len(cohort)
@@ -1009,6 +1065,9 @@ def capture_point(
     scale, scheduler, type_path, cohort, marker_surfaces,
     prev_struct, prev_rows, write_meter, official,
 ) -> Dict:
+    # RSS sampled FIRST (before the floor clone allocates) so it reflects the
+    # live stream's footprint, not the throwaway floor scorer. Observation only.
+    rss_cur, rss_peak, _rss_reason = process_rss_sample()
     # Background panels are captured at every point (checkpoint OR official):
     # they are observation, not verdict.
     rank_pan = rank_band_panel(scheduler, DEFAULT_K)
@@ -1020,6 +1079,10 @@ def capture_point(
     point = {
         "scale": scale,
         "official": official,
+        "memory": {
+            "rss_mb": round(rss_cur / 1048576, 1) if rss_cur else None,
+            "rss_peak_mb": round(rss_peak / 1048576, 1) if rss_peak else None,
+        },
         "rank_band_all": rank_pan,
         "structural_exclusion_audit": audit,
         "marker_null_sentinel": sentinel,
@@ -1147,6 +1210,11 @@ def check_nonvacuous(result: Dict) -> None:
             raise ProbeError(
                 f"checkpoint slice {point['scale']} verdict must be checkpoint_only, got {verdict}"
             )
+        # resume-gap official points must not silently emit a trend verdict.
+        if point.get("resume_gap") and verdict != "inconclusive_resume_gap":
+            raise ProbeError(
+                f"resume_gap official {point['scale']} not downgraded: {verdict}"
+            )
         if not point["marker_null_sentinel"]["passed"]:
             raise ProbeError(
                 f"marker leaked into type_store at scale {point['scale']}: "
@@ -1230,8 +1298,10 @@ def print_report(result: Dict) -> None:
                 f"  provisional_cohort: size={prov['size']} (not_used_for_verdict) "
                 f"top={prov['surfaces'][:8]}"
             )
+        mem = point.get("memory", {})
         print(f"  quality floor={ql['floor']} held={ql['floor_held']}  "
-              f"marker_sentinel passed={sen['passed']}")
+              f"marker_sentinel passed={sen['passed']}  "
+              f"rss={mem.get('rss_mb')}MB peak={mem.get('rss_peak_mb')}MB")
     zipf = result.get("zipf", {})
     print(
         f"\nzipf real={zipf.get('real')} slope={zipf.get('loglog_slope')} "

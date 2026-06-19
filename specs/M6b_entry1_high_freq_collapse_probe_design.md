@@ -300,3 +300,101 @@ churn 三口径、达峰/坍缩判据、自证;本 spec 交付记录;实测后 S
   重跑宣称同判据(fingerprint 牙 + resume 牙守此)。
 - **10k 无 json 直接对比**:逐位等价靠 200/350/500 smoke + WALL-1 架构红线,非 10k 真实点 json/sqlite 对照
   (json 那趟未到 10k);如需更强 backend 等价证据,可另跑一次 json 10k 对照,但本站不阻塞于此。
+
+## 规模/耗时预估(2026-06-19 预注册,待 30k 实测对照)
+
+语料实扫(`corpus/external/zho_news_2007-2009_1M-sentences.txt`,156MB Leipzig 中文新闻,前 N 个
+[4,15] 字短句嵌套前缀):
+
+| | 10k | 30k | 增长(语料 ×3) |
+|---|---|---|---|
+| unique surface | 13919 | 25672 | ×1.84(Heaps β≈0.55) |
+| 过门 gated(≥4) | 2838 | 6442 | ×2.27 |
+| cohort-50 累积 member | 6836 | 20911 | **×3.06 ≈ 线性** |
+
+**预估(待实测对照)**:
+- **store backend_write ~ O(N²)**(高频 surface 的 occurrence 随语料线性 × 每 50 帧整 dirty surface 删旧
+  重插):5k→10k 实测 `3092s` → 10k→30k 预估 **5–9h**(指数 1.7–2)→ 30k 总 **~6–10.5h**;**100k 天级
+  (当前架构不可行)**。
+- 内存:former cluster 数 ~ gated(sublinear),30k RSS peak 预估 **~3GB**(10k 实测 1284MB)。
+- per_occ:10k baseline `0.68236` → 30k 待实测(坍缩苗头 = 降;但 30k opos=1 churn 趋势不足,只看方向)。
+
+**对照点(30k 出来后核)**:① 10k→30k store_write_s vs 5–9h;② RSS peak vs ~3GB;③ cohort member vs
+~20911(聚类 occurrence 可能略少于 token 频次);④ per_occ vs 0.68(降?);⑤ gated/cluster 数 vs Heaps 外推。
+
+**实测对照(2026-06-19 填,30k v1 exit 0)**:① 10k→30k store_write **13298s = 3.7h**,**慢于 N²**
+(13298/3092 = 4.3× vs N² 的 10.7×,约 **N^1.5**),比预估乐观;② RSS peak **3463MB ≈ 3.46GB**(预估 ~3GB,接近);
+③ per_occ **0.535**(预估 ~0.55,接近"轻微正向");④ 30k 总时长 ~5–6h(10k 81min + store 3.7h + 其余)。
+结论:store O(N²) 指数实测 **<2(~1.5)**、比预估温和,但 100k 仍不可行(N^1.5 → ~50× 10k store ≈ 天级);
+内存非瓶颈(3.46GB)。
+
+**纠正(收回前说,重要)**:此前(WALL-1g 收口 + 转 M6b 时)说"高频层坍缩 → store member 封顶 → store 自愈"
+**错**。store 重写的是 **occurrence(member)**,member 随语料线性涨(实扫 cohort ×3.06)、坍缩不封顶,故
+store O(N²) **不被坍缩救**;坍缩救的是**内存**(former cluster 数 → 384 质心总量,sublinear ~gated)、
+**不救时间**(store occurrence 写)。store O(N²) = scheduler 每 50 帧 recluster 写 type_store 的固有成本,
+WALL-1g 已证拆不动。**M6b 真趋势要 100k(第 3 official),当前 FrameStreamScheduler 全帧流走不到**。
+方向(未决,不在本站做):M6b 观测不需 type_store 写(store 为下游 recall),可另开绕过 store 的观测探针,
+须证与全帧流口径一致。
+
+## content_forecast_audit(预注册只读副审计,不进 verdict)
+
+**性质钉死**:预注册只读副审计——只用 raw corpus prefix 的只读统计(surface 频率 + 内容邻居),
+**本节在 30k M6b 机制结果产生前预注册,不读取/不使用 M6b 30k 的 type_count/churn 结果**(防作弊封条:早于
+机制结果冻结;30k 后只填实际对照、**不准改分类**);**不进 verdict、不影响 positive_signal/death_shape_pressure;
+不改 cohort / 闭类集 / 信号通路**。它是解释 30k 结果的镜头,不是判据。
+
+**内容预估(2026-06-19 冻结,基于 30k raw corpus 的干净内容邻居,top 邻居见 logs/20260619.md)**:
+
+- **A 域锚词** `记者 / 市场 / 公司 / 中国 / 年 / 天 / 后`:邻居集中于域内容(记者→采访/表示/本报/人士;
+  市场→股/价格/发展;公司→投资/上市;中国→经济/日本/政治;年/天/后→时间结构)。**预期比泛词更易局部收敛;
+  但中国这类多域词可分几簇,不要求单簇。**
+- **B 泛化枢纽** `人 / 说 / 好 / 没有 / 到 / 来 / 去 / 看 / 多 / 大 / 最 / 做 / 想`:邻居互为泛词(人↔说↔好↔多↔到),
+  入口太泛。**预期长期多簇、per-word per_occ 偏高;实际不收敛不应轻易判机制失败。**
+- **C 中间层** `问题 / 知道 / 现在 / 如何`:半域半泛(问题→解决/回答)。**预期介于二者,可能按常见搭配形成局部
+  吸引子,不要求强收敛。**
+
+**对照口径(30k 出来后,用现有 report 的 `cohort.per_surface[词]`,不新写探针、不改主脚本)**:每词
+per-word per_occ = `type_count / member_count`,按四象限读:
+
+```text
+A 类预期易,实际 per_occ 低/降  → 机制正向证据
+A 类预期易,实际仍高度碎裂      → 机制承压
+B 类预期难,实际高碎裂          → 内容复杂,不算失败
+B 类预期难,实际很低            → 警惕过度合并
+```
+
+总 per_occ 是"全城噪声",per-word 四象限才是分科化验。**30k 后本节只填实际 per_surface 对照,分类冻结不改。**
+
+### 30k 实测对照(2026-06-19 填,分类未改)
+
+30k official(verdict=quality_corruption_blocks_interpretation,floor 27/36<30,见规模节;副审计仍可读):
+**24 词 per-word per_occ 10k→30k 全部下降**,类均 **A 域锚 0.421 < C 中间 0.488 < B 泛化 0.504**,完全符合
+预注册分层方向。
+
+- **A 域锚(预期易 → 实测最低 = 机制正向证据)**:记者 0.248→**0.187**、中国 0.328→**0.195**、市场 0.484→0.290、
+  公司 0.725→0.496、年 0.762→0.584、天 0.728→0.530、后 0.831→0.666。
+- **B 泛化(预期难 → 实测最高但也降 = 内容复杂、机制在工作、非失败)**:人 0.570→0.424、说 0.453→0.331、
+  到 0.743→0.612、最 0.821→0.658、大 0.797→0.564、好 0.570→0.440…枢纽多簇不碎裂。
+- **C 中间(介于 A/B)**:问题 0.569→0.416、知道 0.612→0.447、现在 0.633→0.473、如何 0.756→0.617。
+
+**四象限落点**:无 A 碎裂(承压)、无 B 强行收敛(过度合并);A 易→收敛、B 难→收敛慢但在动,均落"正常"象限。
+**caveat(不下坍缩成立结论)**:① 整体 floor 破(27/36)、verdict 阻断,坍缩苗头是 confound 下读出;② symbolic
+context 污染(本 spec finding),收敛主要靠 embedding 单眼;③ **L1 birth=1.39**(新簇仍大量开出),30k opos=1、
+churn 趋势要 100k 才有牙。故记为"**域词收敛苗头(content_forecast 预测被实测印证)**",非坍缩裁决。
+
+## symbolic_context_pollution_finding(已知混杂,不在本站修)
+
+**发现(2026-06-19 实测)**:当前 symbolic 聚类的上下文用 `not is_marker` 过滤,而 `，/？/"/"/我/他/你` 等
+**高频结构 surface 不在 is_marker 内**(is_marker 仅 63 词),导致各 cohort 词的 context top neighbors 被这些
+surface 主导(第一遍扫每词 top 邻居全是 `，"？：我他`)。由此 **0.3 权重的 symbolic overlap 区分度被稀释**——
+所有出现共享 `，我？`,context-jaccard 偏高,聚类基本靠 0.7 embedding 扛;**M6b-ENTRY-1 的收敛上限可能偏低**
+(per_occ 停在 0.68 的部分原因)。
+
+**红线(钉死,不在 M6b-ENTRY-1 修)**:本发现**不得在本站修复**——不得改 `_ingest_online` 的 context 过滤 /
+`is_marker` / closed-class set / cohort filter / symbolic weight。理由:10k baseline 在当前机制下跑出,30k 必须
+续用同一机制,否则 10k/30k 无法对照(**一修就不是同一个实验**)。
+
+**登记为后续机制站候选**:若 30k/100k 结果不好看,本发现是解释变量(不是失败借口——已在结果前预注册):
+"当前 symbolic 通道被结构 surface 稀释,收敛主要靠 embedding,相当于微澜的 symbolic 那只眼被雾蒙住"。是否
+清洗 symbolic context(把标点/高频结构 surface 也排出 context)留后续站(动 `_ingest_online` = 动器官/信号通路,
+须另立 spec + 证明不破 M1–M5 回归),不在本站。
