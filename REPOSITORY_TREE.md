@@ -329,6 +329,7 @@ logs/
 ├── 20260616.md
 ├── 20260617.md
 ├── 20260618.md
+├── 20260619.md
 ├── m6a_floor_diag.txt
 ├── m6a_probe_full_run.txt
 ├── m6a_profdrift_10k.txt
@@ -353,6 +354,29 @@ memory_store/
 ├── answer_cabin.out.txt
 ├── embedding_cache.json
 ├── m6a_scale_probe.json
+├── m6b_detach_acceptance_20260618_191247_944775.heartbeat.log
+├── m6b_detach_acceptance_20260618_191247_944775.json
+├── m6b_entry1_20260618_195737_583680.err.log
+├── m6b_entry1_20260618_195737_583680.out.log
+├── m6b_entry1_20260618_195737_583680.wrapper.ps1
+├── m6b_entry1_20260618_233602_950925.err.log
+├── m6b_entry1_20260618_233602_950925.exit_code.txt
+├── m6b_entry1_20260618_233602_950925.out.log
+├── m6b_entry1_20260618_233602_950925.wrapper.ps1
+├── m6b_entry1_20260619_014134_301847.err.log
+├── m6b_entry1_20260619_014134_301847.out.log
+├── m6b_entry1_20260619_014134_301847.wrapper.ps1
+├── m6b_entry1_20260619_015210_990534.err.log
+├── m6b_entry1_20260619_015210_990534.exit_code.txt
+├── m6b_entry1_20260619_015210_990534.out.log
+├── m6b_entry1_20260619_015210_990534.wrapper.ps1
+├── m6b_entry1_probe.json
+├── m6b_entry1_run_manifest.json
+├── m6b_wrapper_acceptance_20260618_191411_898617.err.log
+├── m6b_wrapper_acceptance_20260618_191411_898617.exit_code.txt
+├── m6b_wrapper_acceptance_20260618_191411_898617.json
+├── m6b_wrapper_acceptance_20260618_191411_898617.out.log
+├── m6b_wrapper_acceptance_20260618_191411_898617.wrapper.ps1
 ├── parallel_runner_probe.json
 ├── post_wall1c_geography.json
 ├── run_all_perf2.err.txt
@@ -411,6 +435,8 @@ specs/
 ├── M6a_wall3a_online_vector_churn_probe_design.md
 ├── M6a_wall3b_centroid_cache_design.md
 ├── M6a_wall4a_post3b_geography_watch_design.md
+├── M6b_entry1_detached_launcher_design.md
+├── M6b_entry1_high_freq_collapse_probe_design.md
 ├── OBS-1_observatory.md
 ├── OBS-2_observatory_v1.md
 ├── OBS-3_observatory_m3.md
@@ -463,6 +489,8 @@ weilan/
 │   ├── m6a_compute_profile.py
 │   ├── m6a_profile_drift_probe.py
 │   ├── m6a_scale_probe.py
+│   ├── m6b_entry1_detached_launcher.py
+│   ├── m6b_entry1_probe.py
 │   ├── noise_probe_m5c.py
 │   ├── noise_probe_m5c_check.py
 │   ├── observatory.py
