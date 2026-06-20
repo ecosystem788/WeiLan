@@ -1109,3 +1109,27 @@
   `specs/M6B_30k_forensic_snapshot_design.md`、
   `specs/M6B_poly_company_002_attribution_design.md`、
   `memory_store/m6b_poly_company_002_attribution.json`。
+- **M6B merged 词义纠正 + FLOOR/OVERMERGE 串行裁定(2026-06-20;Claude+用户复核 Codex 第 0 站/attribution 交付)**。
+  复核上两条交付:反事实定罪干净(002=layer4 由 C 臂单独恢复、relevance `0.485>=0.46`、B/D 不恢复、负对照全过;
+  003 降级),守红线(0.46/0.125 冻结、provider-free、signal/lab 隔离、不复跑 30k、seal 防 p-hacking),工单执行合格。
+  **但纠正其一处路线越界**:
+  **① merged 词义**:`updated_failure_attribution_0_verdict=merged`(attribution.py `updated_global_verdict`:local∈
+  layer3/4 即 merged)**仅表示第 0 站 blocked 解除**,**不表示** FLOOR-REPAIR 与 OVERMERGE 路线合并。上条结尾
+  "必须把 under-split 与 overmerge 作为同一判据双向实验"系 merged 词义滑移(程序 verdict 滑成路线策略),
+  **本条推翻该句**(attribution spec 末尾同步改)。
+  **② 串行裁定**:30k 逐题归因**未证明** polysemy 主因在 type topology/聚类判据——polysemy 5 失分 = 3×layer6
+  (scorer 覆盖,winner 已闭合)+ 002 layer4(兑现链)+ 003 layer3 **降级**,**无干净 layer3**。故 FLOOR-REPAIR 与
+  OVERMERGE **暂按串行**;OVERMERGE 仍等 CROSSDOMAIN-CORPUS-1 后另审。理论同源("静态统计不得在竞争前替竞争
+  拍板";红苹果前置门控 / overmerge 聚类门 / 关闭的 collapse 同根)**不等于**工程合并站点(防 merged 从另一门滑回)。
+  **③ attribute=static-gate 复发,几乎注定触发 PROFILE-DRIFT 死刑线(预注册待核)**:attr_mod_001 等四题层 1 =
+  M6a-PROFILE-DRIFT-1 老战场 30k 复发。**待核假设非"红被带偏"**(红本兼类,全局画像变复杂是长见识)**而是"全局
+  画像/静态门在竞争前压制了局部上下文候选"**。FLOOR-REPAIR 前先薄核**关键切分**:`attr:红:苹果` 候选是**未生成
+  (前置门控,违宪)还是生成后竞争输(advantage 权重)**——两路完全不同。机理预判(PROFILE-DRIFT 根因=SVO-cap 前置
+  门致候选不生成 + 形态C 留词对门 0.2 + 红画像真实语料下必然渐兼类跌破任意固定阈值):大概率"未生成",且彻底修
+  (让局部上下文而非全局画像生成候选 = 拆词对门 0.2)恰拆 M1 赖以成立机制(M1"裸定语零样本全灭"=词对门 0.2 产物),
+  **故几乎确定触发 PROFILE-DRIFT 死刑线 → 上交架构/自调节层,不在候选规则层修**。死刑线实际触发仍待薄核确认+用户裁。
+  **④ layer6 防洗分红线**:scorer coverage 只补系统**已闭合、方向正确**的 winner head;**不得**放宽 scorer map
+  替系统生成答案(同 PROFILE-DRIFT 否决建议#3 的"静默改写测量"陷阱)。
+  **FLOOR-REPAIR 真实范围待两薄核(layer6 coverage / attribute static-gate)后定;attribute layer1 先不默认纳入修复。**
+  证据:`logs/20260620.md`、本账本上两条、`specs/M6B_poly_company_002_attribution_design.md`、
+  `specs/M6a_profile_drift_design.md`(死刑线)。

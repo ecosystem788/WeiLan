@@ -53,6 +53,13 @@
 > 实流下判据不够爱分裂"。若 FLOOR-REPAIR 靠把判据调得更爱分裂来修 polysemy,
 > 会顺手把 overmerge 也减掉,使探针变绿——那是**考前改题,不是审判 append-only**。
 
+> **【2026-06-20 诊断更新,见 DECISIONS】** 第 0 站逐题归因实测:polysemy 5 失分 =
+> 3×layer6(scorer 覆盖,winner 已闭合)+ 002 layer4(兑现链)+ 003 layer3 **降级**,
+> **无干净 layer3**——polysemy 主因**不在**聚类判据(0.46/0.125),第六条担心的"同旋钮"
+> 未被证实。**裁定改为:FLOOR-REPAIR 与 OVERMERGE 暂按串行**(理论同源 ≠ 工程合并站点)。
+> attribute layer1 = PROFILE-DRIFT 复发,大概率前置门控、几乎确定触发死刑线、不在本路线
+> 修。OVERMERGE 仍等 CROSSDOMAIN-CORPUS-1 后另审。
+
 ## 第 0 站:M6B-FAILURE-ATTRIBUTION-0(诊断,不修)
 
 **输入**:30k(及可达里程碑)floor breakdown 逐题。

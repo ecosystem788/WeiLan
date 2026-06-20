@@ -330,5 +330,11 @@ D 满足严格闸门；不能靠 C 生成 winner 后再声称 coverage。
 - `local_verdict_002=layer4`。
 - `support_verdict_003=downgraded`。
 - `updated_failure_attribution_0_verdict=merged`。
-- 本站只完成诊断，不实现 projection 产品修复；下一站必须按 merged 路线把
-  under-split（欠分裂）与 overmerge（过合并）放进同一双向判据实验。
+- 本站只完成诊断，不实现 projection 产品修复。
+- **路线纠正（2026-06-20，见 DECISIONS）**：本文件 `merged` 仅表示第 0 站 blocked
+  解除，**非** FLOOR-REPAIR 与 OVERMERGE 合并。下一站**不得**因 `merged` 直接启动
+  under-split/overmerge 双向判据实验；后续按**串行**先处理 FLOOR-REPAIR 侧
+  layer1/layer4/layer6，OVERMERGE 仍在 `M6B-CROSSDOMAIN-CORPUS-1` 后另审。
+- attribute layer1 = `M6a-PROFILE-DRIFT-1` 老战场 30k 复发；FLOOR-REPAIR 前先核
+  “候选未生成（前置门控）还是生成后竞争输”；若恢复必牺牲 M1 或硬压全局统计 →
+  触发 PROFILE-DRIFT 死刑线、上交架构/自调节层，不在候选规则层修。
