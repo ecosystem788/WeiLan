@@ -536,11 +536,22 @@ polysemy 中 3 项定罪层 6、1 项定罪层 3、`poly_company_002` 因单层 
 serial/merged；FLOOR-REPAIR 与 OVERMERGE 暂停，先补该题层 3/4 分闸证据。
 详 `specs/M6B_failure_attribution_0_design.md` 与 DECISIONS。
 
+**M6B 第 0 站窄补证完成（2026-06-20，裁定更新为 merged）**：
+正式 sealed 30k forensic snapshot 精确复现 27/36，同案保存 14 个运行时
+`苹果` occurrences、6 个 online clusters、逐簇 assignment score、002/003
+signal trace 和 12 个 cache-locked 诊断向量；离线归因未访问 Leipzig、未请求
+provider、未修改信号侧或 0.46/0.125。`poly_company_002` 在保持原
+topology/assignment 时，仅把既有 eligible、assignment-bound company evidence
+投影进共同 readout 即恢复，严格定罪层 4；冻结 T2 重构不恢复 002/003，
+故 `poly_company_003` 的旧层 3代理承重降级。局部/承重/全局分别为
+`layer4 / downgraded / merged`。下一步不单开 FLOOR-REPAIR 或 OVERMERGE，
+转入欠分裂与过合并同一判据的双向实验设计。
+
 ## 开放缺口
 
-- M6B 第 0 站阻断点：`poly_company_002` 当前 assignment 落 fruit-majority
-  cluster（受控 anchor 5 fruit / 2 company），但尚无“只换 topology 后
-  assignment 恢复”的单层实证；禁止用 fixed projection 同时换层 3+4 洗绿。
+- M6B 第 0 站已解除阻断：`poly_company_002` 定罪层 4，003 旧层 3承重降级，
+  全局 merged；下一缺口是 merged 双向实验的真实 crossdomain 语料与
+  overmerge falsification（过合并证伪）设计，尚未开工。
 - M6b 规模墙:WALL-1/2/3 已拆 store(delta + occurrence reuse)/ recall(index+numpy+centroid)/
   online(centroid cache);**WALL-1d 已拆 checksum(manifest,@5k 314→185 退位为第二);store 仍第一墙
   (~503s@5k,store/recall ~3.5x),主头 backend_write(301@5k superlinear);WALL-1f/1g 已证

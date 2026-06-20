@@ -1088,3 +1088,24 @@
   `specs/M6B_failure_attribution_0_design.md`、
   `memory_store/m6b_failure_attribution_0.json`、
   `memory_store/m6b_failure_attribution_0_trace.json`、`logs/20260620.md`。
+- **M6B-FAILURE-ATTRIBUTION-0 窄补证解除 blocked，路线裁定 merged
+  (2026-06-20;正式 sealed 30k forensic snapshot + provider-free 离线反事实)**。
+  仅新增 lab-side 取证/归因工具，信号侧、scorer map、语料与冻结判据
+  `AVG_LINK_THRESHOLD=0.46` / `SPLIT_DELTA=0.125` 均未改。正式 snapshot
+  精确复现 27/36、同四组分数和同 9 失败，封存 14 个 runtime-tokenized
+  `苹果` occurrences、6 clusters、实际向量与逐簇 score；后续 attribution
+  只消费 sealed artifact 和 manifest-locked cache augmentation，不再跑 30k，
+  不请求 provider。裁决：
+  `poly_company_002=layer4`——原 assignment 保持不变，eligible company
+  deposition lineage 与当前 occurrence 在同 cluster 绑定且最高 frozen
+  relevance `0.485071>=0.46`，共同 projection readout 单独恢复 canonical
+  scorer；T2 topology rebuild 不恢复，层 3拒绝；无 closed company winner，
+  层 6拒绝。`poly_company_003` 原/T2 assignment 均 abstain，首轮 layer 3
+  proxy 降级。三字段为 `local_verdict_002=layer4`、
+  `support_verdict_003=downgraded`、
+  `updated_failure_attribution_0_verdict=merged`。路线后续必须把
+  under-split（欠分裂）与 overmerge（过合并）作为同一判据的双向实验，
+  不得先修一面再审另一面。证据：
+  `specs/M6B_30k_forensic_snapshot_design.md`、
+  `specs/M6B_poly_company_002_attribution_design.md`、
+  `memory_store/m6b_poly_company_002_attribution.json`。

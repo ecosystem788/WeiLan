@@ -351,10 +351,43 @@ memory_store/
 │   ├── semantic_store.json
 │   ├── stream_state.json
 │   └── type_store.json
+├── m6b_30k_forensic_snapshot/
+│   ├── apple_clusters.json
+│   ├── apple_occurrences.jsonl.gz
+│   ├── apple_vectors.npz
+│   ├── assignment_matrix_002_003.json
+│   ├── baseline_floor.json
+│   ├── integrity.json
+│   ├── item_trace_002_003.json
+│   ├── lab_sidecar.json
+│   ├── manifest.json
+│   ├── profiles.json
+│   └── watchlist_surface_summary.json
+├── m6b_30k_forensic_snapshot_augmentation/
+│   ├── diagnostic_vector_refs.json
+│   ├── diagnostic_vectors.npz
+│   └── manifest.json
+├── m6b_forensic_smoke/
+│   ├── apple_clusters.json
+│   ├── apple_occurrences.jsonl.gz
+│   ├── apple_vectors.npz
+│   ├── assignment_matrix_002_003.json
+│   ├── baseline_floor.json
+│   ├── integrity.json
+│   ├── item_trace_002_003.json
+│   ├── lab_sidecar.json
+│   ├── manifest.json
+│   ├── profiles.json
+│   └── watchlist_surface_summary.json
 ├── answer_cabin.err.txt
 ├── answer_cabin.out.txt
 ├── embedding_cache.json
 ├── m6a_scale_probe.json
+├── m6b_30k_forensic_snapshot.err.log
+├── m6b_30k_forensic_snapshot.exit_code.txt
+├── m6b_30k_forensic_snapshot.out.log
+├── m6b_30k_forensic_snapshot.pid
+├── m6b_30k_forensic_snapshot.wrapper.ps1
 ├── m6b_detach_acceptance_20260618_191247_944775.heartbeat.log
 ├── m6b_detach_acceptance_20260618_191247_944775.json
 ├── m6b_entry1_20260618_195737_583680.err.log
@@ -381,6 +414,11 @@ memory_store/
 ├── m6b_failure_attribution_0_supplement.pid
 ├── m6b_failure_attribution_0_supplement.wrapper.ps1
 ├── m6b_failure_attribution_0_trace.json
+├── m6b_poly_company_002_attribution.err.log
+├── m6b_poly_company_002_attribution.json
+├── m6b_poly_company_002_attribution.out.log
+├── m6b_poly_company_002_attribution.pid
+├── m6b_poly_company_002_attribution.wrapper.ps1
 ├── m6b_wrapper_acceptance_20260618_191411_898617.err.log
 ├── m6b_wrapper_acceptance_20260618_191411_898617.exit_code.txt
 ├── m6b_wrapper_acceptance_20260618_191411_898617.json
@@ -416,8 +454,10 @@ specs/
 ├── M3f_corpus_expansion_design.md
 ├── M4_frame_stream_design.md
 ├── M5_speech_design.md
+├── M6B_30k_forensic_snapshot_design.md
 ├── M6B_failure_attribution_0_design.md
 ├── M6B_failure_attribution_and_overmerge_falsification_design.md
+├── M6B_poly_company_002_attribution_design.md
 ├── M6a_parallel_runner_design.md
 ├── M6a_perf_wall_design.md
 ├── M6a_post_wall1c_geography_watch_design.md
@@ -500,10 +540,14 @@ weilan/
 │   ├── m6a_compute_profile.py
 │   ├── m6a_profile_drift_probe.py
 │   ├── m6a_scale_probe.py
+│   ├── m6b_30k_forensic_snapshot.py
+│   ├── m6b_30k_forensic_snapshot_check.py
 │   ├── m6b_entry1_detached_launcher.py
 │   ├── m6b_entry1_probe.py
 │   ├── m6b_failure_attribution_0.py
 │   ├── m6b_failure_attribution_0_check.py
+│   ├── m6b_poly_company_002_attribution.py
+│   ├── m6b_poly_company_002_attribution_check.py
 │   ├── noise_probe_m5c.py
 │   ├── noise_probe_m5c_check.py
 │   ├── observatory.py
