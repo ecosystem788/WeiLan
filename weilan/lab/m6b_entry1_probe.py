@@ -51,8 +51,10 @@ import hashlib
 import json
 import shutil
 import sys
+import tempfile
 import time
 import unicodedata
+from types import MethodType
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
@@ -67,12 +69,22 @@ from weilan.lab.m6a_scale_probe import (
     is_real_zipf,
     leipzig_stream,
     process_rss_sample,
+    refresh_type_snapshot_no_disk,
     score_replay_floor,
     uniform_synthetic_slice,
 )
 from weilan.memory.store import DEFAULT_STORE_PATH, load_type_store
 
 OUTPUT_PATH = Path("memory_store") / "m6b_entry1_probe.json"
+FLOOR_BREAKDOWN_PATH = (
+    Path("memory_store") / "m6b_entry1_floor_breakdown_30k.json"
+)
+FLOOR_GROUPS = (
+    "attribute_role_contrast",
+    "agent_patient_reversal",
+    "causal_direction",
+    "polysemy_split",
+)
 
 DEFAULT_K = 50
 TOP_SUBSET = 20
@@ -571,7 +583,7 @@ def marker_sentinel_from_state(scheduler, path: Path, token_markers: Sequence[st
 # Quality floor (reuse M4c / M6a method via clone)
 # ---------------------------------------------------------------------------
 
-def score_floor(scheduler) -> Tuple[int, int]:
+def clone_for_floor(scheduler):
     clone = clone_scheduler_for_floor(scheduler)
     # m6a's clone_scheduler_for_floor predates WALL-1 dirty tracking + the recall
     # index; backfill what scheduler.step()/recluster() now touch so the throwaway
@@ -591,7 +603,162 @@ def score_floor(scheduler) -> Tuple[int, int]:
     clone.recall_use_member_avg = getattr(scheduler, "recall_use_member_avg", False)
     clone._type_recall_index = getattr(scheduler, "_type_recall_index", None)
     clone._winner_recall_index = getattr(scheduler, "_winner_recall_index", None)
+    return clone
+
+
+def score_floor(scheduler) -> Tuple[int, int]:
+    clone = clone_for_floor(scheduler)
     return score_replay_floor(clone)
+
+
+def _winner_payload(winner) -> Optional[Dict]:
+    if winner is None:
+        return None
+    return {
+        "slot_key": winner.slot_key,
+        "role_type": winner.role_type,
+        "source_term": winner.source_term,
+        "target_term": winner.target_term,
+        "negated": winner.negated,
+        "deferred": winner.deferred,
+        "margin_final": winner.margin_final,
+    }
+
+
+def floor_breakdown_from_scheduler(scheduler, scale: int) -> Dict:
+    """Replay the controlled floor on a throwaway clone and retain diagnostics.
+
+    This is the exact score_replay_floor口径: one cold exam pass followed by the
+    scored replay pass. The source scheduler is never stepped or persisted.
+    """
+
+    from weilan.lab.eval_20_8d import evaluate_item, load_items, winners_of
+
+    clone = clone_for_floor(scheduler)
+    items = load_items()
+    for item in items:
+        clone.step(item.text)
+
+    verdict_rows = []
+    group_counts = {
+        group: {"correct": 0, "scoreable": 0}
+        for group in FLOOR_GROUPS
+    }
+    for item in items:
+        result = clone.step(item.text)
+        winners = winners_of(result.slot_results)
+        verdict = evaluate_item(item, winners)
+        if verdict.scoreable:
+            counts = group_counts.setdefault(
+                verdict.validation_group, {"correct": 0, "scoreable": 0}
+            )
+            counts["scoreable"] += 1
+            if verdict.correct:
+                counts["correct"] += 1
+        verdict_rows.append((verdict, winners))
+
+    overall_correct = sum(v["correct"] for v in group_counts.values())
+    overall_scoreable = sum(v["scoreable"] for v in group_counts.values())
+    failed_items = []
+    for verdict, winners in verdict_rows:
+        if not verdict.scoreable or verdict.correct:
+            continue
+        failed_items.append(
+            {
+                "item_id": verdict.item_id,
+                "text": verdict.text,
+                "validation_group": verdict.validation_group,
+                "expected_role": verdict.expected_role,
+                "reason": verdict.reason,
+                "credited_winner": _winner_payload(verdict.credited),
+                "live_winners": [
+                    _winner_payload(winner)
+                    for winner in winners
+                    if not winner.deferred
+                ],
+            }
+        )
+
+    return {
+        "version": "m6b_entry1_floor_breakdown.v1",
+        "scale": scale,
+        "overall": f"{overall_correct}/{overall_scoreable}",
+        "by_group": {
+            group: (
+                f"{group_counts[group]['correct']}/"
+                f"{group_counts[group]['scoreable']}"
+            )
+            for group in FLOOR_GROUPS
+        },
+        "failed_items": failed_items,
+    }
+
+
+def _install_read_only_probe_methods(scheduler) -> None:
+    """Disable store writes while retaining the scheduler's in-memory semantics."""
+
+    from weilan.memory.working_frame import TypeRecallIndex
+
+    def persist_no_disk(self) -> None:
+        self._dirty_semantic_keys.clear()
+        self._dirty_frame_indices.clear()
+        self._dirty_recurrence_refs.clear()
+        self._dirty_frame_rows.clear()
+        if self.recurrence_externalized:
+            self._pending_recurrence_refs.clear()
+
+    def recluster_no_disk(self) -> None:
+        refresh_type_snapshot_no_disk(self)
+        self._dirty_surfaces.clear()
+        self._type_recall_index = TypeRecallIndex(self.type_records)
+
+    scheduler._persist = MethodType(persist_no_disk, scheduler)
+    scheduler.recluster = MethodType(recluster_no_disk, scheduler)
+
+
+def run_floor_breakdown_probe(provider) -> Dict:
+    """Rebuild the completed report's latest scale without mutating its stores."""
+
+    from weilan.runtime.scheduler import FrameStreamScheduler
+
+    if not OUTPUT_PATH.exists():
+        raise ProbeError(f"--floor-breakdown: missing source report {OUTPUT_PATH}")
+    report = json.loads(OUTPUT_PATH.read_text(encoding="utf-8"))
+    points = report.get("points") or []
+    if not points:
+        raise ProbeError("--floor-breakdown: source report has no milestone points")
+    point = max(points, key=lambda row: int(row["scale"]))
+    scale = int(point["scale"])
+    if scale != 30000:
+        raise ProbeError(
+            "--floor-breakdown requires a completed 30k source report; "
+            f"latest scale is {scale}"
+        )
+    expected_overall = point.get("quality", {}).get("floor")
+    if not expected_overall:
+        raise ProbeError("--floor-breakdown: 30k source report has no floor score")
+
+    with tempfile.TemporaryDirectory(prefix="weilan_m6b_floor_breakdown_") as temp_dir:
+        scheduler = FrameStreamScheduler(Path(temp_dir), provider=provider)
+        _install_read_only_probe_methods(scheduler)
+        for index, text in enumerate(leipzig_stream(scale), start=1):
+            scheduler.step(text)
+            if index % DEFAULT_BUCKET == 0:
+                print(f"  [floor-breakdown stream] {index}/{scale}", flush=True)
+        breakdown = floor_breakdown_from_scheduler(scheduler, scale)
+
+    if breakdown["overall"] != expected_overall:
+        raise ProbeError(
+            "--floor-breakdown parity failure: "
+            f"replayed {breakdown['overall']} != report {expected_overall}"
+        )
+    breakdown["source_report"] = str(OUTPUT_PATH)
+    breakdown["source_report_floor"] = expected_overall
+    FLOOR_BREAKDOWN_PATH.write_text(
+        json.dumps(breakdown, ensure_ascii=False, indent=1),
+        encoding="utf-8",
+    )
+    return breakdown
 
 
 # ---------------------------------------------------------------------------
@@ -1313,9 +1480,32 @@ def main(argv: Optional[List[str]] = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     argv = list(sys.argv[1:] if argv is None else argv)
+    floor_breakdown_only = "--floor-breakdown" in argv
     milestones, bucket, resume, lock_at = parse_argv(argv)
 
     print("== M6b-ENTRY-1: high-frequency peak/collapse entry probe ==")
+
+    if floor_breakdown_only:
+        if not SOURCE_PATH.exists():
+            print(f"RESULT: FAIL (Leipzig source missing: {SOURCE_PATH})")
+            return 1
+        provider = default_provider()
+        print(f"provider: {provider.provider_kind}")
+        if provider.provider_kind.startswith("hash_fallback"):
+            print("RESULT: FAIL (real embedding model unavailable)")
+            return 1
+        try:
+            breakdown = run_floor_breakdown_probe(provider)
+        except ProbeError as failure:
+            print(f"RESULT: FAIL ({failure})")
+            return 1
+        print(f"overall: {breakdown['overall']}")
+        for group, score in breakdown["by_group"].items():
+            print(f"  {group}: {score}")
+        print(f"failed_items: {len(breakdown['failed_items'])}")
+        print(f"[artifact] {FLOOR_BREAKDOWN_PATH}")
+        print("RESULT: FLOOR BREAKDOWN COMPLETE")
+        return 0
 
     failures: List[str] = []
     for name, selftest in SELFTESTS:

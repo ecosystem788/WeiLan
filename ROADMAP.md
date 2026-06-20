@@ -46,6 +46,11 @@ M1–M5 工程(月级,已完成);M6 科学(成败未知);M7 研究。
 10⁶ 必死(O(k³)/表面),须改在线沉淀+有界复议+坍缩重组;见同名 spec。
 **规模口径校准(2026-06-13)**:原表"M6=千级"与 CORPUS-2 预言量程
 (10⁶-10⁷)漂移,据用户裁决分层 M6a(千级)/ M6b(10⁶),与 CORPUS-2 对齐。
+**M6b 断桥路线(2026-06-19,立项待实现)**:校验对照 theory/元寂计划.md 实测——主语义主链
+关闭 collapse(`allow_collapse_apply=False`)、类型层第三四层未建,kernel 寡头环 collapse/regroup
+已实现却无高层投影调用。裁定先诊断(失分归因)再决定是否建 **kernel 投影**的语义 collapse——
+不预设、不在 type 层另造第二套;详 DECISIONS 与
+specs/M6B_failure_attribution_and_overmerge_falsification_design.md。
 
 ## 概念回归点(取自 theory/,只取承重件)
 

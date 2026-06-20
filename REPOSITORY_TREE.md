@@ -330,6 +330,7 @@ logs/
 ├── 20260617.md
 ├── 20260618.md
 ├── 20260619.md
+├── 20260620.md
 ├── m6a_floor_diag.txt
 ├── m6a_probe_full_run.txt
 ├── m6a_profdrift_10k.txt
@@ -370,8 +371,16 @@ memory_store/
 ├── m6b_entry1_20260619_015210_990534.exit_code.txt
 ├── m6b_entry1_20260619_015210_990534.out.log
 ├── m6b_entry1_20260619_015210_990534.wrapper.ps1
+├── m6b_entry1_floor_breakdown_30k.json
 ├── m6b_entry1_probe.json
 ├── m6b_entry1_run_manifest.json
+├── m6b_failure_attribution_0.json
+├── m6b_failure_attribution_0_supplement.err.log
+├── m6b_failure_attribution_0_supplement.exit_code.txt
+├── m6b_failure_attribution_0_supplement.out.log
+├── m6b_failure_attribution_0_supplement.pid
+├── m6b_failure_attribution_0_supplement.wrapper.ps1
+├── m6b_failure_attribution_0_trace.json
 ├── m6b_wrapper_acceptance_20260618_191411_898617.err.log
 ├── m6b_wrapper_acceptance_20260618_191411_898617.exit_code.txt
 ├── m6b_wrapper_acceptance_20260618_191411_898617.json
@@ -407,6 +416,8 @@ specs/
 ├── M3f_corpus_expansion_design.md
 ├── M4_frame_stream_design.md
 ├── M5_speech_design.md
+├── M6B_failure_attribution_0_design.md
+├── M6B_failure_attribution_and_overmerge_falsification_design.md
 ├── M6a_parallel_runner_design.md
 ├── M6a_perf_wall_design.md
 ├── M6a_post_wall1c_geography_watch_design.md
@@ -491,6 +502,8 @@ weilan/
 │   ├── m6a_scale_probe.py
 │   ├── m6b_entry1_detached_launcher.py
 │   ├── m6b_entry1_probe.py
+│   ├── m6b_failure_attribution_0.py
+│   ├── m6b_failure_attribution_0_check.py
 │   ├── noise_probe_m5c.py
 │   ├── noise_probe_m5c_check.py
 │   ├── observatory.py

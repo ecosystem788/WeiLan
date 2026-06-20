@@ -1051,3 +1051,40 @@
   但 100k 仍不可行(~50×→天级);RSS peak 3.46GB(内存非瓶颈)。下一步:查 floor 27/36 哪几题失分(归因)。证据:
   `memory_store/m6b_entry1_probe.json`、`specs/M6b_entry1_high_freq_collapse_probe_design.md`(content_forecast/
   规模节实测)、`logs/20260619.md`。
+- **M6B 断桥路线立项:谨慎机制派 + 诊断先行(2026-06-19;用户委托设计,本窗口收敛;落 spec 一份)**。
+  起于一次底层逻辑校验(对照 theory/元寂计划.md):实测**主语义/帧流主链全程关闭 collapse**
+  (`slot_competition.py:50` `allow_collapse_apply=False`、step.py:232 gated;runtime 不直接调 kernel),
+  **类型层第三四层 pressure/split/regroup 未建**(`online_type.py` 事件名 reserved 从不 emit)——kernel
+  寡头环 collapse/regroup 已实现且 kernel_smoke 覆盖,但**无任一高层投影调用**,语义层只用了"竞争"半环;
+  元寂全局环(归零→重启)整个缺失。**裁定不热修**(宪法第 1、2 条 + ONLINE-2 精神):先证明 append-only
+  到底需不需要 collapse,不直接建。**六条共识**:① 谨慎机制派 ② 探针先行 ③ 只能 kernel 投影、禁 type 层
+  第二套 collapse(KERNEL-PRINCIPLE-CONTRACT 第 11 条;projection adapter 只 carrier 化/映射证据,不持
+  collapse 裁决权)④ near-zero 先 readout(非全局重启、非 M7)⑤ 跨域同形词语料须真实造桥(否则 overmerge
+  探针假阴性;兑现 M5c 推迟的词汇重叠压力测试)⑥ **FLOOR-REPAIR 与 OVERMERGE 独立性是假设非事实**——
+  polysemy 欠分裂与 overmerge 过合并疑同一判据旋钮(`type_clusters.py` 0.46/0.125),固化前先诊断,绝不
+  测量前调被测旋钮。**纠偏**:`eval_20_8d.py:218` "cross-sentence type machinery not built yet" 系 20.8d
+  历史兜底字符串(机制 M3c/M3d/M4b 已建过),反复出现 ≠ 根因。**路线**:M6B-FAILURE-ATTRIBUTION-0(逐题
+  反事实归因→串/合裁定)→ CROSSDOMAIN-CORPUS-1(真实造桥)→ OVERMERGE-FALSIFICATION-1(四类 verdict
+  双面可亮 + 反事实定罪)→[假收敛]KERNEL-PROJECTED-TYPE-REGROUP-1 /[不咬]不建器官;NEAR-ZERO-READOUT-1
+  正交并行。**全路线待实现,先落申报**(每站工作法)。证据:
+  `specs/M6B_failure_attribution_and_overmerge_falsification_design.md`。
+- **M6B-FAILURE-ATTRIBUTION-0 完成首轮反事实定罪，但串/合裁定保持 blocked
+  (2026-06-20;artifact-first + 显式 30k 同案补证)**。默认入口只审计既有
+  `m6b_entry1_probe.json` / floor breakdown，不复跑 30k；既有工件缺候选/
+  assignment/recall 闭合 trace 后才显式补证，WMI 脱离 run exit 0 且精确复现
+  **27/36、6/10+10/10+6/6+5/10、同 9 失败项**，判据仍 `0.46/0.125`。
+  逐题定罪：attribute 四项均层 1（正确 attr candidate channel 缺失，lab
+  candidate bypass 单独恢复）；poly_fruit_002/003 与
+  perturb_type_apple_sweet 均层 6（正确 M3c/M3d type evidence + closed winner
+  已存在，仅 scorer map 未覆盖，严格禁止把无 winner 偷塞评分器）；
+  poly_company_003 层 3（baseline assignment abstain/wrong，topology replacement
+  后在同一 fixed projection readout 恢复）；**poly_company_002 不可定罪**：
+  baseline 被 fruit-majority type 吞并(5 fruit/2 company)，但现有 topology-only
+  替换未恢复，层 3/4/1/6 均不足。故虽已出现“应合并”的层 3 信号，也因一项
+  inconclusive 按预注册规则输出 **blocked，而非抢报 merged**；FLOOR-REPAIR
+  与 OVERMERGE 均不得开工，先补 company_002 单层 topology/assignment 干预。
+  新 fast check 机器化 wrong-layer、层3/4、scorer theft、serial/merged、
+  threshold tamper，回归网 28→29。证据：
+  `specs/M6B_failure_attribution_0_design.md`、
+  `memory_store/m6b_failure_attribution_0.json`、
+  `memory_store/m6b_failure_attribution_0_trace.json`、`logs/20260620.md`。

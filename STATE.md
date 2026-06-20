@@ -529,8 +529,18 @@ opos=1(churn 真趋势要 100k)。**规模实测**:store ~N^1.5(10k→30k 13298s
 **100k 仍不可行**(store ~50×→天级)、坍缩救内存不救时间(收回"坍缩救 store"说)。
 详 specs/M6b_entry1_high_freq_collapse_probe_design.md content_forecast/规模节、DECISIONS。
 
+**M6B-FAILURE-ATTRIBUTION-0 首轮完成（2026-06-20，裁定 blocked）**：
+30k 同案补证精确复现 27/36 与同 9 失败项；attribute 4 项定罪层 1，
+polysemy 中 3 项定罪层 6、1 项定罪层 3、`poly_company_002` 因单层 topology
+干预未恢复而 inconclusive。按预注册规则存在任一 inconclusive 即不得报
+serial/merged；FLOOR-REPAIR 与 OVERMERGE 暂停，先补该题层 3/4 分闸证据。
+详 `specs/M6B_failure_attribution_0_design.md` 与 DECISIONS。
+
 ## 开放缺口
 
+- M6B 第 0 站阻断点：`poly_company_002` 当前 assignment 落 fruit-majority
+  cluster（受控 anchor 5 fruit / 2 company），但尚无“只换 topology 后
+  assignment 恢复”的单层实证；禁止用 fixed projection 同时换层 3+4 洗绿。
 - M6b 规模墙:WALL-1/2/3 已拆 store(delta + occurrence reuse)/ recall(index+numpy+centroid)/
   online(centroid cache);**WALL-1d 已拆 checksum(manifest,@5k 314→185 退位为第二);store 仍第一墙
   (~503s@5k,store/recall ~3.5x),主头 backend_write(301@5k superlinear);WALL-1f/1g 已证
