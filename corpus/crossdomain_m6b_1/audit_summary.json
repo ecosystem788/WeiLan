@@ -1,0 +1,219 @@
+{
+  "schema_version": "m6b_crossdomain_audit_summary_v1",
+  "status": "pass",
+  "total_rows": 1200,
+  "learning_rows": 1000,
+  "heldout_probe_rows": 200,
+  "background_learning_rows": 400,
+  "bucket_counts": {
+    "力:abstract": {
+      "total": 100,
+      "learning": 75,
+      "heldout_probe": 25,
+      "domains": {
+        "economic_capacity": 34,
+        "human_cognitive": 33,
+        "social_influence": 33
+      },
+      "source_hosts": 28,
+      "source_urls": 100,
+      "collections": {
+        "zho_news_2007-2009_1M": 99,
+        "zho_wikipedia_2018_100K": 1
+      },
+      "tokenizer_verified_occurrences": 100
+    },
+    "力:physical": {
+      "total": 100,
+      "learning": 75,
+      "heldout_probe": 25,
+      "domains": {
+        "biomechanics_sport": 39,
+        "fundamental_physics": 23,
+        "mechanics": 38
+      },
+      "source_hosts": 27,
+      "source_urls": 100,
+      "collections": {
+        "zho_news_2007-2009_1M": 85,
+        "zho_wikipedia_2018_100K": 15
+      },
+      "tokenizer_verified_occurrences": 100
+    },
+    "压力:abstract": {
+      "total": 100,
+      "learning": 75,
+      "heldout_probe": 25,
+      "domains": {
+        "economic_market": 34,
+        "institutional_social": 33,
+        "psychological_education": 33
+      },
+      "source_hosts": 26,
+      "source_urls": 100,
+      "collections": {
+        "zho_news_2007-2009_1M": 99,
+        "zho_wikipedia_2018_100K": 1
+      },
+      "tokenizer_verified_occurrences": 100
+    },
+    "压力:physical": {
+      "total": 100,
+      "learning": 75,
+      "heldout_probe": 25,
+      "domains": {
+        "atmospheric_fluid": 25,
+        "engineering": 68,
+        "medical": 7
+      },
+      "source_hosts": 31,
+      "source_urls": 98,
+      "collections": {
+        "zho_news_2007-2009_1M": 96,
+        "zho_wikipedia_2018_100K": 4
+      },
+      "tokenizer_verified_occurrences": 100
+    },
+    "波动:abstract": {
+      "total": 100,
+      "learning": 75,
+      "heldout_probe": 25,
+      "domains": {
+        "economic_operation": 33,
+        "financial_market": 34,
+        "psychological_social": 33
+      },
+      "source_hosts": 19,
+      "source_urls": 100,
+      "collections": {
+        "zho_news_2007-2009_1M": 99,
+        "zho_wikipedia_2018_100K": 1
+      },
+      "tokenizer_verified_occurrences": 100
+    },
+    "波动:physical": {
+      "total": 100,
+      "learning": 75,
+      "heldout_probe": 25,
+      "domains": {
+        "electrical_signal": 61,
+        "environmental_measurement": 26,
+        "medical_biological": 13
+      },
+      "source_hosts": 13,
+      "source_urls": 86,
+      "collections": {
+        "zho_news_2007-2009_1M": 59,
+        "zho_wikipedia_2018_100K": 6,
+        "zhwiki_api_broad_wave_2026_06_21": 6,
+        "zhwiki_api_crossdomain_physical_wave_2026_06_21": 29
+      },
+      "tokenizer_verified_occurrences": 100
+    },
+    "结构:abstract": {
+      "total": 100,
+      "learning": 75,
+      "heldout_probe": 25,
+      "domains": {
+        "economic_industrial": 34,
+        "language_knowledge": 33,
+        "organization_society": 33
+      },
+      "source_hosts": 25,
+      "source_urls": 100,
+      "collections": {
+        "zho_news_2007-2009_1M": 100
+      },
+      "tokenizer_verified_occurrences": 100
+    },
+    "结构:physical": {
+      "total": 100,
+      "learning": 75,
+      "heldout_probe": 25,
+      "domains": {
+        "engineering_material": 52,
+        "geological_natural": 8,
+        "molecular_biological": 40
+      },
+      "source_hosts": 22,
+      "source_urls": 99,
+      "collections": {
+        "zho_news_2007-2009_1M": 87,
+        "zho_wikipedia_2018_100K": 13
+      },
+      "tokenizer_verified_occurrences": 100
+    }
+  },
+  "balance": {
+    "压力": {
+      "side_counts": [
+        100,
+        100
+      ],
+      "ratio": 1.0
+    },
+    "波动": {
+      "side_counts": [
+        100,
+        100
+      ],
+      "ratio": 1.0
+    },
+    "结构": {
+      "side_counts": [
+        100,
+        100
+      ],
+      "ratio": 1.0
+    },
+    "力": {
+      "side_counts": [
+        100,
+        100
+      ],
+      "ratio": 1.0
+    }
+  },
+  "cross_surface_controls": {
+    "physical_load": {
+      "压力:physical": 100,
+      "力:physical": 100
+    },
+    "market_stress_variation": {
+      "压力:abstract:economic_market": 34,
+      "波动:abstract:financial_market": 34
+    },
+    "systemic_capacity": {
+      "结构:abstract:organization_society": 33,
+      "力:abstract:social_influence": 33
+    }
+  },
+  "dedup": {
+    "input_candidates": 10739,
+    "kept_candidates": 10358,
+    "exact_duplicates_rejected": 380,
+    "near_duplicates_rejected": 1,
+    "dedup_rate": 0.035478163702393144,
+    "near_duplicate_hamming": 3,
+    "near_duplicate_min_length_ratio": 0.8
+  },
+  "label_isolation": {
+    "safe_text_keys": [
+      "sentence_id",
+      "text",
+      "source_ref"
+    ],
+    "ledger_keys": [
+      "sentence_id",
+      "target_surface",
+      "verification_bucket",
+      "source",
+      "inclusion_reason",
+      "tokenization_verified",
+      "split",
+      "checksum"
+    ],
+    "learning_contains_verification_bucket": false,
+    "learning_contains_split": false
+  }
+}

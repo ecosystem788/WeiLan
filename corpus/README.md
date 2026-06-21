@@ -9,6 +9,7 @@
 | `controlled_small_semantic_corpus_20_6/` | 42 句,五组对比,带判分标注 | 考试语料(留一法/复位主数字) |
 | `generalization_probe_m1/` | 18 句全新内容词探针 | M1 泛化考试 |
 | `learning_276_m3f/` | 276 句受控学习语料,六族构成,零标注;generator.py 固定产出+三道断言(零 OOV/全库去重/命题去重);manifest.json 记构成与新词 | 学习语料(M3f 扩量,42→318) |
+| `crossdomain_m6b_1/` | 真实跨域同形词压力语料；学习文本与 held-out probe 零标签，lab ledger 独立；四种顺序切分 | M6B CROSSDOMAIN-CORPUS-1，只造桥、不跑 OVERMERGE |
 
 已知限制(M3f 申报):受控生成语料的复现与聚类结构是设计产物,
 不作 M6 涌现证据。

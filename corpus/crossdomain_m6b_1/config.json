@@ -1,0 +1,244 @@
+{
+  "schema_version": "m6b_crossdomain_config_v1",
+  "seed": "M6B-CROSSDOMAIN-CORPUS-1:2026-06-21",
+  "sources": [
+    {
+      "collection": "zho_news_2007-2009_1M",
+      "archive": "corpus/external/zho_news_2007-2009_1M.tar.gz",
+      "sentences": "corpus/external/zho_news_2007-2009_1M-sentences.txt",
+      "sources": "corpus/external/zho_news_2007-2009_1M-sources.txt",
+      "sentence_source_map": "corpus/external/zho_news_2007-2009_1M-inv_so.txt",
+      "segmentation": "source_presegmented",
+      "license_note": "Leipzig Corpora Collection research license; attribution required",
+      "source_url": "https://wortschatz.uni-leipzig.de/en/download/zho",
+      "artifacts": {
+        "archive": "corpus/external/zho_news_2007-2009_1M.tar.gz",
+        "sentences": "corpus/external/zho_news_2007-2009_1M-sentences.txt",
+        "sources": "corpus/external/zho_news_2007-2009_1M-sources.txt",
+        "sentence_source_map": "corpus/external/zho_news_2007-2009_1M-inv_so.txt"
+      }
+    },
+    {
+      "collection": "zho_wikipedia_2018_100K",
+      "archive": "corpus/external/zho_wikipedia_2018_100K.tar.gz",
+      "sentences": "corpus/external/zho_wikipedia_2018_100K/zho_wikipedia_2018_100K-sentences.txt",
+      "sources": "corpus/external/zho_wikipedia_2018_100K/zho_wikipedia_2018_100K-sources.txt",
+      "sentence_source_map": "corpus/external/zho_wikipedia_2018_100K/zho_wikipedia_2018_100K-inv_so.txt",
+      "segmentation": "jieba_0.42.1_hmm_false",
+      "license_note": "Leipzig Corpora Collection redistribution of Chinese Wikipedia; attribution required",
+      "source_url": "https://wortschatz.uni-leipzig.de/en/download/zho",
+      "artifacts": {
+        "archive": "corpus/external/zho_wikipedia_2018_100K.tar.gz",
+        "sentences": "corpus/external/zho_wikipedia_2018_100K/zho_wikipedia_2018_100K-sentences.txt",
+        "sources": "corpus/external/zho_wikipedia_2018_100K/zho_wikipedia_2018_100K-sources.txt",
+        "sentence_source_map": "corpus/external/zho_wikipedia_2018_100K/zho_wikipedia_2018_100K-inv_so.txt"
+      }
+    },
+    {
+      "collection": "zhwiki_api_crossdomain_physical_wave_2026_06_21",
+      "sentences": "corpus/external/m6b_crossdomain_zhwiki_api/sentences.txt",
+      "sources": "corpus/external/m6b_crossdomain_zhwiki_api/sources.txt",
+      "sentence_source_map": "corpus/external/m6b_crossdomain_zhwiki_api/inv_so.txt",
+      "segmentation": "jieba_0.42.1_hmm_false",
+      "license_note": "Chinese Wikipedia text via Wikimedia API; CC BY-SA 4.0/GFDL, page attribution retained",
+      "source_url": "https://zh.wikipedia.org/w/api.php",
+      "artifacts": {
+        "sentences": "corpus/external/m6b_crossdomain_zhwiki_api/sentences.txt",
+        "sources": "corpus/external/m6b_crossdomain_zhwiki_api/sources.txt",
+        "sentence_source_map": "corpus/external/m6b_crossdomain_zhwiki_api/inv_so.txt",
+        "receipt": "corpus/external/m6b_crossdomain_zhwiki_api/receipt.json"
+      }
+    },
+    {
+      "collection": "zhwiki_api_broad_wave_2026_06_21",
+      "sentences": "corpus/external/m6b_crossdomain_zhwiki_api_broad/sentences.txt",
+      "sources": "corpus/external/m6b_crossdomain_zhwiki_api_broad/sources.txt",
+      "sentence_source_map": "corpus/external/m6b_crossdomain_zhwiki_api_broad/inv_so.txt",
+      "segmentation": "jieba_0.42.1_hmm_false",
+      "license_note": "Chinese Wikipedia text via Wikimedia API; CC BY-SA 4.0/GFDL, page attribution retained",
+      "source_url": "https://zh.wikipedia.org/w/api.php",
+      "artifacts": {
+        "sentences": "corpus/external/m6b_crossdomain_zhwiki_api_broad/sentences.txt",
+        "sources": "corpus/external/m6b_crossdomain_zhwiki_api_broad/sources.txt",
+        "sentence_source_map": "corpus/external/m6b_crossdomain_zhwiki_api_broad/inv_so.txt",
+        "receipt": "corpus/external/m6b_crossdomain_zhwiki_api_broad/receipt.json"
+      }
+    }
+  ],
+  "thresholds": {
+    "learning_per_sense": 75,
+    "heldout_per_sense": 25,
+    "background_learning_rows": 400,
+    "background_hash_modulus": 200,
+    "minimum_verified_occurrences_per_sense": 64,
+    "maximum_balance_ratio": 2.0,
+    "minimum_source_documents_per_sense": 5,
+    "minimum_domains_per_sense": 2,
+    "minimum_second_domain_count": 20,
+    "near_duplicate_hamming": 3,
+    "near_duplicate_min_length_ratio": 0.8
+  },
+  "surfaces": {
+    "压力": {
+      "a": {
+        "sense": "physical",
+        "domains": {
+          "medical": [
+            "血压", "眼压", "颅内压", "动脉压", "静脉压", "血管压力", "心脏压力",
+            "压力性溃疡", "压力性尿失禁"
+          ],
+          "atmospheric_fluid": [
+            "气压", "水压", "液压", "油压", "大气压力", "压力差", "压力梯度",
+            "压力波", "管道压力"
+          ],
+          "engineering": [
+            "压力锅", "压力容器", "压力表", "压力计", "压力测试", "压力值",
+            "压力传感", "压力泵", "压力机", "压力舱", "压力罐", "承受压力",
+            "施加压力", "压力作用"
+          ]
+        }
+      },
+      "b": {
+        "sense": "abstract",
+        "domains": {
+          "psychological_education": [
+            "心理压力", "精神压力", "工作压力", "生活压力", "学习压力", "升学压力",
+            "就业压力", "生存压力", "家庭压力", "考试压力"
+          ],
+          "economic_market": [
+            "市场压力", "竞争压力", "经济压力", "成本压力", "资金压力", "财政压力",
+            "偿债压力", "通胀压力", "升值压力", "贬值压力", "销售压力", "经营压力",
+            "物价压力", "房价压力", "能源压力", "资源压力"
+          ],
+          "institutional_social": [
+            "舆论压力", "政治压力", "环保压力", "人口压力", "保级压力", "监管压力",
+            "改革压力", "社会压力", "安全压力"
+          ]
+        }
+      }
+    },
+    "波动": {
+      "a": {
+        "sense": "physical",
+        "domains": {
+          "electrical_signal": [
+            "电压波动", "电流波动", "频率波动", "振幅波动", "信号波动", "功率波动",
+            "能量波动", "量子波动", "磁场波动", "波动方程", "波动说", "波动理论",
+            "光波", "声波", "电磁波", "振幅", "频率", "电压", "电流", "信号", "量子",
+            "能量", "亮度", "辐射", "振动", "振荡", "周期性"
+          ],
+          "environmental_measurement": [
+            "温度波动", "水位波动", "流量波动", "气压波动", "湿度波动", "水温波动",
+            "潮位波动", "气温波动", "海面", "海平面", "气候", "气温", "温度", "水位",
+            "流量", "气压", "湿度", "潮位", "水温", "风速"
+          ],
+          "medical_biological": [
+            "血压波动", "心率波动", "血糖波动", "激素波动", "生理波动", "体重波动",
+            "脑电波动", "血压", "心率", "血糖", "激素", "生理", "脑电", "脉搏", "体温"
+          ]
+        }
+      },
+      "b": {
+        "sense": "abstract",
+        "domains": {
+          "financial_market": [
+            "价格波动", "股价波动", "汇率波动", "市场波动", "指数波动", "净值波动",
+            "利率波动", "油价波动", "房价波动", "金融波动", "异常波动", "短期波动",
+            "大盘波动", "行情波动"
+          ],
+          "economic_operation": [
+            "经济波动", "业绩波动", "收益波动", "销量波动", "产量波动", "收入波动",
+            "利润波动", "需求波动", "库存波动", "周期波动"
+          ],
+          "psychological_social": [
+            "情绪波动", "心理波动", "思想波动", "心态波动", "舆情波动"
+          ]
+        }
+      }
+    },
+    "结构": {
+      "a": {
+        "sense": "physical",
+        "domains": {
+          "engineering_material": [
+            "物理结构", "建筑结构", "钢结构", "混凝土结构", "机械结构", "桥梁结构",
+            "房屋结构", "车身结构", "空间结构", "内部结构", "结构设计", "结构工程"
+          ],
+          "molecular_biological": [
+            "分子结构", "晶体结构", "细胞结构", "蛋白质结构", "基因结构", "DNA结构",
+            "大脑结构", "身体结构", "生理结构", "骨骼结构", "组织结构图", "化学结构",
+            "原子结构", "染色体结构", "器官结构", "解剖结构", "神经结构"
+          ],
+          "geological_natural": [
+            "地质结构", "地层结构", "岩层结构", "土壤结构", "生态结构"
+          ]
+        }
+      },
+      "b": {
+        "sense": "abstract",
+        "domains": {
+          "economic_industrial": [
+            "经济结构", "产业结构", "市场结构", "消费结构", "收入结构", "能源结构",
+            "产品结构", "业务结构", "资本结构", "股权结构", "所有制结构", "投资结构"
+          ],
+          "organization_society": [
+            "社会结构", "组织结构", "治理结构", "权力结构", "人口结构", "人才结构",
+            "管理结构", "制度结构", "家庭结构", "年龄结构"
+          ],
+          "language_knowledge": [
+            "知识结构", "文章结构", "文本结构", "叙事结构", "语法结构", "句子结构",
+            "语言结构", "篇章结构", "课程结构"
+          ]
+        }
+      }
+    },
+    "力": {
+      "a": {
+        "sense": "physical",
+        "domains": {
+          "mechanics": [
+            "重力", "摩擦力", "作用力", "拉力", "推力", "冲击力", "离心力", "向心力",
+            "浮力", "合力", "阻力", "弹力", "扭力", "压力", "动力", "牵引力"
+          ],
+          "fundamental_physics": [
+            "引力", "万有引力", "电磁力", "核力", "强力", "弱力", "库仑力"
+          ],
+          "biomechanics_sport": [
+            "爆发力", "肌力", "腕力", "臂力", "脚力", "体力", "发力", "用力"
+          ]
+        }
+      },
+      "b": {
+        "sense": "abstract",
+        "domains": {
+          "economic_capacity": [
+            "竞争力", "生产力", "购买力", "消费力", "创新力", "创造力", "承受力",
+            "发展力", "执行力"
+          ],
+          "social_influence": [
+            "影响力", "号召力", "凝聚力", "公信力", "说服力", "感染力", "吸引力",
+            "控制力", "领导力"
+          ],
+          "human_cognitive": [
+            "表现力", "想象力", "判断力", "记忆力", "注意力", "生命力", "战斗力",
+            "免疫力", "自控力", "意志力"
+          ]
+        }
+      }
+    }
+  },
+  "cross_surface_controls": {
+    "physical_load": [
+      {"surface": "压力", "sense": "physical"},
+      {"surface": "力", "sense": "physical"}
+    ],
+    "market_stress_variation": [
+      {"surface": "压力", "sense": "abstract", "domain": "economic_market"},
+      {"surface": "波动", "sense": "abstract", "domain": "financial_market"}
+    ],
+    "systemic_capacity": [
+      {"surface": "结构", "sense": "abstract", "domain": "organization_society"},
+      {"surface": "力", "sense": "abstract", "domain": "social_influence"}
+    ]
+  }
+}

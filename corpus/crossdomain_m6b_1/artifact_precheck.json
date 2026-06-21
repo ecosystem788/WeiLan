@@ -1,0 +1,519 @@
+{
+  "schema_version": "m6b_crossdomain_artifact_precheck_v1",
+  "status": "pass",
+  "collection_stats": {
+    "sentences_scanned": 1100107,
+    "target_token_sentences": 18544,
+    "ambiguous_multi_surface_rejected": 25,
+    "unclassified_target_token_rejected": 13166,
+    "candidate_before_dedup": 5353,
+    "tokenizer_verified_by_surface": {
+      "力": 4772,
+      "压力": 7628,
+      "波动": 1754,
+      "结构": 4602
+    },
+    "collections": {
+      "zho_news_2007-2009_1M": {
+        "sentences_scanned": 1000000,
+        "target_token_sentences": 16762,
+        "unclassified_target_token_rejected": 11514,
+        "classified_candidates": 5223,
+        "ambiguous_multi_surface_rejected": 25
+      },
+      "zho_wikipedia_2018_100K": {
+        "sentences_scanned": 100000,
+        "target_token_sentences": 1685,
+        "unclassified_target_token_rejected": 1600,
+        "classified_candidates": 85
+      },
+      "zhwiki_api_crossdomain_physical_wave_2026_06_21": {
+        "sentences_scanned": 78,
+        "target_token_sentences": 72,
+        "classified_candidates": 36,
+        "unclassified_target_token_rejected": 36
+      },
+      "zhwiki_api_broad_wave_2026_06_21": {
+        "sentences_scanned": 29,
+        "target_token_sentences": 25,
+        "unclassified_target_token_rejected": 16,
+        "classified_candidates": 9
+      }
+    },
+    "background_reservoir_candidates": 5386
+  },
+  "dedup_stats": {
+    "input_candidates": 10739,
+    "kept_candidates": 10358,
+    "exact_duplicates_rejected": 380,
+    "near_duplicates_rejected": 1,
+    "dedup_rate": 0.035478163702393144,
+    "near_duplicate_hamming": 3,
+    "near_duplicate_min_length_ratio": 0.8
+  },
+  "bucket_stats": {
+    "__background__:non_target": {
+      "verified_occurrences": 5383,
+      "domains": {
+        "diverse_source": 5383
+      },
+      "source_hosts": 92,
+      "source_urls": 5320,
+      "collections": {
+        "zho_news_2007-2009_1M": 4889,
+        "zho_wikipedia_2018_100K": 494
+      }
+    },
+    "力:abstract": {
+      "verified_occurrences": 357,
+      "domains": {
+        "economic_capacity": 144,
+        "human_cognitive": 83,
+        "social_influence": 130
+      },
+      "source_hosts": 42,
+      "source_urls": 340,
+      "collections": {
+        "zho_news_2007-2009_1M": 352,
+        "zho_wikipedia_2018_100K": 5
+      }
+    },
+    "力:physical": {
+      "verified_occurrences": 553,
+      "domains": {
+        "biomechanics_sport": 423,
+        "fundamental_physics": 23,
+        "mechanics": 107
+      },
+      "source_hosts": 53,
+      "source_urls": 537,
+      "collections": {
+        "zho_news_2007-2009_1M": 524,
+        "zho_wikipedia_2018_100K": 29
+      }
+    },
+    "压力:abstract": {
+      "verified_occurrences": 1449,
+      "domains": {
+        "economic_market": 836,
+        "institutional_social": 135,
+        "psychological_education": 478
+      },
+      "source_hosts": 74,
+      "source_urls": 1401,
+      "collections": {
+        "zho_news_2007-2009_1M": 1443,
+        "zho_wikipedia_2018_100K": 6
+      }
+    },
+    "压力:physical": {
+      "verified_occurrences": 157,
+      "domains": {
+        "atmospheric_fluid": 25,
+        "engineering": 125,
+        "medical": 7
+      },
+      "source_hosts": 35,
+      "source_urls": 152,
+      "collections": {
+        "zho_news_2007-2009_1M": 152,
+        "zho_wikipedia_2018_100K": 5
+      }
+    },
+    "波动:abstract": {
+      "verified_occurrences": 485,
+      "domains": {
+        "economic_operation": 53,
+        "financial_market": 391,
+        "psychological_social": 41
+      },
+      "source_hosts": 35,
+      "source_urls": 465,
+      "collections": {
+        "zho_news_2007-2009_1M": 479,
+        "zho_wikipedia_2018_100K": 1,
+        "zhwiki_api_broad_wave_2026_06_21": 2,
+        "zhwiki_api_crossdomain_physical_wave_2026_06_21": 3
+      }
+    },
+    "波动:physical": {
+      "verified_occurrences": 104,
+      "domains": {
+        "electrical_signal": 65,
+        "environmental_measurement": 26,
+        "medical_biological": 13
+      },
+      "source_hosts": 13,
+      "source_urls": 86,
+      "collections": {
+        "zho_news_2007-2009_1M": 59,
+        "zho_wikipedia_2018_100K": 6,
+        "zhwiki_api_broad_wave_2026_06_21": 6,
+        "zhwiki_api_crossdomain_physical_wave_2026_06_21": 33
+      }
+    },
+    "结构:abstract": {
+      "verified_occurrences": 1652,
+      "domains": {
+        "economic_industrial": 1133,
+        "language_knowledge": 95,
+        "organization_society": 424
+      },
+      "source_hosts": 62,
+      "source_urls": 1557,
+      "collections": {
+        "zho_news_2007-2009_1M": 1641,
+        "zho_wikipedia_2018_100K": 11
+      }
+    },
+    "结构:physical": {
+      "verified_occurrences": 218,
+      "domains": {
+        "engineering_material": 170,
+        "geological_natural": 8,
+        "molecular_biological": 40
+      },
+      "source_hosts": 31,
+      "source_urls": 209,
+      "collections": {
+        "zho_news_2007-2009_1M": 196,
+        "zho_wikipedia_2018_100K": 22
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "压力:physical:capacity",
+      "pass": true,
+      "actual": 157,
+      "required": 100
+    },
+    {
+      "name": "压力:physical:minimum_verified_occurrences",
+      "pass": true,
+      "actual": 157,
+      "required": 64
+    },
+    {
+      "name": "压力:physical:domain_diversity",
+      "pass": true,
+      "actual": 3,
+      "required": 2
+    },
+    {
+      "name": "压力:physical:second_domain_capacity",
+      "pass": true,
+      "actual": 25,
+      "required": 20
+    },
+    {
+      "name": "压力:physical:source_document_diversity",
+      "pass": true,
+      "actual": 152,
+      "required": 5
+    },
+    {
+      "name": "压力:physical:heldout_capacity",
+      "pass": true,
+      "actual": 157,
+      "required": 25
+    },
+    {
+      "name": "压力:abstract:capacity",
+      "pass": true,
+      "actual": 1449,
+      "required": 100
+    },
+    {
+      "name": "压力:abstract:minimum_verified_occurrences",
+      "pass": true,
+      "actual": 1449,
+      "required": 64
+    },
+    {
+      "name": "压力:abstract:domain_diversity",
+      "pass": true,
+      "actual": 3,
+      "required": 2
+    },
+    {
+      "name": "压力:abstract:second_domain_capacity",
+      "pass": true,
+      "actual": 478,
+      "required": 20
+    },
+    {
+      "name": "压力:abstract:source_document_diversity",
+      "pass": true,
+      "actual": 1401,
+      "required": 5
+    },
+    {
+      "name": "压力:abstract:heldout_capacity",
+      "pass": true,
+      "actual": 1449,
+      "required": 25
+    },
+    {
+      "name": "压力:potential_balance_ratio",
+      "pass": true,
+      "actual": 1.0,
+      "required_max": 2.0
+    },
+    {
+      "name": "波动:physical:capacity",
+      "pass": true,
+      "actual": 104,
+      "required": 100
+    },
+    {
+      "name": "波动:physical:minimum_verified_occurrences",
+      "pass": true,
+      "actual": 104,
+      "required": 64
+    },
+    {
+      "name": "波动:physical:domain_diversity",
+      "pass": true,
+      "actual": 3,
+      "required": 2
+    },
+    {
+      "name": "波动:physical:second_domain_capacity",
+      "pass": true,
+      "actual": 26,
+      "required": 20
+    },
+    {
+      "name": "波动:physical:source_document_diversity",
+      "pass": true,
+      "actual": 86,
+      "required": 5
+    },
+    {
+      "name": "波动:physical:heldout_capacity",
+      "pass": true,
+      "actual": 104,
+      "required": 25
+    },
+    {
+      "name": "波动:abstract:capacity",
+      "pass": true,
+      "actual": 485,
+      "required": 100
+    },
+    {
+      "name": "波动:abstract:minimum_verified_occurrences",
+      "pass": true,
+      "actual": 485,
+      "required": 64
+    },
+    {
+      "name": "波动:abstract:domain_diversity",
+      "pass": true,
+      "actual": 3,
+      "required": 2
+    },
+    {
+      "name": "波动:abstract:second_domain_capacity",
+      "pass": true,
+      "actual": 53,
+      "required": 20
+    },
+    {
+      "name": "波动:abstract:source_document_diversity",
+      "pass": true,
+      "actual": 465,
+      "required": 5
+    },
+    {
+      "name": "波动:abstract:heldout_capacity",
+      "pass": true,
+      "actual": 485,
+      "required": 25
+    },
+    {
+      "name": "波动:potential_balance_ratio",
+      "pass": true,
+      "actual": 1.0,
+      "required_max": 2.0
+    },
+    {
+      "name": "结构:physical:capacity",
+      "pass": true,
+      "actual": 218,
+      "required": 100
+    },
+    {
+      "name": "结构:physical:minimum_verified_occurrences",
+      "pass": true,
+      "actual": 218,
+      "required": 64
+    },
+    {
+      "name": "结构:physical:domain_diversity",
+      "pass": true,
+      "actual": 3,
+      "required": 2
+    },
+    {
+      "name": "结构:physical:second_domain_capacity",
+      "pass": true,
+      "actual": 40,
+      "required": 20
+    },
+    {
+      "name": "结构:physical:source_document_diversity",
+      "pass": true,
+      "actual": 209,
+      "required": 5
+    },
+    {
+      "name": "结构:physical:heldout_capacity",
+      "pass": true,
+      "actual": 218,
+      "required": 25
+    },
+    {
+      "name": "结构:abstract:capacity",
+      "pass": true,
+      "actual": 1652,
+      "required": 100
+    },
+    {
+      "name": "结构:abstract:minimum_verified_occurrences",
+      "pass": true,
+      "actual": 1652,
+      "required": 64
+    },
+    {
+      "name": "结构:abstract:domain_diversity",
+      "pass": true,
+      "actual": 3,
+      "required": 2
+    },
+    {
+      "name": "结构:abstract:second_domain_capacity",
+      "pass": true,
+      "actual": 424,
+      "required": 20
+    },
+    {
+      "name": "结构:abstract:source_document_diversity",
+      "pass": true,
+      "actual": 1557,
+      "required": 5
+    },
+    {
+      "name": "结构:abstract:heldout_capacity",
+      "pass": true,
+      "actual": 1652,
+      "required": 25
+    },
+    {
+      "name": "结构:potential_balance_ratio",
+      "pass": true,
+      "actual": 1.0,
+      "required_max": 2.0
+    },
+    {
+      "name": "力:physical:capacity",
+      "pass": true,
+      "actual": 553,
+      "required": 100
+    },
+    {
+      "name": "力:physical:minimum_verified_occurrences",
+      "pass": true,
+      "actual": 553,
+      "required": 64
+    },
+    {
+      "name": "力:physical:domain_diversity",
+      "pass": true,
+      "actual": 3,
+      "required": 2
+    },
+    {
+      "name": "力:physical:second_domain_capacity",
+      "pass": true,
+      "actual": 107,
+      "required": 20
+    },
+    {
+      "name": "力:physical:source_document_diversity",
+      "pass": true,
+      "actual": 537,
+      "required": 5
+    },
+    {
+      "name": "力:physical:heldout_capacity",
+      "pass": true,
+      "actual": 553,
+      "required": 25
+    },
+    {
+      "name": "力:abstract:capacity",
+      "pass": true,
+      "actual": 357,
+      "required": 100
+    },
+    {
+      "name": "力:abstract:minimum_verified_occurrences",
+      "pass": true,
+      "actual": 357,
+      "required": 64
+    },
+    {
+      "name": "力:abstract:domain_diversity",
+      "pass": true,
+      "actual": 3,
+      "required": 2
+    },
+    {
+      "name": "力:abstract:second_domain_capacity",
+      "pass": true,
+      "actual": 130,
+      "required": 20
+    },
+    {
+      "name": "力:abstract:source_document_diversity",
+      "pass": true,
+      "actual": 340,
+      "required": 5
+    },
+    {
+      "name": "力:abstract:heldout_capacity",
+      "pass": true,
+      "actual": 357,
+      "required": 25
+    },
+    {
+      "name": "力:potential_balance_ratio",
+      "pass": true,
+      "actual": 1.0,
+      "required_max": 2.0
+    },
+    {
+      "name": "learning_schema_has_no_lab_fields",
+      "pass": true,
+      "actual": [
+        "sentence_id",
+        "text",
+        "source_ref"
+      ]
+    },
+    {
+      "name": "background:capacity",
+      "pass": true,
+      "actual": 5383,
+      "required": 400
+    },
+    {
+      "name": "background:source_document_diversity",
+      "pass": true,
+      "actual": 5320,
+      "required": 5
+    }
+  ]
+}

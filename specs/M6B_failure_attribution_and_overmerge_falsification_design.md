@@ -1,6 +1,6 @@
 # M6B-FAILURE-ATTRIBUTION & OVERMERGE-FALSIFICATION 设计(语义断桥路线总纲)
 
-状态:**考前申报(路线总纲 + 第 0 站详细申报),先于实现**。本文件先于任何
+状态:**路线总纲持续有效；第 0 站与第 1 站已完成，第 2 站待开**。本文件先于任何
 运行落盘(每站工作法第一步);后续各站到站再补各自详细申报与交付记录。
 归属:用户委托设计(2026-06-19 对话收敛);Claude 落地申报。
 证据指针(已核实):
@@ -58,7 +58,7 @@
 > **无干净 layer3**——polysemy 主因**不在**聚类判据(0.46/0.125),第六条担心的"同旋钮"
 > 未被证实。**裁定改为:FLOOR-REPAIR 与 OVERMERGE 暂按串行**(理论同源 ≠ 工程合并站点)。
 > attribute layer1 = PROFILE-DRIFT 复发,大概率前置门控、几乎确定触发死刑线、不在本路线
-> 修。OVERMERGE 仍等 CROSSDOMAIN-CORPUS-1 后另审。
+> 修。CROSSDOMAIN-CORPUS-1 已于 2026-06-21 完成，OVERMERGE 前置桥压已解除、现可另审。
 
 ## 第 0 站:M6B-FAILURE-ATTRIBUTION-0(诊断,不修)
 
@@ -95,6 +95,9 @@
   "串行",不得误判"合并"(反之亦然)。
 
 ## 第 1 站:M6B-CROSSDOMAIN-CORPUS-1(真实造桥)
+
+**状态:已完成(2026-06-21)**。详细申报与交付见
+`specs/M6B_crossdomain_corpus_1_design.md`；本站只造桥，不输出 OVERMERGE verdict。
 
 真实**采集**(非模板冲压——DECISIONS 2026-06-12 模板造假吸引子教训)共享 surface、
 跨域义项语料:物理光/文学光、物理场/气场、物理力/意志力、经济波动/情绪波动、
@@ -175,7 +178,9 @@ new type candidates             → next occurrence competition
 
 ## 未决问题(待各站到站裁定,不预设魔数)
 
-- 跨域语料来源/规模/采集合法性(归 CORPUS-2 框架,CROSSDOMAIN-CORPUS-1 站定)。
+- ~~跨域语料来源/规模/采集合法性~~ **已由 CROSSDOMAIN-CORPUS-1 站定**：
+  Leipzig + Wikimedia API 真实原文，1200 条总量，8 主桶各 100 条，许可/来源/revision/
+  checksum/receipt 完整落档；verification bucket 只在 lab 侧。
 - per_occ 收敛阈值、桥压不足阈值、advantage_spread 近零阈值——**待真实数据导出,
   不预设魔数**(同 M3c 量纲修正、WALL 阈值留基准定的传统)。
 - 第 0 站若判"合并",合并实验的判据双向通过线(欠分裂线 + 过合并线)如何同时钉死
@@ -187,3 +192,17 @@ new type candidates             → next occurrence competition
 raw dump 归 logs/;裁决归 DECISIONS、事实归 STATE,本文件不复述验收输出。
 **本文件只记录考前申报与路线裁定,不接收运行成功后反向改写通过线**(防跑完再把
 verdict 定义调到刚好通过——同"冷过不洗绿"口径)。
+
+### 第 1 站:CROSSDOMAIN-CORPUS-1
+
+- 改动:`specs/M6B_crossdomain_corpus_1_design.md`、`corpus/crossdomain_m6b_1/`、
+  `weilan/lab/crossdomain_corpus_m6b.py`、`crossdomain_wikimedia_collect_m6b.py`、
+  `crossdomain_corpus_m6b_check.py`。
+- 结果:1200 条 = 1000 learning + 200 held-out；目标 8 桶各 100 条(75+25)，
+  四个 surface 双侧 1:1；背景 400 条。
+- 审计:扫描 1,100,107 句；精确重复拒绝 380，近重复拒绝 1；四顺序成员集合一致；
+  学习文件零 lab 字段泄露。
+- 验证:`python -m weilan.lab.crossdomain_corpus_m6b_check` →
+  `PASS ... total=1200 learning=1000 heldout=200`。
+- 未决:per_occ 收敛线、里程碑与四类 verdict 数值仍归第 2 站预注册；本站不得提前解释
+  cluster 是否健康分岛。

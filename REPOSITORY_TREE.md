@@ -50,6 +50,7 @@ corpus/
 ├── controlled_scale_ingestion_12_2/
 ├── controlled_scale_stress_12_5/
 ├── controlled_small_semantic_corpus_20_6/
+├── crossdomain_m6b_1/
 ├── external/
 ├── generalization_probe_m1/
 ├── learning_276_m3f/
@@ -458,6 +459,7 @@ specs/
 ├── M4_frame_stream_design.md
 ├── M5_speech_design.md
 ├── M6B_30k_forensic_snapshot_design.md
+├── M6B_crossdomain_corpus_1_design.md
 ├── M6B_failure_attribution_0_design.md
 ├── M6B_failure_attribution_and_overmerge_falsification_design.md
 ├── M6B_floor_repair_1_design.md
@@ -535,6 +537,9 @@ weilan/
 │   ├── arbitration_m2_check.py
 │   ├── competition_20_8c_check.py
 │   ├── corpus_expansion_m3f_check.py
+│   ├── crossdomain_corpus_m6b.py
+│   ├── crossdomain_corpus_m6b_check.py
+│   ├── crossdomain_wikimedia_collect_m6b.py
 │   ├── deposition_m3a_check.py
 │   ├── doc_check.py
 │   ├── embedding_signal_m2a.py
