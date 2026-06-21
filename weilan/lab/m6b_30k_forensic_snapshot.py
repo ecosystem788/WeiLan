@@ -508,17 +508,100 @@ def validate_snapshot(directory: Path) -> Dict:
     if not manifest_path.exists():
         raise SnapshotError("manifest missing (unsealed snapshot)")
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    if manifest.get("version") != "m6b_30k_forensic_snapshot.v1":
+        raise SnapshotError("snapshot manifest version mismatch")
     if manifest.get("status") != "sealed":
         raise SnapshotError("snapshot is not sealed")
-    for entry in manifest["files"]:
+    entries = manifest.get("files")
+    if not isinstance(entries, list):
+        raise SnapshotError("snapshot manifest files missing")
+    required_files = {
+        "baseline_floor.json",
+        *SIGNAL_FILES,
+        "lab_sidecar.json",
+        "integrity.json",
+    }
+    entry_paths = [entry.get("path") for entry in entries]
+    if len(entry_paths) != len(set(entry_paths)):
+        raise SnapshotError("snapshot manifest contains duplicate file entries")
+    if set(entry_paths) != required_files:
+        raise SnapshotError(
+            f"snapshot manifest file set mismatch: {set(entry_paths)}"
+        )
+    entry_by_path = {entry["path"]: entry for entry in entries}
+    for entry in entries:
         path = directory / entry["path"]
-        if not path.exists() or _sha256(path) != entry["sha256"]:
+        if (
+            not path.exists()
+            or path.stat().st_size != entry.get("bytes")
+            or _sha256(path) != entry.get("sha256")
+        ):
             raise SnapshotError(f"file integrity failed: {entry['path']}")
 
+    baseline = json.loads(
+        (directory / "baseline_floor.json").read_text(encoding="utf-8")
+    )
+    scale = baseline.get("scale")
+    fingerprint = manifest.get("scene_fingerprint", {})
+    if (
+        fingerprint.get("schema") != "m6b_30k_forensic_snapshot.v1"
+        or fingerprint.get("record_range") != [0, scale]
+    ):
+        raise SnapshotError("scene fingerprint range/schema mismatch")
+    if fingerprint.get("constants") != {
+        "AVG_LINK_THRESHOLD": AVG_LINK_THRESHOLD,
+        "SPLIT_DELTA": SPLIT_DELTA,
+        "W_EMBEDDING": W_EMBEDDING,
+        "W_SYMBOLIC": W_SYMBOLIC,
+    }:
+        raise SnapshotError("snapshot frozen constants moved")
+    if directory.resolve() == FINAL_DIR.resolve():
+        failed_ids = tuple(row.get("item_id") for row in baseline.get("failed_items", ()))
+        if (
+            scale != 30000
+            or baseline.get("overall") != EXPECTED_OVERALL
+            or baseline.get("by_group") != EXPECTED_GROUPS
+            or failed_ids != EXPECTED_FAILURE_IDS
+        ):
+            raise SnapshotError("official snapshot floor/breakdown scene mismatch")
+
     occurrences = _read_jsonl_gz(directory / "apple_occurrences.jsonl.gz")
+    occurrence_entry = entry_by_path["apple_occurrences.jsonl.gz"]
+    if occurrence_entry.get("row_count") != len(occurrences):
+        raise SnapshotError("occurrence manifest row_count mismatch")
     clusters = json.loads((directory / "apple_clusters.json").read_text(encoding="utf-8"))
     integrity = json.loads((directory / "integrity.json").read_text(encoding="utf-8"))
     occurrence_refs = [row["occurrence_ref"] for row in occurrences]
+    if len(occurrence_refs) != len(set(occurrence_refs)):
+        raise SnapshotError("duplicate occurrence refs")
+
+    import numpy as np
+
+    with np.load(directory / "apple_vectors.npz") as vector_file:
+        vectors = vector_file["vectors"]
+        vector_refs = [str(ref) for ref in vector_file["occurrence_refs"].tolist()]
+    vector_manifest = integrity.get("vector_manifest", {})
+    if (
+        str(vectors.dtype) != vector_manifest.get("dtype")
+        or list(vectors.shape) != vector_manifest.get("shape")
+        or vector_refs != vector_manifest.get("occurrence_ref_order")
+        or set(vector_refs) != set(occurrence_refs)
+        or len(vector_refs) != len(occurrence_refs)
+    ):
+        raise SnapshotError("vector manifest/order mismatch")
+    vectors_by_ref = {
+        ref: tuple(float(value) for value in vector)
+        for ref, vector in zip(vector_refs, vectors)
+    }
+    for occurrence in occurrences:
+        vector = vectors_by_ref[occurrence["occurrence_ref"]]
+        if hashlib.sha256(_json_bytes(vector)).hexdigest() != occurrence.get(
+            "vector_hash"
+        ):
+            raise SnapshotError(
+                f"occurrence vector hash mismatch: {occurrence['occurrence_ref']}"
+            )
+
     member_refs = [
         ref for cluster in clusters["clusters"] for ref in cluster["member_refs"]
     ]
@@ -538,7 +621,26 @@ def validate_snapshot(directory: Path) -> Dict:
 
     for cluster in clusters["clusters"]:
         count = cluster["member_count"]
-        recomputed = [value / count for value in cluster["vector_sum"]]
+        if count <= 0 or count != len(cluster["member_refs"]):
+            raise SnapshotError(
+                f"cluster member count mismatch: {cluster['cluster_anchor']}"
+            )
+        try:
+            member_vectors = [
+                vectors_by_ref[ref] for ref in cluster["member_refs"]
+            ]
+        except KeyError as missing:
+            raise SnapshotError(
+                f"cluster vector ref missing: {missing.args[0]}"
+            ) from missing
+        vector_sum = [
+            sum(parts) for parts in zip(*member_vectors)
+        ]
+        if vector_sum != cluster["vector_sum"]:
+            raise SnapshotError(
+                f"cluster vector sum replay failed: {cluster['cluster_anchor']}"
+            )
+        recomputed = [value / count for value in vector_sum]
         if recomputed != cluster["centroid"]:
             raise SnapshotError(f"centroid replay failed: {cluster['cluster_anchor']}")
 
@@ -548,15 +650,30 @@ def validate_snapshot(directory: Path) -> Dict:
     for row in assignment.values():
         if not row["scores"]:
             raise SnapshotError("assignment matrix stores no per-cluster scores")
-        if any(
-            key not in score
-            for score in row["scores"]
-            for key in (
+        for expected_rank, score in enumerate(row["scores"], start=1):
+            if any(
+                key not in score
+                for key in (
                 "embedding_component", "symbolic_component",
                 "blended_score", "threshold_gap", "rank",
+                )
+            ):
+                raise SnapshotError(
+                    "assignment matrix missing recomputable components"
+                )
+            blended = (
+                W_EMBEDDING * score["embedding_component"]
+                + W_SYMBOLIC * score["symbolic_component"]
             )
-        ):
-            raise SnapshotError("assignment matrix missing recomputable components")
+            if (
+                abs(blended - score["blended_score"]) > 1e-12
+                or abs(
+                    score["threshold_gap"]
+                    - (score["blended_score"] - AVG_LINK_THRESHOLD)
+                ) > 1e-12
+                or score["rank"] != expected_rank
+            ):
+                raise SnapshotError("assignment component replay failed")
 
     signal_values = [
         json.loads((directory / name).read_text(encoding="utf-8"))

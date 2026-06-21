@@ -331,6 +331,7 @@ logs/
 ├── 20260618.md
 ├── 20260619.md
 ├── 20260620.md
+├── 20260621.md
 ├── m6a_floor_diag.txt
 ├── m6a_probe_full_run.txt
 ├── m6a_profdrift_10k.txt
@@ -458,6 +459,7 @@ specs/
 ├── M6B_30k_forensic_snapshot_design.md
 ├── M6B_failure_attribution_0_design.md
 ├── M6B_failure_attribution_and_overmerge_falsification_design.md
+├── M6B_floor_repair_1_design.md
 ├── M6B_floor_repair_scope_audit_design.md
 ├── M6B_poly_company_002_attribution_design.md
 ├── M6a_parallel_runner_design.md
@@ -494,6 +496,7 @@ specs/
 ├── OBS-2_observatory_v1.md
 ├── OBS-3_observatory_m3.md
 ├── QA-1_answer_cabin.md
+├── RUN_ALL_39_effectiveness_audit_design.md
 └── TYPE-FORMATION-ONLINE_design.md
 theory/
 ├── LLM成熟库利用.md
@@ -548,6 +551,7 @@ weilan/
 │   ├── m6b_entry1_probe.py
 │   ├── m6b_failure_attribution_0.py
 │   ├── m6b_failure_attribution_0_check.py
+│   ├── m6b_floor_repair_1_check.py
 │   ├── m6b_floor_repair_scope_audit.py
 │   ├── m6b_floor_repair_scope_audit_check.py
 │   ├── m6b_poly_company_002_attribution.py

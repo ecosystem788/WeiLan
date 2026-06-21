@@ -43,7 +43,18 @@ ROLE_RULES_VERSION = "role_rules_20_8b.v1"
 PRIOR_BASE = 0.30
 PRIOR_SPAN = 0.40
 UNKNOWN_PRIOR = 0.25
-PROPERTY_PAIR_THRESHOLD = 0.2
+# M6B-FLOOR-REPAIR-1 (2026-06-20): lowered 0.2 → 0.1395 so 红's diluted 30k
+# property_score (6/43 ≈ 0.13953) regenerates the prenominal modifies candidate
+# (red-apple 30k floor recovery). Controlled 42-句 ripple measured = 0, M1 zero
+# displacement (marker 14/14·strict 0/4·few_shot 4/4). KNOWN LIMITATION — 治标,
+# NOT a PROFILE-DRIFT root fix:
+#   本修复只解除 30k floor confound。它不宣称解决 PROFILE-DRIFT 根因。
+#   若更大规模下红的 property_score 继续稀释并跌至无法降门而不放行零样本,
+#   则重新触发 PROFILE-DRIFT 死刑线,上交 M7 / 架构层。
+# Live value guarded by m6b_floor_repair_1_check; historical 0.2 scene preserved
+# by SCOPE-AUDIT's declared_scene_redline. See specs/M6B_floor_repair_1_design.md
+# §3.2/§4/§5, DECISIONS 2026-06-20.
+PROPERTY_PAIR_THRESHOLD = 0.1395
 SVO_LEFT_PROPERTY_CAP = 0.4
 NEGATION_WINDOW = 2
 

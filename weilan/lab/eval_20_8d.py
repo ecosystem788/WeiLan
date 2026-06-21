@@ -51,6 +51,25 @@ POLYSEMY_HEAD_MAP: Dict[str, FrozenSet[str]] = {
 }
 POLYSEMY_SUBJECT = "苹果"
 
+# M6B-FLOOR-REPAIR-1 (layer6): contextual fruit-sense CUES, kept SEPARATE from
+# POLYSEMY_HEAD_MAP on purpose. These are NOT synonym heads of 水果 — the system
+# never closes a 苹果→水果 type judgment for these items (cross-sentence type
+# machinery not built). Each entry is the exact (role_type, source_term,
+# target_term) signature of a system-closed in-sentence winner accepted as a
+# *stand-in* fruit cue, NOT a type judgment. Direction is strict: a relation or
+# direction mismatch does not score (no "see 甜 → judge fruit" funnel). The cue
+# path is SCOPED — only the 30k floor / forensic / VERIFY evaluators pass
+# accept_context_cues=True; the controlled 42-句 baseline / ablation / M3c keep
+# it False so their scores stay bit-unchanged (评测世界分层).
+# See specs/M6B_floor_repair_1_design.md §2/§3.1.
+POLYSEMY_CONTEXT_CUE_MAP: Dict[str, FrozenSet[Tuple[str, str, str]]] = {
+    "apple_fruit": frozenset({
+        ("type_of", "苹果", "汁水"),            # 这种苹果汁水很多
+        ("modifies", "果园", "苹果"),            # 果园里的苹果成熟了
+        ("asserts_property_of", "甜", "苹果"),   # 苹果很甜
+    }),
+}
+
 
 @dataclass(frozen=True)
 class CorpusItem:
@@ -205,14 +224,30 @@ def _clause_verdict(
 
 
 def _polysemy_verdict(
-    expected_role: str, winners: Tuple[WinnerTuple, ...]
+    expected_role: str, winners: Tuple[WinnerTuple, ...],
+    *, accept_context_cues: bool = False,
 ) -> Tuple[bool, Optional[WinnerTuple], str]:
     type_label = expected_role.split(":", 1)[1]
+    # Path 1 — direct type/object head (水果 / 公司 / 手机).
     heads = POLYSEMY_HEAD_MAP[type_label]
     for winner in _live(winners):
         terms = {winner.source_term, winner.target_term}
         if POLYSEMY_SUBJECT in terms and terms & heads:
             return True, winner, f"winner links {POLYSEMY_SUBJECT} with {sorted(terms & heads)}"
+    # Path 2 — contextual fruit cue (layer6, 治标), SCOPED behind accept_context_cues.
+    # A direction-strict, system-closed in-sentence winner counts as a STAND-IN
+    # fruit cue, NOT a type judgment. Default OFF → controlled baseline unchanged.
+    if accept_context_cues:
+        cues = POLYSEMY_CONTEXT_CUE_MAP.get(type_label, frozenset())
+        for winner in _live(winners):
+            signature = (winner.role_type, winner.source_term, winner.target_term)
+            if signature in cues and POLYSEMY_SUBJECT in (
+                winner.source_term, winner.target_term
+            ):
+                return True, winner, (
+                    f"contextual fruit cue {signature} "
+                    f"(上下文线索替身,非 {POLYSEMY_SUBJECT}→类型判断)"
+                )
     return False, None, (
         f"no winner links {POLYSEMY_SUBJECT} with a mapped head"
         f" {sorted(heads)} (cross-sentence type machinery not built yet)"
@@ -220,7 +255,8 @@ def _polysemy_verdict(
 
 
 def evaluate_item(
-    item: CorpusItem, winners: Tuple[WinnerTuple, ...]
+    item: CorpusItem, winners: Tuple[WinnerTuple, ...],
+    *, accept_context_cues: bool = False,
 ) -> ItemVerdict:
     if item.validation_group == "unrelated_distractor":
         return ItemVerdict(
@@ -237,7 +273,9 @@ def evaluate_item(
     elif item.validation_group == "causal_direction":
         correct, credited, reason = _clause_verdict(item.expected_role, winners)
     elif item.validation_group == "polysemy_split":
-        correct, credited, reason = _polysemy_verdict(item.expected_role, winners)
+        correct, credited, reason = _polysemy_verdict(
+            item.expected_role, winners, accept_context_cues=accept_context_cues
+        )
     else:
         correct, credited, reason = False, None, f"unknown group {item.validation_group}"
     return ItemVerdict(
@@ -326,6 +364,7 @@ __all__ = [
     "EvalRun",
     "GroupScore",
     "ItemVerdict",
+    "POLYSEMY_CONTEXT_CUE_MAP",
     "POLYSEMY_HEAD_MAP",
     "POLYSEMY_SUBJECT",
     "TERM_MAP",

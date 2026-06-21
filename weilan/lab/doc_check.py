@@ -15,6 +15,8 @@ contract enforceable:
    leave-one-out accuracy from the real eval, verdict from the real
    ablation decision table. A doc claiming numbers the lab cannot
    reproduce fails here.
+5. run_all_counts_match — CLAUDE.md and STATE.md carry the same machine anchor
+   for fast/perf/full suite counts, checked against ``run_all.py`` live.
 
 Each check is paired with a self-test that must fail on known-bad input.
 
@@ -51,6 +53,9 @@ FORBIDDEN_AT_ROOT = (
 )
 ANCHOR_PATTERN = re.compile(
     r"<!--\s*doc_check:loo_overall=(\d+)/(\d+)\s+verdict=(\w+)\s*-->"
+)
+RUN_ALL_ANCHOR_PATTERN = re.compile(
+    r"<!--\s*doc_check:run_all_fast=(\d+)\s+perf=(\d+)\s+full=(\d+)\s*-->"
 )
 MODULE_PATTERN = re.compile(r"\bweilan(?:\.\w+)+\b")
 PATH_PATTERN = re.compile(
@@ -156,6 +161,22 @@ def check_state_matches_measurement(state_text: str) -> None:
         )
 
 
+def check_run_all_counts(claude_text: str, state_text: str) -> None:
+    from weilan.lab.run_all import CHECKS, FAST_CHECKS, PERF_CHECKS
+
+    expected = (len(FAST_CHECKS), len(PERF_CHECKS), len(CHECKS))
+    for name, text in (("CLAUDE.md", claude_text), ("STATE.md", state_text)):
+        match = RUN_ALL_ANCHOR_PATTERN.search(text)
+        if not match:
+            raise CheckFailure(f"{name} has no run_all count anchor")
+        claimed = tuple(int(value) for value in match.groups())
+        if claimed != expected:
+            raise CheckFailure(
+                f"{name} claims run_all fast/perf/full={claimed}; "
+                f"runner says {expected}"
+            )
+
+
 def check_claude_within_budget(claude_text: str) -> int:
     lines = len(claude_text.splitlines())
     if lines > CLAUDE_MAX_LINES:
@@ -215,6 +236,15 @@ def selftest_tampered_state_detected() -> None:
     raise CheckFailure("state check accepted inflated numbers")
 
 
+def selftest_stale_run_all_counts_detected() -> None:
+    stale = "<!-- doc_check:run_all_fast=28 perf=7 full=35 -->"
+    try:
+        check_run_all_counts(stale, stale)
+    except CheckFailure:
+        return
+    raise CheckFailure("run_all count check accepted stale suite totals")
+
+
 def selftest_claude_budget_detected() -> None:
     bloated = "\n".join(f"line {i}" for i in range(CLAUDE_MAX_LINES + 10))
     try:
@@ -257,6 +287,10 @@ def main() -> int:
         "state_matches_measurement",
         lambda: check_state_matches_measurement(state_text),
     )
+    run_check(
+        "run_all_counts_match",
+        lambda: check_run_all_counts(claude_text, state_text),
+    )
     run_check("claude_within_budget", lambda: check_claude_within_budget(claude_text))
     run_check(
         "ledgers_carry_no_acceptance_dump",
@@ -268,6 +302,7 @@ def main() -> int:
         ("bad_module_detected", selftest_bad_module_detected),
         ("bad_path_detected", selftest_bad_path_detected),
         ("tampered_state_detected", selftest_tampered_state_detected),
+        ("stale_run_all_counts_detected", selftest_stale_run_all_counts_detected),
         ("claude_budget_detected", selftest_claude_budget_detected),
         ("acceptance_dump_detected", selftest_acceptance_dump_detected),
     )

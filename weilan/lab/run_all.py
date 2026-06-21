@@ -70,6 +70,7 @@ FAST_CHECKS = (
     "weilan.lab.m6b_poly_company_002_attribution_check",
     "weilan.lab.m6b_30k_forensic_snapshot_check",
     "weilan.lab.m6b_floor_repair_scope_audit_check",
+    "weilan.lab.m6b_floor_repair_1_check",
 )
 
 # Perf tier: storage / persistence infrastructure (WALL-1). These re-stream
@@ -134,7 +135,12 @@ def _run_one(module: str) -> tuple:
         encoding="utf-8",
     )
     elapsed = time.time() - started
-    return module, completed.returncode == 0, elapsed, (completed.stdout or "")
+    output = completed.stdout or ""
+    if completed.stderr:
+        if output and not output.endswith("\n"):
+            output += "\n"
+        output += completed.stderr
+    return module, completed.returncode == 0, elapsed, output
 
 
 def _print_result(module: str, passed: bool, elapsed: float, stdout: str) -> None:

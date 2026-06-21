@@ -52,8 +52,9 @@ from weilan.language_ingress.tokenizer import tokenize
 from weilan.semantic_competition.slot_competition import run_slot_competition
 
 ITEM_ID = "attr_mod_001"  # the bare-attributive item the drift corrupted
-DRIFT_INSIDE = (PROPERTY_PAIR_THRESHOLD + SVO_LEFT_PROPERTY_CAP) / 2.0  # ~0.30
-DRIFT_BELOW = PROPERTY_PAIR_THRESHOLD * 0.75  # ~0.15, below the pair gate
+# Relative to the live gate, so self-consistent across FLOOR-REPAIR-1's降门.
+DRIFT_INSIDE = (PROPERTY_PAIR_THRESHOLD + SVO_LEFT_PROPERTY_CAP) / 2.0  # ~0.27 now (gate 0.1395+cap 0.4); was ~0.30 at gate 0.2
+DRIFT_BELOW = PROPERTY_PAIR_THRESHOLD * 0.75  # ~0.10 now, below the pair gate; was ~0.15 at gate 0.2
 
 
 class CheckFailure(Exception):

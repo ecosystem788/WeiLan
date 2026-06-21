@@ -67,7 +67,11 @@ ATTR_ITEMS = (
 LAYER4_ITEM = "poly_company_002"
 PRENOMINAL_SUBJECT = "红"
 
-# Frozen signal-side constants this audit must NOT move (only read).
+# Historical declared scene: the gate/cap SCOPE-AUDIT ran under (gate=0.2,
+# cap=0.4). After M6B-FLOOR-REPAIR-1 legitimately lowered the LIVE gate, this is a
+# HISTORICAL fact, decoupled from live role_rules — see declared_scene_redline().
+# threshold_redline() below stays LIVE-coupled for the organ's own manual-run
+# monkeypatch-restore self-check; the fast-tier check uses declared_scene_redline.
 FROZEN = {
     "PROPERTY_PAIR_THRESHOLD": 0.2,
     "SVO_LEFT_PROPERTY_CAP": 0.4,
@@ -89,9 +93,29 @@ def _write_json(path: Path, value) -> None:
 
 
 def threshold_redline() -> bool:
+    """LIVE-coupled: gate/cap still at the declared scene. Used by this organ's
+    own manual-run self-check (monkeypatch then restore). NOT for the fast tier
+    after FLOOR-REPAIR-1 lowered the live gate — use declared_scene_redline there.
+    """
     return (
         role_rules.PROPERTY_PAIR_THRESHOLD == FROZEN["PROPERTY_PAIR_THRESHOLD"]
         and role_rules.SVO_LEFT_PROPERTY_CAP == FROZEN["SVO_LEFT_PROPERTY_CAP"]
+    )
+
+
+def declared_scene_redline() -> bool:
+    """Historical anchor, DECOUPLED from live role_rules (M6B-FLOOR-REPAIR-1).
+
+    SCOPE-AUDIT ran under the declared frozen scene gate=0.2 / cap=0.4 — a
+    historical fact the fast-tier check keeps proving. This is NOT "the live gate
+    must still be 0.2": FLOOR-REPAIR-1 lowered it legitimately, and its own check
+    (m6b_floor_repair_1_check) guards the live value. Old bridge's sealed plaque
+    stays in the archive; the new bridge's load sign hangs at the new bridge
+    (评测世界分层). Tampering the declared scene itself → caught.
+    """
+    return (
+        FROZEN["PROPERTY_PAIR_THRESHOLD"] == 0.2
+        and FROZEN["SVO_LEFT_PROPERTY_CAP"] == 0.4
     )
 
 

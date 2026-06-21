@@ -1,7 +1,8 @@
 # STATE — 已测真相
 
-最后验证:2026-06-18,`python -m weilan.lab.run_all --all --jobs 4` 35/35 绿(474.1s)。
-回归网已分层(快层 28 默认 / `--all` 全网 35;只增不减但分层,见 DECISIONS);
+最后验证:2026-06-21,`python -m weilan.lab.run_all --all --jobs 4` 40/40 绿(893.7s)。
+回归网已分层(快层 33 默认 / 性能层 7 / `--all` 全网 40;只增不减但分层,见 DECISIONS);
+<!-- doc_check:run_all_fast=33 perf=7 full=40 -->
 日常跑快层,提交/推送前跑全网。本文件只记录测量结果;就绪与否问 lab,不问本文件。
 
 **当前进度**:M1–M5 全站通过(工程站完成,牌桌见各节);CORPUS-2 真实
@@ -556,12 +557,22 @@ verdict=`competition_weight_fixable`(治标降门、会复发;根治动 M1,上�
 ——推翻"几乎注定触发"前预判,详 DECISIONS)。**FLOOR/OVERMERGE 串行**:范围=
 layer4 兑现链 + layer6 补 map(防洗分)+ attribute 治标降门。run_all 31→32。
 
+**M6B-FLOOR-REPAIR-1 机制落地(2026-06-21,首个含信号侧修改的修复站;floor 端到端归 VERIFY)**：
+按"评测世界分层"判据(DECISIONS)scoped 修。**layer6**(评测侧)`eval_20_8d` 加
+`POLYSEMY_CONTEXT_CUE_MAP`(direction-strict signature,与 head map 分离)+ `accept_context_cues`
+默认关 → 受控 LOO/RESUB 30/36 逐位不变、cue 开才救三题(汁水/果园/甜 winner);**attribute**(信号侧)
+词对门 0.2→0.1395(治标、刻字会复发),受控涟漪=0、M1 零位移、安全窗(红 0.1395 救/边缘 0.10 挡/零样本 0 挡);
+**锚迁移** SCOPE-AUDIT redline 解耦为历史锚(gate=0.2)、live 守护移交新 `m6b_floor_repair_1_check`;
+**layer4** 薄设计裁定**留缺口**(产品兑现是 M4b 召回闭环实质扩展、非小接线)。floor≥30 由 layer6+attribute
+保证、不依赖 layer4;端到端 floor + 四件事归 VERIFY 站(不自验自夸)。`run_all` 33/33、`--all` 40/40(网 32→33)。
+
 ## 开放缺口
 
-- M6B 第 0 站解除阻断(002 层 4、003 层 3 降级;`merged`=blocked 解除、非路线合并);
-  SCOPE-AUDIT 实测定 FLOOR-REPAIR 范围**串行**(layer4 兑现链 + layer6 补 map +
-  attribute 治标降门)。**下一缺口=CROSSDOMAIN-CORPUS 真实跨域语料 + overmerge
-  falsification,尚未开工**;attribute 治标会复发、根治动 M1(上交架构层待用户裁)。
+- FLOOR-REPAIR-1 机制落地(layer6 scoped cue + attribute 降门 + 锚迁移 + 新 check,40/40);
+  **下一步=M6B-FLOOR-REPAIR-1-VERIFY 独立站**:sealed snapshot 复核四件事(floor≥30 /
+  M1 零位移 / layer6 cue 四条件 / 002 不偷改 topology)。**layer4(002)缺口**:产品兑现待 M4b 召回闭环
+  扩展或单独站。attribute 治标会复发、根治动 M1(上交 M7 待用户裁)。OVERMERGE 串行仍等
+  **CROSSDOMAIN-CORPUS** 真实跨域语料(尚未开工)。
 - M6b 规模墙:WALL-1/2/3 已拆 store(delta + occurrence reuse)/ recall(index+numpy+centroid)/
   online(centroid cache);**WALL-1d 已拆 checksum(manifest,@5k 314→185 退位为第二);store 仍第一墙
   (~503s@5k,store/recall ~3.5x),主头 backend_write(301@5k superlinear);WALL-1f/1g 已证

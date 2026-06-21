@@ -16,11 +16,12 @@ from typing import Callable, List
 
 import weilan.language_ingress.role_rules as role_rules
 from weilan.lab.m6b_floor_repair_scope_audit import (
+    FROZEN,
     _attr_split_from_trace,
     _property_score,
     audit_layer6,
+    declared_scene_redline,
     decide_attribute_verdict,
-    threshold_redline,
 )
 
 
@@ -162,17 +163,29 @@ def selftest_split_weight_when_candidate_present() -> None:
         )
 
 
-def selftest_threshold_redline_catches_tamper() -> None:
+def selftest_declared_scene_redline_decoupled_from_live() -> None:
+    # FLOOR-REPAIR-1 lowered the LIVE gate; the historical anchor must NOT follow
+    # it (decoupled) and must still hold — SCOPE-AUDIT now guards the frozen scene,
+    # not the live world (评测世界分层). Live守护移交 m6b_floor_repair_1_check.
     saved = role_rules.PROPERTY_PAIR_THRESHOLD
     role_rules.PROPERTY_PAIR_THRESHOLD = 0.1
     try:
-        tampered = threshold_redline()
+        if not declared_scene_redline():
+            raise CheckFailure("historical anchor wrongly tracked the live gate")
     finally:
         role_rules.PROPERTY_PAIR_THRESHOLD = saved
+    # Tampering the declared scene itself → caught.
+    saved_scene = dict(FROZEN)
+    FROZEN["PROPERTY_PAIR_THRESHOLD"] = 0.1
+    try:
+        tampered = declared_scene_redline()
+    finally:
+        FROZEN.clear()
+        FROZEN.update(saved_scene)
     if tampered:
-        raise CheckFailure("threshold redline did not catch a moved gate")
-    if not threshold_redline():
-        raise CheckFailure("threshold redline false after restore")
+        raise CheckFailure("declared-scene redline did not catch a tampered anchor")
+    if not declared_scene_redline():
+        raise CheckFailure("declared-scene redline false after restore")
 
 
 def main() -> int:
@@ -205,7 +218,7 @@ def main() -> int:
         ("layer6_rejects_open_winner", selftest_layer6_rejects_open_winner),
         ("layer6_rejects_topology_change", selftest_layer6_rejects_topology_change),
         ("split_weight_when_candidate_present", selftest_split_weight_when_candidate_present),
-        ("threshold_redline_catches_tamper", selftest_threshold_redline_catches_tamper),
+        ("declared_scene_redline_decoupled", selftest_declared_scene_redline_decoupled_from_live),
     ):
         run(name, action, "self-test")
 

@@ -1154,3 +1154,41 @@
   护栏 `m6b_floor_repair_scope_audit_check` 入 fast(6 check + 4 牙:verdict 三路由/layer6 gate/threshold
   tamper),`run_all --jobs 4` 32/32(457.5s,网 31→32)。证据:`specs/M6B_floor_repair_scope_audit_design.md`
   (交付记录)、`memory_store/m6b_floor_repair_scope_audit.json`、`logs/20260620.md`。
+- **RUN-ALL-39 有效性审计:39 项逐条复核后全数达到各自申报作用,其中两项先补强再放行
+  (2026-06-20)**。首轮全网虽 39/39 绿,但审计发现:① `doc_check` 未守 run_all 套件数量,
+  CLAUDE/STATE 的旧 28/32/35 可误绿;② `m6b_30k_forensic_snapshot_check` 未走 production
+  validator,manifest/hash/conservation/centroid 牙没有真正入网。现补 live 32/7/39 双文档锚 +
+  stale-count 牙;快照 check 改以 tiny sealed fixture 走正式 validator并植入 file/row-count/vector/
+  centroid/assignment/label 六坏路。validator 同步补 file set/size/hash/row-count、scene/constants、
+  NPZ vector、cluster vector-sum/centroid、assignment component replay;正式 30k 封存件仍验证通过。
+  `run_all` 另合并子进程 stderr,异常失败不再丢 traceback。最终
+  `run_all --all --jobs 4` **39/39**(32 fast + 7 perf,696.1s)。7 项重 lane/纯逻辑套件只在其
+  明示边界内有效,不得误读成已自动重放 30k/profile 或已切 WALL-1f 主链。证据:
+  `specs/RUN_ALL_39_effectiveness_audit_design.md`、`logs/20260620.md`。
+- **M6B-FLOOR-REPAIR-1 立"评测世界分层"统一判据 + attribute 受控涟漪实测通过 + 不转 store(2026-06-20;
+  用户/ChatGPT 共定,Claude 实测)**。FLOOR-REPAIR 第一次动信号/评测侧,旧回归锚逐个报警暴露根源:评测层
+  与信号常量被**三个语义不同的世界**耦合共用(受控 42 句 baseline / 30k 真实流 / 历史诊断快照),一动即互串。
+  **裁定不重构**(为概念建造违宪法第 2 条,且 100k 仍被 store O(N²) 墙挡),只立轻统筹原则:**评测/锚必须
+  标明所属世界,一个世界的修复不许污染另一个**。三块按此分层——layer6 cue **可 scoped**(评测侧
+  `accept_context_cues` 默认关,只 30k floor/forensic/VERIFY 开;否则静默污染受控 5/10 baseline、ablation
+  A/B/C、M3c"5→9"提升故事——floor 是下限抓不到涨,属洗绿极端形式);attribute 降门**不可 scoped**(信号侧
+  全局);SCOPE-AUDIT redline **解耦保留历史锚 + live 守护移交新 check**(不退役、不偷改 0.2→0.1395,回归网
+  只增不减)。**attribute 受控涟漪实测(补 SCOPE-AUDIT 真空)**:降门 0.2→0.1395 后受控 42 句 LOO/RESUB
+  30/36 逐组逐位不变、0 翻转,M1 marker 14/14·strict 0/4·few_shot 4/4 零位移→按裁定规则 attribute 留 scope;
+  机理=降门只动 (0.1395,0.2) 区间词,受控无词落区间、30k 红才被救。**裁定不转 store 线**:FLOOR-REPAIR
+  收成诚实断点优先于留半开口 confound。证据:`specs/M6B_floor_repair_1_design.md` §2/§3.2/§5、本窗口受控
+  涟漪实测。**待实现**:scoped layer6 + attribute 降门 + layer4 薄设计 + 锚迁移 + 新 check。
+- **M6B-FLOOR-REPAIR-1 机制落地:scoped 三块 + 锚迁移,fast 33 / full 40 全绿(2026-06-21;Claude 执行)**。
+  按上条"评测世界分层"判据实现。**layer6**(评测侧):`eval_20_8d` `POLYSEMY_CONTEXT_CUE_MAP`(direction-strict
+  `(role_type,source,target)` signature、与 head map 分离)+ `accept_context_cues=False` 两路;cue 默认关 →
+  受控 LOO/RESUB 30/36 逐组逐位不变,cue 开才救三题 winner(汁水/果园/甜),防漏斗五条坏路全拒。**attribute**
+  (信号侧):`role_rules` 词对门 0.2→0.1395 + 硬边界刻字;受控涟漪=0、M1 零位移;安全窗——红 0.1395 救 modifies、
+  边缘 0.10 被 gate 挡(type_of)、零样本 0 挡。**锚迁移**:`declared_scene_redline` 解耦 live(历史锚 gate=0.2
+  不随降门变、篡改历史声明被抓)、live 守护移交 `m6b_floor_repair_1_check`(不删牙、不偷改 0.2→0.1395,回归网
+  只增不减)。**layer4 留缺口**(薄设计裁定):`diagnostic_projection` 绕过竞争从 assignment+eligible evidence
+  (relevance 0.485)构造 winner 是 lab 函数,产品兑现要在本体 winner 生成链(M4b 召回闭环/readout)新增闭合
+  路径=M4b 实质扩展、非小接线、最小改动面不清晰,按非必达降级。floor≥30 由 layer6(3)+attribute(红苹果)保证、
+  不依赖 layer4。**文档漂移修**:profile_drift DRIFT 注释标降门后值。**套件数锚** 32/7/39→33/7/40。途中 selftest
+  抓到自身设计漏洞(gate=0 测零样本因 `x>y` 双重保险失效、非 gate 挡,改边缘词 0.10 测纯 gate 边界)已修。
+  **floor 端到端 + 四件事 → M6B-FLOOR-REPAIR-1-VERIFY 独立站(不自验自夸)**。`run_all --jobs 4` 33/33、
+  `--all` 40/40。证据:`specs/M6B_floor_repair_1_design.md` 交付记录、`logs/20260621.md`。
