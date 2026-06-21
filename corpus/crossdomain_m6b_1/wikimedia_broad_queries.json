@@ -1,0 +1,11 @@
+{
+  "schema_version": "m6b_wikimedia_queries_v1",
+  "api": "https://zh.wikipedia.org/w/api.php",
+  "user_agent": "WeiLan-CROSSDOMAIN-CORPUS-1/1.0 (research corpus collector)",
+  "queries": [
+    {
+      "query": "\"波动\"",
+      "limit": 500
+    }
+  ]
+}

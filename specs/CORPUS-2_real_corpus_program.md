@@ -38,11 +38,27 @@
 | 语料 | 规模 | 角色 | 状态 |
 |---|---|---|---|
 | Leipzig zho_news_2007-2009_1M | 285MB 包 / 100 万句 / 中位 38 字 | M6 规模主力 + M4 切片(按句长过滤,4-15 字短句 6.9 万条) | **已入库已审计**(校验和与许可见 corpus/external_manifest.json) |
+| Leipzig zho_wikipedia_2018_100K | 10 万句 | CROSSDOMAIN 物理/科学义项补料 | **已入库已审计**；大小、SHA-256、source map 与分词方式见 `corpus/crossdomain_m6b_1/source_inventory.json` |
+| Wikimedia API 中文 Wikipedia 页面原文 | 定向检索 78 句 + 宽检索 29 句原始候选 | CROSSDOMAIN `波动:physical` 稀缺桥压补料，非规模主力 | **已采集已审计**；CC BY-SA 4.0/GFDL，页面 URL/revision/query/receipt/checksum 均保留 |
 | CHILDES 中文(Zhou/Tardif/Beijing) | 几十 MB | 原定 M4 切片来源 | **未获取**:TalkBank 已加注册认证墙,匿名下载关闭;记可选后续,M4 切片改自 Leipzig 短句 |
 
-实况注记:Leipzig 句子为**预切分文本**(空格分隔)。M4 摄入时
-"信任给定切分 vs jieba 重切"作为申报项决定,两者皆为观测仪器,
+实况注记:`zho_news_2007-2009_1M` 为**预切分文本**(空格分隔)；
+`zho_wikipedia_2018_100K` 与 Wikimedia API 原文在 CROSSDOMAIN 站统一使用
+jieba 0.42.1、`HMM=False` 通用切分，不加目标词专用词典。两种切分均为观测仪器，
 不构成标签(切分不是判分标注)。
+
+## CROSSDOMAIN-CORPUS-1 实况（2026-06-21）
+
+该站使用 CORPUS-2 的真实来源/许可/校验原则，但角色是**桥压语料**，不是规模主力：
+
+- 目标 surface：压力、波动、结构、力；
+- 8 个 lab verification bucket 各 100 条(75 learning + 25 held-out)，四词双侧均 1:1；
+- 另有 400 条无目标 token 的真实背景句；总计 1200 = 1000 learning + 200 held-out；
+- 学习/探针只携带 `sentence_id/text/source_ref`；验证桶只在 lab ledger，用于验证与追溯，
+  不代表系统预先获得语义；
+- 原始来源数据继续 gitignored；配置、manifest、source inventory、audit summary、receipt
+  与生成后的有界语料工件入 git；
+- 本站只解除 OVERMERGE 路线的“桥压不足”前置，不构成任何收敛或过合并结论。
 
 ## 步骤
 

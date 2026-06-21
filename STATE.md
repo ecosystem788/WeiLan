@@ -575,13 +575,26 @@ attribute 治标**只救 2/4**(attr_mod_002/003 词 30k score<0.1395 未救,治�
 live 守护属本站 check、三世界不混;**C/D** 引用 `m6b_floor_repair_1_check` 在网。结论:30k floor confound
 **practically cleared 可继续观测**,非"36 题 floor 硬验 ≥30"。run_all 33→34、`--all` 41/41。
 
+**M6B-CROSSDOMAIN-CORPUS-1 完成(2026-06-21,只造真实跨域桥压,不接信号侧)**：
+真实来源为 Leipzig `zho_news_2007-2009_1M`、`zho_wikipedia_2018_100K` 与
+Wikimedia API 定向/宽检索中文 Wikipedia 页面原文；无 LLM 造句、无模板改写。目标 surface =
+压力/波动/结构/力，各分 physical/abstract 两个 lab verification bucket，**8 桶各 100 条
+(75 learning + 25 held-out probe)，四个 surface 双侧均 1:1**；另取 400 条 tokenizer 复验
+不含目标 token 的真实背景句，合计 **1200 = 1000 learning + 200 held-out**。学习/探针文件
+仅 `sentence_id/text/source_ref`，verification bucket 只在 lab ledger，零标签泄露。候选扫描
+1,100,107 句；去重前 10,739、保留 10,358，拒绝精确重复 380、近重复 1。四种顺序成员集合
+逐位一致；source/revision/许可/校验和入 `source_inventory.json` 与 Wikimedia receipt。
+`python -m weilan.lab.crossdomain_corpus_m6b_check` PASS。**本站只证明桥压材料充足，不产生
+overmerge verdict**；下一站转 `M6B-OVERMERGE-FALSIFICATION-1`。
+
 ## 开放缺口
 
 - FLOOR-REPAIR-1 + VERIFY 完成(layer6 scoped cue + attribute 降门 + 锚迁移;floor **32/36 救题侧硬验**、
   full-36 exact unverified、confound practically cleared,41/41)。**layer4(002)缺口**:产品兑现待 M4b 召回
   闭环扩展或单独站。**attribute 治标只救 2/4**(attr_mod_002/003 已没救到),会复发、根治动 M1(上交 M7 待裁)。
-  **下一步=CROSSDOMAIN-CORPUS(造跨域语料,可独立启动)或 store 绕过探针(攻 100k 可行性),用户裁**;
-  OVERMERGE 串行等 CROSSDOMAIN 后。follow-up:floor artifact schema 存全 36 winners。
+  **CROSSDOMAIN-CORPUS-1 已完成，OVERMERGE 前置桥压解除；下一步 =
+  M6B-OVERMERGE-FALSIFICATION-1 或 store 绕过探针(攻 100k 可行性),用户裁**。
+  follow-up:floor artifact schema 存全 36 winners。
 - M6b 规模墙:WALL-1/2/3 已拆 store(delta + occurrence reuse)/ recall(index+numpy+centroid)/
   online(centroid cache);**WALL-1d 已拆 checksum(manifest,@5k 314→185 退位为第二);store 仍第一墙
   (~503s@5k,store/recall ~3.5x),主头 backend_write(301@5k superlinear);WALL-1f/1g 已证

@@ -1,0 +1,40 @@
+{
+  "schema_version": "m6b_crossdomain_manifest_v1",
+  "program": "M6B-CROSSDOMAIN-CORPUS-1",
+  "design": "specs/M6B_crossdomain_corpus_1_design.md",
+  "config": "corpus/crossdomain_m6b_1/config.json",
+  "status": "corpus_only_no_signal_integration",
+  "source_inventory": "source_inventory.json",
+  "artifact_precheck": "artifact_precheck.json",
+  "audit_summary": "audit_summary.json",
+  "learning_corpus": "learning_corpus.json",
+  "heldout_probes": "heldout_probes.json",
+  "lab_ledger": "lab_ledger.jsonl",
+  "orders": {
+    "a_then_b": "orders/a_then_b.json",
+    "b_then_a": "orders/b_then_a.json",
+    "interleaved": "orders/interleaved.json",
+    "original_source_order": "orders/original_source_order.json"
+  },
+  "row_counts": {
+    "total": 1200,
+    "learning": 1000,
+    "heldout_probe": 200
+  },
+  "content_checksums": {
+    "learning_corpus": "97f2527fb19133f34bfbbc461064e1e50e945a7fd7439c406da8eaa201e76eee",
+    "heldout_probes": "26b132c101a718f7b33434ad38f90ec52f63ad81b7cead9f931656e528dd968e",
+    "lab_ledger": "db9fdd8c0d2144c7c3e4a52432bffb6577f67d3690cf3db3ad44d062608470dc",
+    "order_a_then_b": "6d2c78695219c22cfd3dc8f83fe0e143779a7497f1e574552bca7f254ca9362b",
+    "order_b_then_a": "bb1dd8266b1c70c53407c2b13000c6776574c6959fd56ca7d65deefe346ce68f",
+    "order_interleaved": "1fa95bad4b782b2fa0a11f847df49e479544326721cfb6fcdf85e9b7b5595185",
+    "order_original_source_order": "97f2527fb19133f34bfbbc461064e1e50e945a7fd7439c406da8eaa201e76eee"
+  },
+  "red_lines": [
+    "real source text only",
+    "verification labels stay lab-side",
+    "no signal-side integration",
+    "no OVERMERGE run",
+    "no collapse/regroup implementation"
+  ]
+}

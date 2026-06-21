@@ -1207,3 +1207,19 @@
   下一站起 floor artifact schema 存全 36 winners,免未来 VERIFY 被"只封失败项"卡住。证据:
   `specs/M6B_floor_repair_1_verify_design.md` 交付记录、`memory_store/m6b_floor_repair_1_verify.json`、
   `logs/20260621.md`。
+- **M6B-CROSSDOMAIN-CORPUS-1 收官裁定:真实桥压已具备，OVERMERGE 可以另站开审；
+  语料通过不等于 overmerge 定罪(2026-06-21)**。第一版只用真实来源原文：
+  Leipzig `zho_news_2007-2009_1M`、`zho_wikipedia_2018_100K`，以及 Wikimedia API
+  预注册查询取得的中文 Wikipedia 页面原文；不允许 LLM 造句、模板冲压、目标词定向改写。
+  **规模裁定**:压力/波动/结构/力各分 physical/abstract 两个 lab verification bucket，
+  每桶固定 100 条(75 learning + 25 held-out)，双侧 1:1；另加 400 条无目标 token 的真实背景句，
+  总计 1200(1000 learning + 200 held-out)。该 100/桶口径满足原要求“最低 64、目标约 100”，
+  不再为追求 125 learning 事后放宽义项定义。**隔离裁定**:learning/probe 只含
+  `sentence_id/text/source_ref`；verification bucket、split、inclusion reason 只活在 lab ledger，
+  是验证/追溯控制，不是系统预知语义。**采集裁定**:Leipzig source map 必须经 `inv_so.txt`
+  解析，不得把 sentence_id 冒充 source_id；Wikipedia 用 jieba 0.42.1 `HMM=False` 通用切分，
+  不加目标词专用词典；Wikimedia API 保存查询、page/revision、URL、许可与 receipt。
+  **下一步边界**:`crossdomain_corpus_m6b_check` PASS 只解除“桥压不足”前置，不输出健康收敛/
+  假收敛/发散/不可判定任何 verdict；四类判决及反事实定罪仍归
+  `M6B-OVERMERGE-FALSIFICATION-1`。证据:`specs/M6B_crossdomain_corpus_1_design.md`、
+  `corpus/crossdomain_m6b_1/{manifest,audit_summary,source_inventory,artifact_precheck}.json`。

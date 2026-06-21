@@ -1,0 +1,119 @@
+{
+  "schema_version": "m6b_crossdomain_source_inventory_v1",
+  "collections": [
+    {
+      "collection": "zho_news_2007-2009_1M",
+      "source_url": "https://wortschatz.uni-leipzig.de/en/download/zho",
+      "license_note": "Leipzig Corpora Collection research license; attribution required",
+      "segmentation": "source_presegmented",
+      "artifacts": {
+        "archive": {
+          "path": "corpus/external/zho_news_2007-2009_1M.tar.gz",
+          "bytes": 285295484,
+          "sha256": "a40b2e9350b63e54ab1338b72234d3a36774928dafdbccb264d23c11c006c05b"
+        },
+        "sentences": {
+          "path": "corpus/external/zho_news_2007-2009_1M-sentences.txt",
+          "bytes": 164027837,
+          "sha256": "eaaaa88687c896e17759a906d6f88aacd00394ee1ec31fa5c92c59a818447f90"
+        },
+        "sources": {
+          "path": "corpus/external/zho_news_2007-2009_1M-sources.txt",
+          "bytes": 18666183,
+          "sha256": "0030a2393f3f63b1286c962f63b39b38a718048d5788199a600907a1e9ea2712"
+        },
+        "sentence_source_map": {
+          "path": "corpus/external/zho_news_2007-2009_1M-inv_so.txt",
+          "bytes": 13060262,
+          "sha256": "254b83db8ee71ccd9895687b5f78c9138d4316fb47f4bd730a3c25fcab53b389"
+        }
+      }
+    },
+    {
+      "collection": "zho_wikipedia_2018_100K",
+      "source_url": "https://wortschatz.uni-leipzig.de/en/download/zho",
+      "license_note": "Leipzig Corpora Collection redistribution of Chinese Wikipedia; attribution required",
+      "segmentation": "jieba_0.42.1_hmm_false",
+      "artifacts": {
+        "archive": {
+          "path": "corpus/external/zho_wikipedia_2018_100K.tar.gz",
+          "bytes": 24202817,
+          "sha256": "c1ed4a20df92993b8d6b13cb072b5ac090c77c81b7487f12159869ddb37f9884"
+        },
+        "sentences": {
+          "path": "corpus/external/zho_wikipedia_2018_100K/zho_wikipedia_2018_100K-sentences.txt",
+          "bytes": 11265747,
+          "sha256": "1e102a3982cad4795eb515f169036c3066aaad815cd448e9a06e4536b50b83bf"
+        },
+        "sources": {
+          "path": "corpus/external/zho_wikipedia_2018_100K/zho_wikipedia_2018_100K-sources.txt",
+          "bytes": 1374206,
+          "sha256": "f6c76178d30cfa40abbb9b548bbb19fce2b3d2f00876cc3f1f11557f1c76c49e"
+        },
+        "sentence_source_map": {
+          "path": "corpus/external/zho_wikipedia_2018_100K/zho_wikipedia_2018_100K-inv_so.txt",
+          "bytes": 1074728,
+          "sha256": "70bc0352fcb63d56e928a6e2a56650417aeebc1a2390820d927fdf60b82a36de"
+        }
+      }
+    },
+    {
+      "collection": "zhwiki_api_crossdomain_physical_wave_2026_06_21",
+      "source_url": "https://zh.wikipedia.org/w/api.php",
+      "license_note": "Chinese Wikipedia text via Wikimedia API; CC BY-SA 4.0/GFDL, page attribution retained",
+      "segmentation": "jieba_0.42.1_hmm_false",
+      "artifacts": {
+        "sentences": {
+          "path": "corpus/external/m6b_crossdomain_zhwiki_api/sentences.txt",
+          "bytes": 11793,
+          "sha256": "120023a0612d5c198161e041c184faffd95c59285dbf09b602b1396e45bd7173"
+        },
+        "sources": {
+          "path": "corpus/external/m6b_crossdomain_zhwiki_api/sources.txt",
+          "bytes": 117007,
+          "sha256": "92e27a707c957a7da6c66d387b372fd5562250c24e2f5ff253365832254b9274"
+        },
+        "sentence_source_map": {
+          "path": "corpus/external/m6b_crossdomain_zhwiki_api/inv_so.txt",
+          "bytes": 620,
+          "sha256": "0e87ef5e08aa8e6a2d8ebbbcc4c49473fa54ca52b26e4cff14eeda6fe53ae991"
+        },
+        "receipt": {
+          "path": "corpus/external/m6b_crossdomain_zhwiki_api/receipt.json",
+          "bytes": 4865,
+          "sha256": "7210959e5361909646de694d14d134b643fafea5a3c00f8cfc455ce51f774290"
+        }
+      }
+    },
+    {
+      "collection": "zhwiki_api_broad_wave_2026_06_21",
+      "source_url": "https://zh.wikipedia.org/w/api.php",
+      "license_note": "Chinese Wikipedia text via Wikimedia API; CC BY-SA 4.0/GFDL, page attribution retained",
+      "segmentation": "jieba_0.42.1_hmm_false",
+      "artifacts": {
+        "sentences": {
+          "path": "corpus/external/m6b_crossdomain_zhwiki_api_broad/sentences.txt",
+          "bytes": 4412,
+          "sha256": "3f1c0716a7154763b8b818d7fd2177a0de05a51933031ae3dd03b79add8e13d4"
+        },
+        "sources": {
+          "path": "corpus/external/m6b_crossdomain_zhwiki_api_broad/sources.txt",
+          "bytes": 47486,
+          "sha256": "a05260ca50c287df41e50fdadbc0675c54993d17e48e9581f1c99d5e72db58ac"
+        },
+        "sentence_source_map": {
+          "path": "corpus/external/m6b_crossdomain_zhwiki_api_broad/inv_so.txt",
+          "bytes": 216,
+          "sha256": "8d3998057438211516e12542a1065fef237263869f3e3f797d00f983d12ecf8a"
+        },
+        "receipt": {
+          "path": "corpus/external/m6b_crossdomain_zhwiki_api_broad/receipt.json",
+          "bytes": 1167,
+          "sha256": "6f72dc2d1bd4028d10e11f633dd03762e13e7e413253e88638ce506822606937"
+        }
+      }
+    }
+  ],
+  "extraction_rule": "scan source order; require exact target token from current tokenizer; apply pre-registered lab-only sense/domain phrase rules; reject ambiguous; exact+SimHash near-deduplicate; balance by domain and source document",
+  "original_order_field": "collection config order, then Leipzig sentence id"
+}
