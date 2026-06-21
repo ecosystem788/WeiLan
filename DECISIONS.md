@@ -1133,3 +1133,24 @@
   **FLOOR-REPAIR 真实范围待两薄核(layer6 coverage / attribute static-gate)后定;attribute layer1 先不默认纳入修复。**
   证据:`logs/20260620.md`、本账本上两条、`specs/M6B_poly_company_002_attribution_design.md`、
   `specs/M6a_profile_drift_design.md`(死刑线)。
+- **M6B-FLOOR-REPAIR-SCOPE-AUDIT-1:attribute 死刑线实测【未触发】= competition_weight_fixable(治标)——
+  上条"几乎注定触发"预判被自己的探针推翻(2026-06-20;Claude 执行,Codex 额度耗尽)**。
+  artifact-first 复用第 0 站 trace(候选/30k 画像/layer6 facts 全在),**不跑帧流、不改信号侧**,
+  0.46/0.125 + 词对门 0.2 冻结(跑后 redline 复检)。
+  **薄核 A**:layer6 三题(poly_fruit_002/003 + perturb_type_apple_sweet)全确认 coverage(winner 已闭合、
+  方向对、仅 scorer map 未收录 head);本站只审计、不补 map。
+  **薄核 B**:attribute 四题全 `not_generated_front_gate`(候选未生成、前置门控坐实);红 30k
+  `property_score=6/43=0.1395 < 词对门 0.2`,prenominal 候选被前置门枪毙——**切分=未生成,非竞争输**。
+  **死刑线判定(实测推翻上条预判)**:candidate_fix_hypothesis=降词对门到 0.1395;m1_zero_displacement_check
+  实测——降门后红苹果**恢复** ∧ M1 三项(marker 14/14、profile_strict 0/4、few_shot 4/4)**一格不动**
+  (零样本词 score=0<0.1395 仍被挡)→ **存在不动-M1 修法 → 死刑线不触发 → `competition_weight_fixable`**。
+  **上条押的"几乎注定触发"被本站实测推翻**——spec"不因预判跳过实测、triggered 须穷尽证明"红线兑现
+  (预判可被自己探针杀死)。途中实测暴露并修正器官一处 bug(`gate=round(red,6)` 抬高门致红假"未恢复")。
+  **治标 caveat(预判精神仍在)**:该降门正是 PROFILE-DRIFT 否决的魔数,红 score 真实语料持续稀释、更大尺度
+  跌至 0 时降门=放行零样本=才真撞 M1;根治(局部上下文生成候选)仍动 M1。**接受治标补丁 vs 上交架构层是
+  用户工程决策,本站不替裁;triggered 留待穷尽证明**。
+  **FLOOR-REPAIR 范围(实测定)**:layer4(poly_company_002 兑现链)+ layer6(补 map,逐题证四条件、禁洗分)
+  + attribute(治标降门,带 M1 零位移保护,标注会复发);**串行,不合并 OVERMERGE**(再次确认上条串行裁定)。
+  护栏 `m6b_floor_repair_scope_audit_check` 入 fast(6 check + 4 牙:verdict 三路由/layer6 gate/threshold
+  tamper),`run_all --jobs 4` 32/32(457.5s,网 31→32)。证据:`specs/M6B_floor_repair_scope_audit_design.md`
+  (交付记录)、`memory_store/m6b_floor_repair_scope_audit.json`、`logs/20260620.md`。

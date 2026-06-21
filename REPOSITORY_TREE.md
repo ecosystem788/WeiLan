@@ -414,6 +414,7 @@ memory_store/
 ├── m6b_failure_attribution_0_supplement.pid
 ├── m6b_failure_attribution_0_supplement.wrapper.ps1
 ├── m6b_failure_attribution_0_trace.json
+├── m6b_floor_repair_scope_audit.json
 ├── m6b_poly_company_002_attribution.err.log
 ├── m6b_poly_company_002_attribution.json
 ├── m6b_poly_company_002_attribution.out.log
@@ -457,6 +458,7 @@ specs/
 ├── M6B_30k_forensic_snapshot_design.md
 ├── M6B_failure_attribution_0_design.md
 ├── M6B_failure_attribution_and_overmerge_falsification_design.md
+├── M6B_floor_repair_scope_audit_design.md
 ├── M6B_poly_company_002_attribution_design.md
 ├── M6a_parallel_runner_design.md
 ├── M6a_perf_wall_design.md
@@ -546,6 +548,8 @@ weilan/
 │   ├── m6b_entry1_probe.py
 │   ├── m6b_failure_attribution_0.py
 │   ├── m6b_failure_attribution_0_check.py
+│   ├── m6b_floor_repair_scope_audit.py
+│   ├── m6b_floor_repair_scope_audit_check.py
 │   ├── m6b_poly_company_002_attribution.py
 │   ├── m6b_poly_company_002_attribution_check.py
 │   ├── noise_probe_m5c.py

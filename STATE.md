@@ -544,14 +544,24 @@ provider、未修改信号侧或 0.46/0.125。`poly_company_002` 在保持原
 topology/assignment 时，仅把既有 eligible、assignment-bound company evidence
 投影进共同 readout 即恢复，严格定罪层 4；冻结 T2 重构不恢复 002/003，
 故 `poly_company_003` 的旧层 3代理承重降级。局部/承重/全局分别为
-`layer4 / downgraded / merged`。下一步不单开 FLOOR-REPAIR 或 OVERMERGE，
-转入欠分裂与过合并同一判据的双向实验设计。
+`layer4 / downgraded / merged`。下一步范围由 SCOPE-AUDIT 实测定(串行,
+非双向实验——`merged` 仅 blocked 解除,见下段与 DECISIONS 词义纠正)。
+
+**M6B-FLOOR-REPAIR-SCOPE-AUDIT-1 完成(2026-06-20,诊断不跑帧流、不改信号侧)**：
+复用第 0 站 trace 定 FLOOR-REPAIR 范围。layer6 三题确认 coverage(winner 已闭合,
+仅 scorer map 未收录 head);attribute 四题候选未生成(前置门控,红 30k
+`property_score 0.1395 < 词对门 0.2`)。**死刑线实测未触发**——存在降门到 0.1395
+的不动-M1 修法(红苹果恢复;M1 marker 14/14·strict 0/4·few_shot 4/4 不动),
+verdict=`competition_weight_fixable`(治标降门、会复发;根治动 M1,上交与否用户裁
+——推翻"几乎注定触发"前预判,详 DECISIONS)。**FLOOR/OVERMERGE 串行**:范围=
+layer4 兑现链 + layer6 补 map(防洗分)+ attribute 治标降门。run_all 31→32。
 
 ## 开放缺口
 
-- M6B 第 0 站已解除阻断：`poly_company_002` 定罪层 4，003 旧层 3承重降级，
-  全局 merged；下一缺口是 merged 双向实验的真实 crossdomain 语料与
-  overmerge falsification（过合并证伪）设计，尚未开工。
+- M6B 第 0 站解除阻断(002 层 4、003 层 3 降级;`merged`=blocked 解除、非路线合并);
+  SCOPE-AUDIT 实测定 FLOOR-REPAIR 范围**串行**(layer4 兑现链 + layer6 补 map +
+  attribute 治标降门)。**下一缺口=CROSSDOMAIN-CORPUS 真实跨域语料 + overmerge
+  falsification,尚未开工**;attribute 治标会复发、根治动 M1(上交架构层待用户裁)。
 - M6b 规模墙:WALL-1/2/3 已拆 store(delta + occurrence reuse)/ recall(index+numpy+centroid)/
   online(centroid cache);**WALL-1d 已拆 checksum(manifest,@5k 314→185 退位为第二);store 仍第一墙
   (~503s@5k,store/recall ~3.5x),主头 backend_write(301@5k superlinear);WALL-1f/1g 已证

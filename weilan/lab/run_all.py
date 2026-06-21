@@ -69,6 +69,7 @@ FAST_CHECKS = (
     "weilan.lab.m6b_failure_attribution_0_check",
     "weilan.lab.m6b_poly_company_002_attribution_check",
     "weilan.lab.m6b_30k_forensic_snapshot_check",
+    "weilan.lab.m6b_floor_repair_scope_audit_check",
 )
 
 # Perf tier: storage / persistence infrastructure (WALL-1). These re-stream
