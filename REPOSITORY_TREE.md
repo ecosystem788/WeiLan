@@ -381,6 +381,13 @@ memory_store/
 │   ├── manifest.json
 │   ├── profiles.json
 │   └── watchlist_surface_summary.json
+├── m6b_overmerge_preflight_0/
+│   ├── exposure_matrix.json
+│   ├── full_36_baseline.json
+│   ├── path_receipts.json
+│   ├── preflight_summary.json
+│   ├── scene.json
+│   └── schema_contract.json
 ├── answer_cabin.err.txt
 ├── answer_cabin.out.txt
 ├── embedding_cache.json
@@ -564,6 +571,8 @@ weilan/
 │   ├── m6b_floor_repair_1_verify_check.py
 │   ├── m6b_floor_repair_scope_audit.py
 │   ├── m6b_floor_repair_scope_audit_check.py
+│   ├── m6b_overmerge_preflight_0.py
+│   ├── m6b_overmerge_preflight_0_check.py
 │   ├── m6b_poly_company_002_attribution.py
 │   ├── m6b_poly_company_002_attribution_check.py
 │   ├── noise_probe_m5c.py

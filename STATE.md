@@ -1,6 +1,7 @@
 # STATE — 已测真相
 
-最后验证:2026-06-21,`python -m weilan.lab.run_all --all --jobs 4` 41/41 绿(767.1s)。
+最后验证:2026-06-21,`python -m weilan.lab.run_all --all --jobs 4` 41/41 绿(770.1s)；
+另有 `python -m weilan.lab.m6b_overmerge_preflight_0_check` 专站检查通过。
 回归网已分层(快层 34 默认 / 性能层 7 / `--all` 全网 41;只增不减但分层,见 DECISIONS);
 <!-- doc_check:run_all_fast=34 perf=7 full=41 -->
 日常跑快层,提交/推送前跑全网。本文件只记录测量结果;就绪与否问 lab,不问本文件。
@@ -14,6 +15,9 @@ WALL-1g 两次 snapshot replay 又证无安全 SQL shape 胜过 surface rewrite;
 cohort 资格三层(marker/标点/V1_PRE10K 闭类)锁 50 内容词,10k official 四件事 PASS
 (cohort 干净 / 候选 50≥20 / floor 30/36 / marker_null_sentinel passed),per_occ baseline 0.68236;30k official=quality_corruption(floor 27/36)但 content_forecast 副审计显**域词收敛
 苗头**(per_occ→0.535、A 域锚 0.421<B 泛化 0.504、内容预测逐词印证);store ~N^1.5、100k 不可行。
+**M6B-OVERMERGE-PREFLIGHT-0 已完成并 ready**：真实跨域工件、production 冻结现场、四顺序
+runner 路径、完整 36 题 scene baseline 与后续 schema 均已通过；下一站只允许进入
+`M6B-OVERMERGE-OBSERVATION-1`，尚无 overmerge verdict。
 M7 自调节(开放研究)。下方"能力"表为 20.8d 基线
 (多义 5/10),其后各站记演进(多义经 M3c 升 9/10 等),勿把基线当现状。
 
@@ -585,16 +589,27 @@ Wikimedia API 定向/宽检索中文 Wikipedia 页面原文；无 LLM 造句、�
 1,100,107 句；去重前 10,739、保留 10,358，拒绝精确重复 380、近重复 1。四种顺序成员集合
 逐位一致；source/revision/许可/校验和入 `source_inventory.json` 与 Wikimedia receipt。
 `python -m weilan.lab.crossdomain_corpus_m6b_check` PASS。**本站只证明桥压材料充足，不产生
-overmerge verdict**；下一站转 `M6B-OVERMERGE-FALSIFICATION-1`。
+overmerge verdict**；其后已按 PREFLIGHT→OBSERVATION→COUNTERFACTUAL 分站。
+
+**M6B-OVERMERGE-PREFLIGHT-0 完成(2026-06-21,只冻结考场、不观察病理)**：
+`m6b_overmerge_preflight_0` 冷读 CROSSDOMAIN 1200/1000/200 工件并复验四 order；聚类常量只从
+`weilan.memory.type_clusters` production authority 读取，AST 唯一定义、导入路径、export、源码值、
+运行时值与 declared expected 全部一致，禁止别名猜测；real embedding provider 及 tokenizer/lexicon/
+scheduler/scorer/source hashes 已封入 scene。四 order 各做两次有界 smoke，持久化仅含 path receipt；
+临时 cluster/type/deposition 状态全在已删除 throwaway namespace，`observation_inputs=[]`。完整 42 题
+cold+replay 两次确定重放，保存两套各 36 行逐题 winner 档案；`full_36_baseline` 明示
+`scene_baseline_only`、不参与 overmerge verdict、禁止解释能力变化。五类 OBSERVATION schema 与
+四 order × 100/250/500/750/1000 exposure matrix 已冻结。输出仅 `preflight_ready`；
+`python -m weilan.lab.m6b_overmerge_preflight_0_check` PASS。OBSERVATION/COUNTERFACTUAL 均未运行。
 
 ## 开放缺口
 
 - FLOOR-REPAIR-1 + VERIFY 完成(layer6 scoped cue + attribute 降门 + 锚迁移;floor **32/36 救题侧硬验**、
   full-36 exact unverified、confound practically cleared,41/41)。**layer4(002)缺口**:产品兑现待 M4b 召回
   闭环扩展或单独站。**attribute 治标只救 2/4**(attr_mod_002/003 已没救到),会复发、根治动 M1(上交 M7 待裁)。
-  **CROSSDOMAIN-CORPUS-1 已完成，OVERMERGE 前置桥压解除；下一步 =
-  M6B-OVERMERGE-FALSIFICATION-1 或 store 绕过探针(攻 100k 可行性),用户裁**。
-  follow-up:floor artifact schema 存全 36 winners。
+  **CROSSDOMAIN-CORPUS-1 + OVERMERGE-PREFLIGHT-0 已完成；下一步 =
+  M6B-OVERMERGE-OBSERVATION-1**。只能按冻结 scene 跑四顺序观察，不得提前选嫌疑或干预；
+  floor artifact 已补全 36 winners，身份仅为 scene baseline。
 - M6b 规模墙:WALL-1/2/3 已拆 store(delta + occurrence reuse)/ recall(index+numpy+centroid)/
   online(centroid cache);**WALL-1d 已拆 checksum(manifest,@5k 314→185 退位为第二);store 仍第一墙
   (~503s@5k,store/recall ~3.5x),主头 backend_write(301@5k superlinear);WALL-1f/1g 已证

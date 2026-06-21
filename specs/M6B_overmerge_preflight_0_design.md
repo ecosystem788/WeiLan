@@ -110,7 +110,14 @@ checksums_valid=true
 ### B. Frozen scene（冻结现场）
 
 从 production 模块读取常量和 provider，不复制硬编码值作为“实测”。report 同时保存
-declared expected 与 live actual；两者不同即停止。
+declared expected 与 live actual；两者不同即停止。常量来源采用显式 production authority
+（生产权威路径）清单，并对源文件做 AST 唯一定义检查：
+
+- 名称缺失 → `preflight_blocked`；
+- 同一名称存在多个候选定义 → `preflight_blocked`；
+- 源文件值与运行时导入值不一致 → `preflight_blocked`；
+- 无法确认该模块是 production 消费路径 → `preflight_blocked`；
+- 禁止跨模块搜索近似名称、兼容别名或按值猜测来源。
 
 禁止：
 
@@ -133,7 +140,11 @@ declared expected 与 live actual；两者不同即停止。
 - 同一 order 同一前缀重放确定；
 - 四个 order 使用同一 provider、常量和 runner 配置。
 
-烟测输出只允许 `runnable/not_runnable` 与 scene receipt，不得保存或解释混簇结果。
+烟测输出只允许 `runnable/not_runnable` 与 path receipt（路径回执），不得保存或解释混簇结果。
+每次烟测必须在独立 throwaway namespace（一次性命名空间）中运行；该命名空间在回执落盘前
+删除。临时 cluster/type/deposition 状态不得复制、序列化或链接到正式 artifact 目录，也不得
+成为 OBSERVATION 的启动输入。回执只允许保存 order、输入前缀校验和、cursor 前后值、
+通路调用计数、重放一致性与 `namespace_deleted=true`。
 
 ### D. Full-36 floor capability（完整 36 题地板能力）
 
@@ -158,6 +169,16 @@ PREFLIGHT 必须建立一个可重复的完整 36 题评分入口：
 
 PREFLIGHT 的任务是产出精确 baseline 与 36 行案卷，不预设它必等于此前任何数字。
 若只能得到汇总分、缺任一 scoreable item winner，检查失败。
+
+`full_36_baseline` 的身份必须固定为 `scene_baseline_only`：它只供后续同一冻结现场下的
+floor 前后比较，不参与 overmerge verdict（过合并判决），不作为能力评估，也不得解释为
+能力提升、能力下降或系统质量结论。schema 必须包含：
+
+```text
+purpose = scene_baseline_only
+participates_in_overmerge_verdict = false
+capability_interpretation_forbidden = true
+```
 
 ### E. Output schema freeze（输出模式冻结）
 
@@ -300,6 +321,9 @@ preflight_blocked
 - 伪造 cursor 前进但不调用 online type/deposition/recall → path reachability 必红；
 - floor 只保存总分、不保存 36 行 → floor schema 必红；
 - floor 第二次逐题不一致 → determinism 必红；
+- floor artifact 允许参与 verdict 或解释能力变化 → phase-boundary check 必红；
+- production 常量名称缺失、多定义或来源不确定但仍用别名补齐 → scene freeze 必红；
+- smoke 临时 cluster/type/deposition 状态残留或被列为 OBSERVATION 输入 → namespace isolation 必红；
 - 把 verification bucket 注入 scheduler/type/recall 输入 → label isolation 必红；
 - exposure profile 与 ledger 前缀重算不一致 → exposure check 必红；
 - PREFLIGHT 输出 `suspect_overmerge` 或四类 verdict → phase-boundary check 必红。
@@ -315,9 +339,9 @@ preflight_blocked
 - 不因烟测结果调整后续通过线；
 - 不把 verification bucket 当作系统语义真值。
 
-## 10. 预定交付（实现站填写）
+## 10. 交付记录（2026-06-21）
 
-实现时预定新增：
+已新增：
 
 - `weilan/lab/m6b_overmerge_preflight_0.py`
 - `weilan/lab/m6b_overmerge_preflight_0_check.py`
@@ -325,5 +349,18 @@ preflight_blocked
 - `memory_store/m6b_overmerge_preflight_0/exposure_matrix.json`
 - `memory_store/m6b_overmerge_preflight_0/full_36_baseline.json`
 - `memory_store/m6b_overmerge_preflight_0/schema_contract.json`
+- `memory_store/m6b_overmerge_preflight_0/path_receipts.json`
+- `memory_store/m6b_overmerge_preflight_0/preflight_summary.json`
 
-本次只提交申报，不创建上述实现与运行工件。
+运行结果：
+
+```text
+python -m weilan.lab.m6b_overmerge_preflight_0
+RESULT: READY (preflight_ready)
+
+python -m weilan.lab.m6b_overmerge_preflight_0_check
+RESULT: PASS (4 orders, full-36, 3 mutation checks)
+```
+
+运行工件位于 gitignored `memory_store/`，不进入 Git；代码、规格、STATE、DECISIONS 与目录树进入版本库。
+本站没有运行 OBSERVATION/COUNTERFACTUAL，也没有输出任何 overmerge verdict。

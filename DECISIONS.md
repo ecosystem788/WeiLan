@@ -1234,3 +1234,16 @@
   `healthy_convergence/false_convergence/divergent_expansion/inconclusive`；顺序敏感作为
   `order_sensitive` modifier，不升第五类。verification bucket 仍只是 lab 验证/追溯控制，混桶只构成
   嫌疑。证据:`specs/M6B_overmerge_preflight_0_design.md` 与路线总纲第 2 段。
+- **M6B-OVERMERGE-PREFLIGHT-0 实现并 ready；三条边界升级为机器阻断
+  (2026-06-21,用户裁定/Codex 执行)**。① `full_36_baseline` 身份固定为
+  `scene_baseline_only`，只供后续同一现场的 floor 前后比较，`participates_in_overmerge_verdict=false`
+  且 `capability_interpretation_forbidden=true`；逐题数值不得解释能力变化。② 冻结常量只读显式
+  production authority `weilan.memory.type_clusters`：AST 要求每名恰一处定义，导入路径、`__all__`、
+  源码值、运行时值与 declared expected 全同；缺名、多候选、来源不明或值漂移一律 blocked，
+  禁止跨模块别名/近似名/按值猜测。③ 四 order smoke 各重放两次，落盘只准 path receipt；
+  cluster/type/deposition 临时状态只活在已删除 throwaway namespace，且
+  `observation_inputs=[]`。CROSSDOMAIN 工件、real provider、四 order、20 点 exposure matrix、
+  两套完整 36 行 floor 档案和五类 schema contract 全通过；输出仅 `preflight_ready`，
+  OBSERVATION/COUNTERFACTUAL 未运行。下一站只能开 `M6B-OVERMERGE-OBSERVATION-1`。
+  证据:`weilan/lab/m6b_overmerge_preflight_0{,_check}.py`、
+  `memory_store/m6b_overmerge_preflight_0/`（本地 gitignored 运行工件）。

@@ -129,6 +129,13 @@ M6B-OVERMERGE-PREFLIGHT-0
 详细申报见 `specs/M6B_overmerge_preflight_0_design.md`。本站只输出
 `preflight_ready/preflight_blocked`，不产生嫌疑、主 verdict 或 modifier。
 
+三条硬边界：
+
+- `full_36_baseline` 只作为后续 floor 比较的 scene baseline，不参与 verdict，不解释能力变化；
+- 常量只从已确认的 production authority 读取；缺名、多候选或来源不明立即 blocked，不猜别名；
+- smoke 只留 path receipt；临时 cluster/type/deposition 状态必须在已删除的 throwaway namespace，
+  不得成为 OBSERVATION 输入。
+
 ### 主判决与 modifier
 
 主 verdict 保持四类：
