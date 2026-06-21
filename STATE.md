@@ -1,8 +1,8 @@
 # STATE — 已测真相
 
-最后验证:2026-06-21,`python -m weilan.lab.run_all --all --jobs 4` 40/40 绿(893.7s)。
-回归网已分层(快层 33 默认 / 性能层 7 / `--all` 全网 40;只增不减但分层,见 DECISIONS);
-<!-- doc_check:run_all_fast=33 perf=7 full=40 -->
+最后验证:2026-06-21,`python -m weilan.lab.run_all --all --jobs 4` 41/41 绿(767.1s)。
+回归网已分层(快层 34 默认 / 性能层 7 / `--all` 全网 41;只增不减但分层,见 DECISIONS);
+<!-- doc_check:run_all_fast=34 perf=7 full=41 -->
 日常跑快层,提交/推送前跑全网。本文件只记录测量结果;就绪与否问 lab,不问本文件。
 
 **当前进度**:M1–M5 全站通过(工程站完成,牌桌见各节);CORPUS-2 真实
@@ -566,13 +566,22 @@ layer4 兑现链 + layer6 补 map(防洗分)+ attribute 治标降门。run_all 3
 **layer4** 薄设计裁定**留缺口**(产品兑现是 M4b 召回闭环实质扩展、非小接线)。floor≥30 由 layer6+attribute
 保证、不依赖 layer4;端到端 floor + 四件事归 VERIFY 站(不自验自夸)。`run_all` 33/33、`--all` 40/40(网 32→33)。
 
+**M6B-FLOOR-REPAIR-1-VERIFY 完成(2026-06-21,独立法医复核,只读、不重跑帧流)**：
+artifact 盘点确认工件只封 9 failed(无 27 passing winners),故 floor 声称**降档两层**。**A failed-set
+repair gain 硬验**:baseline sealed 27/36 → `repaired_floor_under_non_regression=32/36`(certified_gain=5:
+layer6 3 cue 翻 + attribute 2);**`full_36_exact=unverified`**(pass 项负涟漪工件不足未复核,风险低非证伪)。
+attribute 治标**只救 2/4**(attr_mod_002/003 词 30k score<0.1395 未救,治标复发活证据)。**B** 默认 cue 关
+受控 30/36·多义 5/10 锚不变 + cue-on positive control 8/10(标注非能力分);**E** 历史锚读 declared scene、
+live 守护属本站 check、三世界不混;**C/D** 引用 `m6b_floor_repair_1_check` 在网。结论:30k floor confound
+**practically cleared 可继续观测**,非"36 题 floor 硬验 ≥30"。run_all 33→34、`--all` 41/41。
+
 ## 开放缺口
 
-- FLOOR-REPAIR-1 机制落地(layer6 scoped cue + attribute 降门 + 锚迁移 + 新 check,40/40);
-  **下一步=M6B-FLOOR-REPAIR-1-VERIFY 独立站**:sealed snapshot 复核四件事(floor≥30 /
-  M1 零位移 / layer6 cue 四条件 / 002 不偷改 topology)。**layer4(002)缺口**:产品兑现待 M4b 召回闭环
-  扩展或单独站。attribute 治标会复发、根治动 M1(上交 M7 待用户裁)。OVERMERGE 串行仍等
-  **CROSSDOMAIN-CORPUS** 真实跨域语料(尚未开工)。
+- FLOOR-REPAIR-1 + VERIFY 完成(layer6 scoped cue + attribute 降门 + 锚迁移;floor **32/36 救题侧硬验**、
+  full-36 exact unverified、confound practically cleared,41/41)。**layer4(002)缺口**:产品兑现待 M4b 召回
+  闭环扩展或单独站。**attribute 治标只救 2/4**(attr_mod_002/003 已没救到),会复发、根治动 M1(上交 M7 待裁)。
+  **下一步=CROSSDOMAIN-CORPUS(造跨域语料,可独立启动)或 store 绕过探针(攻 100k 可行性),用户裁**;
+  OVERMERGE 串行等 CROSSDOMAIN 后。follow-up:floor artifact schema 存全 36 winners。
 - M6b 规模墙:WALL-1/2/3 已拆 store(delta + occurrence reuse)/ recall(index+numpy+centroid)/
   online(centroid cache);**WALL-1d 已拆 checksum(manifest,@5k 314→185 退位为第二);store 仍第一墙
   (~503s@5k,store/recall ~3.5x),主头 backend_write(301@5k superlinear);WALL-1f/1g 已证

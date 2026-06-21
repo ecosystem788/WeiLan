@@ -1192,3 +1192,18 @@
   抓到自身设计漏洞(gate=0 测零样本因 `x>y` 双重保险失效、非 gate 挡,改边缘词 0.10 测纯 gate 边界)已修。
   **floor 端到端 + 四件事 → M6B-FLOOR-REPAIR-1-VERIFY 独立站(不自验自夸)**。`run_all --jobs 4` 33/33、
   `--all` 40/40。证据:`specs/M6B_floor_repair_1_design.md` 交付记录、`logs/20260621.md`。
+- **M6B-FLOOR-REPAIR-1-VERIFY 完成:floor confound practically cleared(救题侧硬验 32/36),full-36 exact
+  unverified;独立法医复核、只读、不重跑帧流(2026-06-21;Claude 执行,用户/ChatGPT 共定降档口径)**。artifact
+  盘点确认 trace/breakdown 只封 9 failed(无 27 passing winners、全 36 不在任何工件),故 floor 声称**降档两层**:
+  **① failed-set repair gain 硬验**——baseline sealed 27/36,policy 后 `certified_gain=5`(layer6 3 cue 翻 +
+  attribute 2),`repaired_floor_under_non_regression=32/36`≥30 → confound 解除可继续观测;**② `full_36_exact_
+  repaired_floor=unverified`**——27 pass winner 未封存、30k 重放禁,降门对 pass 项负涟漪无法复核(风险低:30k
+  稀释让 score 降、受控 0 负翻、M1 零位移——低≠已证伪)。**法医不能"没看到伤口就说没伤"**。**关键实测纠正**:
+  attribute 治标**只救 2/4**(attr_mod_001+perturb_red_apple 翻,**attr_mod_002/003 仍 fail**——词 30k score
+  <0.1395 降门没够到),是治标**当下**复发活证据、非更大尺度才显。**B** 默认 cue 关受控 30/36·多义 5/10 锚不变
+  + cue-on positive control 8/10(标 `not a capability score`、绝不进 STATE 能力表);**E** historical redline
+  读 declared scene·live 动锚不动、live 守护属 `floor_repair_1_check`、三世界不混;**C/D** 引用在 FAST_CHECKS ∧
+  全网非孤立。器官 A/B/E/CD + check 4 check/5 牙;`run_all` 33→34 fast、`--all` **41/41**。**follow-up(非本站)**:
+  下一站起 floor artifact schema 存全 36 winners,免未来 VERIFY 被"只封失败项"卡住。证据:
+  `specs/M6B_floor_repair_1_verify_design.md` 交付记录、`memory_store/m6b_floor_repair_1_verify.json`、
+  `logs/20260621.md`。
