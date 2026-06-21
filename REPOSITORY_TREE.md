@@ -465,6 +465,7 @@ specs/
 ├── M6B_floor_repair_1_design.md
 ├── M6B_floor_repair_1_verify_design.md
 ├── M6B_floor_repair_scope_audit_design.md
+├── M6B_overmerge_preflight_0_design.md
 ├── M6B_poly_company_002_attribution_design.md
 ├── M6a_parallel_runner_design.md
 ├── M6a_perf_wall_design.md

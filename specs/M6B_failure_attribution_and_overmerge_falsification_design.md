@@ -109,7 +109,47 @@
 故 falsification 在**可达尺度(≤10k)**即可判定,**不被 store ~N^1.5 / 100k 不可行
 卡死**——这把 STATE"100k 不可行"开放缺口与本路线解耦。
 
-## 第 2 站:M6B-OVERMERGE-FALSIFICATION-1(审判 append-only)
+## 第 2 段:OVERMERGE 审判链（拆为三站）
+
+为防“先看见混簇、再围绕它设计必然恢复的干预”，原大站
+`M6B-OVERMERGE-FALSIFICATION-1` 拆为：
+
+```text
+M6B-OVERMERGE-PREFLIGHT-0
+→ M6B-OVERMERGE-OBSERVATION-1
+→ M6B-OVERMERGE-COUNTERFACTUAL-1
+```
+
+- PREFLIGHT：冻结输入/常量/runner/full-36 floor/schema，只输出 ready/blocked；
+- OBSERVATION：四顺序、五里程碑只观察，最多输出嫌疑，不干预；
+- COUNTERFACTUAL：只对观察站封存的嫌疑簇做反事实定罪，禁止事后挑靶。
+
+### 第 2A 站:M6B-OVERMERGE-PREFLIGHT-0（只验可运行性）
+
+详细申报见 `specs/M6B_overmerge_preflight_0_design.md`。本站只输出
+`preflight_ready/preflight_blocked`，不产生嫌疑、主 verdict 或 modifier。
+
+### 主判决与 modifier
+
+主 verdict 保持四类：
+
+```text
+healthy_convergence
+false_convergence
+divergent_expansion
+inconclusive
+```
+
+顺序敏感不升为第五类，改为独立 modifier：
+
+```text
+order_sensitive
+floor_regression
+probe_confusion
+counterfactual_guilty
+```
+
+### 第 2B 站:M6B-OVERMERGE-OBSERVATION-1（只观察）
 
 在跨域语料上跑现有 append-only former,**四类 verdict 预注册,双面可亮**:
 
@@ -123,12 +163,21 @@
 - **不可判定(→ 不建,补探针或修前置)**:floor 掉但反事实不能证明 overmerge,
   或**桥压不足**(跨域 surface occurrence 低于预注册阈值),或第 0 站前置未过。
 
+OBSERVATION 不直接落四类 verdict，只产出
+`suspect_overmerge/suspect_oversplit/suspect_order_sensitivity/no_obvious_pathology/inconclusive`。
+四类 verdict 待 COUNTERFACTUAL 后综合裁决。
+
+### 第 2C 站:M6B-OVERMERGE-COUNTERFACTUAL-1（反事实定罪）
+
 **反事实定罪标准(核心牙,lab 侧、不切主链)**:嫌疑 cluster A 被怀疑过度吞并某
 跨域义项 → 三选一干预:(a) freeze A 不再吸收新 occurrence;(b) 临时 split A→A1/A2;
 (c) 从 recall/type support 隔离 A 的跨域 lineage → 复测 floor + domain-specific
 probe → **恢复才定罪 overmerge;不恢复则 append-only 无罪,另查根因**。
 
-**第 2 站杀死测试**:
+加严硬线：干预必须**同时**改善 held-out probe、不得伤害同义项不同领域控制、不得
+牺牲完整 36 题 floor；缺一不得落 `counterfactual_guilty`。
+
+**审判链杀死测试**:
 - 假收敛伪造:人造 per_occ↓ 但 floor 掉是别的原因的曲线 → verdict 落**不可判定**,
   不得落假收敛。
 - 桥压哨兵:跨域 occurrence 不足时 → verdict **必须**落不可判定(桥压不足),

@@ -1223,3 +1223,14 @@
   假收敛/发散/不可判定任何 verdict；四类判决及反事实定罪仍归
   `M6B-OVERMERGE-FALSIFICATION-1`。证据:`specs/M6B_crossdomain_corpus_1_design.md`、
   `corpus/crossdomain_m6b_1/{manifest,audit_summary,source_inventory,artifact_precheck}.json`。
+- **OVERMERGE 大站拆为 PREFLIGHT→OBSERVATION→COUNTERFACTUAL；先申报、不立即实现
+  observation/counterfactual(2026-06-21,用户裁定)**。原因不是流程美化，而是隔离观察与定罪：
+  禁止先看到混簇后围绕它设计必然恢复的干预。`OVERMERGE-PREFLIGHT-0` 只验 CROSSDOMAIN 工件、
+  冻结 tokenizer/provider/0.46/0.125、四 order runner、完整 36 题 floor 可重跑性与五类输出 schema；
+  只输出 ready/blocked。`OBSERVATION-1` 跑四顺序 × 100/250/500/750/1000 里程碑，必须记录每点
+  bucket exposure profile，只给嫌疑不干预。`COUNTERFACTUAL-1` 只对观察站封存嫌疑做 freeze
+  absorption / temporary split / lineage isolation；只有 held-out probe 改善 ∧ 同义项跨领域控制不伤 ∧
+  full-36 floor 不降，才可定罪。主 verdict 固定四类
+  `healthy_convergence/false_convergence/divergent_expansion/inconclusive`；顺序敏感作为
+  `order_sensitive` modifier，不升第五类。verification bucket 仍只是 lab 验证/追溯控制，混桶只构成
+  嫌疑。证据:`specs/M6B_overmerge_preflight_0_design.md` 与路线总纲第 2 段。
