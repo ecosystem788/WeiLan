@@ -20,8 +20,10 @@ SHALLOW_DIRS = {
 # 忽略的文件和目录
 IGNORE_PATTERNS = {
     '.git',
+    '.claude',
     '__pycache__',
-    '.DS_Store'
+    '.DS_Store',
+    'observatory.html',
 }
 
 def should_ignore(name):

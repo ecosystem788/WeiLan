@@ -5,7 +5,6 @@
 ## Current Root
 
 ```
-.claude/
 _archive_unused/
 checkpoints/
 corpus/
@@ -25,15 +24,12 @@ ROADMAP.md
 STATE.md
 convert_docx.py
 generate_repo_tree.py
-observatory.html
 关于微澜内核的讨论.txt
 ```
 
 ## Tree
 
 ```
-.claude/
-└── settings.local.json
 _archive_unused/
 ├── core_spine_integration_steps/
 ├── root_text_outputs/
@@ -695,6 +691,5 @@ ROADMAP.md
 STATE.md
 convert_docx.py
 generate_repo_tree.py
-observatory.html
 关于微澜内核的讨论.txt
 ```
