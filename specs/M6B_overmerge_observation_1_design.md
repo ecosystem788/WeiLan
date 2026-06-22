@@ -1,7 +1,7 @@
 # M6B-OVERMERGE-OBSERVATION-1 设计（过合并证物观察与嫌疑封存）
 
-状态：**实现完成，verification pending（2026-06-21）**。正式四顺序 × 1000 帧
-observation 尚未执行，本站无最终 verdict。
+状态：**正式 Observation 完成并验证通过（2026-06-21）**。本站只封存嫌疑，
+未执行 Counterfactual，未输出最终 verdict。
 
 归属：
 
@@ -649,8 +649,15 @@ weilan/lab/m6b_overmerge_observation_1_check.py
 - `python -m weilan.lab.run_all --jobs 4`：36/36 快层通过（437.6s）。
 - `python -m weilan.lab.run_all --all --jobs 4`：43/43 全网通过
   （36 fast + 7 perf，509.5s）。
-- 正式 `python -m weilan.lab.m6b_overmerge_observation_1`：**未执行**。它要求干净提交上
-  重新生成并复验 PREFLIGHT scene；当前工作树包含本次实现与文档整理，故不伪造正式结果。
+- 干净提交 `9d0b93e` 上重新生成 PREFLIGHT，专站检查通过。
+- 正式 `python -m weilan.lab.m6b_overmerge_observation_1`：完成，耗时约 2329.9s。
+- production validator 复验：4 orders、5 milestones、80 growth rows、4580 snapshot rows、
+  4000 probe rows、144 floor rows、137 sealed suspects，全部通过。
+- scene fingerprint：
+  `8f145ec65a67f9e8f74613efd863447f1dac81cdc14e76134dd53c728c30c5d0`。
+- 封存结果：19 `suspect_overmerge`、80 `suspect_oversplit`、
+  38 `suspect_order_sensitivity`。四 order floor 均为 33/36 且主 namespace 未改变。
+- `counterfactual_executed=false`、`final_verdict_emitted=false`。
 
 ### 变异输出
 
@@ -662,9 +669,9 @@ weilan/lab/m6b_overmerge_observation_1_check.py
 
 ### 未决问题
 
-- 干净提交后重跑 PREFLIGHT，再执行正式四顺序 × 1000 帧 Observation。
-- 正式五类工件尚不存在；当前没有 suspect queue、order sensitivity 或 overmerge verdict。
-- COUNTERFACTUAL-1 不得在正式 Observation 封存嫌疑前开工。
+- 下一步是否开 `M6B-OVERMERGE-COUNTERFACTUAL-1` 由项目方裁定；若开，只能消费本站
+  137 个已封存嫌疑，不得重新挑选更容易恢复的对象。
+- 当前仍无最终 overmerge verdict；Observation 的 suspect 数量不得直接解释为定罪数量。
 
 裁决归 DECISIONS、事实归 STATE、raw dump 归 logs；本节只留策展摘要与证据指针，
 不得在运行后反向改写病理定义或通过线。

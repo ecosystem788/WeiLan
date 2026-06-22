@@ -15,8 +15,8 @@
 - M6a 已完成在线类型形成和可达规模探针；10k/30k 暴露了质量地板与存储增长问题。
 - M6B failure attribution（失败归因）、floor repair（地板修复）、
   CROSSDOMAIN-CORPUS-1（跨域语料）与 OVERMERGE-PREFLIGHT-0（过合并预检）已完成。
-- 当前站是 `M6B-OVERMERGE-OBSERVATION-1`。设计、runner（运行器）与 fixture-based check
-  （夹具检查）已落盘；正式四顺序 × 1000 帧观察尚未执行，因此没有 overmerge verdict
+- 当前站 `M6B-OVERMERGE-OBSERVATION-1` 已完成正式四顺序 × 1000 帧观察并通过
+  production validator（生产验证器）；封存 137 个嫌疑，但没有输出 overmerge verdict
   （过合并判决）。
 - 下一站 `M6B-OVERMERGE-COUNTERFACTUAL-1` 只有在 Observation 封存嫌疑后才可进入；
   `M6B-OVERMERGE-FALSIFICATION-1` 仅是历史总称，不是可执行站名。
@@ -68,7 +68,7 @@
 - OVERMERGE-PREFLIGHT-0 已通过：真实 provider、冻结常量、四顺序输入、完整 floor 基线与
   五类 Observation schema（模式）均已锁定。它只证明现场 ready，不构成 overmerge 结论。
 
-## 当前站事实：M6B-OVERMERGE-OBSERVATION-1
+## 当前站事实：M6B-OVERMERGE-OBSERVATION-1（已完成）
 
 - 主病理边界是 sense（义项），不是 domain（领域）：
   同 surface、同簇内 physical / abstract 两侧各至少 `MIN_SIDE=2` 才是 overmerge 嫌疑。
@@ -79,8 +79,19 @@
   不写入系统侧 `cluster_snapshot.jsonl`。
 - probe（探针）只走只读 working-frame route（工作帧路由），不调用 `scheduler.step()`；
   floor 只在 1000 帧 namespace（命名空间）的副本上运行。
-- 夹具检查已覆盖 production validator（生产验证器）、sense/domain 病理牙、只读 probe、
-  identity/label/phase mutations（身份、标签、相位变异）。正式工件目录目前尚未生成。
+- 正式现场固定在提交 `9d0b93e`，scene fingerprint 为
+  `8f145ec65a67f9e8f74613efd863447f1dac81cdc14e76134dd53c728c30c5d0`；
+  PREFLIGHT 复验与正式 artifact validator 均通过。
+- 正式工件：80 条 growth、4580 条 cluster snapshot、4000 条 probe、144 条 floor rows；
+  封存 137 个 suspects（19 overmerge、80 oversplit、38 order-sensitivity）。
+- 1000 帧终点 probe（每 order 200 条）：
+  `a_then_b=43 correct/12 mixed/7 wrong/138 abstain`，
+  `b_then_a=30/22/9/139`，`interleaved=34/19/9/138`，
+  `original_source_order=37/13/11/139`。
+- 四个 order 的 scene floor 均为 33/36，且主 namespace 未变化；该 floor 只作同现场比较，
+  禁止解释为能力分数。
+- order-sensitivity 由 3 个 mixed-island presence 差异、4 个 sense-island count 差异和
+  31 个逐 probe 分类差异构成。
 - 本站不得 freeze、split、lineage isolation，不得推荐反事实动作，不得输出最终四类 verdict。
 
 证据：`specs/M6B_overmerge_observation_1_design.md`、
@@ -89,8 +100,9 @@
 
 ## 开放缺口
 
-- 正式 Observation 需要干净提交上重新生成 PREFLIGHT scene 后执行；当前仅
-  `verification_pending`，尚无嫌疑清单、顺序差异或最终判决。
+- Observation 已生成嫌疑清单和顺序差异，但这些仍是 Observation 级证物，不是最终判决。
+- 下一步若推进，应先为 `M6B-OVERMERGE-COUNTERFACTUAL-1` 写独立考前申报；只能消费已封存
+  suspects，不得从原始快照另挑对象。
 - layer4 产品兑现路径仍未补；不能用 lab projection（实验室投影）冒充本体能力。
 - attribute 全局画像门仍是尺度敏感治标；更大尺度可能再次越过固定阈值。
 - floor artifact（地板工件）仍需保存全 36 winners，避免后续法医只能在失败集上推断。

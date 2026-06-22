@@ -1278,3 +1278,14 @@
   不入日常回归。当前没有 suspect queue，也不得开 COUNTERFACTUAL-1。
   证据:`specs/M6B_overmerge_observation_1_design.md`、
   `weilan/lab/m6b_overmerge_observation_1{,_check}.py`、`PROJECT_CONTROL.json`。
+- **M6B-OVERMERGE-OBSERVATION-1 正式运行完成：三类嫌疑均出现，但不升级为最终 verdict
+  (2026-06-21,Codex 执行)**。在干净提交 `9d0b93e` 上重建 PREFLIGHT 并通过专站检查；
+  四 order × 1000 learning 正式运行约 2329.9s，production validator 验收
+  80 growth / 4580 snapshots / 4000 probes / 144 floor rows。封存 137 suspects：
+  19 overmerge、80 oversplit、38 order-sensitivity；顺序差异由 3 mixed-island presence、
+  4 sense-island count、31 probe classification 构成。四 order scene floor 均 33/36，
+  主 namespace 均未变化。**裁定边界不变**：这是嫌疑封存，不是
+  `false_convergence` 或任何最终判决；`counterfactual_executed=false`、
+  `final_verdict_emitted=false`。后续 COUNTERFACTUAL-1 只能消费已封存对象。
+  证据：`memory_store/m6b_overmerge_observation_1/`、
+  `specs/M6B_overmerge_observation_1_design.md`。
