@@ -40,6 +40,7 @@ import time
 FAST_CHECKS = (
     "weilan.lab.layout_check",
     "weilan.lab.doc_check",
+    "weilan.lab.project_control_check",
     "weilan.lab.ingress_20_8a_check",
     "weilan.lab.rules_20_8b_check",
     "weilan.lab.competition_20_8c_check",
@@ -72,6 +73,7 @@ FAST_CHECKS = (
     "weilan.lab.m6b_floor_repair_scope_audit_check",
     "weilan.lab.m6b_floor_repair_1_check",
     "weilan.lab.m6b_floor_repair_1_verify_check",
+    "weilan.lab.m6b_overmerge_observation_1_check",
 )
 
 # Perf tier: storage / persistence infrastructure (WALL-1). These re-stream

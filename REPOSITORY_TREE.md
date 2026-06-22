@@ -19,6 +19,7 @@ weilan/
 .gitignore
 CLAUDE.md
 DECISIONS.md
+PROJECT_CONTROL.json
 REPOSITORY_TREE.md
 ROADMAP.md
 STATE.md
@@ -468,6 +469,7 @@ specs/
 ├── M6B_floor_repair_1_design.md
 ├── M6B_floor_repair_1_verify_design.md
 ├── M6B_floor_repair_scope_audit_design.md
+├── M6B_overmerge_observation_1_design.md
 ├── M6B_overmerge_preflight_0_design.md
 ├── M6B_poly_company_002_attribution_design.md
 ├── M6a_parallel_runner_design.md
@@ -503,6 +505,7 @@ specs/
 ├── OBS-1_observatory.md
 ├── OBS-2_observatory_v1.md
 ├── OBS-3_observatory_m3.md
+├── PROJECT_CONTROL_1_design.md
 ├── QA-1_answer_cabin.md
 ├── RUN_ALL_39_effectiveness_audit_design.md
 └── TYPE-FORMATION-ONLINE_design.md
@@ -567,6 +570,8 @@ weilan/
 │   ├── m6b_floor_repair_1_verify_check.py
 │   ├── m6b_floor_repair_scope_audit.py
 │   ├── m6b_floor_repair_scope_audit_check.py
+│   ├── m6b_overmerge_observation_1.py
+│   ├── m6b_overmerge_observation_1_check.py
 │   ├── m6b_overmerge_preflight_0.py
 │   ├── m6b_overmerge_preflight_0_check.py
 │   ├── m6b_poly_company_002_attribution.py
@@ -581,6 +586,7 @@ weilan/
 │   ├── parallel_runner_probe.py
 │   ├── post_wall1c_geography_watch.py
 │   ├── profile_drift_m6a_check.py
+│   ├── project_control_check.py
 │   ├── question_m5b_check.py
 │   ├── readout_m5a_check.py
 │   ├── real_stream_m4c_check.py
@@ -686,6 +692,7 @@ weilan/
 .gitignore
 CLAUDE.md
 DECISIONS.md
+PROJECT_CONTROL.json
 REPOSITORY_TREE.md
 ROADMAP.md
 STATE.md

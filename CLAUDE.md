@@ -12,13 +12,15 @@ LLM/嵌入可作感觉器官,永不替它思考。
 ## 启动协议
 
 1. 读本文件(新会话自动加载)。
-2. `python -m weilan.lab.run_all` —— 日常快网(快层 34 套件,网络无关;
+2. 读 `PROJECT_CONTROL.json`(当前站/状态/上下站/入口检查);`authoritative_spec`
+   非空则读取执行,为空则 `expected_spec` 为待创建目标、不读取。
+3. `python -m weilan.lab.run_all` —— 日常快网(快层 36 套件,网络无关;
    `--jobs 4` 并行约 2.78x,默认串行);**提交/推送前必跑
-   `python -m weilan.lab.run_all --all`**(全网 41 套件,主门禁,热缓存约 1200s 串行)。
-   <!-- doc_check:run_all_fast=34 perf=7 full=41 -->
+   `python -m weilan.lab.run_all --all`**(全网 43 套件,主门禁,热缓存约 1200s 串行)。
+   <!-- doc_check:run_all_fast=36 perf=7 full=43 -->
    回归网只增不减但分层(DECISIONS 2026-06-14)。
-3. 读 STATE.md;动工前对照 ROADMAP.md 与 DECISIONS.md。
-4. 不要从 legacy/ 或 logs/ 启动,除非任务就是考古。
+4. 读 STATE.md;动工前对照 ROADMAP.md 与 DECISIONS.md。
+5. 不要从 legacy/ 或 logs/ 启动,除非任务就是考古。
 
 每站工作法(全程):考前申报入 specs/(先于运行)→ 写器官 → 写考卷
 (带变异自测)→ 入 run_all → STATE/DECISIONS/logs 同站同提交。
@@ -71,6 +73,7 @@ logs/                      编年日志,logs/<YYYYMMDD>.md,只增
 |---|---|---|
 | CLAUDE.md | 入口:地图/协议/宪法/执行守则/契约/资源 | 百行级(doc_check 限行数);不写站点细节;改动须过 doc_check |
 | STATE.md | 已测真相:能力数字、关键指标、开放缺口 | 每站至多一小段;裁决只指 DECISIONS 不复述;不贴验收输出(doc_check 校验);数字与 lab 一致 |
+| PROJECT_CONTROL.json | 当前行动路由指路牌:站/状态/前后站/受限名/入口检查 | 薄索引非历史账;只装路由,不写数字/裁决/叙事;过 project_control_check |
 | ROADMAP.md | 目标形态、器官图、M1-M7、死刑线 | 只写未来路线与死刑线;不追每站完成细节;完成与否以 lab 为准 |
 | DECISIONS.md | 裁决账本:裁了什么 + 为什么 | 只增不删;每条带日期 + 证据指针;不复述完整验收输出(doc_check 校验) |
 | logs/ | 编年过程流水 + 命令输出(可详细) | 只增,按日;详细但不作真理来源 |

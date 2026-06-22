@@ -20,9 +20,9 @@
 感官      文字入口(已有);库=观测仪器;远期多模态
 本能      闭类标记词表 + 内核动力学法则(先天偏置)
 心脏      kernel:证据仲裁/差异放大/崩溃重组(weak_edge,M2 决战)
-记忆      WIR-schema 持久沉积:身份+血统+强度;召回=压力        ← 已建(M3),规模化继续
-语义      吸引子=跨语料反复胜出的结构;类型分裂自分布而来        ← 已起步(M3),M6 验证中
-帧流      连续生命循环:显现→竞争→沉积→下一帧条件              ← 已建(M4),性能墙换代中
+记忆      WIR-schema 持久沉积:身份+血统+强度;召回=压力        ← 已建(M3),规模墙仍在
+语义      吸引子=跨语料反复胜出的结构;类型分裂自分布而来        ← 已起步(M3),M6b 审判中
+帧流      连续生命循环:显现→竞争→沉积→下一帧条件              ← 已建(M4),可恢复
 言语      从结构读出的回答(结构化 + 自然语言问句)              ← 已建(M5),生成式复述未建
 免疫      lab:可证伪检查/审计/消融,与器官同步生长(持续)
 自调节    手调参数移交微澜内部调节                              ← 远期(M7)
@@ -42,15 +42,16 @@
 | M7 自调节 | 校准参数移交内部机制 | 开放研究,无承诺 | — |
 
 M1–M5 工程(月级,已完成);M6 科学(成败未知);M7 研究。
-**M6 前置**:TYPE-FORMATION-ONLINE(类型形成在线化)——批量重聚在
-10⁶ 必死(O(k³)/表面),须改在线沉淀+有界复议+坍缩重组;见同名 spec。
+**M6 前置**:TYPE-FORMATION-ONLINE(类型形成在线化)已完成 append-only 主路径；
+collapse/regroup（坍缩/重组）不是预设必建器官，只能由 M6b 反事实证据授权。
 **规模口径校准(2026-06-13)**:原表"M6=千级"与 CORPUS-2 预言量程
 (10⁶-10⁷)漂移,据用户裁决分层 M6a(千级)/ M6b(10⁶),与 CORPUS-2 对齐。
-**M6b 断桥路线(2026-06-19,立项待实现)**:校验对照 theory/元寂计划.md 实测——主语义主链
-关闭 collapse(`allow_collapse_apply=False`)、类型层第三四层未建,kernel 寡头环 collapse/regroup
-已实现却无高层投影调用。裁定先诊断(失分归因)再决定是否建 **kernel 投影**的语义 collapse——
-不预设、不在 type 层另造第二套;详 DECISIONS 与
-specs/M6B_failure_attribution_and_overmerge_falsification_design.md。
+**M6b 断桥路线(2026-06-21,执行中)**:failure attribution、floor repair、
+CROSSDOMAIN-CORPUS-1 与 OVERMERGE-PREFLIGHT-0 已完成；当前正牌站为
+`M6B-OVERMERGE-OBSERVATION-1`，只观察并封存嫌疑，不干预、不判决。只有后续
+`M6B-OVERMERGE-COUNTERFACTUAL-1` 对封存嫌疑完成反事实定罪，才允许讨论
+kernel-projected collapse/regroup（内核投影坍缩/重组）。详 `PROJECT_CONTROL.json`、
+`DECISIONS.md` 与 `specs/M6B_failure_attribution_and_overmerge_falsification_design.md`。
 
 ## 概念回归点(取自 theory/,只取承重件)
 

@@ -1247,3 +1247,34 @@
   OBSERVATION/COUNTERFACTUAL 未运行。下一站只能开 `M6B-OVERMERGE-OBSERVATION-1`。
   证据:`weilan/lab/m6b_overmerge_preflight_0{,_check}.py`、
   `memory_store/m6b_overmerge_preflight_0/`（本地 gitignored 运行工件）。
+- **PROJECT-CONTROL-1:新增当前行动路由指路牌 + 机器守卫(2026-06-21,用户裁定/Claude 执行)**。
+  动机不是流程美化,而是机械漂移已咬人:多 agent 长路线下,本轮另一 agent 把审判链总站名
+  `M6B-OVERMERGE-FALSIFICATION-1` 当成下一具体站名。新增根目录薄 JSON `PROJECT_CONTROL.json`
+  (当前站/状态/上下站/受限名/入口检查)+ `weilan/lab/project_control_check.py`(入 FAST 层,
+  快层 34→35 / 全网 41→42)。**经三轮 review 砍到 MVP**:5 项检查(well_formed / current 非空 /
+  spec 路径安全且按状态强制工单 / entry-check 可定位 / STATE 锚一致);去掉复杂生命周期状态机、
+  agent 行为(allowed/forbidden)列表、强制路由不变量——后两类机器无法真验,留着即空转、违宪法第 1 条。
+  **两条实测现实锚**:① entry-check 用 `importlib.util.find_spec`(定位、不执行),故 preflight 这类
+  执行时读 gitignored 工件的一次性闸可被验证而无须入网、不在 fresh clone 上误红;② 套件数取
+  35/7/42 而非 36/7/43——preflight check 读 gitignored `memory_store/`,结构性不入回归网。
+  **定位**:只装路由、不做第二真相源(数字归 STATE、裁决归 DECISIONS、设计归 specs);**不替代定期
+  人工校准**——机械漂移归它,判断漂移(STATE 是否膨胀、文档职责是否失衡)仍归人。**日落条款**:
+  连续两站发现维护成本 > 拦下的错误即删除或降级为纯人工指路牌。分支基点取当前 HEAD 而非 master
+  (preflight check 尚未合 master,off-master 会令 entry-check find_spec 失配)。
+  证据:`specs/PROJECT_CONTROL_1_design.md`、`PROJECT_CONTROL.json`、`weilan/lab/project_control_check.py`。
+- **文档系统采用人工定期校准，不立 STATE-SLIM-1 工程站(2026-06-21,用户裁定/Codex 执行)**。
+  STATE 膨胀属于判断漂移，不适合再造行数预算、段落上限或自动“瘦身站”；这些 proxy（代理指标）
+  会把“各司其职”误化成格式合规。处理方式固定为人工复核职责后直接整理：STATE 只留当前可依赖事实、
+  承重基线、开放缺口和证据入口；逐站过程退回 specs 交付记录、DECISIONS 与 logs。未实施的
+  `STATE_SLIM_1_design.md` 删除，不进入路线、不进入回归网。PROJECT-CONTROL 只拦机械路由漂移，
+  不替代这类人工校准。
+- **M6B-OVERMERGE-OBSERVATION-1 已完成设计与实现，状态为 verification_pending；
+  正式 Observation 未运行、无 verdict(2026-06-21,用户授权/Codex 执行)**。
+  病理主边界冻结为 sense 而非 domain：同 surface 同簇 physical/abstract 各至少
+  `MIN_SIDE=2` 才是 overmerge 嫌疑；oversplit 只看同 surface+sense+domain 的多簇 2+2。
+  身份拆为 `cluster_tracking_key` 与 `snapshot_digest`；创建时首成员通过独立 origin registry
+  固定。verification labels 只进 lab sidecar；probe 走只读 working-frame 路径，floor 走
+  namespace 副本。fixture-based production validator check 入 FAST，正式四顺序 × 1000 长跑
+  不入日常回归。当前没有 suspect queue，也不得开 COUNTERFACTUAL-1。
+  证据:`specs/M6B_overmerge_observation_1_design.md`、
+  `weilan/lab/m6b_overmerge_observation_1{,_check}.py`、`PROJECT_CONTROL.json`。

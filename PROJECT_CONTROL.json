@@ -1,0 +1,13 @@
+{
+  "schema_version": "weilan_project_control_v1",
+  "current_station": "M6B-OVERMERGE-OBSERVATION-1",
+  "status": "verification_pending",
+  "authoritative_spec": "specs/M6B_overmerge_observation_1_design.md",
+  "expected_spec": "specs/M6B_overmerge_observation_1_design.md",
+  "predecessor": "M6B-OVERMERGE-PREFLIGHT-0",
+  "next_station": "M6B-OVERMERGE-COUNTERFACTUAL-1",
+  "entry_check_module": "weilan.lab.m6b_overmerge_preflight_0_check",
+  "non_current_names": [
+    { "name": "M6B-OVERMERGE-FALSIFICATION-1", "reason": "umbrella_only" }
+  ]
+}
