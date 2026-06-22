@@ -673,5 +673,19 @@ weilan/lab/m6b_overmerge_observation_1_check.py
   137 个已封存嫌疑，不得重新挑选更容易恢复的对象。
 - 当前仍无最终 overmerge verdict；Observation 的 suspect 数量不得直接解释为定罪数量。
 
+### 运行后勘误（2026-06-22）
+
+- 发现 31 条 `probe_classification` 型 `suspect_order_sensitivity` sealed record 的
+  `surface=null`。证据未丢失：每条均有唯一 `affected_probe_id`，可从
+  `probe_confusion.jsonl` 唯一连接到 surface。
+- 生成器现按 `affected_probe_ids → probe_confusion` 回填 surface；validator 新增强制规则：
+  sealed suspect surface 必须非空且属于目标 surface，逐 probe 顺序嫌疑的 surface 必须与
+  affected probes 完全一致。fixture 增加缺失和错配两条坏路。
+- 正式 `order_sensitivity.json` 显式回填 31 条；修复前 SHA-256
+  `31fa2d91fa1e5583e815fbf630edcce120ab8fecdb323f45ec3e28fce3ef0c3d`，
+  修复后 `0f039ead8a9bd06cd578886646c3d87c967846fd09de359650e8a31e4b815698`。
+  加强后的 production validator 仍通过 137 sealed suspects；probe、嫌疑分类、suspect_id、
+  counterfactual/final-verdict 状态均未改变。
+
 裁决归 DECISIONS、事实归 STATE、raw dump 归 logs；本节只留策展摘要与证据指针，
 不得在运行后反向改写病理定义或通过线。

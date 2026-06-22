@@ -74,6 +74,7 @@ FAST_CHECKS = (
     "weilan.lab.m6b_floor_repair_1_check",
     "weilan.lab.m6b_floor_repair_1_verify_check",
     "weilan.lab.m6b_overmerge_observation_1_check",
+    "weilan.lab.m6b_overmerge_label_audit_0_check",
 )
 
 # Perf tier: storage / persistence infrastructure (WALL-1). These re-stream

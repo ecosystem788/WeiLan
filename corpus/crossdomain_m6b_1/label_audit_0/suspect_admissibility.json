@@ -1,0 +1,24 @@
+{
+  "schema_version": "m6b_label_audit_0_summary_v1",
+  "station": "M6B-OVERMERGE-LABEL-AUDIT-0",
+  "min_side": 2,
+  "overmerge_suspects": 19,
+  "counts": {
+    "label_contaminated_suspect": 17,
+    "triable": 2
+  },
+  "triable_suspects": [
+    {
+      "surface": "压力",
+      "order": "b_then_a",
+      "persisted_type_id": "online:压力:2"
+    },
+    {
+      "surface": "力",
+      "order": "interleaved",
+      "persisted_type_id": "online:力:0"
+    }
+  ],
+  "probe_admissibility": "pending (increment 2: probe + learning-census judged_sense)",
+  "judged_by": "agent:claude-opus-4-8;2026-06-22;whole-sentence"
+}

@@ -1289,3 +1289,40 @@
   `final_verdict_emitted=false`。后续 COUNTERFACTUAL-1 只能消费已封存对象。
   证据：`memory_store/m6b_overmerge_observation_1/`、
   `specs/M6B_overmerge_observation_1_design.md`。
+- **OBSERVATION-1 sealed surface 勘误：证据连接可恢复，按 affected probe 回填并加机器守卫
+  (2026-06-22,用户裁定/Codex 执行)**。38 条 order-sensitivity 中 31 条逐 probe 分类记录
+  `surface=null`；每条均由唯一 `affected_probe_id` 在 `probe_confusion.jsonl` 中无歧义恢复
+  （压力 12、力 8、波动 7、结构 4）。裁定为封存字段完整性缺陷，非证据丢失、非嫌疑变化。
+  生成器改为 join 回填；validator 强制非空及 probe-surface 一致；正式工件显式回填 31 条，
+  sealed 总数仍 137，所有分类与 suspect_id 不变。证据：
+  `specs/M6B_overmerge_observation_1_design.md` 运行后勘误、
+  `logs/20260622.md`。
+- **选甲：开 `M6B-OVERMERGE-LABEL-AUDIT-0` 审卷资格站，COUNTERFACTUAL-1 暂缓
+  (2026-06-22,用户裁定)**。本地全覆盖只读审计读取 `lab_ledger` 原文与 `matched=` 字段后确认，
+  OBSERVATION-1 的 overmerge 嫌疑大面积来自关键词 sense 标签污染：19 个 overmerge 嫌疑清洗后
+  预期仅 2 个 clean（`压力/b_then_a/online:压力:2`、`力/interleaved/online:力:0`），其余多为抽象
+  语境被误标为 physical。200 条 held-out probe 同源，physical probe 亦存在污染，且两幸存面
+  `压力`/`力` 的 probe 最脏；`波动` learning 侧真物理为 0、probe 侧含真物理，属训练/测试分布错位，
+  标为 untriable。裁定：不拿脏卷子审系统；先开只读审卷站，不动系统、不重跑 observation、不改
+  sealed suspects。本站按整句语义判 label clean/contaminated/uncertain 与 probe 充分性，输出
+  COUNTERFACTUAL-1 admissibility rule。暂不走乙（修语料）或丙（结构内证定罪）：乙待本站证明 clean
+  子集不足后再裁定；丙绕开 probe，可能重开“按标签拆完再宣布更好”的自证入口。证据：
+  `specs/M6B_overmerge_label_audit_0_design.md`、`specs/M6B_overmerge_observation_1_design.md`。
+- **LABEL-AUDIT-0 收口：verdict = `corpus_quality_failure` / `counterfactual_not_ready`；正式
+  COUNTERFACTUAL-1 暂缓，下一步 `M6B-CROSSDOMAIN-CORPUS-2`（2026-06-22,用户裁定/Codex 全量审）**。
+  Codex 全量审 1200 条 corpus + 38 条人工锚（零冲突）：clean 1021 / contaminated 169 /
+  uncertain 10，背景 400/400 clean；污染集中 physical 桶。**纠正上条预判**：`波动` 非 `untriable`
+  ——只看 overmerge 簇内 17 条得“波动真物理=0”是错的，全桶 physical clean=57，**无 surface
+  untriable**。suspect 侧 19 overmerge → 2 triable（压力/力）/ 17 contaminated，与初判及人工锚一致。
+  两套“足够”尺子分清：实验门槛 clean probe 两侧 ≥ MIN_SIDE=2（压力/力达标 → pilot 可行），
+  正式语料规格每 sense clean ≥ 64（仅结构达标，压力29/波动57/力43 不足 → 正式判决不成立）。
+  **裁定**：`counterfactual_formal_ready=false`、`pilot_possible=true`、`corpus_repair_required=true`；
+  **不跑探索性 pilot**（避免把焦点拉回“能否判 append-only”，当前硬结论是“卷子不达标”）；先丙收口、
+  再走甲。新站取名 `M6B-CROSSDOMAIN-CORPUS-2` 而非 repair：内容替换后旧 PREFLIGHT scene /
+  OBSERVATION / sealed suspects 仅作诊断历史，新语料须重新冻结、重跑 Observation 才能承接正式判决；
+  最小修料保留 1021 clean、按原 `(surface,sense,domain,split)` 槽位替换 179 条 physical 污染。
+  `m6b_overmerge_label_audit_0_check` 入 FAST（快层 36→37 / 全网 43→44）。本站一句话结论：
+  **不是 append-only 被定罪或洗清，而是当前语料不足以审它。** 证据：
+  `specs/M6B_overmerge_label_audit_0_design.md` §9/§12、
+  `corpus/crossdomain_m6b_1/quality_audit_1/M6B_crossdomain_corpus_quality_report.md`、
+  `corpus/crossdomain_m6b_1/label_audit_0/label_audit_0_verdict.json`。

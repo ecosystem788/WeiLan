@@ -1,0 +1,44 @@
+{
+  "schema_version": "m6b_label_audit_0_verdict_v1",
+  "station": "M6B-OVERMERGE-LABEL-AUDIT-0",
+  "date": "2026-06-22",
+  "verdict": "corpus_quality_failure / counterfactual_not_ready",
+  "counterfactual_formal_ready": false,
+  "pilot_possible": true,
+  "corpus_repair_required": true,
+  "no_surface_untriable": true,
+  "suspect_side": {
+    "overmerge_suspects": 19,
+    "triable": 2,
+    "contaminated": 17,
+    "needs_more_judgment": 0,
+    "triable_objects": [
+      {"surface": "压力", "order": "b_then_a", "persisted_type_id": "online:压力:2"},
+      {"surface": "力", "order": "interleaved", "persisted_type_id": "online:力:0"}
+    ],
+    "human_anchor_rows": 38,
+    "anchor_conflict_with_full_audit": 0
+  },
+  "corpus_quality": {
+    "total_rows": 1200,
+    "clean": 1021,
+    "contaminated": 169,
+    "uncertain": 10,
+    "background_clean": "400/400",
+    "physical_clean_per_surface": {"压力": 29, "波动": 57, "结构": 92, "力": 43},
+    "preregistered_min_clean_per_sense": 64,
+    "surfaces_meeting_min": ["结构"]
+  },
+  "corrected_prelim": "earlier '波动 untriable / learning genuine physical = 0' is FALSIFIED by the full audit (波动 physical clean = 57); no surface is untriable",
+  "next_station": "M6B-CROSSDOMAIN-CORPUS-2",
+  "pilot_decision": "exploratory pilots on 压力/力 are possible but deliberately NOT on the main line",
+  "evidence": [
+    "corpus/crossdomain_m6b_1/label_audit_0/judged_sense.jsonl",
+    "corpus/crossdomain_m6b_1/label_audit_0/suspect_label_audit.jsonl",
+    "corpus/crossdomain_m6b_1/label_audit_0/suspect_admissibility.json",
+    "corpus/crossdomain_m6b_1/quality_audit_1/M6B_crossdomain_corpus_quality_report.md",
+    "corpus/crossdomain_m6b_1/quality_audit_1/row_audit.jsonl",
+    "corpus/crossdomain_m6b_1/quality_audit_1/summary.json"
+  ],
+  "judged_by": "agent:claude-opus-4-8 (suspect side + anchor) + codex (full corpus audit); 2026-06-22; user ruling"
+}

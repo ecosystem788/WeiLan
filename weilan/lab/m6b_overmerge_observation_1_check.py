@@ -394,6 +394,62 @@ def check_mutation_teeth() -> None:
             lambda: validate_observation_artifacts(directory),
             "validator accepted a label in the system snapshot",
         )
+    for planted_surface, message in (
+        (None, "validator accepted a missing probe-suspect surface"),
+        ("结构", "validator accepted a mismatched probe-suspect surface"),
+    ):
+        with tempfile.TemporaryDirectory(
+            prefix="weilan_m6b_observation_probe_surface_"
+        ) as tmp:
+            directory = Path(tmp)
+            payloads = _fixture_payloads()
+            reason = {
+                "probe_id": "probe-physical",
+                "kind": "probe_classification",
+                "values": {
+                    order: "mixed" if order == "a_then_b" else "correct"
+                    for order in ORDER_NAMES
+                },
+            }
+            record = {
+                "suspect_id": stable_hash(
+                    {
+                        "suspect_kind": "suspect_order_sensitivity",
+                        "reason": reason,
+                    }
+                ),
+                "suspect_kind": "suspect_order_sensitivity",
+                "surface": planted_surface,
+                "order": None,
+                "first_seen_milestone": 1000,
+                "final_milestone": 1000,
+                "cluster_tracking_keys": [],
+                "snapshot_digests": [],
+                "persisted_type_ids": [],
+                "member_refs": [],
+                "source_sentences": [],
+                "affected_probe_ids": ["probe-physical"],
+                "observed_mixing": reason,
+                "order_occurrences": list(ORDER_NAMES),
+                "evidence_artifact_refs": [
+                    "probe_confusion.jsonl",
+                    "order_sensitivity.json#order_sensitivity_reasons",
+                ],
+            }
+            payloads["order"]["sealed_suspects"].append(record)
+            payloads["order"]["order_sensitivity_reasons"].append(reason)
+            payloads["order"]["observed_suspicions"].append(
+                "suspect_order_sensitivity"
+            )
+            payloads["summary"]["observed_suspicions"].append(
+                "suspect_order_sensitivity"
+            )
+            payloads["summary"]["sealed_suspect_count"] += 1
+            _write_fixture(directory, payloads)
+            _expect_failure(
+                lambda: validate_observation_artifacts(directory),
+                message,
+            )
     _expect_failure(
         lambda: validate_phase_boundary([{"candidate_action": "split"}]),
         "phase boundary accepted a counterfactual recommendation",

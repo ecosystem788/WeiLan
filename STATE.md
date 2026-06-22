@@ -1,10 +1,11 @@
 # STATE — 已测真相
 
 最后完整验证：2026-06-21，`python -m weilan.lab.run_all --all --jobs 4`
-43/43 通过（36 fast + 7 perf，509.5s）。
-回归网分层：快层 36 / 性能层 7 / 全网 43；日常跑快层，提交或推送前跑全网。
-<!-- doc_check:run_all_fast=36 perf=7 full=43 -->
-<!-- project_control:station=M6B-OVERMERGE-OBSERVATION-1 -->
+43/43 通过（36 fast + 7 perf，509.5s）。2026-06-22 新增 `m6b_overmerge_label_audit_0_check`
+入快层（网增至 37 fast / 7 perf / 44 full），单独通过；全网 `--all` 复跑待提交前执行。
+回归网分层：快层 37 / 性能层 7 / 全网 44；日常跑快层，提交或推送前跑全网。
+<!-- doc_check:run_all_fast=37 perf=7 full=44 -->
+<!-- project_control:station=M6B-OVERMERGE-LABEL-AUDIT-0 -->
 
 本文件只保存当前可依赖的测量事实、路线位置与开放缺口。设计归 `specs/`，裁决归
 `DECISIONS.md`，详细运行流水归 `logs/`，当前行动路由归 `PROJECT_CONTROL.json`。
@@ -15,10 +16,19 @@
 - M6a 已完成在线类型形成和可达规模探针；10k/30k 暴露了质量地板与存储增长问题。
 - M6B failure attribution（失败归因）、floor repair（地板修复）、
   CROSSDOMAIN-CORPUS-1（跨域语料）与 OVERMERGE-PREFLIGHT-0（过合并预检）已完成。
-- 当前站 `M6B-OVERMERGE-OBSERVATION-1` 已完成正式四顺序 × 1000 帧观察并通过
-  production validator（生产验证器）；封存 137 个嫌疑，但没有输出 overmerge verdict
-  （过合并判决）。
-- 下一站 `M6B-OVERMERGE-COUNTERFACTUAL-1` 只有在 Observation 封存嫌疑后才可进入；
+- `M6B-OVERMERGE-OBSERVATION-1` 已完成正式四顺序 × 1000 帧观察并通过 production validator
+  （生产验证器）；封存 137 个嫌疑，但没有输出 overmerge verdict（过合并判决）。
+- 当前站 `M6B-OVERMERGE-LABEL-AUDIT-0`（审卷资格站）**已收口，verdict =
+  corpus_quality_failure / counterfactual_not_ready**：只读全量审 1200 条 corpus + 38 条人工锚
+  （零冲突），19 overmerge → 2 triable（压力/力）/ 17 contaminated；**无 surface untriable**
+  （四面 learning 端均有真物理）；但按原预注册每 sense clean ≥ 64，physical clean 仅结构达标
+  （压力 29 / 波动 57 / 结构 92 / 力 43）。结论：`counterfactual_formal_ready=false`、
+  `pilot_possible=true`、`corpus_repair_required=true`。设计与收口见
+  `specs/M6B_overmerge_label_audit_0_design.md`，全量报告见
+  `corpus/crossdomain_m6b_1/quality_audit_1/M6B_crossdomain_corpus_quality_report.md`。
+- 下一站 `M6B-CROSSDOMAIN-CORPUS-2`（重造干净小卷子，非原地 repair）：保留 1021 clean、按原
+  槽位替换 179 条 physical 污染，重新冻结、重跑 Observation 再开 counterfactual。正式
+  `M6B-OVERMERGE-COUNTERFACTUAL-1` 暂缓；探索性 pilot 仅作可选、不入主线。
   `M6B-OVERMERGE-FALSIFICATION-1` 仅是历史总称，不是可执行站名。
 
 ## 能力基线（20.8d，42 句受控语料）
@@ -68,7 +78,7 @@
 - OVERMERGE-PREFLIGHT-0 已通过：真实 provider、冻结常量、四顺序输入、完整 floor 基线与
   五类 Observation schema（模式）均已锁定。它只证明现场 ready，不构成 overmerge 结论。
 
-## 当前站事实：M6B-OVERMERGE-OBSERVATION-1（已完成）
+## 前站事实：M6B-OVERMERGE-OBSERVATION-1（已完成）
 
 - 主病理边界是 sense（义项），不是 domain（领域）：
   同 surface、同簇内 physical / abstract 两侧各至少 `MIN_SIDE=2` 才是 overmerge 嫌疑。
@@ -92,6 +102,8 @@
   禁止解释为能力分数。
 - order-sensitivity 由 3 个 mixed-island presence 差异、4 个 sense-island count 差异和
   31 个逐 probe 分类差异构成。
+- 2026-06-22 已修复 31 条逐 probe order-sensitivity sealed suspect 的缺失 `surface`；
+  均由 `affected_probe_ids` 唯一连接 `probe_confusion.jsonl` 回填，嫌疑集合与计数未变。
 - 本站不得 freeze、split、lineage isolation，不得推荐反事实动作，不得输出最终四类 verdict。
 
 证据：`specs/M6B_overmerge_observation_1_design.md`、
@@ -101,8 +113,10 @@
 ## 开放缺口
 
 - Observation 已生成嫌疑清单和顺序差异，但这些仍是 Observation 级证物，不是最终判决。
-- 下一步若推进，应先为 `M6B-OVERMERGE-COUNTERFACTUAL-1` 写独立考前申报；只能消费已封存
-  suspects，不得从原始快照另挑对象。
+- `M6B-OVERMERGE-LABEL-AUDIT-0` 已判定：sealed overmerge 之分大面积来自关键词标签污染，清洗后
+  19→2 triable，且语料 physical clean 未达原规格（每 sense ≥ 64），正式 COUNTERFACTUAL-1 暂缓；
+  须先经 `M6B-CROSSDOMAIN-CORPUS-2` 重造干净语料、重新冻结观察，方能开庭。**无 surface untriable**
+  （早先“波动 untriable”预判已被全量审计推翻：波动 physical clean=57）。
 - layer4 产品兑现路径仍未补；不能用 lab projection（实验室投影）冒充本体能力。
 - attribute 全局画像门仍是尺度敏感治标；更大尺度可能再次越过固定阈值。
 - floor artifact（地板工件）仍需保存全 36 winners，避免后续法医只能在失败集上推断。
@@ -114,8 +128,9 @@
 - 当前路由：`PROJECT_CONTROL.json`
 - 路线与死刑线：`ROADMAP.md`
 - 裁决账本：`DECISIONS.md`
-- 当日流水：`logs/20260621.md`
+- 当日流水：`logs/20260621.md`、`logs/20260622.md`
 - M6B 总纲：`specs/M6B_failure_attribution_and_overmerge_falsification_design.md`
 - 前置现场：`specs/M6B_overmerge_preflight_0_design.md`
-- 当前站：`specs/M6B_overmerge_observation_1_design.md`
+- 前站：`specs/M6B_overmerge_observation_1_design.md`
+- 当前站：`specs/M6B_overmerge_label_audit_0_design.md`
 - 历史细节：各站 `specs/*_design.md` 交付记录；不从本文件恢复逐站执行过程。

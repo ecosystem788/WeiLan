@@ -641,8 +641,14 @@ def _final_analysis(
                 {"surface": surface, "kind": "sense_island_count", "values": vectors}
             )
     by_probe = defaultdict(dict)
+    probe_surface_by_id: Dict[str, str] = {}
     for row in final_probes:
         by_probe[row["probe_id"]][row["order"]] = row["probe_result"]
+        prior_surface = probe_surface_by_id.setdefault(row["probe_id"], row["surface"])
+        if prior_surface != row["surface"]:
+            raise ObservationBlocked(
+                f"probe {row['probe_id']} maps to multiple surfaces"
+            )
     for probe_id, values in sorted(by_probe.items()):
         if len(values) == len(ORDER_NAMES) and len(set(values.values())) > 1:
             order_sensitive_reasons.append(
@@ -762,9 +768,22 @@ def _final_analysis(
         )
         sealed.append(record)
     for reason in order_sensitive_reasons:
+        affected_probe_ids = (
+            [reason["probe_id"]] if reason.get("probe_id") else []
+        )
+        surface = reason.get("surface")
+        if affected_probe_ids:
+            joined_surfaces = {
+                probe_surface_by_id[probe_id] for probe_id in affected_probe_ids
+            }
+            if len(joined_surfaces) != 1:
+                raise ObservationBlocked(
+                    "order-sensitivity probe suspect does not resolve to one surface"
+                )
+            surface = next(iter(joined_surfaces))
         record = {
             "suspect_kind": "suspect_order_sensitivity",
-            "surface": reason.get("surface"),
+            "surface": surface,
             "order": None,
             "first_seen_milestone": 1000,
             "final_milestone": 1000,
@@ -773,9 +792,7 @@ def _final_analysis(
             "persisted_type_ids": [],
             "member_refs": [],
             "source_sentences": [],
-            "affected_probe_ids": (
-                [reason["probe_id"]] if reason.get("probe_id") else []
-            ),
+            "affected_probe_ids": affected_probe_ids,
             "observed_mixing": reason,
             "order_occurrences": list(ORDER_NAMES),
             "evidence_artifact_refs": [
@@ -798,6 +815,59 @@ def _final_analysis(
         "order_sensitivity_reasons": order_sensitive_reasons,
         "sense_island_counts": island_counts,
         "sealed_suspects": sealed,
+    }
+
+
+def repair_order_sensitivity_surfaces(output_dir: Path) -> dict:
+    """Explicitly backfill missing probe-classification suspect surfaces.
+
+    This is a bounded evidence repair for artifacts produced before the
+    sealed-record join was enforced.  It does not alter probe rows, pathology
+    classifications, suspect ids, or verdict state.
+    """
+
+    order_path = output_dir / "order_sensitivity.json"
+    probe_path = output_dir / "probe_confusion.jsonl"
+    order_payload = load_json(order_path)
+    probes = _read_jsonl(probe_path)
+    surfaces_by_probe: Dict[str, set] = defaultdict(set)
+    for row in probes:
+        surfaces_by_probe[row["probe_id"]].add(row["surface"])
+
+    before_sha256 = sha256_file(order_path)
+    repaired = 0
+    for sealed in order_payload["sealed_suspects"]:
+        if sealed.get("suspect_kind") != "suspect_order_sensitivity":
+            continue
+        affected = sealed.get("affected_probe_ids", [])
+        if not affected:
+            continue
+        joined = {
+            surface
+            for probe_id in affected
+            for surface in surfaces_by_probe.get(probe_id, set())
+        }
+        if len(joined) != 1:
+            raise ObservationBlocked(
+                f"sealed suspect {sealed.get('suspect_id')} resolves to"
+                f" {sorted(joined)!r}, expected one surface"
+            )
+        surface = next(iter(joined))
+        current = sealed.get("surface")
+        if current is None:
+            sealed["surface"] = surface
+            repaired += 1
+        elif current != surface:
+            raise ObservationBlocked(
+                f"sealed suspect {sealed.get('suspect_id')} surface {current!r}"
+                f" != probe surface {surface!r}"
+            )
+
+    _write_json(order_path, order_payload)
+    return {
+        "repaired": repaired,
+        "before_sha256": before_sha256,
+        "after_sha256": sha256_file(order_path),
     }
 
 
@@ -955,6 +1025,9 @@ def validate_observation_artifacts(output_dir: Path) -> dict:
             raise ObservationBlocked(f"{order} floor mutated the main namespace")
 
     probe_ids = {row["probe_id"] for row in probes}
+    probe_surfaces: Dict[str, set] = defaultdict(set)
+    for row in probes:
+        probe_surfaces[row["probe_id"]].add(row["surface"])
     expected_probe_rows = len(orders) * len(milestones) * len(probe_ids)
     if len(probes) != expected_probe_rows:
         raise ObservationBlocked(
@@ -982,6 +1055,22 @@ def validate_observation_artifacts(output_dir: Path) -> dict:
         known_probe_ids = probe_ids
         if not set(sealed["affected_probe_ids"]) <= known_probe_ids:
             raise ObservationBlocked("sealed suspect references unknown probe")
+        surface = sealed.get("surface")
+        if surface not in TARGET_SURFACES:
+            raise ObservationBlocked("sealed suspect surface is missing or invalid")
+        if sealed["suspect_kind"] == "suspect_order_sensitivity" and sealed[
+            "affected_probe_ids"
+        ]:
+            joined_surfaces = {
+                probe_surface
+                for probe_id in sealed["affected_probe_ids"]
+                for probe_surface in probe_surfaces[probe_id]
+            }
+            if joined_surfaces != {surface}:
+                raise ObservationBlocked(
+                    "order-sensitivity sealed suspect surface does not match"
+                    " affected probes"
+                )
 
     validate_phase_boundary(
         [growth, snapshots, probes, floor, order_payload, summary, scene]

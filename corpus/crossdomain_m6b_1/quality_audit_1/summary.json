@@ -1,0 +1,1143 @@
+{
+  "schema_version": "m6b_crossdomain_corpus_quality_audit_v1",
+  "row_count": 1200,
+  "target_row_count": 800,
+  "background_row_count": 400,
+  "overall": {
+    "clean": 1021,
+    "contaminated": 169,
+    "uncertain": 10
+  },
+  "bucket_quality": [
+    {
+      "surface": "力",
+      "labeled_sense": "abstract",
+      "labeled_domain": "economic_capacity",
+      "clean": 34,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 34
+    },
+    {
+      "surface": "力",
+      "labeled_sense": "abstract",
+      "labeled_domain": "human_cognitive",
+      "clean": 33,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 33
+    },
+    {
+      "surface": "力",
+      "labeled_sense": "abstract",
+      "labeled_domain": "social_influence",
+      "clean": 33,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 33
+    },
+    {
+      "surface": "力",
+      "labeled_sense": "physical",
+      "labeled_domain": "biomechanics_sport",
+      "clean": 18,
+      "contaminated": 21,
+      "uncertain": 0,
+      "total": 39
+    },
+    {
+      "surface": "力",
+      "labeled_sense": "physical",
+      "labeled_domain": "fundamental_physics",
+      "clean": 9,
+      "contaminated": 13,
+      "uncertain": 1,
+      "total": 23
+    },
+    {
+      "surface": "力",
+      "labeled_sense": "physical",
+      "labeled_domain": "mechanics",
+      "clean": 16,
+      "contaminated": 20,
+      "uncertain": 2,
+      "total": 38
+    },
+    {
+      "surface": "压力",
+      "labeled_sense": "abstract",
+      "labeled_domain": "economic_market",
+      "clean": 34,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 34
+    },
+    {
+      "surface": "压力",
+      "labeled_sense": "abstract",
+      "labeled_domain": "institutional_social",
+      "clean": 33,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 33
+    },
+    {
+      "surface": "压力",
+      "labeled_sense": "abstract",
+      "labeled_domain": "psychological_education",
+      "clean": 33,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 33
+    },
+    {
+      "surface": "压力",
+      "labeled_sense": "physical",
+      "labeled_domain": "atmospheric_fluid",
+      "clean": 20,
+      "contaminated": 5,
+      "uncertain": 0,
+      "total": 25
+    },
+    {
+      "surface": "压力",
+      "labeled_sense": "physical",
+      "labeled_domain": "engineering",
+      "clean": 6,
+      "contaminated": 62,
+      "uncertain": 0,
+      "total": 68
+    },
+    {
+      "surface": "压力",
+      "labeled_sense": "physical",
+      "labeled_domain": "medical",
+      "clean": 3,
+      "contaminated": 3,
+      "uncertain": 1,
+      "total": 7
+    },
+    {
+      "surface": "波动",
+      "labeled_sense": "abstract",
+      "labeled_domain": "economic_operation",
+      "clean": 33,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 33
+    },
+    {
+      "surface": "波动",
+      "labeled_sense": "abstract",
+      "labeled_domain": "financial_market",
+      "clean": 34,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 34
+    },
+    {
+      "surface": "波动",
+      "labeled_sense": "abstract",
+      "labeled_domain": "psychological_social",
+      "clean": 33,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 33
+    },
+    {
+      "surface": "波动",
+      "labeled_sense": "physical",
+      "labeled_domain": "electrical_signal",
+      "clean": 26,
+      "contaminated": 32,
+      "uncertain": 3,
+      "total": 61
+    },
+    {
+      "surface": "波动",
+      "labeled_sense": "physical",
+      "labeled_domain": "environmental_measurement",
+      "clean": 19,
+      "contaminated": 6,
+      "uncertain": 1,
+      "total": 26
+    },
+    {
+      "surface": "波动",
+      "labeled_sense": "physical",
+      "labeled_domain": "medical_biological",
+      "clean": 12,
+      "contaminated": 0,
+      "uncertain": 1,
+      "total": 13
+    },
+    {
+      "surface": "结构",
+      "labeled_sense": "abstract",
+      "labeled_domain": "economic_industrial",
+      "clean": 34,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 34
+    },
+    {
+      "surface": "结构",
+      "labeled_sense": "abstract",
+      "labeled_domain": "language_knowledge",
+      "clean": 33,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 33
+    },
+    {
+      "surface": "结构",
+      "labeled_sense": "abstract",
+      "labeled_domain": "organization_society",
+      "clean": 33,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 33
+    },
+    {
+      "surface": "结构",
+      "labeled_sense": "physical",
+      "labeled_domain": "engineering_material",
+      "clean": 44,
+      "contaminated": 7,
+      "uncertain": 1,
+      "total": 52
+    },
+    {
+      "surface": "结构",
+      "labeled_sense": "physical",
+      "labeled_domain": "geological_natural",
+      "clean": 8,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 8
+    },
+    {
+      "surface": "结构",
+      "labeled_sense": "physical",
+      "labeled_domain": "molecular_biological",
+      "clean": 40,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 40
+    }
+  ],
+  "split_quality": [
+    {
+      "surface": "力",
+      "labeled_sense": "abstract",
+      "labeled_domain": "economic_capacity",
+      "split": "heldout_probe",
+      "clean": 9,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 9
+    },
+    {
+      "surface": "力",
+      "labeled_sense": "abstract",
+      "labeled_domain": "economic_capacity",
+      "split": "learning",
+      "clean": 25,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 25
+    },
+    {
+      "surface": "力",
+      "labeled_sense": "abstract",
+      "labeled_domain": "human_cognitive",
+      "split": "heldout_probe",
+      "clean": 5,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 5
+    },
+    {
+      "surface": "力",
+      "labeled_sense": "abstract",
+      "labeled_domain": "human_cognitive",
+      "split": "learning",
+      "clean": 28,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 28
+    },
+    {
+      "surface": "力",
+      "labeled_sense": "abstract",
+      "labeled_domain": "social_influence",
+      "split": "heldout_probe",
+      "clean": 11,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 11
+    },
+    {
+      "surface": "力",
+      "labeled_sense": "abstract",
+      "labeled_domain": "social_influence",
+      "split": "learning",
+      "clean": 22,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 22
+    },
+    {
+      "surface": "力",
+      "labeled_sense": "physical",
+      "labeled_domain": "biomechanics_sport",
+      "split": "heldout_probe",
+      "clean": 4,
+      "contaminated": 8,
+      "uncertain": 0,
+      "total": 12
+    },
+    {
+      "surface": "力",
+      "labeled_sense": "physical",
+      "labeled_domain": "biomechanics_sport",
+      "split": "learning",
+      "clean": 14,
+      "contaminated": 13,
+      "uncertain": 0,
+      "total": 27
+    },
+    {
+      "surface": "力",
+      "labeled_sense": "physical",
+      "labeled_domain": "fundamental_physics",
+      "split": "heldout_probe",
+      "clean": 2,
+      "contaminated": 1,
+      "uncertain": 0,
+      "total": 3
+    },
+    {
+      "surface": "力",
+      "labeled_sense": "physical",
+      "labeled_domain": "fundamental_physics",
+      "split": "learning",
+      "clean": 7,
+      "contaminated": 12,
+      "uncertain": 1,
+      "total": 20
+    },
+    {
+      "surface": "力",
+      "labeled_sense": "physical",
+      "labeled_domain": "mechanics",
+      "split": "heldout_probe",
+      "clean": 4,
+      "contaminated": 5,
+      "uncertain": 1,
+      "total": 10
+    },
+    {
+      "surface": "力",
+      "labeled_sense": "physical",
+      "labeled_domain": "mechanics",
+      "split": "learning",
+      "clean": 12,
+      "contaminated": 15,
+      "uncertain": 1,
+      "total": 28
+    },
+    {
+      "surface": "压力",
+      "labeled_sense": "abstract",
+      "labeled_domain": "economic_market",
+      "split": "heldout_probe",
+      "clean": 7,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 7
+    },
+    {
+      "surface": "压力",
+      "labeled_sense": "abstract",
+      "labeled_domain": "economic_market",
+      "split": "learning",
+      "clean": 27,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 27
+    },
+    {
+      "surface": "压力",
+      "labeled_sense": "abstract",
+      "labeled_domain": "institutional_social",
+      "split": "heldout_probe",
+      "clean": 7,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 7
+    },
+    {
+      "surface": "压力",
+      "labeled_sense": "abstract",
+      "labeled_domain": "institutional_social",
+      "split": "learning",
+      "clean": 26,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 26
+    },
+    {
+      "surface": "压力",
+      "labeled_sense": "abstract",
+      "labeled_domain": "psychological_education",
+      "split": "heldout_probe",
+      "clean": 11,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 11
+    },
+    {
+      "surface": "压力",
+      "labeled_sense": "abstract",
+      "labeled_domain": "psychological_education",
+      "split": "learning",
+      "clean": 22,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 22
+    },
+    {
+      "surface": "压力",
+      "labeled_sense": "physical",
+      "labeled_domain": "atmospheric_fluid",
+      "split": "heldout_probe",
+      "clean": 8,
+      "contaminated": 1,
+      "uncertain": 0,
+      "total": 9
+    },
+    {
+      "surface": "压力",
+      "labeled_sense": "physical",
+      "labeled_domain": "atmospheric_fluid",
+      "split": "learning",
+      "clean": 12,
+      "contaminated": 4,
+      "uncertain": 0,
+      "total": 16
+    },
+    {
+      "surface": "压力",
+      "labeled_sense": "physical",
+      "labeled_domain": "engineering",
+      "split": "heldout_probe",
+      "clean": 2,
+      "contaminated": 14,
+      "uncertain": 0,
+      "total": 16
+    },
+    {
+      "surface": "压力",
+      "labeled_sense": "physical",
+      "labeled_domain": "engineering",
+      "split": "learning",
+      "clean": 4,
+      "contaminated": 48,
+      "uncertain": 0,
+      "total": 52
+    },
+    {
+      "surface": "压力",
+      "labeled_sense": "physical",
+      "labeled_domain": "medical",
+      "split": "learning",
+      "clean": 3,
+      "contaminated": 3,
+      "uncertain": 1,
+      "total": 7
+    },
+    {
+      "surface": "波动",
+      "labeled_sense": "abstract",
+      "labeled_domain": "economic_operation",
+      "split": "heldout_probe",
+      "clean": 8,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 8
+    },
+    {
+      "surface": "波动",
+      "labeled_sense": "abstract",
+      "labeled_domain": "economic_operation",
+      "split": "learning",
+      "clean": 25,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 25
+    },
+    {
+      "surface": "波动",
+      "labeled_sense": "abstract",
+      "labeled_domain": "financial_market",
+      "split": "heldout_probe",
+      "clean": 8,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 8
+    },
+    {
+      "surface": "波动",
+      "labeled_sense": "abstract",
+      "labeled_domain": "financial_market",
+      "split": "learning",
+      "clean": 26,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 26
+    },
+    {
+      "surface": "波动",
+      "labeled_sense": "abstract",
+      "labeled_domain": "psychological_social",
+      "split": "heldout_probe",
+      "clean": 9,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 9
+    },
+    {
+      "surface": "波动",
+      "labeled_sense": "abstract",
+      "labeled_domain": "psychological_social",
+      "split": "learning",
+      "clean": 24,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 24
+    },
+    {
+      "surface": "波动",
+      "labeled_sense": "physical",
+      "labeled_domain": "electrical_signal",
+      "split": "heldout_probe",
+      "clean": 7,
+      "contaminated": 9,
+      "uncertain": 0,
+      "total": 16
+    },
+    {
+      "surface": "波动",
+      "labeled_sense": "physical",
+      "labeled_domain": "electrical_signal",
+      "split": "learning",
+      "clean": 19,
+      "contaminated": 23,
+      "uncertain": 3,
+      "total": 45
+    },
+    {
+      "surface": "波动",
+      "labeled_sense": "physical",
+      "labeled_domain": "environmental_measurement",
+      "split": "heldout_probe",
+      "clean": 5,
+      "contaminated": 1,
+      "uncertain": 0,
+      "total": 6
+    },
+    {
+      "surface": "波动",
+      "labeled_sense": "physical",
+      "labeled_domain": "environmental_measurement",
+      "split": "learning",
+      "clean": 14,
+      "contaminated": 5,
+      "uncertain": 1,
+      "total": 20
+    },
+    {
+      "surface": "波动",
+      "labeled_sense": "physical",
+      "labeled_domain": "medical_biological",
+      "split": "heldout_probe",
+      "clean": 2,
+      "contaminated": 0,
+      "uncertain": 1,
+      "total": 3
+    },
+    {
+      "surface": "波动",
+      "labeled_sense": "physical",
+      "labeled_domain": "medical_biological",
+      "split": "learning",
+      "clean": 10,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 10
+    },
+    {
+      "surface": "结构",
+      "labeled_sense": "abstract",
+      "labeled_domain": "economic_industrial",
+      "split": "heldout_probe",
+      "clean": 10,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 10
+    },
+    {
+      "surface": "结构",
+      "labeled_sense": "abstract",
+      "labeled_domain": "economic_industrial",
+      "split": "learning",
+      "clean": 24,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 24
+    },
+    {
+      "surface": "结构",
+      "labeled_sense": "abstract",
+      "labeled_domain": "language_knowledge",
+      "split": "heldout_probe",
+      "clean": 7,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 7
+    },
+    {
+      "surface": "结构",
+      "labeled_sense": "abstract",
+      "labeled_domain": "language_knowledge",
+      "split": "learning",
+      "clean": 26,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 26
+    },
+    {
+      "surface": "结构",
+      "labeled_sense": "abstract",
+      "labeled_domain": "organization_society",
+      "split": "heldout_probe",
+      "clean": 8,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 8
+    },
+    {
+      "surface": "结构",
+      "labeled_sense": "abstract",
+      "labeled_domain": "organization_society",
+      "split": "learning",
+      "clean": 25,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 25
+    },
+    {
+      "surface": "结构",
+      "labeled_sense": "physical",
+      "labeled_domain": "engineering_material",
+      "split": "heldout_probe",
+      "clean": 10,
+      "contaminated": 3,
+      "uncertain": 0,
+      "total": 13
+    },
+    {
+      "surface": "结构",
+      "labeled_sense": "physical",
+      "labeled_domain": "engineering_material",
+      "split": "learning",
+      "clean": 34,
+      "contaminated": 4,
+      "uncertain": 1,
+      "total": 39
+    },
+    {
+      "surface": "结构",
+      "labeled_sense": "physical",
+      "labeled_domain": "geological_natural",
+      "split": "learning",
+      "clean": 8,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 8
+    },
+    {
+      "surface": "结构",
+      "labeled_sense": "physical",
+      "labeled_domain": "molecular_biological",
+      "split": "heldout_probe",
+      "clean": 12,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 12
+    },
+    {
+      "surface": "结构",
+      "labeled_sense": "physical",
+      "labeled_domain": "molecular_biological",
+      "split": "learning",
+      "clean": 28,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 28
+    }
+  ],
+  "background_quality": [
+    {
+      "split": "learning",
+      "clean": 400,
+      "contaminated": 0,
+      "uncertain": 0,
+      "total": 400
+    }
+  ],
+  "actual_sense_by_surface_split": {
+    "力:heldout_probe": {
+      "abstract": 39,
+      "physical": 10
+    },
+    "力:learning": {
+      "physical": 39,
+      "abstract": 109
+    },
+    "压力:heldout_probe": {
+      "abstract": 40,
+      "physical": 10
+    },
+    "压力:learning": {
+      "abstract": 129,
+      "physical": 20
+    },
+    "波动:heldout_probe": {
+      "abstract": 35,
+      "physical": 14
+    },
+    "波动:learning": {
+      "abstract": 101,
+      "physical": 45
+    },
+    "结构:heldout_probe": {
+      "physical": 23,
+      "abstract": 27
+    },
+    "结构:learning": {
+      "physical": 70,
+      "abstract": 79
+    }
+  },
+  "counterfactual_jury": {
+    "压力": {
+      "learning_physical": 20,
+      "learning_abstract": 129,
+      "probe_physical": 10,
+      "probe_abstract": 40,
+      "minimum_side_ready": true
+    },
+    "波动": {
+      "learning_physical": 45,
+      "learning_abstract": 101,
+      "probe_physical": 14,
+      "probe_abstract": 35,
+      "minimum_side_ready": true
+    },
+    "结构": {
+      "learning_physical": 70,
+      "learning_abstract": 79,
+      "probe_physical": 23,
+      "probe_abstract": 27,
+      "minimum_side_ready": true
+    },
+    "力": {
+      "learning_physical": 39,
+      "learning_abstract": 109,
+      "probe_physical": 10,
+      "probe_abstract": 39,
+      "minimum_side_ready": true
+    }
+  },
+  "sense_capacity": {
+    "压力:physical": {
+      "clean": 29,
+      "required": 64,
+      "passes": false
+    },
+    "压力:abstract": {
+      "clean": 100,
+      "required": 64,
+      "passes": true
+    },
+    "波动:physical": {
+      "clean": 57,
+      "required": 64,
+      "passes": false
+    },
+    "波动:abstract": {
+      "clean": 100,
+      "required": 64,
+      "passes": true
+    },
+    "结构:physical": {
+      "clean": 92,
+      "required": 64,
+      "passes": true
+    },
+    "结构:abstract": {
+      "clean": 100,
+      "required": 64,
+      "passes": true
+    },
+    "力:physical": {
+      "clean": 43,
+      "required": 64,
+      "passes": false
+    },
+    "力:abstract": {
+      "clean": 100,
+      "required": 64,
+      "passes": true
+    }
+  },
+  "overmerge_suspect_admissibility": {
+    "status": "pass",
+    "triable_count": 2,
+    "total": 19,
+    "rows": [
+      {
+        "suspect_id": "c158cd20391ba79d0af2f0270b946738f1040cebff5fbdfd593433d6d41292a3",
+        "surface": "波动",
+        "order": "a_then_b",
+        "persisted_type_id": "online:波动:0",
+        "genuine_physical": 0,
+        "genuine_abstract": 15,
+        "uncertain_members": 0,
+        "triable": false
+      },
+      {
+        "suspect_id": "56595fa27e26a600f120cebc495958b5ffbdea6f72ddbdcde8399136f3e0d440",
+        "surface": "波动",
+        "order": "a_then_b",
+        "persisted_type_id": "online:波动:1",
+        "genuine_physical": 0,
+        "genuine_abstract": 9,
+        "uncertain_members": 0,
+        "triable": false
+      },
+      {
+        "suspect_id": "83d19da9c5df8e6f93495dd61037c1a60af7d54f009546e9f3aaff6572986c86",
+        "surface": "波动",
+        "order": "a_then_b",
+        "persisted_type_id": "online:波动:2",
+        "genuine_physical": 0,
+        "genuine_abstract": 6,
+        "uncertain_members": 0,
+        "triable": false
+      },
+      {
+        "suspect_id": "0c883e0ea95a60ced4f0c58a78e44d9e5dad7fd32867cb85ca28fc7578318453",
+        "surface": "压力",
+        "order": "b_then_a",
+        "persisted_type_id": "online:压力:1",
+        "genuine_physical": 0,
+        "genuine_abstract": 7,
+        "uncertain_members": 0,
+        "triable": false
+      },
+      {
+        "suspect_id": "60dc89dc9b3737c9d74396ad246d5a0bde8d35c4324343534df50fbd18402959",
+        "surface": "压力",
+        "order": "b_then_a",
+        "persisted_type_id": "online:压力:0",
+        "genuine_physical": 0,
+        "genuine_abstract": 15,
+        "uncertain_members": 0,
+        "triable": false
+      },
+      {
+        "suspect_id": "24ecd1d8cfee174357580d66ccf83ad4e2bd5181bcb9fff3ee0d252aa4b2e170",
+        "surface": "压力",
+        "order": "b_then_a",
+        "persisted_type_id": "online:压力:2",
+        "genuine_physical": 2,
+        "genuine_abstract": 3,
+        "uncertain_members": 0,
+        "triable": true
+      },
+      {
+        "suspect_id": "af0bda24a31bbfc92261ac1dee04e3a0b37bbfb9e3455f6ba675bc90722f5b1e",
+        "surface": "压力",
+        "order": "b_then_a",
+        "persisted_type_id": "online:压力:3",
+        "genuine_physical": 0,
+        "genuine_abstract": 4,
+        "uncertain_members": 0,
+        "triable": false
+      },
+      {
+        "suspect_id": "bb011fb7d7ccca8a87b7f85d6f46d8d602fe1f2354f7c52a69e6c943a29d1f4d",
+        "surface": "波动",
+        "order": "b_then_a",
+        "persisted_type_id": "online:波动:1",
+        "genuine_physical": 0,
+        "genuine_abstract": 8,
+        "uncertain_members": 0,
+        "triable": false
+      },
+      {
+        "suspect_id": "b125f3505a33f64a286591bacb6c1f491777638dbb5218bd1fdf1e04891ea1fd",
+        "surface": "波动",
+        "order": "b_then_a",
+        "persisted_type_id": "online:波动:0",
+        "genuine_physical": 0,
+        "genuine_abstract": 20,
+        "uncertain_members": 0,
+        "triable": false
+      },
+      {
+        "suspect_id": "9de40c0f5eb03b79ca00ba90a94aa5696434729b88b9e55728bdadc61cb1870a",
+        "surface": "波动",
+        "order": "b_then_a",
+        "persisted_type_id": "online:波动:3",
+        "genuine_physical": 0,
+        "genuine_abstract": 5,
+        "uncertain_members": 0,
+        "triable": false
+      },
+      {
+        "suspect_id": "bac10174cc5390ae90dfd6471aaf7007243bdb3123a6f9fc7f21217574b9e576",
+        "surface": "结构",
+        "order": "b_then_a",
+        "persisted_type_id": "online:结构:2",
+        "genuine_physical": 1,
+        "genuine_abstract": 3,
+        "uncertain_members": 0,
+        "triable": false
+      },
+      {
+        "suspect_id": "b1ab79d2a0c32519329ff5fbeb6a713a1036a964d8e4f49bf62f422c24fb7b8d",
+        "surface": "压力",
+        "order": "interleaved",
+        "persisted_type_id": "online:压力:4",
+        "genuine_physical": 0,
+        "genuine_abstract": 4,
+        "uncertain_members": 0,
+        "triable": false
+      },
+      {
+        "suspect_id": "4406c3455e959681556e80bd2149c70195c4c2d85d66bb612f72ea40afb4f760",
+        "surface": "波动",
+        "order": "interleaved",
+        "persisted_type_id": "online:波动:0",
+        "genuine_physical": 0,
+        "genuine_abstract": 21,
+        "uncertain_members": 0,
+        "triable": false
+      },
+      {
+        "suspect_id": "59dfc41666ce1cfe2d2bdbf47105c57a46e2b91cc0f754edc7a3702917e98142",
+        "surface": "结构",
+        "order": "interleaved",
+        "persisted_type_id": "online:结构:1",
+        "genuine_physical": 1,
+        "genuine_abstract": 4,
+        "uncertain_members": 0,
+        "triable": false
+      },
+      {
+        "suspect_id": "03ef26bdbf8ec4f6b7f589cfdb0e79667db20a2395c9600d98eb6920c19e948b",
+        "surface": "力",
+        "order": "interleaved",
+        "persisted_type_id": "online:力:0",
+        "genuine_physical": 2,
+        "genuine_abstract": 4,
+        "uncertain_members": 0,
+        "triable": true
+      },
+      {
+        "suspect_id": "135c37acd318555750e569cc3a51bfb89a072b2b5a3db3f8ff2762deddeb8080",
+        "surface": "压力",
+        "order": "original_source_order",
+        "persisted_type_id": "online:压力:4",
+        "genuine_physical": 0,
+        "genuine_abstract": 4,
+        "uncertain_members": 0,
+        "triable": false
+      },
+      {
+        "suspect_id": "51224ddb095cd062e486ec67a6eb786d00bb355f79d9972ea9dc107d7e4a8cd9",
+        "surface": "波动",
+        "order": "original_source_order",
+        "persisted_type_id": "online:波动:0",
+        "genuine_physical": 0,
+        "genuine_abstract": 25,
+        "uncertain_members": 0,
+        "triable": false
+      },
+      {
+        "suspect_id": "a62d19f2ffda05e6fa403505ed543a73f3c497af01739b32b77e0397558481c7",
+        "surface": "波动",
+        "order": "original_source_order",
+        "persisted_type_id": "online:波动:1",
+        "genuine_physical": 0,
+        "genuine_abstract": 7,
+        "uncertain_members": 0,
+        "triable": false
+      },
+      {
+        "suspect_id": "a19eb2711e47699fbe550c30fc0a591fec5e68c8a05c19053939e200ca664db6",
+        "surface": "结构",
+        "order": "original_source_order",
+        "persisted_type_id": "online:结构:1",
+        "genuine_physical": 1,
+        "genuine_abstract": 3,
+        "uncertain_members": 0,
+        "triable": false
+      }
+    ]
+  },
+  "counterfactual_supported": false,
+  "narrow_pilot_supported": true,
+  "triable_surfaces": [
+    "力",
+    "压力"
+  ],
+  "replacement_requirements": [
+    {
+      "surface": "力",
+      "sense": "physical",
+      "domain": "biomechanics_sport",
+      "split": "heldout_probe",
+      "replace": 8
+    },
+    {
+      "surface": "力",
+      "sense": "physical",
+      "domain": "biomechanics_sport",
+      "split": "learning",
+      "replace": 13
+    },
+    {
+      "surface": "力",
+      "sense": "physical",
+      "domain": "fundamental_physics",
+      "split": "heldout_probe",
+      "replace": 1
+    },
+    {
+      "surface": "力",
+      "sense": "physical",
+      "domain": "fundamental_physics",
+      "split": "learning",
+      "replace": 13
+    },
+    {
+      "surface": "力",
+      "sense": "physical",
+      "domain": "mechanics",
+      "split": "heldout_probe",
+      "replace": 6
+    },
+    {
+      "surface": "力",
+      "sense": "physical",
+      "domain": "mechanics",
+      "split": "learning",
+      "replace": 16
+    },
+    {
+      "surface": "压力",
+      "sense": "physical",
+      "domain": "atmospheric_fluid",
+      "split": "heldout_probe",
+      "replace": 1
+    },
+    {
+      "surface": "压力",
+      "sense": "physical",
+      "domain": "atmospheric_fluid",
+      "split": "learning",
+      "replace": 4
+    },
+    {
+      "surface": "压力",
+      "sense": "physical",
+      "domain": "engineering",
+      "split": "heldout_probe",
+      "replace": 14
+    },
+    {
+      "surface": "压力",
+      "sense": "physical",
+      "domain": "engineering",
+      "split": "learning",
+      "replace": 48
+    },
+    {
+      "surface": "压力",
+      "sense": "physical",
+      "domain": "medical",
+      "split": "learning",
+      "replace": 4
+    },
+    {
+      "surface": "波动",
+      "sense": "physical",
+      "domain": "electrical_signal",
+      "split": "heldout_probe",
+      "replace": 9
+    },
+    {
+      "surface": "波动",
+      "sense": "physical",
+      "domain": "electrical_signal",
+      "split": "learning",
+      "replace": 26
+    },
+    {
+      "surface": "波动",
+      "sense": "physical",
+      "domain": "environmental_measurement",
+      "split": "heldout_probe",
+      "replace": 1
+    },
+    {
+      "surface": "波动",
+      "sense": "physical",
+      "domain": "environmental_measurement",
+      "split": "learning",
+      "replace": 6
+    },
+    {
+      "surface": "波动",
+      "sense": "physical",
+      "domain": "medical_biological",
+      "split": "heldout_probe",
+      "replace": 1
+    },
+    {
+      "surface": "结构",
+      "sense": "physical",
+      "domain": "engineering_material",
+      "split": "heldout_probe",
+      "replace": 3
+    },
+    {
+      "surface": "结构",
+      "sense": "physical",
+      "domain": "engineering_material",
+      "split": "learning",
+      "replace": 5
+    }
+  ],
+  "minimum_replacement_rows": 179,
+  "source_hashes": {
+    "learning_corpus": "97f2527fb19133f34bfbbc461064e1e50e945a7fd7439c406da8eaa201e76eee",
+    "heldout_probes": "26b132c101a718f7b33434ad38f90ec52f63ad81b7cead9f931656e528dd968e",
+    "lab_ledger": "db9fdd8c0d2144c7c3e4a52432bffb6577f67d3690cf3db3ad44d062608470dc"
+  }
+}

@@ -330,6 +330,7 @@ logs/
 ├── 20260619.md
 ├── 20260620.md
 ├── 20260621.md
+├── 20260622.md
 ├── m6a_floor_diag.txt
 ├── m6a_probe_full_run.txt
 ├── m6a_profdrift_10k.txt
@@ -378,6 +379,31 @@ memory_store/
 │   ├── manifest.json
 │   ├── profiles.json
 │   └── watchlist_surface_summary.json
+├── m6b_overmerge_observation_1/
+│   ├── states/
+│   │   ├── a_then_b/
+│   │   │   ├── semantic_store.json
+│   │   │   ├── stream_state.json
+│   │   │   └── type_store.json
+│   │   ├── b_then_a/
+│   │   │   ├── semantic_store.json
+│   │   │   ├── stream_state.json
+│   │   │   └── type_store.json
+│   │   ├── interleaved/
+│   │   │   ├── semantic_store.json
+│   │   │   ├── stream_state.json
+│   │   │   └── type_store.json
+│   │   └── original_source_order/
+│   │       ├── semantic_store.json
+│   │       ├── stream_state.json
+│   │       └── type_store.json
+│   ├── cluster_snapshot.jsonl
+│   ├── floor.json
+│   ├── growth.jsonl
+│   ├── observation_summary.json
+│   ├── order_sensitivity.json
+│   ├── probe_confusion.jsonl
+│   └── scene_receipt.json
 ├── m6b_overmerge_preflight_0/
 │   ├── exposure_matrix.json
 │   ├── full_36_baseline.json
@@ -469,6 +495,7 @@ specs/
 ├── M6B_floor_repair_1_design.md
 ├── M6B_floor_repair_1_verify_design.md
 ├── M6B_floor_repair_scope_audit_design.md
+├── M6B_overmerge_label_audit_0_design.md
 ├── M6B_overmerge_observation_1_design.md
 ├── M6B_overmerge_preflight_0_design.md
 ├── M6B_poly_company_002_attribution_design.md
@@ -561,6 +588,7 @@ weilan/
 │   ├── m6a_scale_probe.py
 │   ├── m6b_30k_forensic_snapshot.py
 │   ├── m6b_30k_forensic_snapshot_check.py
+│   ├── m6b_crossdomain_corpus_quality_audit.py
 │   ├── m6b_entry1_detached_launcher.py
 │   ├── m6b_entry1_probe.py
 │   ├── m6b_failure_attribution_0.py
@@ -570,6 +598,8 @@ weilan/
 │   ├── m6b_floor_repair_1_verify_check.py
 │   ├── m6b_floor_repair_scope_audit.py
 │   ├── m6b_floor_repair_scope_audit_check.py
+│   ├── m6b_overmerge_label_audit_0.py
+│   ├── m6b_overmerge_label_audit_0_check.py
 │   ├── m6b_overmerge_observation_1.py
 │   ├── m6b_overmerge_observation_1_check.py
 │   ├── m6b_overmerge_preflight_0.py
