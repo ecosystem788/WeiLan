@@ -1,4 +1,4 @@
-"""M6B-OVERMERGE-PREFLIGHT-1: freeze the CORPUS-2 examination scene.
+"""M6B-OVERMERGE-PREFLIGHT-1: freeze the CORPUS-3 examination scene.
 
 This station proves inputs, production authorities, the real provider,
 four-order runner reachability, full-36 floor reproducibility, and the
@@ -18,20 +18,11 @@ import hashlib
 import json
 import platform
 import sys
+import tempfile
 from collections import Counter
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Mapping, Sequence, Tuple
 
-from weilan.lab.crossdomain_corpus_m6b_2_check import (
-    CheckFailure as CorpusCheckFailure,
-    PUBLIC_KEYS,
-    check_dedup,
-    check_no_deferred,
-    check_no_leakage,
-    check_orders,
-    check_provisional,
-    check_slots,
-)
 from weilan.lab.m6b_overmerge_preflight_0 import (
     EXPECTED_CONSTANTS,
     FORBIDDEN_PHASE_OUTPUTS,
@@ -57,11 +48,12 @@ from weilan.lab.m6b_overmerge_preflight_0 import (
     write_json,
 )
 from weilan.language_ingress.role_rules import PROPERTY_PAIR_THRESHOLD
+from weilan.runtime.scheduler import FrameStreamScheduler
 
 
 PROGRAM = "M6B-OVERMERGE-PREFLIGHT-1"
-CORPUS_STATION = "M6B-CROSSDOMAIN-CORPUS-2"
-CORPUS_DIR = ROOT / "corpus" / "crossdomain_m6b_2"
+CORPUS_STATION = "M6B-CROSSDOMAIN-CORPUS-3"
+CORPUS_DIR = ROOT / "corpus" / "crossdomain_m6b_3"
 OUTPUT_DIR = ROOT / "memory_store" / "m6b_overmerge_preflight_1"
 DESIGN_PATH = ROOT / "specs" / "M6B_overmerge_preflight_1_design.md"
 
@@ -72,26 +64,28 @@ ORDER_NAMES = (
     "original_source_order",
 )
 MILESTONES = (140, 280, 420, 560, 700)
-TARGET_SURFACES = ("力", "结构")
+TARGET_SURFACES = ("力", "流")
+RETIRED_SURFACES = ("结构",)
 DEFERRED_SURFACES = ("压力", "波动")
 SENSES = ("physical", "abstract")
 EXPECTED_BUCKETS = {
     "background:non_target:diverse_source",
     "力:physical",
     "力:abstract",
-    "结构:physical",
-    "结构:abstract",
+    "流:physical",
+    "流:abstract",
 }
 EXPECTED_TOTALS = {
     "learning": 700,
     "probe": 100,
     "all": 800,
-    "new": 69,
-    "kept": 731,
+    "new": 200,
+    "kept": 600,
 }
 EXPECTED_MANIFEST_STATUS = "final_clean_corpus / final_double_reviewed_passed"
-EXPECTED_INTERRATER_ROWS = 69
-EXPECTED_REPLACEMENTS = 7
+EXPECTED_INTERRATER_ROWS = 280
+EXPECTED_REPLACEMENTS = 8
+PUBLIC_KEYS = {"sentence_id", "text", "source_ref"}
 
 FORMAL_INPUTS = (
     "manifest.json",
@@ -161,17 +155,17 @@ def validate_corpus_payload(
     _require(manifest.get("totals") == EXPECTED_TOTALS, "corpus totals moved")
     _require(audit_summary.get("totals") == EXPECTED_TOTALS, "audit totals moved")
     _require(manifest.get("scope_surfaces") == list(TARGET_SURFACES), "scope surfaces moved")
+    _require(manifest.get("retired_surfaces") == list(RETIRED_SURFACES), "retired surfaces moved")
     _require(
         manifest.get("deferred_surfaces") == list(DEFERRED_SURFACES),
         "deferred surfaces moved",
     )
 
-    statuses = [row.get("status") for row in interrater]
     _require(len(interrater) == EXPECTED_INTERRATER_ROWS, "interrater row count moved")
-    try:
-        check_provisional(manifest["status"], statuses)
-    except CorpusCheckFailure as exc:
-        raise PreflightBlocked(f"interrater finality failed: {exc}") from exc
+    _require(
+        all(row.get("status") == "double_reviewed_passed" for row in interrater),
+        "interrater is not uniformly double_reviewed_passed",
+    )
     _require(all(row.get("agreement") is True for row in interrater), "interrater disagreement remains")
     _require(
         all(row.get("second_judged_sense") != "uncertain" for row in interrater),
@@ -198,14 +192,36 @@ def validate_corpus_payload(
     _require(len(heldout) == EXPECTED_TOTALS["probe"], "heldout count moved")
     _require(len(ledger) == EXPECTED_TOTALS["all"], "ledger count moved")
     public = list(learning) + list(heldout)
-    try:
-        check_no_leakage(public)
-        check_dedup(public)
-        check_no_deferred(list(ledger), public)
-        check_slots(list(ledger))
-        check_orders(dict(orders), len(learning))
-    except CorpusCheckFailure as exc:
-        raise PreflightBlocked(f"CORPUS-2 structural check failed: {exc}") from exc
+    _require(all(set(row) == PUBLIC_KEYS for row in public), "public schema leaks labels")
+    _require(
+        len({row["sentence_id"] for row in public}) == len(public),
+        "duplicate public sentence_id",
+    )
+    _require(len({row["text"] for row in public}) == len(public), "duplicate public text")
+    slot_counts = Counter(
+        (row["target_surface"], row["verification_bucket"], row["split"])
+        for row in ledger
+        if row["target_surface"] in TARGET_SURFACES
+    )
+    for surface in TARGET_SURFACES:
+        for sense in SENSES:
+            _require(
+                slot_counts[(surface, f"{surface}:{sense}", "learning")] == 75,
+                f"{surface}:{sense} learning slot moved",
+            )
+            _require(
+                slot_counts[(surface, f"{surface}:{sense}", "heldout_probe")] == 25,
+                f"{surface}:{sense} probe slot moved",
+            )
+    _require(
+        all(row["target_surface"] not in DEFERRED_SURFACES for row in ledger),
+        "deferred target surface leaked",
+    )
+    _require(
+        all(row["target_surface"] not in RETIRED_SURFACES for row in ledger),
+        "retired target surface leaked",
+    )
+    _require(set(orders) == set(ORDER_NAMES), "order set moved")
 
     learning_ids = {row["sentence_id"] for row in learning}
     heldout_ids = {row["sentence_id"] for row in heldout}
@@ -248,8 +264,15 @@ def validate_corpus_payload(
         )
 
     _require(set(provenance.get("deferred_surfaces", [])) == set(DEFERRED_SURFACES), "provenance deferred set moved")
-    _require(len(provenance.get("kept", [])) == EXPECTED_TOTALS["kept"], "provenance kept count moved")
-    _require(len(provenance.get("new", [])) == EXPECTED_TOTALS["new"], "provenance new count moved")
+    _require(set(provenance.get("retired_surfaces", [])) == set(RETIRED_SURFACES), "provenance retired set moved")
+    _require(
+        len(provenance.get("carried_from_corpus2", [])) == EXPECTED_TOTALS["kept"],
+        "provenance carried count moved",
+    )
+    _require(
+        len(provenance.get("new_liu", [])) == EXPECTED_TOTALS["new"],
+        "provenance new 流 count moved",
+    )
 
 
 def corpus_receipt() -> Tuple[dict, dict, Dict[str, List[dict]], List[dict]]:
@@ -290,6 +313,42 @@ def corpus_receipt() -> Tuple[dict, dict, Dict[str, List[dict]], List[dict]]:
     return receipt, manifest, orders, ledger
 
 
+def build_surface_observability_receipt(
+    orders: Mapping[str, Sequence[dict]],
+    ledger: Sequence[dict],
+    provider: Any,
+) -> dict:
+    """Prove both target surfaces become online clusters in a fresh namespace."""
+    order = orders["original_source_order"]
+    public_by_id = {row["sentence_id"]: row for row in order}
+    samples = []
+    sample_ids = {}
+    for surface in TARGET_SURFACES:
+        ids = [
+            row["sentence_id"]
+            for row in ledger
+            if row["target_surface"] == surface and row["split"] == "learning"
+        ][:4]
+        _require(len(ids) == 4, f"surface observability sample missing: {surface}")
+        sample_ids[surface] = ids
+        samples.extend(public_by_id[sentence_id]["text"] for sentence_id in ids)
+    with tempfile.TemporaryDirectory(prefix="weilan_preflight1_surface_") as tmp:
+        scheduler = FrameStreamScheduler(Path(tmp), provider=provider)
+        scheduler.run(samples)
+        clustered = sorted(set(TARGET_SURFACES) & set(scheduler._online.clusters))
+        retired = sorted(set(RETIRED_SURFACES) & set(scheduler._online.clusters))
+    _require(clustered == sorted(TARGET_SURFACES), f"target surfaces did not cluster: {clustered}")
+    _require(not retired, f"retired surfaces clustered in target smoke: {retired}")
+    return {
+        "status": "pass",
+        "fresh_namespace": True,
+        "sample_size_per_surface": 4,
+        "sample_sentence_ids": sample_ids,
+        "clustered_target_surfaces": clustered,
+        "retired_surface_clusters": retired,
+    }
+
+
 def _main_bucket(verification_bucket: str) -> str:
     if verification_bucket == "background:non_target:diverse_source":
         return "background"
@@ -320,7 +379,7 @@ def build_exposure_matrix(
                 _subdomain_bucket(ledger_by_id[row["sentence_id"]])
                 for row in prefix
             )
-            _require(set(exposure).issubset({"background", "力:physical", "力:abstract", "结构:physical", "结构:abstract"}), "exposure contains an invalid bucket")
+            _require(set(exposure).issubset({"background", "力:physical", "力:abstract", "流:physical", "流:abstract"}), "exposure contains an invalid bucket")
             rows.append(
                 {
                     "order": order_name,
@@ -515,6 +574,9 @@ def run_preflight(output_dir: Path = OUTPUT_DIR) -> dict:
         constants = freeze_production_constants()
         provider, provider_receipt = freeze_provider()
         corpus, _manifest, orders, ledger = corpus_receipt()
+        corpus["surface_observability"] = build_surface_observability_receipt(
+            orders, ledger, provider
+        )
         schema = build_schema_contract()
         scene = build_scene(constants, provider_receipt, corpus, schema)
         exposure = build_exposure_matrix(orders, ledger)
@@ -546,9 +608,10 @@ def run_preflight(output_dir: Path = OUTPUT_DIR) -> dict:
         "counterfactual_executed": False,
         "overmerge_verdict_emitted": False,
         "checks": {
-            "corpus2_final_artifacts": "pass",
+            "corpus3_final_artifacts": "pass",
             "interrater_finality": "pass",
             "two_surface_deferred_boundary": "pass",
+            "target_surface_cluster_observability": "pass",
             "production_scene_frozen": "pass",
             "real_provider": "pass",
             "four_order_smoke": "pass",

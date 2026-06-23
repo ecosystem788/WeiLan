@@ -117,7 +117,7 @@ python -m weilan.lab.crossdomain_corpus_m6b_3_check
 3. 结构 退役、压力/波动 deferred 零进入；
 4. 力 与 流 char 级均成系统簇（可观察性牙绿）；
 5. 零标签泄露、四 order id 一致、与 CORPUS-1/2 交叉去重；
-6. builder + check（入 FAST）通过；mutation teeth 全抓坏路。
+6. builder + 专站 check 通过（不入 FAST）；mutation teeth 全抓坏路。
 ```
 
 ## 9. 不做清单

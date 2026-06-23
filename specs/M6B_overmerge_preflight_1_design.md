@@ -1,48 +1,51 @@
-# M6B-OVERMERGE-PREFLIGHT-1 设计（CORPUS-2 过合并审判前置冻结）
+# M6B-OVERMERGE-PREFLIGHT-1 设计（CORPUS-3 力/流现场重冻）
 
-状态：**已实现、运行并通过专站检查；`preflight_ready`（2026-06-22）**。
+状态：**CORPUS-3 重冻已实现并通过专站检查；`preflight_ready`（2026-06-23）**。
 
 归属：
 
 ```text
-M6B-CROSSDOMAIN-CORPUS-2（final double-reviewed）
+M6B-CROSSDOMAIN-CORPUS-3（final double-reviewed）
 → M6B-OVERMERGE-PREFLIGHT-1（本站）
 → M6B-OVERMERGE-OBSERVATION-2（新现场观察）
 → M6B-OVERMERGE-COUNTERFACTUAL-1（仅消费新观察封存嫌疑）
 ```
 
-性质：本站只冻结并验证 CORPUS-2 的输入身份、production scene（生产现场）、四顺序 runner、
+性质：本站只冻结并验证 CORPUS-3 的输入身份、production scene（生产现场）、四顺序 runner、
 完整 36 题 floor（地板）、exposure matrix（暴露矩阵）与后续输出 contract（契约）。
 本站不运行正式 Observation（观察），不挑 suspect（嫌疑），不执行 Counterfactual（反事实干预），
 不输出任何 overmerge verdict（过合并判决），不修改信号侧、本体、tokenizer、阈值或语料。
 
 证据指针：
 
-- 新语料设计与 final 交付：`specs/M6B_crossdomain_corpus_2_design.md`
-- 新语料工件：`corpus/crossdomain_m6b_2/`
+- 新语料设计与 final 交付：`specs/M6B_crossdomain_corpus_3_design.md`
+- 新语料工件：`corpus/crossdomain_m6b_3/`
 - 旧冻结机制参考：`specs/M6B_overmerge_preflight_0_design.md`
 - 旧观察机制与病理定义参考：`specs/M6B_overmerge_observation_1_design.md`
 - 旧现场与 137 suspects（嫌疑）仅作诊断历史，不是本站输入。
 
 ## 0. 为什么必须重开 PREFLIGHT
 
-CORPUS-2 不是 CORPUS-1 的原地修补，而是新的考试身份：
+CORPUS-3 不是旧 CORPUS-2 scene 的原地修补，而是新的考试身份：
 
-- surface（表层词）从 4 个缩为 **力 / 结构** 2 个；
+- surface（表层词）从 **力 / 结构** 改为 **力 / 流**；
 - learning 从 1000 改为 **700**，held-out probe（留出探针）从 200 改为 **100**；
 - 配额主轴从 `(surface, sense, domain)` 改为 **surface×sense**；
 - domain（领域）降为 lab-side `subdomain_hint（子域提示）`，不再承载配额或主定罪；
 - 压力 / 波动为 `source_supply_blocked / deferred`，不在本现场；
-- CORPUS-2 已完成双审，manifest 为
+- CORPUS-3 已完成双审，manifest 为
   `final_clean_corpus / final_double_reviewed_passed`。
+- `结构` 已退役；CORPUS-3 专站 check 已用当前 tokenizer/provider/online former 从空状态
+  实际证成 `力` 与 `流` 都能形成系统簇。
 
-因此 PREFLIGHT-0 的 scene、exposure matrix、floor baseline 与 schema contract 均不能继承。
+因此旧 PREFLIGHT-1（CORPUS-2 / 力+结构）的 scene、exposure matrix、floor baseline 与
+schema contract 均不能继承。
 OBSERVATION-1 的正式工件、137 条 sealed suspects（封存嫌疑）和旧 scene fingerprint
 只能解释 CORPUS-1 历史，不得接入新观察或后续反事实。
 
 ## 1. 一句话目标
 
-在 append-only online type former（仅追加在线类型形成器）重新受审前，证明 CORPUS-2 的四种真实顺序
+在 append-only online type former（仅追加在线类型形成器）重新受审前，证明 CORPUS-3 的四种真实顺序
 可在同一个全新冻结现场下从空状态消费；700 条 learning 的真实前缀暴露、100 条 held-out probe、
 完整 36 题 floor、production 常量与 provider（嵌入提供器）均可复核；后续 OBSERVATION-2 所需 schema
 已按 **2 surface + surface×sense + subdomain_hint 审计降级**预注册。
@@ -67,19 +70,19 @@ OBSERVATION-1 的正式工件、137 条 sealed suspects（封存嫌疑）和旧 
 必须从 fresh process（新进程）冷读：
 
 ```text
-corpus/crossdomain_m6b_2/manifest.json
-corpus/crossdomain_m6b_2/audit_summary.json
-corpus/crossdomain_m6b_2/artifact_precheck.json
-corpus/crossdomain_m6b_2/interrater_audit.jsonl
-corpus/crossdomain_m6b_2/interrater_summary.json
-corpus/crossdomain_m6b_2/learning_corpus.json
-corpus/crossdomain_m6b_2/heldout_probes.json
-corpus/crossdomain_m6b_2/lab_ledger.jsonl
-corpus/crossdomain_m6b_2/provenance.json
-corpus/crossdomain_m6b_2/orders/a_then_b.json
-corpus/crossdomain_m6b_2/orders/b_then_a.json
-corpus/crossdomain_m6b_2/orders/interleaved.json
-corpus/crossdomain_m6b_2/orders/original_source_order.json
+corpus/crossdomain_m6b_3/manifest.json
+corpus/crossdomain_m6b_3/audit_summary.json
+corpus/crossdomain_m6b_3/artifact_precheck.json
+corpus/crossdomain_m6b_3/interrater_audit.jsonl
+corpus/crossdomain_m6b_3/interrater_summary.json
+corpus/crossdomain_m6b_3/learning_corpus.json
+corpus/crossdomain_m6b_3/heldout_probes.json
+corpus/crossdomain_m6b_3/lab_ledger.jsonl
+corpus/crossdomain_m6b_3/provenance.json
+corpus/crossdomain_m6b_3/orders/a_then_b.json
+corpus/crossdomain_m6b_3/orders/b_then_a.json
+corpus/crossdomain_m6b_3/orders/interleaved.json
+corpus/crossdomain_m6b_3/orders/original_source_order.json
 ```
 
 不得从 builder 进程内存、CORPUS-1 文件或旧 PREFLIGHT 工件补字段。
@@ -93,9 +96,10 @@ manifest.status = final_clean_corpus / final_double_reviewed_passed
 learning = 700
 heldout_probe = 100
 all = 800
-scope_surfaces = [力, 结构]
+scope_surfaces = [力, 流]
+retired_surfaces = [结构]
 deferred_surfaces = [压力, 波动]
-interrater_current_rows = 69
+interrater_current_rows = 280
 interrater_status_set = {double_reviewed_passed}
 unresolved_conflicts = 0
 ```
@@ -105,8 +109,8 @@ unresolved_conflicts = 0
 ```text
 力:physical   = 75 learning + 25 heldout
 力:abstract   = 75 learning + 25 heldout
-结构:physical = 75 learning + 25 heldout
-结构:abstract = 75 learning + 25 heldout
+流:physical   = 75 learning + 25 heldout
+流:abstract   = 75 learning + 25 heldout
 background    = 400 learning
 ```
 
@@ -167,7 +171,9 @@ alias_guessing = false
 - scheduler authority、源码 hash、storage backend、recall 开关；
 - controlled 42 items、scorer map 与 role rule hash；
 - Git commit、branch、dirty paths、Python、platform；
-- CORPUS-2 全文件 hash、四 order hash、interrater final receipt hash。
+- CORPUS-3 全文件 hash、四 order hash、interrater final receipt hash。
+- fresh namespace 中每个目标 surface 各取 4 条 learning，实际 ingest 后 `力` / `流`
+  都须进入 online clusters；`结构` 不得出现。
 
 真实站禁止 `hash_fallback_64d`。real provider 不可用即
 `blocked_provider_unavailable`，不得降级继续。
@@ -199,7 +205,7 @@ original_source_order
 
 ## 6. 新里程碑与 exposure matrix
 
-CORPUS-2 learning 总量为 700，旧里程碑 `100/250/500/750/1000` 不可复用。
+CORPUS-3 learning 总量为 700，旧里程碑 `100/250/500/750/1000` 不可复用。
 PREFLIGHT-1 预注册 corpus-relative quintiles（语料相对五等分）：
 
 ```text
@@ -221,8 +227,8 @@ PREFLIGHT-1 预注册 corpus-relative quintiles（语料相对五等分）：
 background
 力:physical
 力:abstract
-结构:physical
-结构:abstract
+流:physical
+流:abstract
 ```
 
 每行还保存：
@@ -307,7 +313,7 @@ post-observation floor rows = 4 × 36 = 144
 病理主轴：
 
 ```text
-surface ∈ {力, 结构}
+surface ∈ {力, 流}
 sense ∈ {physical, abstract}
 MIN_SIDE = 2
 ```
@@ -422,9 +428,9 @@ inconclusive
 
 ```text
 program = M6B-OVERMERGE-PREFLIGHT-1
-corpus_station = M6B-CROSSDOMAIN-CORPUS-2
+corpus_station = M6B-CROSSDOMAIN-CORPUS-3
 corpus_manifest_status = final_clean_corpus / final_double_reviewed_passed
-scope_surfaces = [力, 结构]
+scope_surfaces = [力, 流]
 deferred_surfaces = [压力, 波动]
 learning_count = 700
 probe_count = 100
@@ -440,7 +446,7 @@ scene fingerprint 由以下 canonical payload 计算：
 production constants receipts
 provider receipt
 tokenizer/lexicon/scorer/scheduler hashes
-CORPUS-2 formal input hashes
+CORPUS-3 formal input hashes
 interrater final receipt hash
 orders and milestones
 floor policy
@@ -478,7 +484,7 @@ PREFLIGHT-1 check 属一次性 scene gate：需要真实 gitignored 工件，不
 
 以下全部通过才可输出 `preflight_ready`：
 
-1. CORPUS-2 全工件冷读、final 双审状态、计数、schema、成员、checksum、deferred 排除全通过；
+1. CORPUS-3 全工件冷读、final 双审状态、计数、schema、成员、checksum、retired/deferred 排除全通过；
 2. production constants authority、tokenizer、provider、scheduler、scorer、环境全部冻结；
 3. real provider 可用；
 4. 四 order 前 4 条 smoke 各重放两次，path 可达、确定且 namespace 已删除；
@@ -486,7 +492,8 @@ PREFLIGHT-1 check 属一次性 scene gate：需要真实 gitignored 工件，不
 6. 完整 36 题两 policy 均逐题可重放且确定；
 7. OBSERVATION-2 schema 已冻结为 2 surface / 700 learning / 100 probe；
 8. phase boundary 无 Observation 嫌疑、Counterfactual 动作或最终 verdict 泄露；
-9. scene 明确拒绝继承 PREFLIGHT-0 / OBSERVATION-1 身份与嫌疑。
+9. scene 明确拒绝继承旧 CORPUS-2 PREFLIGHT-1 / OBSERVATION-1 身份与嫌疑；
+10. fresh namespace 实际 ingest 后 `力` / `流` 均形成系统簇，`结构` 不出现。
 
 输出只能是：
 
@@ -499,7 +506,7 @@ preflight_blocked
 
 - manifest 改回 provisional，或任一 interrater 行不是 `double_reviewed_passed`
   → corpus finality check 必红；
-- 恢复任一被替换的 7 条脏句，或使 7 条 replacement 映射缺失
+- 恢复任一被替换的 8 条冲突句，或使 8 条 replacement 映射缺失
   → corpus identity/provenance check 必红；
 - 将压力 / 波动放回 ledger target bucket
   → deferred check 必红；
@@ -537,7 +544,7 @@ preflight_blocked
 - 不修改 type former、recall、scheduler、scorer、tokenizer、lexicon 或阈值；
 - 不新增 collapse/regroup；
 - 不把 `subdomain_hint` 当语义真值或系统标签；
-- 不把 CORPUS-2 final 推导成系统健康；
+- 不把 CORPUS-3 final 推导成系统健康；
 - 不比较旧、新 floor 数字并解释能力变化；
 - 不因 smoke 或 baseline 结果反向修改通过线。
 
@@ -562,10 +569,13 @@ python -m weilan.lab.m6b_overmerge_preflight_1_check
 RESULT: PASS
 ```
 
-冻结结果：
+CORPUS-3 重冻结果：
 
-- CORPUS-2 final 身份、69 条 interrater 全通过、7 条替换回执通过；
+- scene fingerprint 以 `memory_store/m6b_overmerge_preflight_1/scene.json` 为唯一权威；
+- CORPUS-3 final 身份、280 条当前 interrater 全通过、8 条替换回执通过；
 - 四 order×五里程碑 exposure matrix 共 20 行，700 endpoint 为 background 400 + 四桶各 75；
+- fresh namespace 各取 4 条目标 learning 实际 ingest，`力` / `流` 均形成 online cluster，
+  `结构` 零出现；
 - 四 order smoke 各双重放，path 可达、确定、namespace 删除；
 - full-36：controlled reference 30/36，scene baseline 33/36；仅作同现场比较，禁止能力解释；
 - OBSERVATION-2 contract 固定 40 growth / 2000 probe / 144 post-floor 行；
@@ -574,4 +584,6 @@ RESULT: PASS
   防止冻结后 authority 文件漂移；
 - 未运行 OBSERVATION-2，未生成任何新嫌疑或 overmerge verdict。
 
-本站 `completed`；路由到 `M6B-OVERMERGE-OBSERVATION-2 / ready_for_design`。
+本站 `completed`；路由到 `M6B-OVERMERGE-OBSERVATION-2`。正式 Observation 仍须在 tracked
+authority/spec/runner 干净提交后再次生成同口径 scene，不得直接把当前 dirty-worktree scene
+当最终开跑授权。

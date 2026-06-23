@@ -108,13 +108,13 @@ def _fixture_payloads() -> Dict[str, Any]:
                     ],
                 ),
                 (
-                    "结构",
-                    "structure-a",
+                    "流",
+                    "flow-a",
                     [("physical", "building"), ("physical", "building")],
                 ),
                 (
-                    "结构",
-                    "structure-b",
+                    "流",
+                    "flow-b",
                     [("physical", "cell"), ("physical", "cell")],
                 ),
             )
@@ -524,7 +524,7 @@ def main() -> int:
             print(f"[check] {name}: FAIL — {exc}")
 
     run("production_validator_tiny_sealed_fixture", check_fixture_validator)
-    run("corpus2_surface_sense_bucket_parser_and_domain_rejection", check_bucket_parser)
+    run("corpus3_surface_sense_bucket_parser_and_domain_rejection", check_bucket_parser)
     run("legacy_1000_milestone_rejected", check_legacy_1000_milestone_tooth)
     run("legacy_prefix_sentence_ids_hash_rejected", check_legacy_prefix_hash_tooth)
     run("subdomain_oversplit_exemption_rejected", check_subdomain_oversplit_exemption_tooth)

@@ -1,18 +1,18 @@
 # M6B-OVERMERGE-OBSERVATION-2 设计（干净双审语料上的证物观察与嫌疑封存）
 
-状态：**考前申报已冻结，待实现；尚未运行正式 Observation（2026-06-22）**。
+状态：**考前申报与 phase-1 validator 已就位；CORPUS-3 PREFLIGHT-1 已重冻，正式 Observation 尚未运行（2026-06-23）**。
 
 归属：
 
 ```text
-M6B-CROSSDOMAIN-CORPUS-2（final，已完成）
+M6B-CROSSDOMAIN-CORPUS-3（final，已完成）
 → M6B-OVERMERGE-PREFLIGHT-1（preflight_ready，已完成）
 → M6B-OVERMERGE-OBSERVATION-2（本站）
 → M6B-OVERMERGE-COUNTERFACTUAL-1（只消费本站新封存嫌疑）
 ```
 
 性质：本站是新 scene 下的**证物观察与嫌疑封存站**。只观察现有 append-only online
-type former（仅追加在线类型形成器）在 CORPUS-2 干净双审语料上的结构与后果；不修改系统，
+type former（仅追加在线类型形成器）在 CORPUS-3 干净双审语料上的结构与后果；不修改系统，
 不执行 freeze / split / lineage isolation（冻结 / 拆分 / 血统隔离），不输出最终 verdict
 （裁决），不推荐反事实动作，不建 collapse / regroup。
 
@@ -20,7 +20,7 @@ type former（仅追加在线类型形成器）在 CORPUS-2 干净双审语料�
 
 - 路线总纲：`specs/M6B_failure_attribution_and_overmerge_falsification_design.md`
 - 前置冻结：`specs/M6B_overmerge_preflight_1_design.md`
-- 跨域语料：`specs/M6B_crossdomain_corpus_2_design.md`
+- 跨域语料：`specs/M6B_crossdomain_corpus_3_design.md`
 - 冻结现场：`memory_store/m6b_overmerge_preflight_1/`
 - 当前行动路由：`PROJECT_CONTROL.json`
 
@@ -49,7 +49,7 @@ learning corpus（学习语料），于 `140 / 280 / 420 / 560 / 700` 固定里�
 - oversplit（过拆）嫌疑是否只是正常 subdomain（子域）细粒度；
 - 某个嫌疑应采用 freeze、split 还是 lineage isolation；
 - 是否应建 semantic collapse / regroup；
-- CORPUS-2 是否“改善了能力”；
+- CORPUS-3 是否“改善了能力”；
 - 如何提高 floor、probe 或任何能力分数。
 
 `no_obvious_pathology` 只表示本站没有观察到预注册结构嫌疑，不等于
@@ -82,10 +82,11 @@ OBSERVATION-1 中以下机制可作为实现参考：
 
 实现必须是独立模块，禁止把 OBSERVATION-1 工件目录作为输入或候选池。
 
-### 3.2 CORPUS-2 新口径
+### 3.2 CORPUS-3 新口径
 
 ```text
-target surfaces = [力, 结构]
+target surfaces = [力, 流]
+retired surfaces = [结构]
 deferred surfaces = [压力, 波动]
 learning = 700
 heldout probes = 100
@@ -98,8 +99,8 @@ ledger 的目标桶只允许：
 ```text
 力:physical
 力:abstract
-结构:physical
-结构:abstract
+流:physical
+流:abstract
 background
 ```
 
@@ -127,12 +128,13 @@ preflight_summary.json
 必须确认：
 
 - `preflight_summary.status = preflight_ready`；
-- scene program、CORPUS-2 final manifest、69 条 interrater finality 与 7 条替换回执未漂移；
+- scene program、CORPUS-3 final manifest、280 条 interrater finality 与 8 条替换回执未漂移；
 - target / deferred surface、700 / 100 数量、四 order、五里程碑未漂移；
 - production constants authority 与 runtime 值未漂移；
 - tokenizer、lexicon、scheduler、role rules / live gate、scorer 当前源码 hash 未漂移；
 - real embedding provider kind、model ref、维度、canary vector hash 未漂移且无 fallback；
-- CORPUS-2 正式输入与 order 文件 checksum 未漂移；
+- CORPUS-3 正式输入与 order 文件 checksum 未漂移；
+- PREFLIGHT fresh-namespace observability receipt 仍证明 `力` / `流` 成簇且 `结构` 不出现；
 - `schema_contract.json` 与当前 OBSERVATION-2 validator 的 contract 一致；
 - scene 明确拒绝 predecessor scene / suspects reuse。
 
@@ -352,7 +354,7 @@ sha256(canonical_json({
 member_ref
 → frame index
 → order input sentence_id
-→ CORPUS-2 lab ledger
+→ CORPUS-3 lab ledger
 ```
 
 生成 `order_sensitivity.json#lab_evidence_index`。每个成员至少保存：
@@ -568,7 +570,7 @@ order_occurrences
 evidence_artifact_refs
 ```
 
-`surface` 必须非空且属于 `{力, 结构}`。probe-classification 型顺序嫌疑的 surface 必须由
+`surface` 必须非空且属于 `{力, 流}`。probe-classification 型顺序嫌疑的 surface 必须由
 `affected_probe_ids → probe_confusion.jsonl` 唯一连接并完全一致，禁止事后补空。
 
 `suspect_id` 使用 canonical JSON 计算 SHA-256。组成必须包含足以避免不同 kind / surface /
@@ -620,7 +622,7 @@ gitignored 正式工件的 tiny sealed fixture，并把 production validator、�
 以下全部满足，本站才可输出 `observation_complete`：
 
 1. 当前干净提交上重生成 PREFLIGHT-1，专站 check 通过，scene 逐项复验一致；
-2. CORPUS-2 仍为 final double-reviewed，deferred surface 零进入；
+2. CORPUS-3 仍为 final double-reviewed，retired/deferred surface 零进入；
 3. 四 order 全部独立空状态启动并消费正确 700 条；
 4. 20 个 milestone 前缀的 `consumed_sentence_ids_sha256`、exposure 与 subdomain audit
    均等于 PREFLIGHT-1；
@@ -643,7 +645,7 @@ gitignored 正式工件的 tiny sealed fixture，并把 production validator、�
 
 - PREFLIGHT-1 scene、design、tokenizer、lexicon、scheduler、role rules、scorer、provider 或
   production constant 任一 hash 漂移 → scene gate 必 blocked；
-- manifest 降回 provisional、任一 interrater 非 `double_reviewed_passed`、7 条替换回执漂移
+- manifest 降回 provisional、任一 interrater 非 `double_reviewed_passed`、8 条替换回执漂移
   → corpus finality 必 blocked；
 - 使用 PREFLIGHT-0 / OBSERVATION-1 fingerprint、baseline、state 或 suspect → predecessor
   isolation 必红；
@@ -660,7 +662,7 @@ gitignored 正式工件的 tiny sealed fixture，并把 production validator、�
 
 ### 12.3 标签隔离与 parser
 
-- parser 要求 `surface:sense:domain` 才能工作 → CORPUS-2 fixture 必红；
+- parser 要求 `surface:sense:domain` 才能工作 → CORPUS-3 fixture 必红；
 - 把 verification bucket / sense / subdomain_hint 注入 scheduler、former、recall、
   deposition 或 system snapshot → label-isolation check 必红；
 - 同 sense 跨 subdomain 命中被判 wrong/mixed → probe classifier 必红；
@@ -706,7 +708,7 @@ gitignored 正式工件的 tiny sealed fixture，并把 production validator、�
 - 不建 semantic collapse / regroup；
 - 不推荐 Counterfactual 动作；
 - 不输出最终 verdict；
-- 不把 CORPUS-2 final 推导成系统健康；
+- 不把 CORPUS-3 final 推导成系统健康；
 - 不比较旧新 floor 并解释能力变化；
 - 不因正式运行结果修改 §8 病理定义或 §11 通过线；
 - 不复用、迁移或修补 OBSERVATION-1 的 137 个嫌疑。
@@ -735,7 +737,7 @@ weilan/lab/m6b_overmerge_observation_2.py
 weilan/lab/m6b_overmerge_observation_2_check.py
 ```
 
-任何需要修改系统器官、阈值、CORPUS-2 或 PREFLIGHT-1 判据的问题，必须停止并记录为
+任何需要修改系统器官、阈值、CORPUS-3 或 PREFLIGHT-1 判据的问题，必须停止并记录为
 `observation_blocked` 或未决问题，不得在本站自行扩站。
 
 ## 15. 考前申报结论（2026-06-22）
@@ -769,7 +771,7 @@ weilan/lab/m6b_overmerge_observation_2_check.py
 
 - PREFLIGHT-1 六件工件冷读与 live scene gate；
 - OBSERVATION-2 production artifact validator；
-- CORPUS-2 原生 `surface:sense` bucket parser；
+- CORPUS-3 原生 `surface:sense` bucket parser；
 - 4 order×5 milestone 的 tiny sealed fixture（40 growth / 60 snapshot / 20 probe /
   144 floor，fixture suspects 不属于正式案卷）；
 - probe state before/after 逐位只读回执；
@@ -794,8 +796,8 @@ final verdict / counterfactual action
 python -m weilan.lab.m6b_overmerge_observation_2 --verify-preflight-only
 ```
 
-已冷读并复验当前 PREFLIGHT-1 六件工件，scene
-`4157c8668a2b26af531d7f33e2637b652c9ba8c4242d6272ad09e82d305c6d2e` 通过。
+已冷读并复验当前 CORPUS-3 PREFLIGHT-1 六件工件；scene fingerprint 以
+`memory_store/m6b_overmerge_preflight_1/scene.json` 为准。
 fixture check 已加入 FAST。正式 runner 尚未实现，直接调用模块而不带
 `--verify-preflight-only` 会明确 blocked。
 

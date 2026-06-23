@@ -9,14 +9,14 @@ OBSERVATION-2 第一阶段 validator/fixture check 入网后，回归网增至 3
 全网 `--all` 仍待提交前执行。
 回归网分层：快层 39 / 性能层 7 / 全网 46；日常跑快层，提交或推送前跑全网。
 <!-- doc_check:run_all_fast=39 perf=7 full=46 -->
-<!-- project_control:station=M6B-CROSSDOMAIN-CORPUS-3 -->
+<!-- project_control:station=M6B-OVERMERGE-PREFLIGHT-1 -->
 
 本文件只保存当前可依赖的测量事实、路线位置与开放缺口。设计归 `specs/`，裁决归
 `DECISIONS.md`，详细运行流水归 `logs/`，当前行动路由归 `PROJECT_CONTROL.json`。
 
 ## 当前路线
 
-- 当前站 `M6B-CROSSDOMAIN-CORPUS-3`（`completed`，2026-06-23）：surface-swap 重建已 final。
+- 当前站 `M6B-OVERMERGE-PREFLIGHT-1`（`completed`，2026-06-23）：已在 CORPUS-3 力/流现场重冻。
   `M6B-OVERMERGE-OBSERVATION-2` 已 `blocked`——正式 runner 动工撞 target-surface 可观察性 blocker：
   CORPUS-2 无空格生文本 char 级分词，多字面 `结构` 碎成 `结`/`构`、系统不成簇（`力` 单字正常）；
   jieba-repair 被证伪（jieba 溶 `力`：CORPUS-1 力 可观察靠 Leipzig 源预切而非 jieba）。裁决退役
@@ -26,13 +26,18 @@ OBSERVATION-2 第一阶段 validator/fixture check 入网后，回归网增至 3
   `final_clean_corpus / final_double_reviewed_passed`；力/background 逐条沿用 CORPUS-2，结构退役，
   压力/波动 deferred。正式专站 check 全绿，并用当前 tokenizer/provider/online former 从空状态实际
   证成 `力` 与 `流` 两个系统簇。check 暂未入 FAST（网仍 39/7/46）。下一步：以 CORPUS-3 重冻
-  PREFLIGHT-1；旧 `4157...` 力/结构 scene 已失效。详见 DECISIONS 2026-06-23 与
+  PREFLIGHT-1；旧 `4157...` 力/结构 scene 已失效。新 scene
+  `6fedd6bbf50ddc772c1dd6d93772c5d1977c85243080e4b72e394ebe29094d54`
+  冻结 CORPUS-3 final、力/流、700 learning / 100 probe、20 行 exposure、四 order smoke、
+  full-36 与 OBSERVATION-2 contract；另冻结 fresh namespace 实际成簇回执（力/流均成簇，结构零出现）。
+  preflight 专站 check 全绿，未运行正式 OBSERVATION-2。正式长跑仍须在 tracked authority/spec/runner
+  干净提交后重生成 scene。详见 DECISIONS 2026-06-23 与
   `specs/M6B_crossdomain_corpus_3_design.md`。
-- 前站 `M6B-OVERMERGE-OBSERVATION-2`（考前申报已冻结，第一阶段
+- 下一站 `M6B-OVERMERGE-OBSERVATION-2`（考前申报已冻结，第一阶段
   validator/parser/fixture 已实现，正式四 order runner 尚未实现，正式 Observation 未运行）；
   前置 `M6B-OVERMERGE-PREFLIGHT-1` 已 `preflight_ready`：scene
-  `4157c8668a2b26af531d7f33e2637b652c9ba8c4242d6272ad09e82d305c6d2e`，冻结 CORPUS-2 final、
-  力+结构 2 surface、700 learning / 100 probe、140/280/420/560/700 五里程碑、20 行 exposure、
+  `6fedd6bbf50ddc772c1dd6d93772c5d1977c85243080e4b72e394ebe29094d54`，冻结 CORPUS-3 final、
+  力+流 2 surface、700 learning / 100 probe、140/280/420/560/700 五里程碑、20 行 exposure、
   四 order smoke、full-36 与 OBSERVATION-2 schema；`subdomain_hint` 仅 lab-side，压力/波动 deferred。
   旧 PREFLIGHT-0 scene、OBSERVATION-1 工件与 137 suspects 不可继承。本站权威设计为
   `specs/M6B_overmerge_observation_2_design.md`；前置冻结设计见

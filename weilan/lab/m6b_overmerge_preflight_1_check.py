@@ -36,6 +36,7 @@ from weilan.lab.m6b_overmerge_preflight_1 import (
     TOKENIZER_PATH,
     build_exposure_matrix,
     build_schema_contract,
+    build_surface_observability_receipt,
     corpus_receipt,
 )
 from weilan.language_ingress.lexicon_zh import LEXICON_VERSION
@@ -73,8 +74,8 @@ EXPOSURE_KEYS = {
     "background",
     "力:physical",
     "力:abstract",
-    "结构:physical",
-    "结构:abstract",
+    "流:physical",
+    "流:abstract",
 }
 
 
@@ -222,7 +223,10 @@ def check(output_dir: Path = OUTPUT_DIR) -> dict:
     require(scene["provider"] == current_provider, "provider receipt moved")
 
     corpus, _manifest, orders, ledger = corpus_receipt()
-    require(scene["crossdomain"] == corpus, "CORPUS-2 receipt moved")
+    corpus["surface_observability"] = build_surface_observability_receipt(
+        orders, ledger, _provider
+    )
+    require(scene["crossdomain"] == corpus, "CORPUS-3 receipt moved")
     require(corpus["resolved_replacements"] == EXPECTED_REPLACEMENTS, "replacement receipt moved")
     expected_exposure = build_exposure_matrix(orders, ledger)
     require(exposure == expected_exposure, "exposure matrix moved")
@@ -241,8 +245,8 @@ def check(output_dir: Path = OUTPUT_DIR) -> dict:
         "background": 400,
         "力:abstract": 75,
         "力:physical": 75,
-        "结构:abstract": 75,
-        "结构:physical": 75,
+        "流:abstract": 75,
+        "流:physical": 75,
     }
     require(next(iter(endpoint.values())) == expected_endpoint, "endpoint exposure counts moved")
 
@@ -356,7 +360,7 @@ def main() -> int:
     if failures:
         print(f"RESULT: FAIL ({len(failures)} problems)")
         return 1
-    print("RESULT: PASS (CORPUS-2 final scene frozen; old identity and label leakage rejected)")
+    print("RESULT: PASS (CORPUS-3 final 力/流 scene frozen; old identity and label leakage rejected)")
     return 0
 
 

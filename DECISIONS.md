@@ -1473,3 +1473,15 @@
   tokenizer/provider/online former 证成 `力`/`流` 均形成系统簇，补上 PREFLIGHT-1 原漏牙。
   本站 `completed`，未入 FAST（39/7/46 不变）；下一站必须以 CORPUS-3 重冻 PREFLIGHT-1，旧
   力/结构 scene `4157c8…` 不得沿用，OBSERVATION-2 仍未运行。
+- **PREFLIGHT-1 已在 CORPUS-3 力/流现场重冻并 ready（2026-06-23，用户授权 Codex）**。
+  先修正 CORPUS-3 spec 残留矛盾：通过线改为“builder + 专站 check 通过（不入 FAST）”，与
+  §10 和 `run_all.py` 一致，回归计数仍 39/7/46。PREFLIGHT-1 的 corpus identity、formal hashes、
+  target buckets、interrater 门从 CORPUS-2/力+结构/69/7 全部迁移为
+  CORPUS-3/力+流/280/8；exposure endpoint 为 background 400 + 力/流四桶各 75。新增 scene 级
+  surface-observability receipt：fresh namespace 各取 4 条 learning，使用当前
+  tokenizer/provider/online former 实际 ingest，`力`/`流` 均形成系统簇、`结构` 零出现。
+  新 scene fingerprint =
+  `6fedd6bbf50ddc772c1dd6d93772c5d1977c85243080e4b72e394ebe29094d54`；
+  preflight run + check、OBSERVATION-2 phase-1 fixture、CORPUS-3 专站 check 全绿。
+  OBSERVATION-2 正式长跑仍未运行；其开跑前须在 tracked authority/spec/runner 干净提交后再次重冻，
+  当前 dirty-worktree scene 只证明新口径与仪器链可达，不替代正式 clean-commit scene。

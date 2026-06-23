@@ -1,7 +1,7 @@
 """M6B-OVERMERGE-OBSERVATION-2 phase-1 contracts and validators.
 
 This module deliberately does not run the formal four-order observation yet.
-It provides the live PREFLIGHT-1 gate, CORPUS-2 label parser, pathology
+It provides the live PREFLIGHT-1 gate, CORPUS-3 label parser, pathology
 classifiers, phase boundary, and the production artifact validator that the
 later runner must call before declaring ``observation_complete``.
 """
@@ -138,7 +138,7 @@ def write_jsonl(path: Path, rows: Iterable[Mapping[str, Any]]) -> None:
 
 
 def parse_verification_bucket(row: Mapping[str, Any]) -> dict:
-    """Parse CORPUS-2 buckets; target buckets are exactly surface:sense."""
+    """Parse CORPUS-3 buckets; target buckets are exactly surface:sense."""
 
     bucket = str(row["verification_bucket"])
     if bucket == "background:non_target:diverse_source":
@@ -153,9 +153,9 @@ def parse_verification_bucket(row: Mapping[str, Any]) -> dict:
             "verification_bucket": bucket,
         }
     parts = bucket.split(":")
-    require(len(parts) == 2, f"CORPUS-2 bucket must be surface:sense: {bucket}")
+    require(len(parts) == 2, f"CORPUS-3 bucket must be surface:sense: {bucket}")
     surface, sense = parts
-    require(surface in TARGET_SURFACES, f"bucket surface outside CORPUS-2: {surface}")
+    require(surface in TARGET_SURFACES, f"bucket surface outside CORPUS-3: {surface}")
     require(sense in {"physical", "abstract"}, f"bucket sense is invalid: {sense}")
     require(row.get("target_surface") == surface, "bucket/target surface mismatch")
     require(

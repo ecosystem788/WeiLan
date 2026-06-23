@@ -1,12 +1,12 @@
 {
   "schema_version": "weilan_project_control_v1",
-  "current_station": "M6B-CROSSDOMAIN-CORPUS-3",
+  "current_station": "M6B-OVERMERGE-PREFLIGHT-1",
   "status": "completed",
-  "authoritative_spec": "specs/M6B_crossdomain_corpus_3_design.md",
-  "expected_spec": "specs/M6B_crossdomain_corpus_3_design.md",
-  "predecessor": "M6B-OVERMERGE-OBSERVATION-2",
-  "next_station": "M6B-OVERMERGE-PREFLIGHT-1",
-  "entry_check_module": "weilan.lab.crossdomain_corpus_m6b_3_check",
+  "authoritative_spec": "specs/M6B_overmerge_preflight_1_design.md",
+  "expected_spec": "specs/M6B_overmerge_preflight_1_design.md",
+  "predecessor": "M6B-CROSSDOMAIN-CORPUS-3",
+  "next_station": "M6B-OVERMERGE-OBSERVATION-2",
+  "entry_check_module": "weilan.lab.m6b_overmerge_preflight_1_check",
   "non_current_names": [
     { "name": "M6B-OVERMERGE-FALSIFICATION-1", "reason": "umbrella_only" }
   ]

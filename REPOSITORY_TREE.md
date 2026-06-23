@@ -20,7 +20,6 @@ weilan/
 CLAUDE.md
 DECISIONS.md
 PROJECT_CONTROL.json
-PROJECT_CONTROL.json.tmp.22052.4c250ff784cf
 REPOSITORY_TREE.md
 ROADMAP.md
 STATE.md
@@ -50,6 +49,7 @@ corpus/
 ├── controlled_small_semantic_corpus_20_6/
 ├── crossdomain_m6b_1/
 ├── crossdomain_m6b_2/
+├── crossdomain_m6b_3/
 ├── external/
 ├── generalization_probe_m1/
 ├── learning_276_m3f/
@@ -413,6 +413,13 @@ memory_store/
 │   ├── preflight_summary.json
 │   ├── scene.json
 │   └── schema_contract.json
+├── m6b_overmerge_preflight_1/
+│   ├── exposure_matrix.json
+│   ├── full_36_baseline.json
+│   ├── path_receipts.json
+│   ├── preflight_summary.json
+│   ├── scene.json
+│   └── schema_contract.json
 ├── answer_cabin.err.txt
 ├── answer_cabin.out.txt
 ├── embedding_cache.json
@@ -493,6 +500,7 @@ specs/
 ├── M6B_30k_forensic_snapshot_design.md
 ├── M6B_crossdomain_corpus_1_design.md
 ├── M6B_crossdomain_corpus_2_design.md
+├── M6B_crossdomain_corpus_3_design.md
 ├── M6B_failure_attribution_0_design.md
 ├── M6B_failure_attribution_and_overmerge_falsification_design.md
 ├── M6B_floor_repair_1_design.md
@@ -500,7 +508,9 @@ specs/
 ├── M6B_floor_repair_scope_audit_design.md
 ├── M6B_overmerge_label_audit_0_design.md
 ├── M6B_overmerge_observation_1_design.md
+├── M6B_overmerge_observation_2_design.md
 ├── M6B_overmerge_preflight_0_design.md
+├── M6B_overmerge_preflight_1_design.md
 ├── M6B_poly_company_002_attribution_design.md
 ├── M6a_parallel_runner_design.md
 ├── M6a_perf_wall_design.md
@@ -577,6 +587,8 @@ weilan/
 │   ├── crossdomain_corpus_m6b.py
 │   ├── crossdomain_corpus_m6b_2.py
 │   ├── crossdomain_corpus_m6b_2_check.py
+│   ├── crossdomain_corpus_m6b_3.py
+│   ├── crossdomain_corpus_m6b_3_check.py
 │   ├── crossdomain_corpus_m6b_check.py
 │   ├── crossdomain_wikimedia_collect_m6b.py
 │   ├── deposition_m3a_check.py
@@ -607,8 +619,12 @@ weilan/
 │   ├── m6b_overmerge_label_audit_0_check.py
 │   ├── m6b_overmerge_observation_1.py
 │   ├── m6b_overmerge_observation_1_check.py
+│   ├── m6b_overmerge_observation_2.py
+│   ├── m6b_overmerge_observation_2_check.py
 │   ├── m6b_overmerge_preflight_0.py
 │   ├── m6b_overmerge_preflight_0_check.py
+│   ├── m6b_overmerge_preflight_1.py
+│   ├── m6b_overmerge_preflight_1_check.py
 │   ├── m6b_poly_company_002_attribution.py
 │   ├── m6b_poly_company_002_attribution_check.py
 │   ├── noise_probe_m5c.py
@@ -728,7 +744,6 @@ weilan/
 CLAUDE.md
 DECISIONS.md
 PROJECT_CONTROL.json
-PROJECT_CONTROL.json.tmp.22052.4c250ff784cf
 REPOSITORY_TREE.md
 ROADMAP.md
 STATE.md
