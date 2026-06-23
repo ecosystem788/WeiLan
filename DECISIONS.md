@@ -1402,3 +1402,24 @@
   `consumed_sentence_ids_sha256`；专站 check 逐项重算 design/tokenizer/lexicon/scheduler/
   live-gate/scorer 源码 hash；scene mutation 从真实 `scene.json` 深拷贝后定点篡改并重算 fingerprint，
   确保杀死测试咬中目标守卫而非缺字段。
+- **M6B-OVERMERGE-OBSERVATION-2 考前申报冻结（2026-06-22，用户授权，Codex 起草）**。
+  新站只消费 CORPUS-2 / PREFLIGHT-1 新 scene：四 order 独立空状态消费 700 learning，
+  里程碑 `140/280/420/560/700`，正式矩阵固定 40 growth / 2000 read-only probe /
+  144 post-floor rows。病理主轴为 surface×sense，`MIN_SIDE=2`；overmerge 仍为同簇
+  physical/abstract 各至少 2，oversplit 改为同 surface+sense 在至少两个簇中各有 2；
+  `subdomain_hint` 只记录 island 组成，不触发、不豁免、不自动定罪。明确禁止旧
+  `prefix_sentence_ids_sha256`、1000 endpoint、domain parser、PREFLIGHT-0 / OBSERVATION-1
+  scene 与 137 suspects 进入新站。实现采用独立 runner/check，先 fixture/FAST，clean commit
+  后重冻 PREFLIGHT-1，再运行正式四顺序；Observation 仍不执行反事实、不输出最终 verdict。
+  权威工单：`specs/M6B_overmerge_observation_2_design.md`；PROJECT_CONTROL 切到 `in_progress`。
+- **M6B-OVERMERGE-OBSERVATION-2 第一阶段实现完成，但正式观察未开跑（2026-06-22，Codex）**。
+  新增独立 `m6b_overmerge_observation_2{,_check}.py`：正式入口当前只开放
+  `--verify-preflight-only`，冷读 PREFLIGHT-1 六件工件并复用 live scene gate；production
+  validator 冻结 700 endpoint、`consumed_sentence_ids_sha256`、system/lab label 隔离、
+  probe state before/after、144 full-floor、sealed evidence 与 predecessor isolation。
+  tiny fixture 走同一 validator，并以不同 subdomain 的两个结构 physical 岛证明 oversplit
+  仍按 surface+sense 触发。七颗牙逐项杀死：旧 1000 milestone、旧 prefix hash、三段 domain
+  parser、subdomain 豁免、probe 写状态、final verdict/action、读取 OBSERVATION-1 suspect。
+  fixture check 入 FAST（39 fast / 7 perf / 46 full）。未实现四 order×700 runner，未生成正式
+  suspects，未运行 Counterfactual，PROJECT_CONTROL 保持 `in_progress`。新增后快层
+  `python -m weilan.lab.run_all --jobs 4` 39/39 PASS（718.1s）；perf 7 留到提交前全网。

@@ -14,10 +14,10 @@ LLM/嵌入可作感觉器官,永不替它思考。
 1. 读本文件(新会话自动加载)。
 2. 读 `PROJECT_CONTROL.json`(当前站/状态/上下站/入口检查);`authoritative_spec`
    非空则读取执行,为空则 `expected_spec` 为待创建目标、不读取。
-3. `python -m weilan.lab.run_all` —— 日常快网(快层 38 套件,网络无关;
+3. `python -m weilan.lab.run_all` —— 日常快网(快层 39 套件,网络无关;
    `--jobs 4` 并行约 2.78x,默认串行);**提交/推送前必跑
-   `python -m weilan.lab.run_all --all`**(全网 45 套件,主门禁,热缓存约 1200s 串行)。
-   <!-- doc_check:run_all_fast=38 perf=7 full=45 -->
+   `python -m weilan.lab.run_all --all`**(全网 46 套件,主门禁,热缓存约 1200s 串行)。
+   <!-- doc_check:run_all_fast=39 perf=7 full=46 -->
    回归网只增不减但分层(DECISIONS 2026-06-14)。
 4. 读 STATE.md;动工前对照 ROADMAP.md 与 DECISIONS.md。
 5. 不要从 legacy/ 或 logs/ 启动,除非任务就是考古。

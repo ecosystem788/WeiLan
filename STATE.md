@@ -4,9 +4,11 @@
 43/43 通过（36 fast + 7 perf，509.5s）。2026-06-22 新增 `m6b_overmerge_label_audit_0_check` +
 `crossdomain_corpus_m6b_2_check` 入快层（网增至 38 fast / 7 perf / 45 full），各自单独通过；
 PREFLIGHT-1 收口后快层 `python -m weilan.lab.run_all --jobs 4` 38/38 通过（674.5s）；
+OBSERVATION-2 第一阶段 validator/fixture check 入网后，回归网增至 39 fast / 7 perf / 46 full；
+`python -m weilan.lab.run_all --jobs 4` 已 39/39 通过（718.1s）；
 全网 `--all` 仍待提交前执行。
-回归网分层：快层 38 / 性能层 7 / 全网 45；日常跑快层，提交或推送前跑全网。
-<!-- doc_check:run_all_fast=38 perf=7 full=45 -->
+回归网分层：快层 39 / 性能层 7 / 全网 46；日常跑快层，提交或推送前跑全网。
+<!-- doc_check:run_all_fast=39 perf=7 full=46 -->
 <!-- project_control:station=M6B-OVERMERGE-OBSERVATION-2 -->
 
 本文件只保存当前可依赖的测量事实、路线位置与开放缺口。设计归 `specs/`，裁决归
@@ -14,13 +16,17 @@ PREFLIGHT-1 收口后快层 `python -m weilan.lab.run_all --jobs 4` 38/38 通过
 
 ## 当前路线
 
-- 当前站 `M6B-OVERMERGE-OBSERVATION-2`（`ready_for_design`，尚未起草/运行）；
+- 当前站 `M6B-OVERMERGE-OBSERVATION-2`（`in_progress`；考前申报已冻结，第一阶段
+  validator/parser/fixture 已实现，正式四 order runner 尚未实现，正式 Observation 未运行）；
   前置 `M6B-OVERMERGE-PREFLIGHT-1` 已 `preflight_ready`：scene
   `4157c8668a2b26af531d7f33e2637b652c9ba8c4242d6272ad09e82d305c6d2e`，冻结 CORPUS-2 final、
   力+结构 2 surface、700 learning / 100 probe、140/280/420/560/700 五里程碑、20 行 exposure、
   四 order smoke、full-36 与 OBSERVATION-2 schema；`subdomain_hint` 仅 lab-side，压力/波动 deferred。
-  旧 PREFLIGHT-0 scene、OBSERVATION-1 工件与 137 suspects 不可继承。设计与交付见
-  `specs/M6B_overmerge_preflight_1_design.md`。
+  旧 PREFLIGHT-0 scene、OBSERVATION-1 工件与 137 suspects 不可继承。本站权威设计为
+  `specs/M6B_overmerge_observation_2_design.md`；前置冻结设计见
+  `specs/M6B_overmerge_preflight_1_design.md`。第一阶段真实六件工件冷读通过；fixture
+  validator 固定验证 40 growth / 60 snapshot / 20 probe / 144 floor，并有七颗目标变异牙；
+  fixture suspects 非正式案卷。
 - M1–M5 已完成；泛化、仲裁、沉积、帧流、结构化问答均有常驻回归。
 - M6a 已完成在线类型形成和可达规模探针；10k/30k 暴露了质量地板与存储增长问题。
 - M6B failure attribution（失败归因）、floor repair（地板修复）、

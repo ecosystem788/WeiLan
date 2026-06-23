@@ -1,8 +1,8 @@
 {
   "schema_version": "weilan_project_control_v1",
   "current_station": "M6B-OVERMERGE-OBSERVATION-2",
-  "status": "ready_for_design",
-  "authoritative_spec": null,
+  "status": "in_progress",
+  "authoritative_spec": "specs/M6B_overmerge_observation_2_design.md",
   "expected_spec": "specs/M6B_overmerge_observation_2_design.md",
   "predecessor": "M6B-OVERMERGE-PREFLIGHT-1",
   "next_station": "M6B-OVERMERGE-COUNTERFACTUAL-1",
