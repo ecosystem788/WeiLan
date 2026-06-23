@@ -6,13 +6,19 @@
 全网 `--all` 复跑待提交前执行。
 回归网分层：快层 38 / 性能层 7 / 全网 45；日常跑快层，提交或推送前跑全网。
 <!-- doc_check:run_all_fast=38 perf=7 full=45 -->
-<!-- project_control:station=M6B-CROSSDOMAIN-CORPUS-2 -->
+<!-- project_control:station=M6B-OVERMERGE-PREFLIGHT-1 -->
 
 本文件只保存当前可依赖的测量事实、路线位置与开放缺口。设计归 `specs/`，裁决归
 `DECISIONS.md`，详细运行流水归 `logs/`，当前行动路由归 `PROJECT_CONTROL.json`。
 
 ## 当前路线
 
+- 当前站 `M6B-OVERMERGE-PREFLIGHT-1`（`in_progress`，考前申报已落地，尚未实现/运行）：
+  在 CORPUS-2 final 身份上重新冻结 production scene、四 order runner、完整 36 题 floor、20 行
+  exposure matrix 与 OBSERVATION-2 schema。新口径固定为 **力+结构 2 surface**、700 learning /
+  100 probe、配额按 surface×sense、`subdomain_hint` 仅 lab-side 审计、压力/波动 deferred 不在场；
+  新里程碑为 140/280/420/560/700。旧 PREFLIGHT-0 scene、OBSERVATION-1 工件与 137 suspects
+  仅作诊断历史，不得继承。设计见 `specs/M6B_overmerge_preflight_1_design.md`。
 - M1–M5 已完成；泛化、仲裁、沉积、帧流、结构化问答均有常驻回归。
 - M6a 已完成在线类型形成和可达规模探针；10k/30k 暴露了质量地板与存储增长问题。
 - M6B failure attribution（失败归因）、floor repair（地板修复）、
@@ -32,7 +38,7 @@
   压力 13 / 波动 0，物理上限 ~42 / ~57 < 64），裁定“甲”——**本站只覆盖 力 + 结构**（replace 力 57 +
   结构 8 = 65，保留其余 clean），压力 / 波动 标 `source_supply_blocked` / `deferred`，另立 source-balanced
   新站。整句核标（`matched` 仅检索线索）、domain 降为 `subdomain_hint`、配额按 surface×sense、双审第二
-  判读者 Codex 全量审、宁小不脏（不外采 / 不降线 / 不收比喻）。**corpus 已建（provisional）**：
+  判读者 Codex 全量审、宁小不脏（不外采 / 不降线 / 不收比喻）。**corpus 已建并升 final**：
   `corpus/crossdomain_m6b_2/` learning 700（300 target + 400 bg）/ probe 100 / 总 800，力 / 结构 各
   physical 75L+25P、abstract 75L+25P；65 NEW 整句核标真物理 + 735 kept clean；零标签泄露、deferred 零进入、
   四顺序 id 一致、与全 CORPUS-1 交叉去重；builder + check（入 FAST）均通过。**Codex 双审已完成（2 轮）**：
@@ -40,7 +46,7 @@
   `double_reviewed_passed`，manifest **`final_clean_corpus / final_double_reviewed_passed`**；check 的
   `interrater_status_consistent` 双向守卫（provisional 不准称 final、final 须全过且 manifest 一致）。设计见
   `specs/M6B_crossdomain_corpus_2_design.md`，供给报告 `corpus/crossdomain_m6b_2/artifact_precheck.json`。
-  Codex 双审升 final 后走 `M6B-OVERMERGE-PREFLIGHT-1` 重新冻结 → 新 Observation 重新封存 → COUNTERFACTUAL；正式
+  当前已进入 `M6B-OVERMERGE-PREFLIGHT-1`，待实现并重新冻结 → 新 Observation 重新封存 → COUNTERFACTUAL；正式
   `M6B-OVERMERGE-COUNTERFACTUAL-1` 暂缓。`M6B-OVERMERGE-FALSIFICATION-1` 仅是历史总称，不是可执行站名。
 
 ## 能力基线（20.8d，42 句受控语料）

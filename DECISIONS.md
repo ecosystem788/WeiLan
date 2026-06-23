@@ -1374,3 +1374,15 @@
   **双向守卫**（provisional 不准称 final；final 须全过且 manifest 一致）。CORPUS-2 `completed`，下一站
   `M6B-OVERMERGE-PREFLIGHT-1` 在 corpus2 重新冻结现场。证据：
   `corpus/crossdomain_m6b_2/interrater_summary.json`、`specs/M6B_crossdomain_corpus_2_design.md` §14。
+- **开 `M6B-OVERMERGE-PREFLIGHT-1`：在 CORPUS-2 final 上重新冻结，不继承旧 scene/suspects
+  （2026-06-22，用户裁定/Codex 考前申报）**。本站唯一正式输入改为
+  `corpus/crossdomain_m6b_2/`：力+结构 2 surface、700 learning / 100 probe、四个 surface×sense
+  桶各 75L+25P、background 400；manifest 须为
+  `final_clean_corpus / final_double_reviewed_passed`，69 条 interrater 须全
+  `double_reviewed_passed`。压力/波动 deferred 不在场；domain 降为 lab-side
+  `subdomain_hint`，不作配额、probe 主判定或 overmerge 定罪轴。旧 1000 帧里程碑不可伪复用，
+  新 scene 固定五等分 `140/280/420/560/700`；下一观察站另建
+  `M6B-OVERMERGE-OBSERVATION-2`，旧 PREFLIGHT-0 / OBSERVATION-1 / 137 suspects 仅诊断历史。
+  PREFLIGHT-1 仍只输出 ready/blocked，复用有牙的 production constant/provider/smoke/full-36
+  冻结机制，并新增 corpus finality、deferred exclusion、2-surface exposure、scene non-inheritance
+  守卫。证据：`specs/M6B_overmerge_preflight_1_design.md`。
