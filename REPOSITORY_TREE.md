@@ -406,6 +406,58 @@ memory_store/
 │   ├── order_sensitivity.json
 │   ├── probe_confusion.jsonl
 │   └── scene_receipt.json
+├── m6b_overmerge_observation_2/
+│   ├── states/
+│   │   ├── a_then_b/
+│   │   │   ├── semantic_store.json
+│   │   │   ├── stream_state.json
+│   │   │   └── type_store.json
+│   │   ├── b_then_a/
+│   │   │   ├── semantic_store.json
+│   │   │   ├── stream_state.json
+│   │   │   └── type_store.json
+│   │   ├── interleaved/
+│   │   │   ├── semantic_store.json
+│   │   │   ├── stream_state.json
+│   │   │   └── type_store.json
+│   │   └── original_source_order/
+│   │       ├── semantic_store.json
+│   │       ├── stream_state.json
+│   │       └── type_store.json
+│   ├── cluster_snapshot.jsonl
+│   ├── floor.json
+│   ├── growth.jsonl
+│   ├── observation_summary.json
+│   ├── order_sensitivity.json
+│   ├── probe_confusion.jsonl
+│   ├── scene_receipt.json
+│   └── sealed_suspects.jsonl
+├── m6b_overmerge_observation_2_blocked_20260623_member_surface/
+│   ├── states/
+│   │   ├── a_then_b/
+│   │   │   ├── semantic_store.json
+│   │   │   ├── stream_state.json
+│   │   │   └── type_store.json
+│   │   ├── b_then_a/
+│   │   │   ├── semantic_store.json
+│   │   │   ├── stream_state.json
+│   │   │   └── type_store.json
+│   │   ├── interleaved/
+│   │   │   ├── semantic_store.json
+│   │   │   ├── stream_state.json
+│   │   │   └── type_store.json
+│   │   └── original_source_order/
+│   │       ├── semantic_store.json
+│   │       ├── stream_state.json
+│   │       └── type_store.json
+│   ├── cluster_snapshot.jsonl
+│   ├── floor.json
+│   ├── growth.jsonl
+│   ├── observation_summary.json
+│   ├── order_sensitivity.json
+│   ├── probe_confusion.jsonl
+│   ├── scene_receipt.json
+│   └── sealed_suspects.jsonl
 ├── m6b_overmerge_preflight_0/
 │   ├── exposure_matrix.json
 │   ├── full_36_baseline.json
