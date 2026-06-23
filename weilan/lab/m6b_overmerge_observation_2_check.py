@@ -19,6 +19,7 @@ from weilan.lab.m6b_overmerge_observation_2 import (
     cluster_tracking_key,
     detect_oversplit,
     parse_verification_bucket,
+    sense_counts,
     sha256_file,
     snapshot_digest,
     stable_hash,
@@ -75,6 +76,8 @@ def _member(
         "scheduler_sentence_ref": ref.split(":")[1],
         "input_sentence_id": sentence_id,
         "source_ref": f"fixture:{sentence_id}",
+        "label_applicable_to_surface": True,
+        "incidental_cross_surface_occurrence": False,
         "target_surface": surface,
         "sense": sense,
         "subdomain_hint": subdomain,
@@ -597,6 +600,29 @@ def check_embedded_sealed_suspects_tooth() -> None:
     )
 
 
+def check_cross_surface_label_tooth() -> None:
+    counts = sense_counts([
+        {"sense": "physical", "label_applicable_to_surface": False},
+        {"sense": "abstract", "label_applicable_to_surface": True},
+    ])
+    require(
+        counts == {"physical": 0, "abstract": 1},
+        "cross-surface ledger label entered sense counts",
+    )
+    payloads = _fixture_payloads()
+    member = payloads["order"]["lab_evidence_index"][0]["members"][0]
+    other_surface = next(
+        surface for surface in TARGET_SURFACES if surface != member["target_surface"]
+    )
+    member["target_surface"] = other_surface
+    member["verification_bucket"] = f"{other_surface}:{member['sense']}"
+    _expect_failure(
+        lambda: _validate_payloads(payloads),
+        "cross-surface member kept an applicable label",
+        "member label applicability moved",
+    )
+
+
 def main() -> int:
     print(f"== {PROGRAM} IMPLEMENTATION CHECK ==")
     failures: List[str] = []
@@ -620,6 +646,7 @@ def main() -> int:
     run("observation_1_suspect_input_rejected", check_observation_1_suspect_input_tooth)
     run("sealed_suspect_artifact_tamper_rejected", check_sealed_artifact_hash_tooth)
     run("embedded_sealed_suspects_rejected", check_embedded_sealed_suspects_tooth)
+    run("cross_surface_label_applicability_enforced", check_cross_surface_label_tooth)
     if failures:
         print(f"RESULT: FAIL ({len(failures)} problems)")
         return 1

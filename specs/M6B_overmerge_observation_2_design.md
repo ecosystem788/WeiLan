@@ -369,10 +369,18 @@ target_surface
 sense
 subdomain_hint
 verification_bucket
+label_applicable_to_surface
+incidental_cross_surface_occurrence
 ```
 
 目标桶 parser（解析器）必须原生接受 `surface:sense`，不得要求第三段 domain。background 单独标记，
 不得伪造 sense 或 subdomain。
+
+若同一句同时含两个 target surface，ledger 的 `surface:sense` 只标注该句主目标表层，不得迁移为
+另一表层 occurrence 的标签。此类成员保留原 `verification_bucket` 供追溯，并写
+`label_applicable_to_surface=false`、`incidental_cross_surface_occurrence=true`；它不进入另一
+表层的 physical / abstract 计数。该规则只修正 lab-side label applicability（标签适用性），
+不删除系统成员、不改变 cluster，也不新增病理阈值。
 
 ### 7.4 `probe_confusion.jsonl`
 
@@ -818,6 +826,12 @@ python -m weilan.lab.m6b_overmerge_observation_2 --verify-preflight-only
 
 正式运行尚未执行。实现与 spec 提交后，必须在 clean HEAD 重冻 PREFLIGHT-1，再运行正式四顺序
 Observation；dirty scene 不得进入 master 权威档案。
+
+2026-06-23 首次正式尝试在四顺序与全部工件写完后的 production validator 阶段 blocked：
+语料中有 209 个跨里程碑 member 证据属于“同句同时含力与流，ledger 只标主目标表层”的情形，
+旧 validator 将另一表层 occurrence 误判为 `member surface moved`。该次 blocked 工件保留为
+非权威现场，不修补为正式结果。实现随后加入上述 label applicability 口径与 mutation tooth；
+代码提交后必须重新 clean-HEAD 重冻并从空 namespace 重跑。
 
 当前仍为：
 

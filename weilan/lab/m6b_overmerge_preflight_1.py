@@ -450,6 +450,9 @@ def build_schema_contract() -> dict:
             "cluster_snapshot.jsonl": {
                 "forbidden_signal_fields": sorted(SYSTEM_SNAPSHOT_FORBIDDEN_FIELDS),
                 "lab_join_after_snapshot_freeze_only": True,
+                "incidental_cross_surface_ledger_label_role": (
+                    "trace_only_not_counted_for_cluster_surface"
+                ),
             },
             "probe_confusion.jsonl": {
                 "heldout_count": 100,

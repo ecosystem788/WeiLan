@@ -230,6 +230,7 @@ def sense_counts(members: Sequence[Mapping[str, Any]]) -> Dict[str, int]:
     counts = Counter(
         row.get("sense")
         for row in members
+        if row.get("label_applicable_to_surface", True)
         if row.get("sense") in {"physical", "abstract"}
     )
     return {"physical": counts["physical"], "abstract": counts["abstract"]}
@@ -470,11 +471,20 @@ def _lab_sidecars(
             input_row = order_rows[frame_index]
             ledger_row = ledger_by_id[input_row["sentence_id"]]
             parsed = parse_verification_bucket(ledger_row)
+            label_applicable = (
+                parsed["sense"] != "background"
+                and parsed["target_surface"] == snapshot["surface"]
+            )
             members.append({
                 "member_ref": member_ref,
                 "scheduler_sentence_ref": member_ref.split(":")[1],
                 "input_sentence_id": input_row["sentence_id"],
                 "source_ref": input_row["source_ref"],
+                "label_applicable_to_surface": label_applicable,
+                "incidental_cross_surface_occurrence": (
+                    parsed["sense"] != "background"
+                    and parsed["target_surface"] != snapshot["surface"]
+                ),
                 **parsed,
             })
         sidecar = {
@@ -719,38 +729,79 @@ def _sealed_suspect_id(record: Mapping[str, Any]) -> str:
 def _member_set_overlap_matrix(
     final_sidecars: Sequence[Mapping[str, Any]],
 ) -> List[dict]:
-    rows = []
+    blocks = []
     for surface in TARGET_SURFACES:
-        clusters = sorted(
-            (row for row in final_sidecars if row["surface"] == surface),
-            key=lambda row: (row["order"], row["cluster_tracking_key"]),
-        )
-        member_sets = {
-            row["cluster_tracking_key"]: {
-                member["input_sentence_id"] for member in row["members"]
-            }
-            for row in clusters
+        by_order = {
+            order: sorted(
+                (
+                    row
+                    for row in final_sidecars
+                    if row["surface"] == surface and row["order"] == order
+                ),
+                key=lambda row: row["cluster_tracking_key"],
+            )
+            for order in ORDER_NAMES
         }
-        for left_index, left in enumerate(clusters):
-            left_members = member_sets[left["cluster_tracking_key"]]
-            for right in clusters[left_index:]:
-                right_members = member_sets[right["cluster_tracking_key"]]
-                intersection = left_members & right_members
-                rows.append({
+        member_sets = {
+            row["cluster_tracking_key"]: frozenset(
+                member["input_sentence_id"] for member in row["members"]
+            )
+            for rows in by_order.values()
+            for row in rows
+        }
+        for left_order_index, left_order in enumerate(ORDER_NAMES):
+            left_rows = by_order[left_order]
+            for right_order in ORDER_NAMES[left_order_index + 1:]:
+                right_rows = by_order[right_order]
+                cells = []
+                for left_index, left in enumerate(left_rows):
+                    left_members = member_sets[left["cluster_tracking_key"]]
+                    for right_index, right in enumerate(right_rows):
+                        right_members = member_sets[right["cluster_tracking_key"]]
+                        cells.append([
+                            left_index,
+                            right_index,
+                            len(left_members & right_members),
+                            left_members == right_members,
+                        ])
+                blocks.append({
                     "surface": surface,
-                    "left_order": left["order"],
-                    "left_cluster_tracking_key": left["cluster_tracking_key"],
-                    "left_member_count": len(left_members),
-                    "right_order": right["order"],
-                    "right_cluster_tracking_key": right["cluster_tracking_key"],
-                    "right_member_count": len(right_members),
-                    "intersection_count": len(intersection),
-                    "exact_same_members": left_members == right_members,
-                    "intersection_sentence_ids_sha256": stable_hash(
-                        sorted(intersection)
-                    ),
+                    "left_order": left_order,
+                    "left_clusters": [
+                        {
+                            "cluster_tracking_key": row["cluster_tracking_key"],
+                            "member_count": len(
+                                member_sets[row["cluster_tracking_key"]]
+                            ),
+                            "member_sentence_ids_sha256": stable_hash(sorted(
+                                member_sets[row["cluster_tracking_key"]]
+                            )),
+                        }
+                        for row in left_rows
+                    ],
+                    "right_order": right_order,
+                    "right_clusters": [
+                        {
+                            "cluster_tracking_key": row["cluster_tracking_key"],
+                            "member_count": len(
+                                member_sets[row["cluster_tracking_key"]]
+                            ),
+                            "member_sentence_ids_sha256": stable_hash(sorted(
+                                member_sets[row["cluster_tracking_key"]]
+                            )),
+                        }
+                        for row in right_rows
+                    ],
+                    "cell_schema": [
+                        "left_index",
+                        "right_index",
+                        "intersection_count",
+                        "exact_same_members",
+                    ],
+                    "cells": cells,
+                    "cell_count": len(left_rows) * len(right_rows),
                 })
-    return rows
+    return blocks
 
 
 def _endpoint_probe_classifications(
@@ -1255,8 +1306,23 @@ def validate_observation_artifacts(
         )
         for member in sidecar["members"]:
             parsed = parse_verification_bucket(member)
-            if parsed["sense"] != "background":
-                require(parsed["target_surface"] == sidecar["surface"], "member surface moved")
+            expected_applicable = (
+                parsed["sense"] != "background"
+                and parsed["target_surface"] == sidecar["surface"]
+            )
+            require(
+                member.get("label_applicable_to_surface", expected_applicable)
+                is expected_applicable,
+                "member label applicability moved",
+            )
+            require(
+                member.get(
+                    "incidental_cross_surface_occurrence",
+                    parsed["sense"] != "background" and not expected_applicable,
+                )
+                is (parsed["sense"] != "background" and not expected_applicable),
+                "incidental cross-surface marker moved",
+            )
         sidecar_by_digest[sidecar["snapshot_digest"]] = sidecar
     require(set(sidecar_by_digest) == set(digest_to_snapshot), "sidecar coverage incomplete")
     _validate_declared_pathology(order_payload, sidecars)
