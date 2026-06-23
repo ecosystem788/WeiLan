@@ -569,6 +569,9 @@ RESULT: PASS
 - 四 order smoke 各双重放，path 可达、确定、namespace 删除；
 - full-36：controlled reference 30/36，scene baseline 33/36；仅作同现场比较，禁止能力解释；
 - OBSERVATION-2 contract 固定 40 growth / 2000 probe / 144 post-floor 行；
+- exposure 行字段使用 `consumed_sentence_ids_sha256`，与本 spec 一致；
+- 入口 check 会逐项重算 design/tokenizer/lexicon/scheduler/live-gate/scorer 源码 hash，
+  防止冻结后 authority 文件漂移；
 - 未运行 OBSERVATION-2，未生成任何新嫌疑或 overmerge verdict。
 
 本站 `completed`；路由到 `M6B-OVERMERGE-OBSERVATION-2 / ready_for_design`。

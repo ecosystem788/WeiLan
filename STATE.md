@@ -16,7 +16,7 @@ PREFLIGHT-1 收口后快层 `python -m weilan.lab.run_all --jobs 4` 38/38 通过
 
 - 当前站 `M6B-OVERMERGE-OBSERVATION-2`（`ready_for_design`，尚未起草/运行）；
   前置 `M6B-OVERMERGE-PREFLIGHT-1` 已 `preflight_ready`：scene
-  `9ea3988d2d5f124cf262f652764088c012f25b99981c130d7430df4e0e54bdaf`，冻结 CORPUS-2 final、
+  `4157c8668a2b26af531d7f33e2637b652c9ba8c4242d6272ad09e82d305c6d2e`，冻结 CORPUS-2 final、
   力+结构 2 surface、700 learning / 100 probe、140/280/420/560/700 五里程碑、20 行 exposure、
   四 order smoke、full-36 与 OBSERVATION-2 schema；`subdomain_hint` 仅 lab-side，压力/波动 deferred。
   旧 PREFLIGHT-0 scene、OBSERVATION-1 工件与 137 suspects 不可继承。设计与交付见

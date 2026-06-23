@@ -328,7 +328,7 @@ def build_exposure_matrix(
                     "consumed_learning": len(prefix),
                     "exposure_profile": dict(sorted(exposure.items())),
                     "subdomain_audit_profile": dict(sorted(subdomain.items())),
-                    "prefix_sentence_ids_sha256": stable_hash(
+                    "consumed_sentence_ids_sha256": stable_hash(
                         [row["sentence_id"] for row in prefix]
                     ),
                 }

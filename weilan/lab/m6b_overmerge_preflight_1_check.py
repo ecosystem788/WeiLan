@@ -19,18 +19,27 @@ from weilan.lab.m6b_overmerge_preflight_0 import (
 )
 from weilan.lab.m6b_overmerge_preflight_1 import (
     CORPUS_STATION,
+    DESIGN_PATH,
     EXPECTED_MANIFEST_STATUS,
     EXPECTED_REPLACEMENTS,
+    LEXICON_PATH,
     MILESTONES,
     ORDER_NAMES,
     OUTPUT_DIR,
     PROGRAM,
+    ROLE_RULES_PATH,
+    ROOT,
+    SCHEDULER_PATH,
+    SCORER_PATH,
     SYSTEM_SNAPSHOT_FORBIDDEN_FIELDS,
     TARGET_SURFACES,
+    TOKENIZER_PATH,
     build_exposure_matrix,
     build_schema_contract,
     corpus_receipt,
 )
+from weilan.language_ingress.lexicon_zh import LEXICON_VERSION
+from weilan.language_ingress.role_rules import PROPERTY_PAIR_THRESHOLD
 
 
 TOP_LEVEL_FILES = {
@@ -85,7 +94,11 @@ def _expect_failure(action: Callable[[], Any], message: str) -> None:
 def validate_scene_identity(scene: dict) -> None:
     require(scene["program"] == PROGRAM, "scene program moved")
     require(
-        scene["design_sha256"] == sha256_file(Path(__file__).resolve().parents[2] / scene["design"]),
+        scene["design"] == str(DESIGN_PATH.relative_to(ROOT)),
+        "design authority path moved",
+    )
+    require(
+        scene["design_sha256"] == sha256_file(DESIGN_PATH),
         "design hash moved after scene freeze",
     )
     require(scene["corpus_station"] == CORPUS_STATION, "scene corpus identity moved")
@@ -108,6 +121,52 @@ def validate_scene_identity(scene: dict) -> None:
     without = dict(scene)
     del without["scene_fingerprint"]
     require(fingerprint == stable_hash(without), "scene fingerprint moved")
+
+
+def validate_scene_authority_hashes(scene: dict) -> None:
+    tokenizer = scene["tokenizer"]
+    require(
+        tokenizer["path"] == str(TOKENIZER_PATH.relative_to(ROOT)),
+        "tokenizer authority path moved",
+    )
+    require(tokenizer["sha256"] == sha256_file(TOKENIZER_PATH), "tokenizer source hash moved")
+    require(
+        tokenizer["lexicon_path"] == str(LEXICON_PATH.relative_to(ROOT)),
+        "lexicon authority path moved",
+    )
+    require(
+        tokenizer["lexicon_sha256"] == sha256_file(LEXICON_PATH),
+        "lexicon source hash moved",
+    )
+    require(tokenizer["lexicon_version"] == LEXICON_VERSION, "lexicon version moved")
+
+    scheduler = scene["scheduler"]
+    require(
+        scheduler["path"] == str(SCHEDULER_PATH.relative_to(ROOT)),
+        "scheduler authority path moved",
+    )
+    require(scheduler["sha256"] == sha256_file(SCHEDULER_PATH), "scheduler source hash moved")
+
+    live_gate = scene["live_gate"]
+    require(
+        live_gate["path"] == str(ROLE_RULES_PATH.relative_to(ROOT)),
+        "live-gate authority path moved",
+    )
+    require(
+        live_gate["sha256"] == sha256_file(ROLE_RULES_PATH),
+        "live-gate source hash moved",
+    )
+    require(
+        live_gate["PROPERTY_PAIR_THRESHOLD"] == PROPERTY_PAIR_THRESHOLD,
+        "live-gate runtime value moved",
+    )
+
+    scorer = scene["scorer"]
+    require(
+        scorer["path"] == str(SCORER_PATH.relative_to(ROOT)),
+        "scorer authority path moved",
+    )
+    require(scorer["sha256"] == sha256_file(SCORER_PATH), "scorer source hash moved")
 
 
 def validate_schema_contract(schema: dict) -> None:
@@ -154,6 +213,7 @@ def check(output_dir: Path = OUTPUT_DIR) -> dict:
         require(receipt["sha256"] == sha256_file(output_dir / filename), f"artifact checksum moved: {filename}")
 
     validate_scene_identity(scene)
+    validate_scene_authority_hashes(scene)
     validate_schema_contract(schema)
     current_constants = freeze_production_constants()
     require(scene["production_constants"] == current_constants, "production constants moved")
@@ -230,28 +290,28 @@ def check(output_dir: Path = OUTPUT_DIR) -> dict:
     }
 
 
-def check_mutation_teeth() -> None:
-    scene = {
-        "program": PROGRAM,
-        "corpus_station": CORPUS_STATION,
-        "corpus_manifest_status": EXPECTED_MANIFEST_STATUS,
-        "scope_surfaces": list(TARGET_SURFACES),
-        "deferred_surfaces": ["压力", "波动"],
-        "learning_count": 700,
-        "probe_count": 100,
-        "quota_axis": "surface_x_sense",
-        "domain_role": "lab_side_subdomain_hint_only",
-        "predecessor_scene_reusable": False,
-        "predecessor_suspects_reusable": False,
-        "milestones": list(MILESTONES),
-    }
+def _refingerprint(scene: dict) -> None:
+    scene.pop("scene_fingerprint", None)
     scene["scene_fingerprint"] = stable_hash(scene)
+
+
+def check_mutation_teeth(output_dir: Path = OUTPUT_DIR) -> None:
+    scene = load_json(output_dir / "scene.json")
     forged = copy.deepcopy(scene)
     forged["predecessor_scene_reusable"] = True
+    _refingerprint(forged)
     _expect_failure(lambda: validate_scene_identity(forged), "old scene reuse was accepted")
     forged = copy.deepcopy(scene)
     forged["milestones"] = [100, 250, 500, 750, 1000]
+    _refingerprint(forged)
     _expect_failure(lambda: validate_scene_identity(forged), "old milestones were accepted")
+    forged = copy.deepcopy(scene)
+    forged["tokenizer"]["sha256"] = "0" * 64
+    _refingerprint(forged)
+    _expect_failure(
+        lambda: validate_scene_authority_hashes(forged),
+        "tokenizer source-hash drift was accepted",
+    )
     forged_schema = build_schema_contract()
     forged_schema["outputs"]["probe_confusion.jsonl"][
         "subdomain_hint_in_classification_forbidden"
