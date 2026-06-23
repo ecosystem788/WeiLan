@@ -26,19 +26,19 @@ OBSERVATION-2 第一阶段 validator/fixture check 入网后，回归网增至 3
   `final_clean_corpus / final_double_reviewed_passed`；力/background 逐条沿用 CORPUS-2，结构退役，
   压力/波动 deferred。正式专站 check 全绿，并用当前 tokenizer/provider/online former 从空状态实际
   证成 `力` 与 `流` 两个系统簇。check 暂未入 FAST（网仍 39/7/46）。下一步：以 CORPUS-3 重冻
-  PREFLIGHT-1；旧 `4157...` 力/结构 scene 已失效。新 scene
-  `6fedd6bbf50ddc772c1dd6d93772c5d1977c85243080e4b72e394ebe29094d54`
-  冻结 CORPUS-3 final、力/流、700 learning / 100 probe、20 行 exposure、四 order smoke、
+  PREFLIGHT-1；旧 `4157...` 力/结构 scene 已失效。clean-commit 重冻已验证 CORPUS-3 final、
+  力/流、700 learning / 100 probe、20 行 exposure、四 order smoke、
   full-36 与 OBSERVATION-2 contract；另冻结 fresh namespace 实际成簇回执（力/流均成簇，结构零出现）。
-  preflight 专站 check 全绿，未运行正式 OBSERVATION-2。正式长跑仍须在 tracked authority/spec/runner
-  干净提交后重生成 scene。详见 DECISIONS 2026-06-23 与
+  preflight 专站 check 全绿，未运行正式 OBSERVATION-2。master 不封存 gitignored runtime scene
+  或 fingerprint 为最终权威；正式长跑须在当时的 clean HEAD 重生成并即时校验 scene。详见
+  DECISIONS 2026-06-23 与
   `specs/M6B_crossdomain_corpus_3_design.md`。
 - 下一站 `M6B-OVERMERGE-OBSERVATION-2`（考前申报已冻结，第一阶段
   validator/parser/fixture 已实现，正式四 order runner 尚未实现，正式 Observation 未运行）；
-  前置 `M6B-OVERMERGE-PREFLIGHT-1` 已 `preflight_ready`：scene
-  `6fedd6bbf50ddc772c1dd6d93772c5d1977c85243080e4b72e394ebe29094d54`，冻结 CORPUS-3 final、
+  前置 `M6B-OVERMERGE-PREFLIGHT-1` 的 clean-commit gate 已通过：冻结口径为 CORPUS-3 final、
   力+流 2 surface、700 learning / 100 probe、140/280/420/560/700 五里程碑、20 行 exposure、
   四 order smoke、full-36 与 OBSERVATION-2 schema；`subdomain_hint` 仅 lab-side，压力/波动 deferred。
+  runtime scene 位于 gitignored `memory_store/`，不是 master 档案权威；正式运行时必须重新生成。
   旧 PREFLIGHT-0 scene、OBSERVATION-1 工件与 137 suspects 不可继承。本站权威设计为
   `specs/M6B_overmerge_observation_2_design.md`；前置冻结设计见
   `specs/M6B_overmerge_preflight_1_design.md`。第一阶段真实六件工件冷读通过；fixture

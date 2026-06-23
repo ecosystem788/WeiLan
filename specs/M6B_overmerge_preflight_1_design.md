@@ -563,7 +563,7 @@ memory_store/m6b_overmerge_preflight_1/  # gitignored 运行工件
 ```text
 python -m weilan.lab.m6b_overmerge_preflight_1
 RESULT: READY (preflight_ready)
-scene fingerprint 以 `memory_store/m6b_overmerge_preflight_1/scene.json` 为准
+scene fingerprint 仅是本次运行的 gitignored receipt，不进入 tracked 权威档案
 
 python -m weilan.lab.m6b_overmerge_preflight_1_check
 RESULT: PASS
@@ -571,7 +571,8 @@ RESULT: PASS
 
 CORPUS-3 重冻结果：
 
-- scene fingerprint 以 `memory_store/m6b_overmerge_preflight_1/scene.json` 为唯一权威；
+- master 只封存生成规则与 gate；runtime scene/fingerprint 位于 gitignored `memory_store/`，
+  仅对其记录的 clean HEAD 有效，不作为 tracked 永久权威；
 - CORPUS-3 final 身份、280 条当前 interrater 全通过、8 条替换回执通过；
 - 四 order×五里程碑 exposure matrix 共 20 行，700 endpoint 为 background 400 + 四桶各 75；
 - fresh namespace 各取 4 条目标 learning 实际 ingest，`力` / `流` 均形成 online cluster，
@@ -584,6 +585,6 @@ CORPUS-3 重冻结果：
   防止冻结后 authority 文件漂移；
 - 未运行 OBSERVATION-2，未生成任何新嫌疑或 overmerge verdict。
 
-本站 `completed`；路由到 `M6B-OVERMERGE-OBSERVATION-2`。正式 Observation 仍须在 tracked
-authority/spec/runner 干净提交后再次生成同口径 scene，不得直接把当前 dirty-worktree scene
-当最终开跑授权。
+本站 `completed`；路由到 `M6B-OVERMERGE-OBSERVATION-2`。正式 Observation 仍须在当时的
+tracked authority/spec/runner clean HEAD 上再次生成同口径 scene，并即时验证 commit 匹配与
+`dirty_paths=[]`；任何旧 runtime scene 均不得作为 master 封存权威或最终开跑授权。

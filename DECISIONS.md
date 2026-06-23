@@ -1480,8 +1480,8 @@
   CORPUS-3/力+流/280/8；exposure endpoint 为 background 400 + 力/流四桶各 75。新增 scene 级
   surface-observability receipt：fresh namespace 各取 4 条 learning，使用当前
   tokenizer/provider/online former 实际 ingest，`力`/`流` 均形成系统簇、`结构` 零出现。
-  新 scene fingerprint =
-  `6fedd6bbf50ddc772c1dd6d93772c5d1977c85243080e4b72e394ebe29094d54`；
   preflight run + check、OBSERVATION-2 phase-1 fixture、CORPUS-3 专站 check 全绿。
-  OBSERVATION-2 正式长跑仍未运行；其开跑前须在 tracked authority/spec/runner 干净提交后再次重冻，
-  当前 dirty-worktree scene 只证明新口径与仪器链可达，不替代正式 clean-commit scene。
+  **封存边界**：`memory_store/` scene 与 fingerprint 是按 clean HEAD 生成的运行时回执，gitignored，
+  不进入 master、也不在 tracked 文档中充当永久权威。master 只封存 final corpus、spec、代码与
+  gate 规则。OBSERVATION-2 正式长跑仍未运行；开跑前必须在当时的 clean HEAD 重新生成 scene，
+  并要求 `scene.environment.git_commit == HEAD`、`dirty_paths=[]` 后才可使用。

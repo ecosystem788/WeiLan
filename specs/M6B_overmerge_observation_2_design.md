@@ -796,8 +796,8 @@ final verdict / counterfactual action
 python -m weilan.lab.m6b_overmerge_observation_2 --verify-preflight-only
 ```
 
-已冷读并复验当前 CORPUS-3 PREFLIGHT-1 六件工件；scene fingerprint 以
-`memory_store/m6b_overmerge_preflight_1/scene.json` 为准。
+CORPUS-3 PREFLIGHT-1 六件工件 gate 已实测通过。其 runtime scene 位于 gitignored
+`memory_store/`，不属于 master 权威档案；正式 runner 开跑时必须在当前 clean HEAD 重新生成并复验。
 fixture check 已加入 FAST。正式 runner 尚未实现，直接调用模块而不带
 `--verify-preflight-only` 会明确 blocked。
 
