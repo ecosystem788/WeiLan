@@ -1,0 +1,57 @@
+{
+ "schema_version": "m6b_crossdomain_corpus_3_interrater_summary_v1",
+ "station": "M6B-CROSSDOMAIN-CORPUS-3",
+ "review_date": "2026-06-23",
+ "decision_basis": "whole_sentence_semantics_only",
+ "current_review": {
+  "total": 280,
+  "confirmed": 280,
+  "disputed": 0,
+  "agreement_rate": 1.0
+ },
+ "resolved_replacements": {
+  "total": 8,
+  "mapping": [
+   {
+    "replaced_sentence_id": "m6b_xd_zho_news_2007_2009_1m_0011492",
+    "replacement_sentence_id": "m6b_xd_zho_news_2007_2009_1m_0034189"
+   },
+   {
+    "replaced_sentence_id": "m6b_xd_zho_news_2007_2009_1m_0017700",
+    "replacement_sentence_id": "m6b_xd_zho_news_2007_2009_1m_0278090"
+   },
+   {
+    "replaced_sentence_id": "m6b_xd_zho_news_2007_2009_1m_0066975",
+    "replacement_sentence_id": "m6b_xd_zho_news_2007_2009_1m_0281076"
+   },
+   {
+    "replaced_sentence_id": "m6b_xd_zho_news_2007_2009_1m_0084345",
+    "replacement_sentence_id": "m6b_xd_zho_news_2007_2009_1m_0289655"
+   },
+   {
+    "replaced_sentence_id": "m6b_xd_zho_news_2007_2009_1m_0086619",
+    "replacement_sentence_id": "m6b_xd_zho_news_2007_2009_1m_0290226"
+   },
+   {
+    "replaced_sentence_id": "m6b_xd_zho_news_2007_2009_1m_0094169",
+    "replacement_sentence_id": "m6b_xd_zho_news_2007_2009_1m_0292483"
+   },
+   {
+    "replaced_sentence_id": "m6b_xd_zho_news_2007_2009_1m_0162934",
+    "replacement_sentence_id": "m6b_xd_zho_news_2007_2009_1m_0309864"
+   },
+   {
+    "replaced_sentence_id": "m6b_xd_zho_news_2007_2009_1m_0228432",
+    "replacement_sentence_id": "m6b_xd_zho_news_2007_2009_1m_0314883"
+   }
+  ]
+ },
+ "replacement_required": {
+  "total": 0,
+  "sentence_ids": []
+ },
+ "final_status_recommendation": {
+  "status": "final_double_reviewed_passed",
+  "recommendation": "promote_to_final"
+ }
+}

@@ -809,3 +809,31 @@ formal_suspects_not_generated
 counterfactual_not_run
 final_verdict_not_emitted
 ```
+
+## 17. 补强建议（reviewer 复核，2026-06-22，待正式 runner 落实）
+
+两条均为加固项、非阻断；落实时点为正式四 order×700 runner 实现那一轮（同轮需重冻
+PREFLIGHT-1，spec/code 改动后旧 fingerprint 不可静默沿用）。fixture 阶段不强制。
+
+### 17.1 sealed suspects 升为独立证物文件
+
+- 现状：`OBSERVATION_FILES` 五件不含独立 `sealed_suspects.jsonl`；sealed suspects 内嵌于
+  `order_sensitivity.json#sealed_suspects`，validator 按内嵌结构校验（runner 读
+  `order_payload["sealed_suspects"]`）。可工作。
+- 建议：正式 runner 落地时新增 `sealed_suspects.jsonl`（每行一条 §9 record），
+  `order_sensitivity.json` 只留 trajectory / 索引 / sensitivity 证据与对该文件的引用；
+  同步修订 §7 正式证物清单（五→六）与 production validator 行数/引用断言。
+- 理由：COUNTERFACTUAL-1 只读单一独立证物即可消费，不必从 sensitivity 工件拆字段。
+- 边界：不改 §8 病理定义、§9 record 字段或 `suspect_id` 组成。
+
+### 17.2 mutation teeth 收窄为关键词断言
+
+- 现状：`_expect_failure(action, message)` 捕获 `(KeyError, ObservationBlocked, ValueError)`
+  即算咬中，`message` 仅用于“没失败”分支，不校验失败原因。各牙虽多以完整 fixture + 真断言
+  触发，但 KeyError 仍被当成功——日后某牙因少字段失败会被误判咬中。
+- 建议：`_expect_failure` 增 `expect_substr`，捕获后断言 `expect_substr in str(exc)`，否则报
+  wrong-failure-reason；KeyError 移出接受集（或要求 substr）。每颗牙传目标关键词，并使
+  validator 对应错误消息与之对齐：legacy `1000` / `prefix` / 三段 `domain` parser /
+  `subdomain` 豁免 / probe 写状态 / `final verdict` 与 `candidate_action` / `OBSERVATION-1`。
+- 理由：撞墙不算赢，牙更像牙。
+- 边界：纯 check 侧加固，不改 production validator 实质判据。

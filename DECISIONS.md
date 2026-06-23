@@ -1423,3 +1423,53 @@
   fixture check 入 FAST（39 fast / 7 perf / 46 full）。未实现四 order×700 runner，未生成正式
   suspects，未运行 Counterfactual，PROJECT_CONTROL 保持 `in_progress`。新增后快层
   `python -m weilan.lab.run_all --jobs 4` 39/39 PASS（718.1s）；perf 7 留到提交前全网。
+- **M6B-OVERMERGE-OBSERVATION-2 被 target surface 可观察性挡停；裁定 CORPUS-2 文本丢空格分词为
+  blocker，OBSERVATION-2 转 `blocked`（2026-06-22，用户裁决，读码定论）**。动工正式四 order×700
+  runner 前只读核验发现：CORPUS-2 final 的 learning/probe `text` 全部**无空格**，而 tokenizer
+  对无空格文本走 lexicon 贪心最大匹配、对含空格文本按空白预分词（`weilan/language_ingress/tokenizer.py`
+  :38–85）；`结构`（及 物理/抽象/压力/波动）均**不在 lexicon `WORDS`**。⇒ `结构` 在 CORPUS-2 上碎成
+  `结`/`构`，永不成为单 token；在线类型器按 token 字面量建簇（`weilan/runtime/scheduler.py`
+  `_ingest_online`），故 **surface=结构 不成系统簇**，而 surface=`力`（单字）正常。对照：CORPUS-1 旧料
+  **全空格分词**，故 OBSERVATION-1 当时 结构/压力/波动 能成簇；CORPUS-2 重建时丢了空格分词（同句 id
+  `…0000350`：C1 有空格、C2 无），属 builder 回归。裁决：结构 目标轴在当前 CORPUS-2 **不可观察**，
+  OBSERVATION-2 暂停——此为 surface 可观察性失败，**非过合并证据**。修复属 CORPUS-2（按 CORPUS-1 同法
+  重做空格分词）+ 重冻 PREFLIGHT-1，另行开站；本站不改 corpus/tokenizer/scheduler。结论以读码为准，
+  曾建的临时 tokenization-audit 站（spec/runner/check/report）按用户指示撤除、不入网。证据：
+  `weilan/language_ingress/tokenizer.py`、`weilan/language_ingress/lexicon_zh.py`（`WORDS`）、
+  `weilan/runtime/scheduler.py`、`corpus/crossdomain_m6b_2/learning_corpus.json`（无空格）、
+  `corpus/crossdomain_m6b_1/learning_corpus.json`（空格）。
+
+## 2026-06-23
+
+- **OVERMERGE 目标 surface 由 力/结构 改为 力/流；jieba-repair（route A）枪毙，采纳 surface-swap；
+  开 `M6B-CROSSDOMAIN-CORPUS-3`（2026-06-23，用户裁决）**。route A 证伪：仓库 jieba（HMM=False）
+  把 `力` 溶进复合词（CORPUS-2 力 句 physical 仅 18/75、abstract 14/75 独立为 token，其余化进
+  用力/动力/执行力/领导力，且复合词分义项→把同形词拆成不同词）；CORPUS-1 力 可观察靠的是
+  **Leipzig 源预切**（`source_presegmented`），row_audit 里 力 独立 143/143，可仓库 jieba 重切只剩
+  40/143、103 条不符——非 jieba 可复现。深层裁决：`力`（黏着单字语素）与 `结构`（自由词）不是一类，
+  **无 label-clean 可复现分词器能同时把两者当干净同形 surface**（char 级 力✓结构✗；jieba 力✗结构~✓）。
+- **采纳：保 char 级生文本 + 力，退役 结构，换单字同形词 `流`**。只读供给预检（token 级、去重）：
+  `场` 不过（physical 245 raw 几乎全是 磁场=气场比喻 / 风电场 / 场强误匹配，波动型枯竭）；
+  `流` 通过（physical 840、abstract 9347 干净候选，抽检约 80% 真物理）。`根` 弱（physical 325、
+  abstract 被 根本/根据 语法化主导）。
+- 开 `M6B-CROSSDOMAIN-CORPUS-3`：力 + background 沿用 CORPUS-2（id/text/checksum 不变）、结构 退役、
+  流 整句核标 + Codex 双审 75L+25P/义；新增**可观察性守卫**（力 与 流 char 级都须成系统簇，正是
+  PREFLIGHT-1 漏掉的那道缝）。本轮只落 spec + 路由 + 自动化骨架：流 候选抽取器（去重后 physical 821 /
+  abstract 9336）、builder/check 骨架（未入 FAST，counts 维持 39/7/46，build 在核标输入缺失时明确
+  blocked）。核标 / Codex 双审 / 升 final / 重冻 PREFLIGHT-1 留后续。OBSERVATION-2 维持 blocked。
+  证据：`specs/M6B_crossdomain_corpus_3_design.md`、`weilan/lab/crossdomain_corpus_m6b_3.py`、
+  `weilan/lab/crossdomain_corpus_m6b_3_check.py`、`corpus/crossdomain_m6b_3/liu_candidate_pool.json`、
+  `corpus/crossdomain_m6b_1/config.json`（sources：zho_news `source_presegmented`）。
+- **M6B-CROSSDOMAIN-CORPUS-3 收口 final（2026-06-23，用户授权 Codex 实现 / Claude round-2）**。
+  `流` 第一遍整句核标 280 条（116 physical / 116 abstract / 48 reject）；Codex 全量第二判读
+  272 一致 / 8 冲突。冲突句不迁就、不改判，全部移除并同槽替换（1 abstract + 7 physical），
+  Claude 对替换句 round-2 8/8 `double_reviewed_passed`。正式 builder 装配 CORPUS-2 原样
+  `力` 200 + background 400 与新 `流` 200，产出 learning 700 / probe 100 / 总 800；
+  `结构` 退役、`压力`/`波动` deferred，manifest=`final_clean_corpus /
+  final_double_reviewed_passed`。`interrater_audit.jsonl` 为当前有效 280 条全通过回执，8 条带
+  `replaces`；原冲突另留在 first-review/replacement-map 证据，不伪装成一致。正式专站 check 全绿：
+  槽位、public label isolation、id/text dedup、四 order、CORPUS-2 carry identity、新 `流` 与
+  CORPUS-1/2 交叉去重、finality、mutation teeth 全过；新增空 namespace 真实 ingest 守卫以当前
+  tokenizer/provider/online former 证成 `力`/`流` 均形成系统簇，补上 PREFLIGHT-1 原漏牙。
+  本站 `completed`，未入 FAST（39/7/46 不变）；下一站必须以 CORPUS-3 重冻 PREFLIGHT-1，旧
+  力/结构 scene `4157c8…` 不得沿用，OBSERVATION-2 仍未运行。

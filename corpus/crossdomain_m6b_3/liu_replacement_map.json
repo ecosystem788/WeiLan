@@ -1,0 +1,68 @@
+{
+  "schema_version": "m6b_crossdomain_corpus_3_liu_replacement_map_v1",
+  "station": "M6B-CROSSDOMAIN-CORPUS-3",
+  "state": "round_2_double_reviewed_passed",
+  "first_reviewer": "agent:codex;2026-06-23;whole-sentence",
+  "second_reviewer": "agent:claude;2026-06-23;whole-sentence",
+  "counts": {
+    "abstract": 1,
+    "physical": 7,
+    "total": 8
+  },
+  "replacements": [
+    {
+      "replaces": "m6b_xd_zho_news_2007_2009_1m_0011492",
+      "replacement": "m6b_xd_zho_news_2007_2009_1m_0034189",
+      "sense": "abstract",
+      "rationale": "“信息流”指平台之间信息的组织化传递与流转，明确承担抽象流义。"
+    },
+    {
+      "replaces": "m6b_xd_zho_news_2007_2009_1m_0017700",
+      "replacement": "m6b_xd_zho_news_2007_2009_1m_0278090",
+      "sense": "physical",
+      "rationale": "“河流”指动物可潜伏其中的真实地表水体，属于具体物理流。"
+    },
+    {
+      "replaces": "m6b_xd_zho_news_2007_2009_1m_0066975",
+      "replacement": "m6b_xd_zho_news_2007_2009_1m_0281076",
+      "sense": "physical",
+      "rationale": "冷、暖气流因密度差异下沉或上升，明确描述空气的真实物理运动。"
+    },
+    {
+      "replaces": "m6b_xd_zho_news_2007_2009_1m_0084345",
+      "replacement": "m6b_xd_zho_news_2007_2009_1m_0289655",
+      "sense": "physical",
+      "rationale": "电话线中的高压电流是工程电路中的真实电荷流动。"
+    },
+    {
+      "replaces": "m6b_xd_zho_news_2007_2009_1m_0086619",
+      "replacement": "m6b_xd_zho_news_2007_2009_1m_0290226",
+      "sense": "physical",
+      "rationale": "“洋流速度”指海水的大尺度真实运动速度，属于具体物理流。"
+    },
+    {
+      "replaces": "m6b_xd_zho_news_2007_2009_1m_0094169",
+      "replacement": "m6b_xd_zho_news_2007_2009_1m_0292483",
+      "sense": "physical",
+      "rationale": "气流推动奖球移动，描述空气施加作用并产生真实运动。"
+    },
+    {
+      "replaces": "m6b_xd_zho_news_2007_2009_1m_0162934",
+      "replacement": "m6b_xd_zho_news_2007_2009_1m_0309864",
+      "sense": "physical",
+      "rationale": "水流冲刷导流明渠并造成下切，明确描述水体的真实运动与作用。"
+    },
+    {
+      "replaces": "m6b_xd_zho_news_2007_2009_1m_0228432",
+      "replacement": "m6b_xd_zho_news_2007_2009_1m_0314883",
+      "sense": "physical",
+      "rationale": "“对流天气”指大气对流形成的真实气象过程，属于具体物理流。"
+    }
+  ],
+  "claude_round2": {
+    "reviewed": 8,
+    "agreement": 8,
+    "disputed": 0,
+    "status": "double_reviewed_passed"
+  }
+}

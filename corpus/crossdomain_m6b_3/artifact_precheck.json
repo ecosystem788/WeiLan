@@ -1,0 +1,13 @@
+{
+ "schema_version": "m6b_crossdomain_corpus_3_artifact_precheck_v1",
+ "station": "M6B-CROSSDOMAIN-CORPUS-3",
+ "status": "pass",
+ "checks": {
+  "slot_conservation": "pass",
+  "label_isolation": "pass",
+  "cross_corpus_dedup_for_new_liu": "pass",
+  "interrater_finality": "pass",
+  "retired_deferred_boundary": "pass",
+  "char_surface_observability": "pass"
+ }
+}

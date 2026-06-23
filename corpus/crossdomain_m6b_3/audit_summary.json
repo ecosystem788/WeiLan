@@ -1,0 +1,24 @@
+{
+ "schema_version": "m6b_crossdomain_corpus_3_summary_v1",
+ "station": "M6B-CROSSDOMAIN-CORPUS-3",
+ "scope_surfaces": [
+  "力",
+  "流"
+ ],
+ "retired_surfaces": [
+  "结构"
+ ],
+ "deferred_surfaces": [
+  "压力",
+  "波动"
+ ],
+ "totals": {
+  "learning": 700,
+  "probe": 100,
+  "all": 800,
+  "new": 200,
+  "kept": 600
+ },
+ "status": "final_clean_corpus / final_double_reviewed_passed",
+ "review": "280 current interrater rows passed; 8 round-1 conflicts resolved by same-slot replacements"
+}
