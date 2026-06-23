@@ -1,6 +1,6 @@
 # M6B-OVERMERGE-LABEL-AUDIT-0 设计（审判工具校准 / 审卷资格站）
 
-状态：**考前申报（design landed，未实现、未运行）。2026-06-22 用户裁定选“甲”，开本站。**
+状态：**已完成（completed）。2026-06-22 完成实现、全量审计与收口裁决。**
 本站只校准审判工具，**不动系统、不重跑 OBSERVATION、不改 sealed suspects、不执行反事实、
 不输出 verdict**。
 

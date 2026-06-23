@@ -1,0 +1,18 @@
+{
+  "schema_version": "m6b_crossdomain_corpus_2_precheck_v1",
+  "station": "M6B-CROSSDOMAIN-CORPUS-2",
+  "date": "2026-06-22",
+  "purpose": "artifact-first 供给预检：建任何语料前先验真物理供给，不足即停、回报裁定（spec §7）",
+  "method": "整句核标-verified 真物理候选池来自 gitignored corpus/external 原始语料（Leipzig zho_news + zho_wikipedia），按既有 CORPUS-1 语料文本去重、粗滤比喻；sense 为配额主轴，domain 降为 subdomain_hint",
+  "min_clean_per_sense": 64,
+  "replace_need_and_supply": {
+    "力:physical":   {"clean_kept": 43, "replace_need": 57, "new_genuine_pool": 1085, "physical_ceiling": 100, "verdict": "buildable（pool 远大于需求；~25% 整句 yield，需整句过滤）"},
+    "结构:physical": {"clean_kept": 92, "replace_need": 8,  "new_genuine_pool": 130,  "physical_ceiling": 100, "verdict": "buildable"},
+    "压力:physical": {"clean_kept": 29, "replace_need": 71, "new_genuine_pool": 13,   "physical_ceiling": 42,  "verdict": "source_supply_blocked（上限 42 < 64）"},
+    "波动:physical": {"clean_kept": 57, "replace_need": 43, "new_genuine_pool": 0,    "physical_ceiling": 57,  "verdict": "source_supply_blocked（0 NEW；新闻 波动 主导是金融义）"}
+  },
+  "merge_did_not_resolve": "合并 physical 子域（physical_pressure / physical_fluctuation）正确地把 domain 降为次级，但解决不了供给：压力/波动 真物理义在源语料里枯竭，CORPUS-1 已挖走约 29/57，raw 仅余 NEW 13/0。",
+  "decision": "甲（2026-06-22，用户裁定）：CORPUS-2 只覆盖 力 + 结构；压力/波动 标 source_supply_blocked / deferred，不进入本站正式语料。宁小不脏：不外采、不降线、不收比喻句入 physical。压力/波动 另立 source-balanced 新站再做。",
+  "build_scope": {"surfaces": ["力", "结构"], "replace_need": {"力:physical": 57, "结构:physical": 8}, "deferred": ["压力", "波动"]},
+  "evidence": "scan over corpus/external/zho_news_2007-2009_1M-sentences.txt + corpus/external/zho_wikipedia_2018_100K/*-sentences.txt；NEW 计数对 corpus/crossdomain_m6b_1/quality_audit_1/row_audit.jsonl 既有文本去重"
+}

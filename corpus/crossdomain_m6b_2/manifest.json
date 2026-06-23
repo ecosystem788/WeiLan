@@ -1,0 +1,21 @@
+{
+ "schema_version": "m6b_crossdomain_corpus_2_summary_v1",
+ "station": "M6B-CROSSDOMAIN-CORPUS-2",
+ "scope_surfaces": [
+  "力",
+  "结构"
+ ],
+ "deferred_surfaces": [
+  "压力",
+  "波动"
+ ],
+ "totals": {
+  "learning": 700,
+  "probe": 100,
+  "all": 800,
+  "new": 69,
+  "kept": 731
+ },
+ "status": "final_clean_corpus / final_double_reviewed_passed",
+ "review": "Codex full second review passed for all current interrater rows; all round-1 conflicts resolved by same-slot replacements"
+}

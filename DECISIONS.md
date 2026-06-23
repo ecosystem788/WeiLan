@@ -1326,3 +1326,51 @@
   `specs/M6B_overmerge_label_audit_0_design.md` §9/§12、
   `corpus/crossdomain_m6b_1/quality_audit_1/M6B_crossdomain_corpus_quality_report.md`、
   `corpus/crossdomain_m6b_1/label_audit_0/label_audit_0_verdict.json`。
+- **开 `M6B-CROSSDOMAIN-CORPUS-2`：整句核标重造干净语料（2026-06-22,用户裁定）**。考前申报落地
+  `specs/M6B_crossdomain_corpus_2_design.md`；PROJECT_CONTROL 切到本站 `in_progress`。核心修正：
+  sense/domain 由**整句语义**核标，`matched=关键词`降为纯检索线索、绝不作判据（CORPUS-1 污染病根）。
+  口径：保留 1021 clean、按原 `(surface,sense,domain,split)` 槽位替换 179 条 physical 污染，结构/规模
+  不变，隐喻/双义/截断进 uncertain 隔离不入桶。新增三道纪律：①双审第二判读者定为 **Codex 全量审**
+  （补单审阅者弱点）；②artifact-first 逐槽位**供给预检**，不足不写语料、不 disguise；③新句与 1021
+  交叉去重、同 source doc 不跨 learning/probe。**身份红线**：CORPUS-2 是新语料（新 manifest/scene），
+  CORPUS-1 的 PREFLIGHT/OBSERVATION/137 suspects 仅作诊断历史，须 `M6B-OVERMERGE-PREFLIGHT-1`
+  重新冻结、新 Observation 重新封存再 counterfactual。**供给阶梯裁定**：`压力:physical:engineering`
+  需替换 62/68，若 precheck 卡住先加采 Wikipedia/Wikimedia 真实工程压力（种子:压力容器/液压/气压/
+  油压/水压/管道压力/压力传感器/压力表/锅炉压力/储罐压力/泵站压力/流体压力，仍须整句核标），
+  **不降线、不用新闻硬凑、不模板造句、不收比喻句**；加采仍不足才由项目方裁定是否并入更宽
+  `physical_pressure` domain。证据：`specs/M6B_crossdomain_corpus_2_design.md`。
+- **CORPUS-2 按“乙”合并窄 physical 子域（2026-06-22,用户裁定）**。precheck 域供给反实测：窄 physical
+  子域在新闻源近零供给——`压力:engineering` 真物理 ~46/62、`波动:electrical_signal` ~3/35（重墙）、
+  `波动:env` ~6/7（紧）；力/结构供给够。因 domain 在 overmerge 判决里**只是次级审计、非定罪主轴**
+  （OBSERVATION §7.1：同 sense 跨 domain 混合不构成 overmerge 主嫌疑），合并窄域不削弱实验、只解供给墙。
+  裁定：压力 physical 三子域 → `physical_pressure`；波动 physical 三子域 → `physical_fluctuation`；
+  力/结构暂不合并；**domain 降为 lab-side `subdomain_hint`/provenance**，配额与通过线改按 **surface×sense**
+  （clean ≥ 64，合并域内保 subdomain 与来源多样性）；**不优先外部加采**，合并后 precheck 仍不足再回报裁定；
+  **绝不收“压力测试/施加压力/发力/周期性/金融波动”等比喻句入 physical**。证据：
+  `specs/M6B_crossdomain_corpus_2_design.md` §3/§4/§7/§9。
+- **CORPUS-2 按“甲”缩到 力 + 结构，压力 / 波动 deferred（2026-06-22,用户裁定）**。artifact-first
+  precheck 实测：合并 physical 子域后仍解不了供给——**去重既有语料后 raw 仅余 NEW 真物理 压力 13 /
+  波动 0**，物理上限 ~42 / ~57 < 64。新闻里 压力≈社会·心理、波动≈金融，真物理义枯竭、CORPUS-1 已挖走；
+  “保留 1021、原源补 179”对 压力 / 波动 物理侧走不通。裁定：CORPUS-2 只覆盖 **力 + 结构**
+  （replace 力 57 + 结构 8 = 65）；压力 / 波动 标 `source_supply_blocked` / `deferred`，不入本站语料，
+  另立 source-balanced 新站（换物理义富集源或重选 surface）。**宁小不脏**：不外采、不降线、不收比喻句。
+  precheck 在建任何假语料前就抓住这堵墙（机制起作用）。证据：
+  `corpus/crossdomain_m6b_2/artifact_precheck.json`、`specs/M6B_crossdomain_corpus_2_design.md` §3/§13。
+- **CORPUS-2 力 + 结构 provisional clean corpus 已建（2026-06-22,用户裁定 / Claude 执行）**。整句核标采集
+  **65 条 NEW 真物理**（力 57 + 结构 8，65 个不同 source，带 source_ref / subdomain_hint / rationale）+
+  kept 735 clean → corpus2：learning 700（300 target + 400 bg）/ probe 100 / 总 800，力 / 结构 各
+  physical 75L25P、abstract 75L25P。builder `crossdomain_corpus_m6b_2.py` + check `..._check.py`
+  （入 FAST 37→38 / 44→45，6 检查 + 6 变异）均通过：零标签泄露、75/25 槽位守恒、deferred（压力 / 波动）
+  零进入、四顺序 id 一致、与全 CORPUS-1 交叉去重（换掉 1 条 CORPUS-1 已有的 L150820）。surface occurrence
+  按 tokenizer 连续 token 复算（力→力；结构→结,构，匹配 CORPUS-1 口径，非单 token）。**状态铁律**：第二
+  判读（Codex 全量）未完成，全 `second_review_pending` / `not_final_double_reviewed`，**不得称 final**。
+  证据：`specs/M6B_crossdomain_corpus_2_design.md` §14、`corpus/crossdomain_m6b_2/`。
+- **CORPUS-2 力 + 结构 final clean corpus（双审完成 → 站 completed，2026-06-22,Codex 第二判读）**。Codex
+  两轮独立第二判读：round-1 65 NEW → 62 confirmed / 3 uncertain（91622 民科、116098/174740 推力×能力双义）+
+  kept 抽样 50 → 46 clean / 4 反悔（公司名 / 民科 / 截断）= **7 条同槽替换**；Claude 采 7 条整句核标替换
+  （全 力:physical，3 NEW 删、4 kept 入 builder `KEPT_DENYLIST`，加更强过滤躲公司名 / 双义 / 截断）；
+  round-2 7 条全 confirmed。interrater 69 条全 `double_reviewed_passed`，manifest
+  **`final_clean_corpus / final_double_reviewed_passed`**。check `interrater_status_consistent` 升级为
+  **双向守卫**（provisional 不准称 final；final 须全过且 manifest 一致）。CORPUS-2 `completed`，下一站
+  `M6B-OVERMERGE-PREFLIGHT-1` 在 corpus2 重新冻结现场。证据：
+  `corpus/crossdomain_m6b_2/interrater_summary.json`、`specs/M6B_crossdomain_corpus_2_design.md` §14。

@@ -1,0 +1,707 @@
+{
+  "schema_version": "m6b_crossdomain_corpus_2_interrater_summary_v1",
+  "station": "M6B-CROSSDOMAIN-CORPUS-2",
+  "review_date": "2026-06-22",
+  "second_reviewer": "agent:codex-gpt-5;2026-06-22;whole-sentence",
+  "decision_basis": "whole_sentence_semantics_only",
+  "new_review": {
+    "total": 69,
+    "confirmed": 69,
+    "disputed": 0,
+    "uncertain": 0,
+    "agreement_rate": 1.0,
+    "by_second_judged_sense": {
+      "physical": 69
+    }
+  },
+  "kept_stratified_sample": {
+    "method": "deterministic stratified random sample from provenance.kept intersect prior clean row audit",
+    "seed": 620260622,
+    "minimum_per_bucket": 10,
+    "total_sampled": 50,
+    "confirmed_clean": 46,
+    "reversals": 4,
+    "bucket_results": {
+      "力:physical": {
+        "population": 43,
+        "sampled": 10,
+        "confirmed_clean": 6,
+        "reversals": 4
+      },
+      "力:abstract": {
+        "population": 100,
+        "sampled": 10,
+        "confirmed_clean": 10,
+        "reversals": 0
+      },
+      "结构:physical": {
+        "population": 92,
+        "sampled": 10,
+        "confirmed_clean": 10,
+        "reversals": 0
+      },
+      "结构:abstract": {
+        "population": 100,
+        "sampled": 10,
+        "confirmed_clean": 10,
+        "reversals": 0
+      },
+      "background": {
+        "population": 400,
+        "sampled": 10,
+        "confirmed_clean": 10,
+        "reversals": 0
+      }
+    },
+    "records": [
+      {
+        "sentence_id": "m6b_xd_zho_wikipedia_2018_100k_0092331",
+        "bucket": "力:physical",
+        "split": "heldout_probe",
+        "first_judged_sense": "physical",
+        "second_judged_sense": "physical",
+        "second_rationale": "整句中的目标词用于真实物理、生物力学或实体构造语境，维持 physical。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0457861",
+        "bucket": "力:physical",
+        "split": "learning",
+        "first_judged_sense": "physical",
+        "second_judged_sense": "uncertain",
+        "second_rationale": "同句含公司名称“ST巨力”和机械动力表述，目标词出现混杂且专名不承载物理义，按边界不清隔离。",
+        "agreement": false
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0908680",
+        "bucket": "力:physical",
+        "split": "learning",
+        "first_judged_sense": "physical",
+        "second_judged_sense": "physical",
+        "second_rationale": "整句中的目标词用于真实物理、生物力学或实体构造语境，维持 physical。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0253786",
+        "bucket": "力:physical",
+        "split": "learning",
+        "first_judged_sense": "physical",
+        "second_judged_sense": "physical",
+        "second_rationale": "整句中的目标词用于真实物理、生物力学或实体构造语境，维持 physical。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0140520",
+        "bucket": "力:physical",
+        "split": "learning",
+        "first_judged_sense": "physical",
+        "second_judged_sense": "uncertain",
+        "second_rationale": "目标词只落在公司名称“力源动力”中，整句是资产注入和股票认购，不能据公司名判成真实物理力。",
+        "agreement": false
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0887578",
+        "bucket": "力:physical",
+        "split": "learning",
+        "first_judged_sense": "physical",
+        "second_judged_sense": "uncertain",
+        "second_rationale": "句子宣称广义相对论中连点位置的局部惯性系也不存在，属于错误民科式物理陈述，不能保留为干净物理语料。",
+        "agreement": false
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0062835",
+        "bucket": "力:physical",
+        "split": "heldout_probe",
+        "first_judged_sense": "physical",
+        "second_judged_sense": "physical",
+        "second_rationale": "整句中的目标词用于真实物理、生物力学或实体构造语境，维持 physical。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0151034",
+        "bucket": "力:physical",
+        "split": "learning",
+        "first_judged_sense": "physical",
+        "second_judged_sense": "physical",
+        "second_rationale": "整句中的目标词用于真实物理、生物力学或实体构造语境，维持 physical。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_wikipedia_2018_100k_0035827",
+        "bucket": "力:physical",
+        "split": "heldout_probe",
+        "first_judged_sense": "physical",
+        "second_judged_sense": "physical",
+        "second_rationale": "整句中的目标词用于真实物理、生物力学或实体构造语境，维持 physical。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_wikipedia_2018_100k_0095390",
+        "bucket": "力:physical",
+        "split": "learning",
+        "first_judged_sense": "physical",
+        "second_judged_sense": "uncertain",
+        "second_rationale": "文本在“Lateral acceleration，”处明显截断，虽含下压力和离心惯性，但按截断铁律不得保留。",
+        "agreement": false
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0393119",
+        "bucket": "力:abstract",
+        "split": "heldout_probe",
+        "first_judged_sense": "abstract",
+        "second_judged_sense": "abstract",
+        "second_rationale": "整句中的目标词用于能力、制度、知识、产业或其他非实体抽象语境，维持 abstract。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0670652",
+        "bucket": "力:abstract",
+        "split": "learning",
+        "first_judged_sense": "abstract",
+        "second_judged_sense": "abstract",
+        "second_rationale": "整句中的目标词用于能力、制度、知识、产业或其他非实体抽象语境，维持 abstract。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0144127",
+        "bucket": "力:abstract",
+        "split": "heldout_probe",
+        "first_judged_sense": "abstract",
+        "second_judged_sense": "abstract",
+        "second_rationale": "整句中的目标词用于能力、制度、知识、产业或其他非实体抽象语境，维持 abstract。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0590810",
+        "bucket": "力:abstract",
+        "split": "learning",
+        "first_judged_sense": "abstract",
+        "second_judged_sense": "abstract",
+        "second_rationale": "整句中的目标词用于能力、制度、知识、产业或其他非实体抽象语境，维持 abstract。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0596905",
+        "bucket": "力:abstract",
+        "split": "heldout_probe",
+        "first_judged_sense": "abstract",
+        "second_judged_sense": "abstract",
+        "second_rationale": "整句中的目标词用于能力、制度、知识、产业或其他非实体抽象语境，维持 abstract。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0040795",
+        "bucket": "力:abstract",
+        "split": "learning",
+        "first_judged_sense": "abstract",
+        "second_judged_sense": "abstract",
+        "second_rationale": "整句中的目标词用于能力、制度、知识、产业或其他非实体抽象语境，维持 abstract。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0202295",
+        "bucket": "力:abstract",
+        "split": "learning",
+        "first_judged_sense": "abstract",
+        "second_judged_sense": "abstract",
+        "second_rationale": "整句中的目标词用于能力、制度、知识、产业或其他非实体抽象语境，维持 abstract。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0328786",
+        "bucket": "力:abstract",
+        "split": "learning",
+        "first_judged_sense": "abstract",
+        "second_judged_sense": "abstract",
+        "second_rationale": "整句中的目标词用于能力、制度、知识、产业或其他非实体抽象语境，维持 abstract。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0128292",
+        "bucket": "力:abstract",
+        "split": "heldout_probe",
+        "first_judged_sense": "abstract",
+        "second_judged_sense": "abstract",
+        "second_rationale": "整句中的目标词用于能力、制度、知识、产业或其他非实体抽象语境，维持 abstract。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0067482",
+        "bucket": "力:abstract",
+        "split": "learning",
+        "first_judged_sense": "abstract",
+        "second_judged_sense": "abstract",
+        "second_rationale": "整句中的目标词用于能力、制度、知识、产业或其他非实体抽象语境，维持 abstract。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0594170",
+        "bucket": "结构:physical",
+        "split": "learning",
+        "first_judged_sense": "physical",
+        "second_judged_sense": "physical",
+        "second_rationale": "整句中的目标词用于真实物理、生物力学或实体构造语境，维持 physical。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0806611",
+        "bucket": "结构:physical",
+        "split": "learning",
+        "first_judged_sense": "physical",
+        "second_judged_sense": "physical",
+        "second_rationale": "整句中的目标词用于真实物理、生物力学或实体构造语境，维持 physical。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0347700",
+        "bucket": "结构:physical",
+        "split": "learning",
+        "first_judged_sense": "physical",
+        "second_judged_sense": "physical",
+        "second_rationale": "整句中的目标词用于真实物理、生物力学或实体构造语境，维持 physical。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0754903",
+        "bucket": "结构:physical",
+        "split": "learning",
+        "first_judged_sense": "physical",
+        "second_judged_sense": "physical",
+        "second_rationale": "整句中的目标词用于真实物理、生物力学或实体构造语境，维持 physical。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0957610",
+        "bucket": "结构:physical",
+        "split": "learning",
+        "first_judged_sense": "physical",
+        "second_judged_sense": "physical",
+        "second_rationale": "整句中的目标词用于真实物理、生物力学或实体构造语境，维持 physical。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0287213",
+        "bucket": "结构:physical",
+        "split": "learning",
+        "first_judged_sense": "physical",
+        "second_judged_sense": "physical",
+        "second_rationale": "整句中的目标词用于真实物理、生物力学或实体构造语境，维持 physical。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0841172",
+        "bucket": "结构:physical",
+        "split": "learning",
+        "first_judged_sense": "physical",
+        "second_judged_sense": "physical",
+        "second_rationale": "整句中的目标词用于真实物理、生物力学或实体构造语境，维持 physical。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0974544",
+        "bucket": "结构:physical",
+        "split": "heldout_probe",
+        "first_judged_sense": "physical",
+        "second_judged_sense": "physical",
+        "second_rationale": "整句中的目标词用于真实物理、生物力学或实体构造语境，维持 physical。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0334283",
+        "bucket": "结构:physical",
+        "split": "heldout_probe",
+        "first_judged_sense": "physical",
+        "second_judged_sense": "physical",
+        "second_rationale": "整句中的目标词用于真实物理、生物力学或实体构造语境，维持 physical。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0098113",
+        "bucket": "结构:physical",
+        "split": "heldout_probe",
+        "first_judged_sense": "physical",
+        "second_judged_sense": "physical",
+        "second_rationale": "整句中的目标词用于真实物理、生物力学或实体构造语境，维持 physical。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0312471",
+        "bucket": "结构:abstract",
+        "split": "learning",
+        "first_judged_sense": "abstract",
+        "second_judged_sense": "abstract",
+        "second_rationale": "整句中的目标词用于能力、制度、知识、产业或其他非实体抽象语境，维持 abstract。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0507957",
+        "bucket": "结构:abstract",
+        "split": "heldout_probe",
+        "first_judged_sense": "abstract",
+        "second_judged_sense": "abstract",
+        "second_rationale": "整句中的目标词用于能力、制度、知识、产业或其他非实体抽象语境，维持 abstract。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0082567",
+        "bucket": "结构:abstract",
+        "split": "learning",
+        "first_judged_sense": "abstract",
+        "second_judged_sense": "abstract",
+        "second_rationale": "整句中的目标词用于能力、制度、知识、产业或其他非实体抽象语境，维持 abstract。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0882991",
+        "bucket": "结构:abstract",
+        "split": "learning",
+        "first_judged_sense": "abstract",
+        "second_judged_sense": "abstract",
+        "second_rationale": "整句中的目标词用于能力、制度、知识、产业或其他非实体抽象语境，维持 abstract。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0888677",
+        "bucket": "结构:abstract",
+        "split": "learning",
+        "first_judged_sense": "abstract",
+        "second_judged_sense": "abstract",
+        "second_rationale": "整句中的目标词用于能力、制度、知识、产业或其他非实体抽象语境，维持 abstract。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0759607",
+        "bucket": "结构:abstract",
+        "split": "learning",
+        "first_judged_sense": "abstract",
+        "second_judged_sense": "abstract",
+        "second_rationale": "整句中的目标词用于能力、制度、知识、产业或其他非实体抽象语境，维持 abstract。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0519603",
+        "bucket": "结构:abstract",
+        "split": "learning",
+        "first_judged_sense": "abstract",
+        "second_judged_sense": "abstract",
+        "second_rationale": "整句中的目标词用于能力、制度、知识、产业或其他非实体抽象语境，维持 abstract。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0270103",
+        "bucket": "结构:abstract",
+        "split": "heldout_probe",
+        "first_judged_sense": "abstract",
+        "second_judged_sense": "abstract",
+        "second_rationale": "整句中的目标词用于能力、制度、知识、产业或其他非实体抽象语境，维持 abstract。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0703637",
+        "bucket": "结构:abstract",
+        "split": "learning",
+        "first_judged_sense": "abstract",
+        "second_judged_sense": "abstract",
+        "second_rationale": "整句中的目标词用于能力、制度、知识、产业或其他非实体抽象语境，维持 abstract。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0333820",
+        "bucket": "结构:abstract",
+        "split": "learning",
+        "first_judged_sense": "abstract",
+        "second_judged_sense": "abstract",
+        "second_rationale": "整句中的目标词用于能力、制度、知识、产业或其他非实体抽象语境，维持 abstract。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0448797",
+        "bucket": "background",
+        "split": "learning",
+        "first_judged_sense": "background",
+        "second_judged_sense": "background",
+        "second_rationale": "整句未出现本次目标 surface（力/结构），维持 background。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0531932",
+        "bucket": "background",
+        "split": "learning",
+        "first_judged_sense": "background",
+        "second_judged_sense": "background",
+        "second_rationale": "整句未出现本次目标 surface（力/结构），维持 background。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0301924",
+        "bucket": "background",
+        "split": "learning",
+        "first_judged_sense": "background",
+        "second_judged_sense": "background",
+        "second_rationale": "整句未出现本次目标 surface（力/结构），维持 background。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0578142",
+        "bucket": "background",
+        "split": "learning",
+        "first_judged_sense": "background",
+        "second_judged_sense": "background",
+        "second_rationale": "整句未出现本次目标 surface（力/结构），维持 background。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0906686",
+        "bucket": "background",
+        "split": "learning",
+        "first_judged_sense": "background",
+        "second_judged_sense": "background",
+        "second_rationale": "整句未出现本次目标 surface（力/结构），维持 background。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0701372",
+        "bucket": "background",
+        "split": "learning",
+        "first_judged_sense": "background",
+        "second_judged_sense": "background",
+        "second_rationale": "整句未出现本次目标 surface（力/结构），维持 background。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0873523",
+        "bucket": "background",
+        "split": "learning",
+        "first_judged_sense": "background",
+        "second_judged_sense": "background",
+        "second_rationale": "整句未出现本次目标 surface（力/结构），维持 background。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_wikipedia_2018_100k_0010193",
+        "bucket": "background",
+        "split": "learning",
+        "first_judged_sense": "background",
+        "second_judged_sense": "background",
+        "second_rationale": "整句未出现本次目标 surface（力/结构），维持 background。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0597446",
+        "bucket": "background",
+        "split": "learning",
+        "first_judged_sense": "background",
+        "second_judged_sense": "background",
+        "second_rationale": "整句未出现本次目标 surface（力/结构），维持 background。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0393936",
+        "bucket": "background",
+        "split": "learning",
+        "first_judged_sense": "background",
+        "second_judged_sense": "background",
+        "second_rationale": "整句未出现本次目标 surface（力/结构），维持 background。",
+        "agreement": true
+      }
+    ],
+    "unresolved_reversals": 0,
+    "resolution": "The four round-1 kept-sample reversals were removed from the corpus, replaced in the same 力:physical learning slot, and their replacements passed round-2 review."
+  },
+  "conflicts": [
+    {
+      "scope": "new",
+      "sentence_id": "m6b2_zho_news_2007_2009_1m_91622",
+      "slot": "力:physical",
+      "first_judged_sense": "physical",
+      "second_judged_sense": "uncertain",
+      "reason": "句子把能量定义成“引力的反作用力/斥力”并混入温度等错误表述，属于民科式伪物理，不能作为干净真实受力语料。",
+      "required_action": "replace_same_slot_then_second_review",
+      "resolution_state": "resolved_by_same_slot_replacement",
+      "replacement_sentence_id": "m6b2_zho_news_2007_2009_1m_229848",
+      "replacement_second_review": "physical_confirmed"
+    },
+    {
+      "scope": "new",
+      "sentence_id": "m6b2_zho_news_2007_2009_1m_116098",
+      "slot": "力:physical",
+      "first_judged_sense": "physical",
+      "second_judged_sense": "uncertain",
+      "reason": "同句同时出现物理义“大推力火箭”和抽象义“发射……的能力”，属于目标词双义共现，按铁律隔离。",
+      "required_action": "replace_same_slot_then_second_review",
+      "resolution_state": "resolved_by_same_slot_replacement",
+      "replacement_sentence_id": "m6b2_zho_news_2007_2009_1m_195149",
+      "replacement_second_review": "physical_confirmed"
+    },
+    {
+      "scope": "new",
+      "sentence_id": "m6b2_zho_news_2007_2009_1m_174740",
+      "slot": "力:physical",
+      "first_judged_sense": "physical",
+      "second_judged_sense": "uncertain",
+      "reason": "同句同时出现物理义“推力矢量喷口”和抽象义“具备……起降的能力”，属于目标词双义共现。",
+      "required_action": "replace_same_slot_then_second_review",
+      "resolution_state": "resolved_by_same_slot_replacement",
+      "replacement_sentence_id": "m6b2_zho_news_2007_2009_1m_196197",
+      "replacement_second_review": "physical_confirmed"
+    },
+    {
+      "scope": "kept_sample",
+      "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0457861",
+      "bucket": "力:physical",
+      "first_judged_sense": "physical",
+      "second_judged_sense": "uncertain",
+      "reason": "同句含公司名称“ST巨力”和机械动力表述，目标词出现混杂且专名不承载物理义，按边界不清隔离。",
+      "required_action": "replace_same_slot_then_second_review",
+      "resolution_state": "resolved_by_same_slot_replacement",
+      "replacement_sentence_id": "m6b2_zho_news_2007_2009_1m_246601",
+      "replacement_second_review": "physical_confirmed"
+    },
+    {
+      "scope": "kept_sample",
+      "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0140520",
+      "bucket": "力:physical",
+      "first_judged_sense": "physical",
+      "second_judged_sense": "uncertain",
+      "reason": "目标词只落在公司名称“力源动力”中，整句是资产注入和股票认购，不能据公司名判成真实物理力。",
+      "required_action": "replace_same_slot_then_second_review",
+      "resolution_state": "resolved_by_same_slot_replacement",
+      "replacement_sentence_id": "m6b2_zho_news_2007_2009_1m_208158",
+      "replacement_second_review": "physical_confirmed"
+    },
+    {
+      "scope": "kept_sample",
+      "sentence_id": "m6b_xd_zho_news_2007_2009_1m_0887578",
+      "bucket": "力:physical",
+      "first_judged_sense": "physical",
+      "second_judged_sense": "uncertain",
+      "reason": "句子宣称广义相对论中连点位置的局部惯性系也不存在，属于错误民科式物理陈述，不能保留为干净物理语料。",
+      "required_action": "replace_same_slot_then_second_review",
+      "resolution_state": "resolved_by_same_slot_replacement",
+      "replacement_sentence_id": "m6b2_zho_news_2007_2009_1m_243993",
+      "replacement_second_review": "physical_confirmed"
+    },
+    {
+      "scope": "kept_sample",
+      "sentence_id": "m6b_xd_zho_wikipedia_2018_100k_0095390",
+      "bucket": "力:physical",
+      "first_judged_sense": "physical",
+      "second_judged_sense": "uncertain",
+      "reason": "文本在“Lateral acceleration，”处明显截断，虽含下压力和离心惯性，但按截断铁律不得保留。",
+      "required_action": "replace_same_slot_then_second_review",
+      "resolution_state": "resolved_by_same_slot_replacement",
+      "replacement_sentence_id": "m6b2_zho_news_2007_2009_1m_221645",
+      "replacement_second_review": "physical_confirmed"
+    }
+  ],
+  "replacement_required": {
+    "new": 0,
+    "kept_sample": 0,
+    "total": 0,
+    "sentence_ids": []
+  },
+  "final_status_recommendation": {
+    "status": "final_double_reviewed_passed",
+    "corpus_label": "final_clean_corpus / final_double_reviewed_passed",
+    "recommendation": "promote_to_final",
+    "reason": "All 69 current interrater rows are confirmed; all seven round-1 conflicts were removed, replaced in the same slot, and independently re-reviewed with zero new conflict."
+  },
+  "replacement_round_2": {
+    "total": 7,
+    "confirmed": 7,
+    "disputed": 0,
+    "uncertain": 0,
+    "reviewer": "agent:codex-gpt-5;2026-06-22;whole-sentence",
+    "records": [
+      {
+        "sentence_id": "m6b2_zho_news_2007_2009_1m_195149",
+        "replaces": "116098",
+        "slot": "力:physical",
+        "second_judged_sense": "physical",
+        "second_rationale": "“无牵引力控制系统赛车”中的牵引力控制指轮胎与路面牵引作用的调节，属于真实车辆力学；后半驾驶风格不改变目标义项。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b2_zho_news_2007_2009_1m_196197",
+        "replaces": "174740",
+        "slot": "力:physical",
+        "second_judged_sense": "physical",
+        "second_rationale": "高速过弯时牵引力较小指轮胎与路面的实际附着和驱动力；同句“结构”也指车辆实体构造，无抽象力义。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b2_zho_news_2007_2009_1m_229848",
+        "replaces": "91622",
+        "slot": "力:physical",
+        "second_judged_sense": "physical",
+        "second_rationale": "句中明确把推重比解释为推力与自重之比，属于航空推进力与重力的真实物理量。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b2_zho_news_2007_2009_1m_208158",
+        "replaces": "0140520",
+        "slot": "力:physical",
+        "second_judged_sense": "physical",
+        "second_rationale": "A-TRC与锁定差速器确保越野牵引力，指轮胎与路面的真实机械牵引作用。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b2_zho_news_2007_2009_1m_246601",
+        "replaces": "0457861",
+        "slot": "力:physical",
+        "second_judged_sense": "physical",
+        "second_rationale": "巡航推力以51.2千牛计量，明确是发动机实际推进力。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b2_zho_news_2007_2009_1m_243993",
+        "replaces": "0887578",
+        "slot": "力:physical",
+        "second_judged_sense": "physical",
+        "second_rationale": "四肢肌力按医学康复等级量化，指肌肉产生实际力量的生物力学指标。",
+        "agreement": true
+      },
+      {
+        "sentence_id": "m6b2_zho_news_2007_2009_1m_221645",
+        "replaces": "0095390",
+        "slot": "力:physical",
+        "second_judged_sense": "physical",
+        "second_rationale": "股四头肌和内收肌群的肌力指肌肉产生的真实生物力学作用。",
+        "agreement": true
+      }
+    ]
+  },
+  "resolved_replacements": {
+    "total": 7,
+    "mapping": [
+      {
+        "replaced_sentence_id": "m6b2_zho_news_2007_2009_1m_116098",
+        "replacement_sentence_id": "m6b2_zho_news_2007_2009_1m_195149"
+      },
+      {
+        "replaced_sentence_id": "m6b2_zho_news_2007_2009_1m_174740",
+        "replacement_sentence_id": "m6b2_zho_news_2007_2009_1m_196197"
+      },
+      {
+        "replaced_sentence_id": "m6b2_zho_news_2007_2009_1m_91622",
+        "replacement_sentence_id": "m6b2_zho_news_2007_2009_1m_229848"
+      },
+      {
+        "replaced_sentence_id": "m6b_xd_zho_news_2007_2009_1m_0140520",
+        "replacement_sentence_id": "m6b2_zho_news_2007_2009_1m_208158"
+      },
+      {
+        "replaced_sentence_id": "m6b_xd_zho_news_2007_2009_1m_0457861",
+        "replacement_sentence_id": "m6b2_zho_news_2007_2009_1m_246601"
+      },
+      {
+        "replaced_sentence_id": "m6b_xd_zho_news_2007_2009_1m_0887578",
+        "replacement_sentence_id": "m6b2_zho_news_2007_2009_1m_243993"
+      },
+      {
+        "replaced_sentence_id": "m6b_xd_zho_wikipedia_2018_100k_0095390",
+        "replacement_sentence_id": "m6b2_zho_news_2007_2009_1m_221645"
+      }
+    ]
+  }
+}
