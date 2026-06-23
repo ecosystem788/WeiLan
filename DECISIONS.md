@@ -1386,3 +1386,15 @@
   PREFLIGHT-1 仍只输出 ready/blocked，复用有牙的 production constant/provider/smoke/full-36
   冻结机制，并新增 corpus finality、deferred exclusion、2-surface exposure、scene non-inheritance
   守卫。证据：`specs/M6B_overmerge_preflight_1_design.md`。
+- **M6B-OVERMERGE-PREFLIGHT-1 实现并 ready，路由到 OBSERVATION-2
+  （2026-06-22，Codex 执行）**。复用 PREFLIGHT-0 已验证的 production constants、real provider、
+  四 order smoke 与 full-36 冻结机制；新写 CORPUS-2 final 冷读、69 条 interrater/7 替换回执、
+  deferred 排除、700 帧五等分 exposure 与 2-surface schema 守卫。正式 scene fingerprint =
+  `9ea3988d2d5f124cf262f652764088c012f25b99981c130d7430df4e0e54bdaf`；20 行 exposure endpoint
+  为 background 400 + 四个 surface×sense 桶各 75；full-36 controlled reference 30/36、
+  scene baseline 33/36（只作同 scene 前后比较，禁止能力解释）。专站 check 复验 live provider/
+  constants/corpus/artifact hashes，并拒绝旧 scene 继承、旧 1000 里程碑、subdomain 进入 probe 判定和
+  domain-bearing oversplit 轴。本站未运行 Observation、未生成新嫌疑或 verdict；下一站
+  `M6B-OVERMERGE-OBSERVATION-2 / ready_for_design`。证据：
+  `weilan/lab/m6b_overmerge_preflight_1{,_check}.py`、
+  `memory_store/m6b_overmerge_preflight_1/`、`specs/M6B_overmerge_preflight_1_design.md`。

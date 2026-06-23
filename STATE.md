@@ -3,22 +3,24 @@
 最后完整验证：2026-06-21，`python -m weilan.lab.run_all --all --jobs 4`
 43/43 通过（36 fast + 7 perf，509.5s）。2026-06-22 新增 `m6b_overmerge_label_audit_0_check` +
 `crossdomain_corpus_m6b_2_check` 入快层（网增至 38 fast / 7 perf / 45 full），各自单独通过；
-全网 `--all` 复跑待提交前执行。
+PREFLIGHT-1 收口后快层 `python -m weilan.lab.run_all --jobs 4` 38/38 通过（674.5s）；
+全网 `--all` 仍待提交前执行。
 回归网分层：快层 38 / 性能层 7 / 全网 45；日常跑快层，提交或推送前跑全网。
 <!-- doc_check:run_all_fast=38 perf=7 full=45 -->
-<!-- project_control:station=M6B-OVERMERGE-PREFLIGHT-1 -->
+<!-- project_control:station=M6B-OVERMERGE-OBSERVATION-2 -->
 
 本文件只保存当前可依赖的测量事实、路线位置与开放缺口。设计归 `specs/`，裁决归
 `DECISIONS.md`，详细运行流水归 `logs/`，当前行动路由归 `PROJECT_CONTROL.json`。
 
 ## 当前路线
 
-- 当前站 `M6B-OVERMERGE-PREFLIGHT-1`（`in_progress`，考前申报已落地，尚未实现/运行）：
-  在 CORPUS-2 final 身份上重新冻结 production scene、四 order runner、完整 36 题 floor、20 行
-  exposure matrix 与 OBSERVATION-2 schema。新口径固定为 **力+结构 2 surface**、700 learning /
-  100 probe、配额按 surface×sense、`subdomain_hint` 仅 lab-side 审计、压力/波动 deferred 不在场；
-  新里程碑为 140/280/420/560/700。旧 PREFLIGHT-0 scene、OBSERVATION-1 工件与 137 suspects
-  仅作诊断历史，不得继承。设计见 `specs/M6B_overmerge_preflight_1_design.md`。
+- 当前站 `M6B-OVERMERGE-OBSERVATION-2`（`ready_for_design`，尚未起草/运行）；
+  前置 `M6B-OVERMERGE-PREFLIGHT-1` 已 `preflight_ready`：scene
+  `9ea3988d2d5f124cf262f652764088c012f25b99981c130d7430df4e0e54bdaf`，冻结 CORPUS-2 final、
+  力+结构 2 surface、700 learning / 100 probe、140/280/420/560/700 五里程碑、20 行 exposure、
+  四 order smoke、full-36 与 OBSERVATION-2 schema；`subdomain_hint` 仅 lab-side，压力/波动 deferred。
+  旧 PREFLIGHT-0 scene、OBSERVATION-1 工件与 137 suspects 不可继承。设计与交付见
+  `specs/M6B_overmerge_preflight_1_design.md`。
 - M1–M5 已完成；泛化、仲裁、沉积、帧流、结构化问答均有常驻回归。
 - M6a 已完成在线类型形成和可达规模探针；10k/30k 暴露了质量地板与存储增长问题。
 - M6B failure attribution（失败归因）、floor repair（地板修复）、
@@ -46,7 +48,7 @@
   `double_reviewed_passed`，manifest **`final_clean_corpus / final_double_reviewed_passed`**；check 的
   `interrater_status_consistent` 双向守卫（provisional 不准称 final、final 须全过且 manifest 一致）。设计见
   `specs/M6B_crossdomain_corpus_2_design.md`，供给报告 `corpus/crossdomain_m6b_2/artifact_precheck.json`。
-  当前已进入 `M6B-OVERMERGE-PREFLIGHT-1`，待实现并重新冻结 → 新 Observation 重新封存 → COUNTERFACTUAL；正式
+  当前下一步为 `M6B-OVERMERGE-OBSERVATION-2` 设计并重新封存 → COUNTERFACTUAL；正式
   `M6B-OVERMERGE-COUNTERFACTUAL-1` 暂缓。`M6B-OVERMERGE-FALSIFICATION-1` 仅是历史总称，不是可执行站名。
 
 ## 能力基线（20.8d，42 句受控语料）

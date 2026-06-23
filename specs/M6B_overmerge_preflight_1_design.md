@@ -1,6 +1,6 @@
 # M6B-OVERMERGE-PREFLIGHT-1 设计（CORPUS-2 过合并审判前置冻结）
 
-状态：**考前申报已落地，未实现、未运行（2026-06-22）**。
+状态：**已实现、运行并通过专站检查；`preflight_ready`（2026-06-22）**。
 
 归属：
 
@@ -543,13 +543,32 @@ preflight_blocked
 
 ## 14. 本次考前申报交付边界
 
-本次只新增本 spec，并把项目路由切到 `M6B-OVERMERGE-PREFLIGHT-1 / in_progress`。
-尚未实现或运行 PREFLIGHT-1，未产生 `memory_store/m6b_overmerge_preflight_1/`，
-未运行 OBSERVATION-2，未生成任何新嫌疑或 overmerge verdict。
+已新增：
 
-下一实现步：
+```text
+weilan/lab/m6b_overmerge_preflight_1.py
+weilan/lab/m6b_overmerge_preflight_1_check.py
+memory_store/m6b_overmerge_preflight_1/  # gitignored 运行工件
+```
 
-1. 从 PREFLIGHT-0 抽取/复用已有 production constant、provider、smoke 与 floor 冻结机制；
-2. 新写 CORPUS-2 final 冷读与 2-surface exposure contract；
-3. 新增 PREFLIGHT-1 check 及上述 mutation tests；
-4. 运行后仅在 `preflight_ready` 时路由到 `M6B-OVERMERGE-OBSERVATION-2`。
+运行结果：
+
+```text
+python -m weilan.lab.m6b_overmerge_preflight_1
+RESULT: READY (preflight_ready)
+scene fingerprint 以 `memory_store/m6b_overmerge_preflight_1/scene.json` 为准
+
+python -m weilan.lab.m6b_overmerge_preflight_1_check
+RESULT: PASS
+```
+
+冻结结果：
+
+- CORPUS-2 final 身份、69 条 interrater 全通过、7 条替换回执通过；
+- 四 order×五里程碑 exposure matrix 共 20 行，700 endpoint 为 background 400 + 四桶各 75；
+- 四 order smoke 各双重放，path 可达、确定、namespace 删除；
+- full-36：controlled reference 30/36，scene baseline 33/36；仅作同现场比较，禁止能力解释；
+- OBSERVATION-2 contract 固定 40 growth / 2000 probe / 144 post-floor 行；
+- 未运行 OBSERVATION-2，未生成任何新嫌疑或 overmerge verdict。
+
+本站 `completed`；路由到 `M6B-OVERMERGE-OBSERVATION-2 / ready_for_design`。
