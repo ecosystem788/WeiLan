@@ -470,6 +470,13 @@ def build_schema_contract() -> dict:
                 "early_differences_are_trajectory_only": True,
                 "modifier_not_main_verdict": "order_sensitive",
             },
+            "sealed_suspects.jsonl": {
+                "independent_counterfactual_input": True,
+                "source_program": "M6B-OVERMERGE-OBSERVATION-2",
+                "embedded_in_order_sensitivity_forbidden": True,
+                "candidate_action_forbidden": True,
+                "final_verdict_forbidden": True,
+            },
         },
         "pathology": {
             "min_side": EXPECTED_CONSTANTS["MIN_SIDE"],

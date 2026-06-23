@@ -1,4 +1,4 @@
-"""Fixture and mutation checks for OBSERVATION-2 phase 1."""
+"""Fixture and mutation checks for the OBSERVATION-2 formal runner."""
 
 from __future__ import annotations
 
@@ -14,9 +14,12 @@ from weilan.lab.m6b_overmerge_observation_2 import (
     PROGRAM,
     TARGET_SURFACES,
     ObservationBlocked,
+    _endpoint_probe_classifications,
+    _member_set_overlap_matrix,
     cluster_tracking_key,
     detect_oversplit,
     parse_verification_bucket,
+    sha256_file,
     snapshot_digest,
     stable_hash,
     validate_observation_artifacts,
@@ -31,10 +34,16 @@ def require(condition: bool, message: str) -> None:
         raise ObservationBlocked(message)
 
 
-def _expect_failure(action: Callable[[], Any], message: str) -> None:
+def _expect_failure(
+    action: Callable[[], Any], message: str, expect_substr: str
+) -> None:
     try:
         action()
-    except (KeyError, ObservationBlocked, ValueError):
+    except ObservationBlocked as exc:
+        require(
+            expect_substr in str(exc),
+            f"{message}: wrong failure reason {exc!r}",
+        )
         return
     raise ObservationBlocked(message)
 
@@ -344,6 +353,19 @@ def _fixture_payloads() -> Dict[str, Any]:
         "early_milestone_differences_are_trajectory_only": True,
         "order_sensitivity_trigger_milestone": max(MILESTONES),
         "exposure_receipts": exposure_receipts,
+        "path_receipts": [
+            {
+                "order": order,
+                "namespace": f"states/{order}",
+                "fresh_state_started": True,
+                "cursor_before": 0,
+                "initial_cluster_count": 0,
+                "initial_deposition_record_count": 0,
+                "input_order_sha256": stable_hash({"fixture_order": order}),
+                "scene_fingerprint": scene_id,
+            }
+            for order in ORDER_NAMES
+        ],
         "lab_evidence_index": sidecars,
         "allowed_suspicions": sorted(ALLOWED_SUSPICIONS),
         "observed_suspicions": ["suspect_overmerge", "suspect_oversplit"],
@@ -351,7 +373,39 @@ def _fixture_payloads() -> Dict[str, Any]:
         "oversplit_suspects": oversplit,
         "order_sensitivity_reasons": [],
         "sense_island_counts": {},
-        "sealed_suspects": sealed,
+        "trajectory_index": [
+            {
+                "order": order,
+                "milestone": milestone,
+                "surface": surface,
+                "growth_row_sha256": stable_hash(next(
+                    row
+                    for row in growth
+                    if row["order"] == order
+                    and row["milestone"] == milestone
+                    and row["surface"] == surface
+                )),
+                "snapshot_digests": sorted(
+                    row["snapshot_digest"]
+                    for row in snapshots
+                    if row["order"] == order
+                    and row["milestone"] == milestone
+                    and row["surface"] == surface
+                ),
+            }
+            for order in ORDER_NAMES
+            for milestone in MILESTONES
+            for surface in TARGET_SURFACES
+        ],
+        "endpoint_probe_classifications": _endpoint_probe_classifications([
+            row for row in probes if row["milestone"] == max(MILESTONES)
+        ]),
+        "member_set_overlap_matrix": _member_set_overlap_matrix([
+            row for row in sidecars if row["milestone"] == max(MILESTONES)
+        ]),
+        "sealed_suspects_file": "sealed_suspects.jsonl",
+        "sealed_suspect_count": len(sealed),
+        "sealed_suspects_sha256": "",
         "suspect_source_program": PROGRAM,
         "predecessor_suspects_consumed": False,
         "suspect_input_artifacts": [],
@@ -397,6 +451,7 @@ def _fixture_payloads() -> Dict[str, Any]:
         "order": order_payload,
         "scene": scene,
         "summary": summary,
+        "sealed": sealed,
     }
 
 
@@ -404,6 +459,10 @@ def _write_fixture(directory: Path, payloads: Dict[str, Any]) -> None:
     write_jsonl(directory / "growth.jsonl", payloads["growth"])
     write_jsonl(directory / "cluster_snapshot.jsonl", payloads["snapshots"])
     write_jsonl(directory / "probe_confusion.jsonl", payloads["probes"])
+    write_jsonl(directory / "sealed_suspects.jsonl", payloads["sealed"])
+    payloads["order"]["sealed_suspects_sha256"] = sha256_file(
+        directory / "sealed_suspects.jsonl"
+    )
     write_json(directory / "floor.json", payloads["floor"])
     write_json(directory / "order_sensitivity.json", payloads["order"])
     write_json(directory / "scene_receipt.json", payloads["scene"])
@@ -439,6 +498,7 @@ def check_bucket_parser() -> None:
             }
         ),
         "surface:sense:domain parser was accepted",
+        "surface:sense",
     )
 
 
@@ -449,6 +509,7 @@ def check_legacy_1000_milestone_tooth() -> None:
     _expect_failure(
         lambda: _validate_payloads(payloads),
         "legacy 1000 milestone was accepted",
+        "milestones",
     )
 
 
@@ -459,6 +520,7 @@ def check_legacy_prefix_hash_tooth() -> None:
     _expect_failure(
         lambda: _validate_payloads(payloads),
         "legacy prefix_sentence_ids_sha256 was accepted",
+        "consumed sentence-id hash missing",
     )
 
 
@@ -470,6 +532,7 @@ def check_subdomain_oversplit_exemption_tooth() -> None:
     _expect_failure(
         lambda: _validate_payloads(payloads),
         "subdomain-based oversplit exemption was accepted",
+        "declared oversplit",
     )
 
 
@@ -479,6 +542,7 @@ def check_probe_state_write_tooth() -> None:
     _expect_failure(
         lambda: _validate_payloads(payloads),
         "state-writing probe was accepted",
+        "probe path mutated",
     )
 
 
@@ -489,10 +553,12 @@ def check_final_verdict_action_tooth() -> None:
     _expect_failure(
         lambda: _validate_payloads(payloads),
         "final verdict was accepted",
+        "final verdict",
     )
     _expect_failure(
         lambda: validate_phase_boundary([{"candidate_action": "split"}]),
         "counterfactual action was accepted",
+        "output leaked",
     )
 
 
@@ -507,11 +573,32 @@ def check_observation_1_suspect_input_tooth() -> None:
     _expect_failure(
         lambda: _validate_payloads(payloads),
         "OBSERVATION-1 suspect input was accepted",
+        "OBSERVATION-1 suspects were consumed",
+    )
+
+
+def check_sealed_artifact_hash_tooth() -> None:
+    payloads = _fixture_payloads()
+    payloads["sealed"][0]["surface"] = "流"
+    _expect_failure(
+        lambda: _validate_payloads(payloads),
+        "tampered sealed suspect artifact was accepted",
+        "sealed suspect id moved",
+    )
+
+
+def check_embedded_sealed_suspects_tooth() -> None:
+    payloads = _fixture_payloads()
+    payloads["order"]["sealed_suspects"] = copy.deepcopy(payloads["sealed"])
+    _expect_failure(
+        lambda: _validate_payloads(payloads),
+        "embedded sealed suspects were accepted",
+        "embedded in order sensitivity",
     )
 
 
 def main() -> int:
-    print(f"== {PROGRAM} PHASE-1 CHECK ==")
+    print(f"== {PROGRAM} IMPLEMENTATION CHECK ==")
     failures: List[str] = []
 
     def run(name: str, action: Callable[[], Any]) -> None:
@@ -531,10 +618,12 @@ def main() -> int:
     run("probe_state_write_rejected", check_probe_state_write_tooth)
     run("final_verdict_and_counterfactual_action_rejected", check_final_verdict_action_tooth)
     run("observation_1_suspect_input_rejected", check_observation_1_suspect_input_tooth)
+    run("sealed_suspect_artifact_tamper_rejected", check_sealed_artifact_hash_tooth)
+    run("embedded_sealed_suspects_rejected", check_embedded_sealed_suspects_tooth)
     if failures:
         print(f"RESULT: FAIL ({len(failures)} problems)")
         return 1
-    print("RESULT: PASS (phase-1 validator/parser/fixture/mutation teeth)")
+    print("RESULT: PASS (runner validator/parser/fixture/mutation teeth)")
     return 0
 
 
