@@ -1,49 +1,38 @@
 # STATE — 已测真相
 
-最后完整验证：2026-06-21，`python -m weilan.lab.run_all --all --jobs 4`
-43/43 通过（36 fast + 7 perf，509.5s）。2026-06-22 新增 `m6b_overmerge_label_audit_0_check` +
-`crossdomain_corpus_m6b_2_check` 入快层（网增至 38 fast / 7 perf / 45 full），各自单独通过；
-PREFLIGHT-1 收口后快层 `python -m weilan.lab.run_all --jobs 4` 38/38 通过（674.5s）；
-OBSERVATION-2 第一阶段 validator/fixture check 入网后，回归网增至 39 fast / 7 perf / 46 full；
-`python -m weilan.lab.run_all --jobs 4` 已 39/39 通过（718.1s）；
-全网 `--all` 仍待提交前执行。
+最后完整验证：2026-06-23，`python -m weilan.lab.run_all --all --jobs 4`
+46/46 通过（39 fast + 7 perf，529.1s，jobs=4）。OBSERVATION-2 第一阶段
+validator/fixture check 已入网，回归网为 39 fast / 7 perf / 46 full。
 回归网分层：快层 39 / 性能层 7 / 全网 46；日常跑快层，提交或推送前跑全网。
 <!-- doc_check:run_all_fast=39 perf=7 full=46 -->
-<!-- project_control:station=M6B-OVERMERGE-PREFLIGHT-1 -->
+<!-- project_control:station=M6B-OVERMERGE-OBSERVATION-2 -->
 
 本文件只保存当前可依赖的测量事实、路线位置与开放缺口。设计归 `specs/`，裁决归
 `DECISIONS.md`，详细运行流水归 `logs/`，当前行动路由归 `PROJECT_CONTROL.json`。
 
 ## 当前路线
 
-- 当前站 `M6B-OVERMERGE-PREFLIGHT-1`（`completed`，2026-06-23）：已在 CORPUS-3 力/流现场重冻。
-  `M6B-OVERMERGE-OBSERVATION-2` 已 `blocked`——正式 runner 动工撞 target-surface 可观察性 blocker：
-  CORPUS-2 无空格生文本 char 级分词，多字面 `结构` 碎成 `结`/`构`、系统不成簇（`力` 单字正常）；
-  jieba-repair 被证伪（jieba 溶 `力`：CORPUS-1 力 可观察靠 Leipzig 源预切而非 jieba）。裁决退役
-  `结构`、目标 surface 改 `力 / 流`、保 char 级生文本。`流` 整句核标 280 条，Codex 第二判读
-  272 一致 / 8 冲突；8 条按原槽替换并经 Claude round-2 8/8 通过。final 工件为 700 learning /
-  100 probe / 总 800（力 200 + 流 200 + background 400），manifest
-  `final_clean_corpus / final_double_reviewed_passed`；力/background 逐条沿用 CORPUS-2，结构退役，
-  压力/波动 deferred。正式专站 check 全绿，并用当前 tokenizer/provider/online former 从空状态实际
-  证成 `力` 与 `流` 两个系统簇。check 暂未入 FAST（网仍 39/7/46）。下一步：以 CORPUS-3 重冻
-  PREFLIGHT-1；旧 `4157...` 力/结构 scene 已失效。clean-commit 重冻已验证 CORPUS-3 final、
-  力/流、700 learning / 100 probe、20 行 exposure、四 order smoke、
-  full-36 与 OBSERVATION-2 contract；另冻结 fresh namespace 实际成簇回执（力/流均成簇，结构零出现）。
-  preflight 专站 check 全绿，未运行正式 OBSERVATION-2。master 不封存 gitignored runtime scene
-  或 fingerprint 为最终权威；正式长跑须在当时的 clean HEAD 重生成并即时校验 scene。详见
-  DECISIONS 2026-06-23 与
-  `specs/M6B_crossdomain_corpus_3_design.md`。
-- 下一站 `M6B-OVERMERGE-OBSERVATION-2`（考前申报已冻结，第一阶段
-  validator/parser/fixture 已实现，正式四 order runner 尚未实现，正式 Observation 未运行）；
-  前置 `M6B-OVERMERGE-PREFLIGHT-1` 的 clean-commit gate 已通过：冻结口径为 CORPUS-3 final、
-  力+流 2 surface、700 learning / 100 probe、140/280/420/560/700 五里程碑、20 行 exposure、
-  四 order smoke、full-36 与 OBSERVATION-2 schema；`subdomain_hint` 仅 lab-side，压力/波动 deferred。
-  runtime scene 位于 gitignored `memory_store/`，不是 master 档案权威；正式运行时必须重新生成。
-  旧 PREFLIGHT-0 scene、OBSERVATION-1 工件与 137 suspects 不可继承。本站权威设计为
-  `specs/M6B_overmerge_observation_2_design.md`；前置冻结设计见
-  `specs/M6B_overmerge_preflight_1_design.md`。第一阶段真实六件工件冷读通过；fixture
-  validator 固定验证 40 growth / 60 snapshot / 20 probe / 144 floor，并有七颗目标变异牙；
-  fixture suspects 非正式案卷。
+- 当前站 `M6B-OVERMERGE-OBSERVATION-2`（`completed`，2026-06-23）：已在 CORPUS-3 力/流现场
+  正式完成四 order × 700 帧 observation（观察），并通过 production artifact validator（生产证物验证器）。
+  `scene_fingerprint = 787813b1aca515205cee5ca0a86bd92a1996ebdb6b054b5479ecd9af1fb7f072`；
+  `formal_observation_executed = true`；`sealed_suspect_count = 23`；
+  `observed_suspicions = suspect_order_sensitivity, suspect_oversplit`；
+  `suspect_overmerge = 0`；`counterfactual_executed = false`；
+  `final_verdict_emitted = false`。正式证物位于
+  `memory_store/m6b_overmerge_observation_2/`：40 行 growth、3828 行 cluster snapshot、2000 行
+  read-only probe、144 行 post-floor、23 条 sealed suspects。`sealed_suspects.jsonl` 独立封存：
+  oversplit 16、order-sensitivity 7（力：8 oversplit + 1 order-sensitivity；流：8 oversplit +
+  6 order-sensitivity）。正式证物 hash：`observation_summary.json`
+  `89b1b30b184c311a82b8dd48e954196f5a57cfbaebaca5b570713e239a3ec852`；
+  `order_sensitivity.json`
+  `90a9864ddc5af4bf1868178a7a59effe6200c4ec42f040957567316f03d9e7cb`；
+  `sealed_suspects.jsonl`
+  `14db4e369b6b4a00cedff74a6cd6711ddaf5e6d9485bcb534b8badc22da94ba5`。
+  首次正式动工撞到的 cross-surface label 现场已归档为非权威 blocked scene；权威现场为
+  `ac559c6` 修正 `label_applicable_to_surface` / `incidental_cross_surface_occurrence` 后在 clean HEAD
+  重冻 PREFLIGHT-1 并重跑成功的当前案卷。下一站：
+  `M6B-OVERMERGE-COUNTERFACTUAL-1`，只能消费当前 `sealed_suspects.jsonl`，不得继承
+  PREFLIGHT-0 / OBSERVATION-1 / blocked scene。
 - M1–M5 已完成；泛化、仲裁、沉积、帧流、结构化问答均有常驻回归。
 - M6a 已完成在线类型形成和可达规模探针；10k/30k 暴露了质量地板与存储增长问题。
 - M6B failure attribution（失败归因）、floor repair（地板修复）、

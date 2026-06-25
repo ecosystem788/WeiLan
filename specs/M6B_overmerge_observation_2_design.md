@@ -1,6 +1,6 @@
 # M6B-OVERMERGE-OBSERVATION-2 设计（干净双审语料上的证物观察与嫌疑封存）
 
-状态：**考前申报与 phase-1 validator 已就位；CORPUS-3 PREFLIGHT-1 已重冻，正式 Observation 尚未运行（2026-06-23）**。
+状态：**正式 Observation 已完成（2026-06-23）**。clean HEAD（`ac559c6`）重冻 PREFLIGHT-1 后四 order × 700 帧跑通，production validator 复验通过，`observation_complete`，封 23 条 sealed suspects（`suspect_overmerge=0`）。交付记录见 §18。
 
 归属：
 
@@ -148,7 +148,7 @@ preflight_summary.json
 status = observation_blocked
 ```
 
-立即停止，不生成正式嫌疑，不写五类正式证物。blocked 不是 `inconclusive`。
+立即停止，不生成正式嫌疑，不写六类正式证物。blocked 不是 `inconclusive`。
 
 ## 5. 四条独立生命线
 
@@ -231,7 +231,7 @@ consumed_sentence_ids_sha256
 memory_store/m6b_overmerge_observation_2/
 ```
 
-五类正式证物：
+六类正式证物：
 
 ```text
 growth.jsonl
@@ -239,6 +239,7 @@ cluster_snapshot.jsonl
 probe_confusion.jsonl
 floor.json
 order_sensitivity.json
+sealed_suspects.jsonl
 ```
 
 另允许运行回执：
@@ -368,10 +369,18 @@ target_surface
 sense
 subdomain_hint
 verification_bucket
+label_applicable_to_surface
+incidental_cross_surface_occurrence
 ```
 
 目标桶 parser（解析器）必须原生接受 `surface:sense`，不得要求第三段 domain。background 单独标记，
 不得伪造 sense 或 subdomain。
+
+若同一句同时含两个 target surface，ledger 的 `surface:sense` 只标注该句主目标表层，不得迁移为
+另一表层 occurrence 的标签。此类成员保留原 `verification_bucket` 供追溯，并写
+`label_applicable_to_surface=false`、`incidental_cross_surface_occurrence=true`；它不进入另一
+表层的 physical / abstract 计数。该规则只修正 lab-side label applicability（标签适用性），
+不删除系统成员、不改变 cluster，也不新增病理阈值。
 
 ### 7.4 `probe_confusion.jsonl`
 
@@ -461,9 +470,15 @@ capability_interpretation_forbidden = true
 - target clusters 的完整 member-set overlap matrix；
 - `lab_evidence_index` 与各 island 的 `subdomain_hint` 组成；
 - 本站允许的嫌疑类别；
-- COUNTERFACTUAL-1 可消费的 sealed suspect records。
+- 对独立 `sealed_suspects.jsonl` 的文件名、行数与 SHA-256 引用。
 
 不得保存 candidate action 或最终 verdict。
+
+### 7.7 `sealed_suspects.jsonl`
+
+每行保存一条 §9 sealed suspect record，作为 COUNTERFACTUAL-1 唯一允许消费的本站嫌疑输入。
+该文件必须与 `order_sensitivity.json` 中的文件名、行数与 SHA-256 引用一致；禁止把 records
+再次内嵌到 `order_sensitivity.json`。不得保存 candidate action 或最终 verdict。
 
 ## 8. 病理边界（运行前冻结，不加新魔数）
 
@@ -626,7 +641,7 @@ gitignored 正式工件的 tiny sealed fixture，并把 production validator、�
 3. 四 order 全部独立空状态启动并消费正确 700 条；
 4. 20 个 milestone 前缀的 `consumed_sentence_ids_sha256`、exposure 与 subdomain audit
    均等于 PREFLIGHT-1；
-5. 五类正式工件 schema 完整、hash 可复算、重复 validator 结果一致；
+5. 六类正式工件 schema 完整、hash 可复算、重复 validator 结果一致；
 6. `growth.jsonl` 精确 40 行；
 7. `probe_confusion.jsonl` 精确 2000 行且 probe 全程只读；
 8. `floor.json` 精确 144 个 scoreable rows，全部在临时副本运行且主状态不变；
@@ -742,15 +757,15 @@ weilan/lab/m6b_overmerge_observation_2_check.py
 
 ## 15. 考前申报结论（2026-06-22）
 
-OBSERVATION-2 的实验问题、现场身份、四条生命线、700-frame exposure、五类正式证物、
+OBSERVATION-2 的实验问题、现场身份、四条生命线、700-frame exposure、六类正式证物、
 surface×sense 病理边界、subdomain 审计降级、只读 probe、namespace 副本 floor、sealed suspect
 schema、通过线与杀死测试均已预注册。
 
-当前状态：
+申报时状态（2026-06-22 考前申报；正式运行完成后状态见 §18）：
 
 ```text
 design_frozen
-implementation_pending
+formal_runner_implemented
 formal_observation_not_run
 counterfactual_not_run
 final_verdict_not_emitted
@@ -758,7 +773,7 @@ final_verdict_not_emitted
 
 实现不得把 OBSERVATION-1 的 1000-frame/domain 口径或 137 条嫌疑带入本站。
 
-## 16. 第一阶段实现记录（2026-06-22）
+## 16. 实现记录（2026-06-22 至 2026-06-23）
 
 已新增：
 
@@ -767,7 +782,7 @@ weilan/lab/m6b_overmerge_observation_2.py
 weilan/lab/m6b_overmerge_observation_2_check.py
 ```
 
-本阶段只落：
+第一阶段已落：
 
 - PREFLIGHT-1 六件工件冷读与 live scene gate；
 - OBSERVATION-2 production artifact validator；
@@ -796,46 +811,106 @@ final verdict / counterfactual action
 python -m weilan.lab.m6b_overmerge_observation_2 --verify-preflight-only
 ```
 
-CORPUS-3 PREFLIGHT-1 六件工件 gate 已实测通过。其 runtime scene 位于 gitignored
-`memory_store/`，不属于 master 权威档案；正式 runner 开跑时必须在当前 clean HEAD 重新生成并复验。
-fixture check 已加入 FAST。正式 runner 尚未实现，直接调用模块而不带
-`--verify-preflight-only` 会明确 blocked。
+第一阶段的 CORPUS-3 PREFLIGHT-1 六件工件 gate 曾实测通过。其 runtime scene 位于 gitignored
+`memory_store/`，不属于 master 权威档案；runner 与 schema 更新后该旧 scene 已过期，正式开跑前
+必须在当前 clean HEAD 重新生成并复验。fixture check 已加入 FAST。
 
-当前仍为：
+第二阶段已实现：
+
+- 四个 fresh namespace 的 4 order×700 正式运行；
+- 140 / 280 / 420 / 560 / 700 五里程碑 growth、snapshot、lab-side join 与只读 probe；
+- endpoint namespace 副本上的完整 36 题 floor；
+- endpoint overmerge / oversplit / order sensitivity 重算；
+- 独立 `sealed_suspects.jsonl` 与 production validator 全包复验；
+- path receipt、独立 namespace、sealed SHA / ID / evidence reference 加固。
+
+正式运行尚未执行。实现与 spec 提交后，必须在 clean HEAD 重冻 PREFLIGHT-1，再运行正式四顺序
+Observation；dirty scene 不得进入 master 权威档案。
+
+2026-06-23 首次正式尝试在四顺序与全部工件写完后的 production validator 阶段 blocked：
+语料中有 209 个跨里程碑 member 证据属于“同句同时含力与流，ledger 只标主目标表层”的情形，
+旧 validator 将另一表层 occurrence 误判为 `member surface moved`。该次 blocked 工件保留为
+非权威现场，不修补为正式结果。实现随后加入上述 label applicability 口径与 mutation tooth；
+代码提交后必须重新 clean-HEAD 重冻并从空 namespace 重跑。
+
+正式运行完成后状态（2026-06-23，详见 §18 交付记录）：
 
 ```text
-implementation_phase_1_complete
-formal_four_order_runner_pending
-formal_observation_not_run
-formal_suspects_not_generated
+formal_four_order_runner_implemented
+implementation_fixture_green
+clean_head_preflight_refreeze_done
+formal_observation_complete
+formal_suspects_sealed=23
 counterfactual_not_run
 final_verdict_not_emitted
 ```
 
-## 17. 补强建议（reviewer 复核，2026-06-22，待正式 runner 落实）
+## 17. 补强落实记录（reviewer 复核，2026-06-22）
 
-两条均为加固项、非阻断；落实时点为正式四 order×700 runner 实现那一轮（同轮需重冻
-PREFLIGHT-1，spec/code 改动后旧 fingerprint 不可静默沿用）。fixture 阶段不强制。
+两条均已在正式四 order×700 runner 实现轮落实；同轮必须重冻 PREFLIGHT-1，spec/code
+改动后旧 fingerprint 不可静默沿用。
 
 ### 17.1 sealed suspects 升为独立证物文件
 
-- 现状：`OBSERVATION_FILES` 五件不含独立 `sealed_suspects.jsonl`；sealed suspects 内嵌于
-  `order_sensitivity.json#sealed_suspects`，validator 按内嵌结构校验（runner 读
-  `order_payload["sealed_suspects"]`）。可工作。
-- 建议：正式 runner 落地时新增 `sealed_suspects.jsonl`（每行一条 §9 record），
+- 落实：`OBSERVATION_FILES` 已新增独立 `sealed_suspects.jsonl`（每行一条 §9 record），
   `order_sensitivity.json` 只留 trajectory / 索引 / sensitivity 证据与对该文件的引用；
-  同步修订 §7 正式证物清单（五→六）与 production validator 行数/引用断言。
+  §7 正式证物清单与 production validator 行数/引用断言同步更新。
 - 理由：COUNTERFACTUAL-1 只读单一独立证物即可消费，不必从 sensitivity 工件拆字段。
 - 边界：不改 §8 病理定义、§9 record 字段或 `suspect_id` 组成。
 
 ### 17.2 mutation teeth 收窄为关键词断言
 
-- 现状：`_expect_failure(action, message)` 捕获 `(KeyError, ObservationBlocked, ValueError)`
-  即算咬中，`message` 仅用于“没失败”分支，不校验失败原因。各牙虽多以完整 fixture + 真断言
-  触发，但 KeyError 仍被当成功——日后某牙因少字段失败会被误判咬中。
-- 建议：`_expect_failure` 增 `expect_substr`，捕获后断言 `expect_substr in str(exc)`，否则报
-  wrong-failure-reason；KeyError 移出接受集（或要求 substr）。每颗牙传目标关键词，并使
+- 落实：`_expect_failure` 已增 `expect_substr`，捕获后断言 `expect_substr in str(exc)`，否则报
+  wrong-failure-reason；KeyError 已移出接受集。每颗牙传目标关键词，并使
   validator 对应错误消息与之对齐：legacy `1000` / `prefix` / 三段 `domain` parser /
   `subdomain` 豁免 / probe 写状态 / `final verdict` 与 `candidate_action` / `OBSERVATION-1`。
 - 理由：撞墙不算赢，牙更像牙。
 - 边界：纯 check 侧加固，不改 production validator 实质判据。
+
+## 18. 交付记录（正式运行完成，2026-06-23）
+
+### 改动清单
+
+- `weilan/lab/m6b_overmerge_observation_2.py`：四 order × 700 帧正式 runner 与 production
+  artifact validator（§4 scene gate、§6 exposure 复验、§7 六类证物、§7.3 lab-side join、
+  §8 病理重算、§9 sealed record）。
+- `weilan/lab/m6b_overmerge_observation_2_check.py`：tiny sealed fixture 与 11 颗变异牙，入 FAST。
+- `weilan/lab/m6b_overmerge_preflight_1.py`：`schema_contract` 增
+  `incidental_cross_surface_ledger_label` 的 trace-only 角色与独立 `sealed_suspects.jsonl` 契约
+  （cross-surface label 修复配套）。
+
+### 运行与验证
+
+- clean HEAD `ac559c6` 重冻 PREFLIGHT-1（scene 先于运行生成），`m6b_overmerge_preflight_1_check` 通过。
+- 正式 `python -m weilan.lab.m6b_overmerge_observation_2`：`observation_complete`，scene fingerprint
+  `787813b1aca515205cee5ca0a86bd92a1996ebdb6b054b5479ecd9af1fb7f072`。
+- production validator 复验：4 orders / 5 milestones / 40 growth / 3828 snapshot / 2000 probe /
+  144 floor / 23 sealed，全部通过。
+- 结构结果：`suspect_overmerge=0`，mixed_island_count 四 order × 二 surface 全 0；
+  16 oversplit（每 surface×sense 桶全覆盖，每 sense 碎成 5–9 岛）+ 7 order-sensitivity
+  （力 1 / 流 6，全为 sense-island-count 差异或 correct↔abstain 的 probe 翻转，endpoint probe 零
+  wrong / 零 mixed）；四 order floor 均 33/36 且主 namespace 未变。
+- 全网门禁见 STATE.md 顶部（2026-06-23 `run_all --all` 46/46）；正式 4×700 长跑不入 run_all（§10）。
+- 证物 SHA-256、blocked cross-surface 现场归档（`..._blocked_20260623_member_surface`，非权威）
+  与裁决见 `logs/20260623.md` 及 DECISIONS.md（2026-06-23 条）。
+
+### 变异输出
+
+`python -m weilan.lab.m6b_overmerge_observation_2_check` 全 11 颗牙 PASS：production validator
+tiny fixture；CORPUS-3 `surface:sense` parser 拒三段 domain；legacy 1000 里程碑拒收；legacy
+`prefix_sentence_ids_sha256` 拒收；subdomain 豁免 oversplit 拒收；probe 写状态拒收；final
+verdict / candidate_action 拒收；OBSERVATION-1 suspect 输入拒收；sealed suspect 篡改拒收；
+sealed 内嵌进 `order_sensitivity.json` 拒收；cross-surface label applicability 强制（旁路 surface
+occurrence 不计入 sense counts）。
+
+### 未决问题
+
+- 本站无最终 overmerge verdict；23 条 suspect 数量不得读作定罪数量。
+- 干净现场 `suspect_overmerge=0` 与极端 oversplit 是同一“聚得过细”行为的两面——0 overmerge 不构成
+  append-only 抗合并的强证据；此现场连同 sense 成员都难成 ≥2 岛，COUNTERFACTUAL-1 须注意此点。
+- COUNTERFACTUAL-1 是否开、靶子维持 overmerge 还是转向 oversplit / order-sensitivity，由项目方在
+  ROADMAP / DECISIONS 裁定；若开只能消费本站 `sealed_suspects.jsonl`，不得继承 PREFLIGHT-0 /
+  OBSERVATION-1 / blocked scene。
+
+裁决归 DECISIONS、事实归 STATE、raw dump 归 logs；本节只留策展摘要与证据指针，不得在运行后
+反向改写病理定义或通过线。

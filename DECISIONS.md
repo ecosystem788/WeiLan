@@ -1485,3 +1485,32 @@
   不进入 master、也不在 tracked 文档中充当永久权威。master 只封存 final corpus、spec、代码与
   gate 规则。OBSERVATION-2 正式长跑仍未运行；开跑前必须在当时的 clean HEAD 重新生成 scene，
   并要求 `scene.environment.git_commit == HEAD`、`dirty_paths=[]` 后才可使用。
+- **M6B-OVERMERGE-OBSERVATION-2 正式完成（2026-06-23，Codex 执行）**。在
+  `ac559c6` clean HEAD 重冻 PREFLIGHT-1 后运行四 order × 700 帧 observation，正式 summary 为
+  `observation_complete`，scene fingerprint =
+  `787813b1aca515205cee5ca0a86bd92a1996ebdb6b054b5479ecd9af1fb7f072`。
+  `formal_observation_executed=true`；`counterfactual_executed=false`；
+  `final_verdict_emitted=false`；`suspect_overmerge=0`。production artifact validator 复验通过：
+  4 orders / 5 milestones / 40 growth rows / 3828 cluster snapshot rows / 2000 read-only probe rows /
+  144 post-floor rows / 23 sealed suspects。观察到的 suspicion 为
+  `suspect_order_sensitivity` 与 `suspect_oversplit`；未输出最终 overmerge verdict。
+- **OBSERVATION-2 封存 23 条 suspects，作为 COUNTERFACTUAL-1 唯一输入案卷**。`sealed_suspects.jsonl`
+  独立成件，23 条中 `suspect_oversplit=16`、`suspect_order_sensitivity=7`；按 surface 分布为
+  力：8 oversplit + 1 order-sensitivity；流：8 oversplit + 6 order-sensitivity。正式证物路径与
+  SHA-256：
+  `memory_store/m6b_overmerge_observation_2/observation_summary.json`
+  `89b1b30b184c311a82b8dd48e954196f5a57cfbaebaca5b570713e239a3ec852`；
+  `memory_store/m6b_overmerge_observation_2/order_sensitivity.json`
+  `90a9864ddc5af4bf1868178a7a59effe6200c4ec42f040957567316f03d9e7cb`；
+  `memory_store/m6b_overmerge_observation_2/sealed_suspects.jsonl`
+  `14db4e369b6b4a00cedff74a6cd6711ddaf5e6d9485bcb534b8badc22da94ba5`。
+  下一站路由为 `M6B-OVERMERGE-COUNTERFACTUAL-1`；不得消费 PREFLIGHT-0、OBSERVATION-1 的
+  137 suspects，亦不得消费首次 blocked scene。
+- **首次 blocked cross-surface label 现场定性为非权威诊断现场**。第一次正式长跑在 production validator
+  处因“member surface moved”挡停，根因是 CORPUS-3 有句子同时含 `力` 与 `流`，ledger label 只适用于
+  主 target surface；系统则会摄入同句里的另一个 surface occurrence。旧 validator 把 incidental
+  cross-surface occurrence 错当标签冲突。该输出已归档为
+  `memory_store/m6b_overmerge_observation_2_blocked_20260623_member_surface`，只作 blocker 诊断，不作正式
+  observation 证物。`ac559c6` 修正 `label_applicable_to_surface` 与
+  `incidental_cross_surface_occurrence`：sense counts 只统计适用于当前 surface 的 ledger label，
+  旁路 surface occurrence 只作为 trace 记录；随后 clean HEAD 重冻 PREFLIGHT-1 并重跑 OBSERVATION-2 成功。
