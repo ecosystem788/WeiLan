@@ -488,6 +488,23 @@ memory_store/
 │   ├── attribution_report.json
 │   ├── observation_2_crossref.json
 │   └── scene_receipt.json
+├── selftest_m4a_streams/
+│   ├── replay_a/
+│   │   ├── semantic_store.json
+│   │   ├── stream_state.json
+│   │   └── type_store.json
+│   ├── replay_b/
+│   │   ├── semantic_store.json
+│   │   ├── stream_state.json
+│   │   └── type_store.json
+│   ├── resume_full/
+│   │   ├── semantic_store.json
+│   │   ├── stream_state.json
+│   │   └── type_store.json
+│   └── resume_partial/
+│       ├── resume_payload.json
+│       ├── semantic_store.json
+│       └── stream_state.json
 ├── answer_cabin.err.txt
 ├── answer_cabin.out.txt
 ├── embedding_cache.json
@@ -581,6 +598,7 @@ specs/
 ├── M6B_overmerge_preflight_1_design.md
 ├── M6B_oversplit_attribution_0_design.md
 ├── M6B_poly_company_002_attribution_design.md
+├── M6B_sense_wall_reachability_1_design.md
 ├── M6a_parallel_runner_design.md
 ├── M6a_perf_wall_design.md
 ├── M6a_post_wall1c_geography_watch_design.md

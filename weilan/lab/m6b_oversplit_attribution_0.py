@@ -37,6 +37,7 @@ See specs/M6B_oversplit_attribution_0_design.md (design-frozen 2026-06-24).
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import shutil
 import statistics
@@ -85,6 +86,7 @@ CONTROL_ARM = "semantic_only_same_scale"
 OBS2_REGISTERED = {
     "suspect_overmerge": 0,
     "oversplit_like_count": 16,
+    "order_sensitivity_count": 7,
     "order_sensitivity_direction": {"力": "weak", "流": "strong"},
 }
 
@@ -179,6 +181,23 @@ def validate_arms(arms: Sequence[Mapping[str, Any]]) -> None:
 # ---------------------------------------------------------------------------
 # Capture once (real scheduler) + bare replay (former only) — both read-only
 # ---------------------------------------------------------------------------
+
+def _arms_digest(arms: Sequence[Mapping[str, Any]]) -> str:
+    """Stable hash of arm configuration for checkpoint identity."""
+    canonical = json.dumps(
+        [{"name": a["name"], "w_embedding": a["w_embedding"],
+          "w_symbolic": a["w_symbolic"], "threshold": a["threshold"],
+          "renormalized": a["renormalized"]} for a in arms],
+        sort_keys=True,
+    )
+    return hashlib.sha256(canonical.encode()).hexdigest()[:16]
+
+
+def _order_digest(order_rows: Sequence[Mapping[str, Any]]) -> str:
+    """Hash of an order's occurrence stream for checkpoint identity."""
+    texts = [row["text"] for row in order_rows]
+    return hashlib.sha256("\n".join(texts).encode()).hexdigest()[:16]
+
 
 def capture_occurrences(
     order: str, provider: Any, order_rows: Sequence[Mapping[str, Any]]
@@ -406,12 +425,16 @@ def fidelity_gate(arm_results: Sequence[Mapping[str, Any]]) -> dict:
     proxy = base["order_sensitivity_proxy"]
     force_sensitive = proxy["力"]["island_vector_distinct_across_orders"]
     flow_sensitive = proxy["流"]["island_vector_distinct_across_orders"]
-    direction_ok = flow_sensitive or not force_sensitive  # 流 at least as sensitive as 力
+    require(
+        flow_sensitive or not force_sensitive,
+        "baseline order-sensitivity direction mismatch: expected 流 at least as "
+        "sensitive as 力 (registered: 力=weak, 流=strong)",
+    )
     return {
         "matches_registered": True,
         "baseline_oversplit_like_total": base["oversplit_like_total"],
         "baseline_mixed_island_total": base["mixed_island_total"],
-        "order_sensitivity_direction_ok": direction_ok,
+        "order_sensitivity_direction_ok": True,
         "order_sensitivity_proxy": proxy,
     }
 
@@ -431,6 +454,19 @@ def crossref_sealed(obs2_dir: Path = OBS2_DIR) -> dict:
             row = json.loads(line)
             kinds[row["suspect_kind"]] = kinds.get(row["suspect_kind"], 0) + 1
             surfaces[row["surface"]] = surfaces.get(row["surface"], 0) + 1
+    # Mandatory count verification against OBS2_REGISTERED when sealed is local
+    oversplit_n = kinds.get("suspect_oversplit", 0)
+    order_sens_n = kinds.get("suspect_order_sensitivity", 0)
+    require(
+        oversplit_n == OBS2_REGISTERED["oversplit_like_count"],
+        f"sealed oversplit count {oversplit_n} != registered "
+        f"{OBS2_REGISTERED['oversplit_like_count']}",
+    )
+    require(
+        order_sens_n == OBS2_REGISTERED["order_sensitivity_count"],
+        f"sealed order-sensitivity count {order_sens_n} != registered "
+        f"{OBS2_REGISTERED['order_sensitivity_count']}",
+    )
     return {
         "evidence_unavailable": False,
         "sealed_kind_counts": kinds,
@@ -519,14 +555,30 @@ def run_attribution(output_dir: Path = OUTPUT_DIR, resume: bool = True) -> dict:
         ledger_by_id = {row["sentence_id"]: row for row in ledger}
 
         by_order: Dict[str, dict] = {}
+        arms_hash = _arms_digest(arms)
         for order in ORDER_NAMES:
             checkpoint = partial_dir / f"order_{order}.json"
+            order_hash = _order_digest(orders[order])
             if resume and checkpoint.exists():
-                by_order[order] = load_json(checkpoint)
-                print(f"[resume] {order} (checkpoint)", flush=True)
+                cached = load_json(checkpoint)
+                meta = cached.get("checkpoint_meta", {})
+                require(
+                    meta.get("scene_fingerprint") == scene_fp
+                    and meta.get("arms_hash") == arms_hash
+                    and meta.get("order_hash") == order_hash,
+                    f"{order} checkpoint identity mismatch "
+                    f"(scene/arms/order); stale checkpoint, re-run with --no-resume",
+                )
+                by_order[order] = cached
+                print(f"[resume] {order} (checkpoint, identity ok)", flush=True)
                 continue
             print(f"[run] {order}: capturing + replaying {len(arms)} arms ...", flush=True)
             result = run_order(order, provider, orders[order], ledger_by_id, scene_fp, arms)
+            result["checkpoint_meta"] = {
+                "scene_fingerprint": scene_fp,
+                "arms_hash": arms_hash,
+                "order_hash": order_hash,
+            }
             write_json(checkpoint, result)
             by_order[order] = result
             print(f"[done] {order}", flush=True)

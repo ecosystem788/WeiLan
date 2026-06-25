@@ -1,6 +1,6 @@
 # M6B-OVERSPLIT-ATTRIBUTION-0 设计（OBSERVATION-2 oversplit 的最小旋钮归因探针）
 
-状态：**考前申报；只读 lab-side 探针，未实现、未运行（2026-06-24）**。
+状态：**implemented / formal_run_complete（2026-06-24）**。
 
 归属：
 

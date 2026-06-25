@@ -14,10 +14,14 @@ from typing import Any, Callable, Dict, List
 from weilan.lab.m6b_oversplit_attribution_0 import (
     BASELINE_ARM,
     CONTROL_ARM,
+    OBS2_REGISTERED,
     PROGRAM,
     RENORM_ARM,
+    _arms_digest,
+    _order_digest,
     arm_configs,
     attribution_hint,
+    crossref_sealed,
     fidelity_gate,
     surface_metrics,
     validate_arms,
@@ -189,6 +193,23 @@ def check_fidelity_gate() -> dict:
         "nonzero baseline overmerge accepted",
         "mixed_island_total",
     )
+
+    # order-sensitivity direction: 力 sensitive but 流 NOT -> must block
+    bad_direction_agg = {
+        "oversplit_like_total": 16,
+        "mixed_island_total": 0,
+        "singleton_rate_mean": 0.9,
+        "cluster_count_total": 100,
+        "order_sensitivity_proxy": {
+            "力": {"singleton_rate_range": 0.05, "island_vector_distinct_across_orders": True},
+            "流": {"singleton_rate_range": 0.01, "island_vector_distinct_across_orders": False},
+        },
+    }
+    _expect_failure(
+        lambda: fidelity_gate([{"arm": {"name": BASELINE_ARM}, "aggregate": bad_direction_agg}]),
+        "wrong order-sensitivity direction accepted",
+        "order-sensitivity direction",
+    )
     return {"baseline_oversplit": 16}
 
 
@@ -241,6 +262,86 @@ def check_attribution_hint() -> dict:
     return {"situations": 3}
 
 
+def check_crossref_sealed(tmp_path: str) -> dict:
+    """Verify crossref_sealed enforces mandatory 16/7 counts when sealed exists."""
+    import json
+    from pathlib import Path
+
+    obs2_dir = Path(tmp_path)
+    sealed = obs2_dir / "sealed_suspects.jsonl"
+
+    # Good: 16 oversplit + 7 order_sensitivity
+    good_lines = []
+    for i in range(16):
+        good_lines.append(json.dumps({"suspect_kind": "suspect_oversplit", "surface": "力"}))
+    for i in range(7):
+        good_lines.append(json.dumps({"suspect_kind": "suspect_order_sensitivity", "surface": "流"}))
+    sealed.write_text("\n".join(good_lines), encoding="utf-8")
+    result = crossref_sealed(obs2_dir)
+    require(not result["evidence_unavailable"], "good sealed marked unavailable")
+
+    # Bad: 15 oversplit (not 16)
+    bad_lines = good_lines[:-1]  # remove one order_sensitivity to make 15 oversplit + 7
+    bad_lines = []
+    for i in range(15):
+        bad_lines.append(json.dumps({"suspect_kind": "suspect_oversplit", "surface": "力"}))
+    for i in range(7):
+        bad_lines.append(json.dumps({"suspect_kind": "suspect_order_sensitivity", "surface": "流"}))
+    sealed.write_text("\n".join(bad_lines), encoding="utf-8")
+    _expect_failure(
+        lambda: crossref_sealed(obs2_dir),
+        "wrong oversplit count accepted",
+        "oversplit count",
+    )
+
+    # Bad: 16 oversplit + 6 order_sensitivity
+    bad_lines2 = []
+    for i in range(16):
+        bad_lines2.append(json.dumps({"suspect_kind": "suspect_oversplit", "surface": "力"}))
+    for i in range(6):
+        bad_lines2.append(json.dumps({"suspect_kind": "suspect_order_sensitivity", "surface": "流"}))
+    sealed.write_text("\n".join(bad_lines2), encoding="utf-8")
+    _expect_failure(
+        lambda: crossref_sealed(obs2_dir),
+        "wrong order-sensitivity count accepted",
+        "order-sensitivity count",
+    )
+
+    # Absent: no file -> evidence_unavailable
+    sealed.unlink()
+    absent = crossref_sealed(obs2_dir)
+    require(absent["evidence_unavailable"], "missing sealed should be evidence_unavailable")
+    return {"sealed_ok": True}
+
+
+def check_checkpoint_identity() -> dict:
+    """Verify checkpoint identity digest functions."""
+    arms = arm_configs()
+    h1 = _arms_digest(arms)
+    require(isinstance(h1, str) and len(h1) == 16, "arms_digest format")
+
+    # Same arms -> same hash
+    h2 = _arms_digest(arms)
+    require(h1 == h2, "arms_digest not deterministic")
+
+    # Changed arm -> different hash
+    import copy
+    bad_arms = copy.deepcopy(arms)
+    bad_arms[0]["w_embedding"] = 0.8
+    h3 = _arms_digest(bad_arms)
+    require(h1 != h3, "arms_digest did not detect change")
+
+    # Order digest
+    rows = [{"text": "hello"}, {"text": "world"}]
+    o1 = _order_digest(rows)
+    require(isinstance(o1, str) and len(o1) == 16, "order_digest format")
+
+    rows2 = [{"text": "hello"}, {"text": "changed"}]
+    o2 = _order_digest(rows2)
+    require(o1 != o2, "order_digest did not detect change")
+    return {"digest_ok": True}
+
+
 def main() -> int:
     print(f"== {PROGRAM} IMPLEMENTATION CHECK ==")
     failures: List[str] = []
@@ -254,12 +355,17 @@ def main() -> int:
             failures.append(f"{name}: {exc}")
             print(f"[check] {name}: FAIL — {exc}")
 
+    import tempfile
+    tmp = tempfile.mkdtemp(prefix="weilan_attr0check_")
+
     run("arm_config_renorm_completeness_identity", check_arm_config)
     run("surface_metrics_tiny_fixture", check_surface_metrics_fixture)
     run("label_applicability_filtered_counting", check_label_applicability)
     run("baseline_fidelity_gate", check_fidelity_gate)
     run("report_phase_boundary", check_report_phase_boundary)
     run("attribution_hint_three_situations", check_attribution_hint)
+    run("crossref_sealed_count_verification", lambda: check_crossref_sealed(tmp))
+    run("checkpoint_identity_digest", check_checkpoint_identity)
 
     if failures:
         print(f"RESULT: FAIL ({len(failures)} problems)")
