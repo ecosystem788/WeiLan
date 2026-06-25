@@ -911,6 +911,15 @@ occurrence 不计入 sense counts）。
 - COUNTERFACTUAL-1 是否开、靶子维持 overmerge 还是转向 oversplit / order-sensitivity，由项目方在
   ROADMAP / DECISIONS 裁定；若开只能消费本站 `sealed_suspects.jsonl`，不得继承 PREFLIGHT-0 /
   OBSERVATION-1 / blocked scene。
+- **已知潜伏缺陷（2026-06-24 复核发现，裁决见 DECISIONS）**：`detect_oversplit`
+  （`weilan/lab/m6b_overmerge_observation_2.py:277`）未按 `label_applicable_to_surface` 过滤，与 §7.3
+  及同模块 `sense_counts`（`:233`，喂 overmerge / island_counts / probe）口径不一致——跨表层旁路成员的
+  sense 会被误计入另一表层的 oversplit 桶。本次现场 68 个旁路成员未改变结果：过滤/不过滤两路独立重算
+  oversplit 均 16、overmerge 均 0，**嫌疑集合与裁决不受影响（缺陷潜伏）**，仅个别 sealed 记录的
+  `cluster_member_counts` 细节可能含少量旁路成员，无嫌疑之存在依赖之。更高跨表层重叠的语料下该缺陷会
+  虚高 oversplit。validator 与 runner 同源共用 `detect_oversplit`，结构上抓不到此偏差，须独立重算方暴露。
+  **不为此潜伏缺陷单独修复重跑**（§4 要求 runner 改动即须重冻 PREFLIGHT-1、从空重跑），裁定并入下次本就
+  强制重跑的时机（oversplit 归因探针 / CORPUS 分词），届时给 `detect_oversplit` 补 label 过滤一并解决。
 
 裁决归 DECISIONS、事实归 STATE、raw dump 归 logs；本节只留策展摘要与证据指针，不得在运行后
 反向改写病理定义或通过线。

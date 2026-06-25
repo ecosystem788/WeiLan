@@ -1514,3 +1514,35 @@
   observation 证物。`ac559c6` 修正 `label_applicable_to_surface` 与
   `incidental_cross_surface_occurrence`：sense counts 只统计适用于当前 surface 的 ledger label，
   旁路 surface occurrence 只作为 trace 记录；随后 clean HEAD 重冻 PREFLIGHT-1 并重跑 OBSERVATION-2 成功。
+- **OBSERVATION-2 复核裁定：结果可靠，封一条 `detect_oversplit` 潜伏缺陷，推迟修复并入下次重跑
+  （2026-06-24，独立复核）**。不借 runner 函数、按 spec 定义从原始工件独立重算并逐项对账 Codex 封存：
+  overmerge 过滤/不过滤两路均 0、oversplit 两路均 16、四 order 真独立空起且消费同一 700 集合（endpoint
+  exposure_profile 与 target id 集合四 order 全等）、probe 2000 行零状态变动、floor 144 行主态未变——
+  头条数字独立复算成立，**观测结果可靠**。复核同时发现：`detect_oversplit`
+  （`weilan/lab/m6b_overmerge_observation_2.py:277`）未按 `label_applicable_to_surface` 过滤，与 spec §7.3
+  及同模块 `sense_counts`（`:233`，喂 overmerge / island_counts / probe）口径不一致——跨表层旁路成员的
+  sense 会被误计入另一表层 oversplit 桶。本次现场 68 个旁路成员未在任何错误表层凑出新 ≥2 岛，故过滤/
+  不过滤 oversplit 同为 16、嫌疑集合与裁决不受影响，缺陷**潜伏**；validator 与 runner 同源共用
+  `detect_oversplit`，结构上抓不到此偏差，须独立重算方暴露。**裁定**：不为潜伏缺陷单独触发 §4 重冻+重跑
+  （runner 一改即须重新生成 PREFLIGHT-1、从空重跑，对不改变本次结论的缺陷不划算）；已记入 spec §18 未决
+  问题，待下次本就强制重跑的时机（oversplit 归因探针 / CORPUS 分词）一并给 `detect_oversplit` 补 label
+  过滤。证据：本条复核重算与 `specs/M6B_overmerge_observation_2_design.md` §7.3 / §18。
+- **M6B-OVERSPLIT-ATTRIBUTION-0 完成：oversplit 归因 = `symbolic_is_sense_wall`（2026-06-24，只读探针）**。
+  在 OBSERVATION-2 同一冻结现场（scene `787813b1...`）只读重放在线类型形成，只改三旋钮
+  `(W_EMBEDDING, W_SYMBOLIC, threshold)`、不改任何器官、不重跑 OBSERVATION-2、不触发 §4 重冻；lab 侧
+  `ReplayFormer` 子类把 blend 权重做成实例属性，器官全局常量未动；capture-once（每 order 捕获一次
+  occurrence 流再裸跑各臂）+ 按 order 断点续跑（关机中断后从 checkpoint 续完）。fidelity gate 通过：
+  baseline（0.7/0.3）逐位复现 OBSERVATION-2 已登记摘要（`oversplit_like_total=16`、`mixed_island_total=0`），
+  crossref 对上本地 sealed 16 oversplit + 7 order-sensitivity。**裁决证据**：归一 sweep（symbolic
+  0.3/0.2/0.1/0、embedding=1−symbolic、阈值 0.46 不动）下 `singleton_rate_mean` 单调
+  0.904→0.820→0.726→0.690、簇总 1222→997→794→632（碎片确随 symbolic 下降而消解），**但 mixed island
+  单调升 0→2→2→5**——symbolic 项是当前“防混义的墙”，oversplit 与 overmerge 是同一旋钮两端，sweep 全程
+  无单一权重兼得“同义聚得起”与“异义不混”；sense-wall 主在 力（renorm 下 力 mixed 4 / 流 1，流两义嵌入
+  本可分）。对照臂 `0.7/0.0`（未归一）反而最碎（singleton 0.936 > baseline 0.904），证明“只置
+  `W_SYMBOLIC=0` 不归一”= `cosine≥0.657` 抬门槛的错误实验，已被第三臂钉死。**本站只标
+  `strongest_attribution_hint=symbolic_is_sense_wall`，不裁决、不建 merge/collapse、不进 COUNTERFACTUAL
+  verdict**；A/B/C/D 由下一站设计裁定。证据指向下一站宜为“聚而不混”二层反事实（C：同义强聚 + 异义硬隔），
+  而非简单重校准（A/B）或旧 overmerge 解焊动作集。实现
+  `weilan/lab/m6b_oversplit_attribution_0.py`（+`_check` 入 FAST，回归网 40/7/47）；设计与交付见
+  `specs/M6B_oversplit_attribution_0_design.md`；报告 `attribution_report.json` SHA-256
+  `23a063fc3b2e12f2bf10f5353bc18364ea5d48e2f6e9d2250acb53f1b3ed6d43`（gitignored 运行物，可重放重建）。

@@ -1,12 +1,12 @@
 {
   "schema_version": "weilan_project_control_v1",
-  "current_station": "M6B-OVERMERGE-OBSERVATION-2",
+  "current_station": "M6B-OVERSPLIT-ATTRIBUTION-0",
   "status": "completed",
-  "authoritative_spec": "specs/M6B_overmerge_observation_2_design.md",
-  "expected_spec": "specs/M6B_overmerge_observation_2_design.md",
-  "predecessor": "M6B-OVERMERGE-PREFLIGHT-1",
+  "authoritative_spec": "specs/M6B_oversplit_attribution_0_design.md",
+  "expected_spec": "specs/M6B_oversplit_attribution_0_design.md",
+  "predecessor": "M6B-OVERMERGE-OBSERVATION-2",
   "next_station": "M6B-OVERMERGE-COUNTERFACTUAL-1",
-  "entry_check_module": "weilan.lab.m6b_overmerge_observation_2_check",
+  "entry_check_module": "weilan.lab.m6b_oversplit_attribution_0_check",
   "non_current_names": [
     { "name": "M6B-OVERMERGE-FALSIFICATION-1", "reason": "umbrella_only" }
   ]

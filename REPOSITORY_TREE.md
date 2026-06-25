@@ -333,6 +333,7 @@ logs/
 ├── 20260620.md
 ├── 20260621.md
 ├── 20260622.md
+├── 20260623.md
 ├── m6a_floor_diag.txt
 ├── m6a_probe_full_run.txt
 ├── m6a_profdrift_10k.txt
@@ -472,6 +473,21 @@ memory_store/
 │   ├── preflight_summary.json
 │   ├── scene.json
 │   └── schema_contract.json
+├── m6b_oversplit_attribution_0/
+│   ├── partial/
+│   │   ├── order_a_then_b.json
+│   │   ├── order_b_then_a.json
+│   │   ├── order_interleaved.json
+│   │   └── order_original_source_order.json
+│   ├── raw/
+│   │   ├── semantic_only_same_scale.json
+│   │   ├── sweep_symbolic_0.0.json
+│   │   ├── sweep_symbolic_0.1.json
+│   │   ├── sweep_symbolic_0.2.json
+│   │   └── sweep_symbolic_0.3.json
+│   ├── attribution_report.json
+│   ├── observation_2_crossref.json
+│   └── scene_receipt.json
 ├── answer_cabin.err.txt
 ├── answer_cabin.out.txt
 ├── embedding_cache.json
@@ -563,6 +579,7 @@ specs/
 ├── M6B_overmerge_observation_2_design.md
 ├── M6B_overmerge_preflight_0_design.md
 ├── M6B_overmerge_preflight_1_design.md
+├── M6B_oversplit_attribution_0_design.md
 ├── M6B_poly_company_002_attribution_design.md
 ├── M6a_parallel_runner_design.md
 ├── M6a_perf_wall_design.md
@@ -677,6 +694,8 @@ weilan/
 │   ├── m6b_overmerge_preflight_0_check.py
 │   ├── m6b_overmerge_preflight_1.py
 │   ├── m6b_overmerge_preflight_1_check.py
+│   ├── m6b_oversplit_attribution_0.py
+│   ├── m6b_oversplit_attribution_0_check.py
 │   ├── m6b_poly_company_002_attribution.py
 │   ├── m6b_poly_company_002_attribution_check.py
 │   ├── noise_probe_m5c.py

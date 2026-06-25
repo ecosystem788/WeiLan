@@ -1,11 +1,12 @@
 # STATE — 已测真相
 
 最后完整验证：2026-06-23，`python -m weilan.lab.run_all --all --jobs 4`
-46/46 通过（39 fast + 7 perf，529.1s，jobs=4）。OBSERVATION-2 第一阶段
-validator/fixture check 已入网，回归网为 39 fast / 7 perf / 46 full。
-回归网分层：快层 39 / 性能层 7 / 全网 46；日常跑快层，提交或推送前跑全网。
-<!-- doc_check:run_all_fast=39 perf=7 full=46 -->
-<!-- project_control:station=M6B-OVERMERGE-OBSERVATION-2 -->
+46/46 通过（39 fast + 7 perf，529.1s，jobs=4）。其后新增
+`m6b_oversplit_attribution_0_check` 入快层（单独通过），回归网增至 40 fast / 7 perf / 47 full；
+全网 `--all` 待下次提交前执行。
+回归网分层：快层 40 / 性能层 7 / 全网 47；日常跑快层，提交或推送前跑全网。
+<!-- doc_check:run_all_fast=40 perf=7 full=47 -->
+<!-- project_control:station=M6B-OVERSPLIT-ATTRIBUTION-0 -->
 
 本文件只保存当前可依赖的测量事实、路线位置与开放缺口。设计归 `specs/`，裁决归
 `DECISIONS.md`，详细运行流水归 `logs/`，当前行动路由归 `PROJECT_CONTROL.json`。
@@ -30,9 +31,23 @@ validator/fixture check 已入网，回归网为 39 fast / 7 perf / 46 full。
   `14db4e369b6b4a00cedff74a6cd6711ddaf5e6d9485bcb534b8badc22da94ba5`。
   首次正式动工撞到的 cross-surface label 现场已归档为非权威 blocked scene；权威现场为
   `ac559c6` 修正 `label_applicable_to_surface` / `incidental_cross_surface_occurrence` 后在 clean HEAD
-  重冻 PREFLIGHT-1 并重跑成功的当前案卷。下一站：
-  `M6B-OVERMERGE-COUNTERFACTUAL-1`，只能消费当前 `sealed_suspects.jsonl`，不得继承
-  PREFLIGHT-0 / OBSERVATION-1 / blocked scene。
+  重冻 PREFLIGHT-1 并重跑成功的当前案卷。
+- 当前站 `M6B-OVERSPLIT-ATTRIBUTION-0`（`completed`，2026-06-24，只读 lab-side 旁路探针）：在
+  OBSERVATION-2 同一冻结现场（scene `787813b1...`）重放在线类型形成，只改
+  `(W_EMBEDDING, W_SYMBOLIC, threshold)` 三旋钮测 oversplit 成因，不改任何器官 / 不重跑 OBSERVATION-2。
+  fidelity gate 通过：baseline（0.7/0.3）逐位复现 OBSERVATION-2 已登记摘要（`oversplit_like_total=16`、
+  `mixed_island_total=0`），本地 crossref 对上 sealed 16 oversplit + 7 order-sensitivity。
+  `strongest_attribution_hint = symbolic_is_sense_wall`（情形 b）：归一 sweep（symbolic 0.3→0、
+  embedding=1−symbolic）下单例随 symbolic 单调塌缩（mean 0.904→0.690、簇总 1222→632），**但
+  mixed island（overmerge）单调升 0→2→2→5**——symbolic 项是“防混义的墙”，oversplit 与 overmerge
+  是同一旋钮两端，无单一权重兼得“聚得起”与“不混义”；sense-wall 主在 力（renorm 下 力 mixed 4 / 流 1）。
+  对照臂 `0.7/0.0`（未归一）最碎（singleton 0.936），证明“只关 symbolic 不归一”是 `cosine≥0.657`
+  抬门槛的错误实验。本站只标 hint、不裁决、不建器官；A/B/C/D 留待下一站设计裁定。报告
+  `attribution_report.json` SHA-256
+  `23a063fc3b2e12f2bf10f5353bc18364ea5d48e2f6e9d2250acb53f1b3ed6d43`（gitignored 运行物，可重放重建）。
+  证据指向下一站宜为“聚而不混”二层反事实（C），而非简单重校准（A/B）或旧 overmerge 解焊动作集。
+  下一站 `M6B-OVERMERGE-COUNTERFACTUAL-1` 仍只能消费 OBSERVATION-2 的 `sealed_suspects.jsonl`，
+  不得继承 PREFLIGHT-0 / OBSERVATION-1 / blocked scene。
 - M1–M5 已完成；泛化、仲裁、沉积、帧流、结构化问答均有常驻回归。
 - M6a 已完成在线类型形成和可达规模探针；10k/30k 暴露了质量地板与存储增长问题。
 - M6B failure attribution（失败归因）、floor repair（地板修复）、
