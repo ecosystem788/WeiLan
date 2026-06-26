@@ -1570,3 +1570,21 @@
   `reachability_report.json` SHA-256 `6eaf6d8d40b11978e0e8bf497235f5625efb1aa0e993bc6b36c3a7019924e84a`
   （gitignored，可重放重建）。下一步开放（项目方裁）：上游表示升级，或把 exploratory 信号预注册为新 primary
   复验（§3.2 红线下不挑赢家）；`next_station` 暂空。
+- **REACHABILITY-2 完成：exit C（clean，cache 缺陷已修），M6B-SENSE-WALL 线终结（2026-06-25）**。第二个、且按
+  §9 最后一个预注册 primary `label_free_structural_role_distribution`（`PrimarySignalProfileV2`：role_rules 真
+  句法角色 + distribution_profile 生态位 + 谓词-论元关系；字段级 diff 见 spec §3，理论非 label-score 预注册见
+  §4；profiles 由冻结全 700 句无监督 build，因四 order 同句集故 == 每折 dev-only，已披露）。四折全
+  `cluster_oversplit_like 4 → family 4`（同义岛未聚）、`mixed 0 → 0`、`folds_clean=0`，order 一致 → exit C。
+  **运行整流（reviewer/ChatGPT 复核捕获）**：runner 初版 `role_cache` 仅按 `sentence_index` 缓存，但
+  `_role_features` 是 surface-specific——同句含 力/流 时复用错 surface 的角色，污染结构信号并伪造 `mixed 0→1`；
+  已修 key 为 `(sentence_index, surface)` + 加 `cross_surface_cache_isolation` 牙，受污染 exit + checkpoint 作废，
+  clean 重跑得 `mixed 0→0` 的真 C（verdict 不因 bug 改变，但 mixed 计数由污染伪造）。**关键 caveat（钉子2 top
+  predicate-argument 审计揭出）**：结构信号在 char 级 CORPUS-3 上退化为噪声——top 关系绝大多数指向标点/单字
+  碎片（`modifies/type_of -> ，/通/和/量/程/控`），真句法角色只稀疏成形。**裁定**：exit C = `append_only_not_convicted`
+  + `counterfactual_not_ready` + `upstream_representation_debt_opened`；含义为**两个预注册 primary 都不足**（R1
+  嵌入混义 + R2 结构信号被 char 级分词喂废），**上游表示债坐实并锁定到 char 级分词**，**非给 append-only 定罪、
+  非"结构原理上不行"**。按 §9 终止规则，R2 是最后一发，**M6B-SENSE-WALL 线就此终结，不开 R3/R4**。实现
+  `weilan/lab/m6b_sense_wall_reachability_2.py`（+`_check` 9 牙入 FAST，回归网 42/7/49）；报告 SHA-256
+  `a5d49080f1df24c162983cd4494799b63b6350384576d735b5a09962bbeb9f55`（gitignored，可重放重建）。下一步开放
+  （项目方裁，已不属 SENSE-WALL）：上游分词/分段升级（修了既让结构信号变真、也能重做干净 OBSERVATION），或回
+  M6b 尺度大目标；`next_station` 暂空。

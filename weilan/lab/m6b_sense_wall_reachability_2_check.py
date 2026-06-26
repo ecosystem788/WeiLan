@@ -104,6 +104,24 @@ def check_predicate_argument_provenance() -> None:
                 "a lab label leaked into predicate_argument_signature")
 
 
+def check_cross_surface_cache_isolation() -> dict:
+    # A sentence containing BOTH 力 and 流 (the OBSERVATION-2 cross-surface case):
+    # _role_features is surface-specific, so a role_cache keyed on sentence_index
+    # alone would hand 流 the 力 roles it cached first. The cache MUST be (sid,surface)-keyed.
+    text = "推 力 和 流 动"
+    prof = _profiles([text])
+    shared: dict = {}
+    build_v2_profile([_occ("力", 0, text, ("推", "和", "流", "动"))], prof, shared)
+    p_flow_shared = build_v2_profile([_occ("流", 0, text, ("推", "力", "和", "动"))], prof, shared)
+    require(
+        (0, "力") in shared and (0, "流") in shared,
+        "role_cache is not surface-keyed; 流 reused 力's cached roles (cross-surface contamination)",
+    )
+    p_flow_fresh = build_v2_profile([_occ("流", 0, text, ("推", "力", "和", "动"))], prof, {})
+    require(p_flow_shared == p_flow_fresh, "shared-cache 流 profile contaminated by 力 (sid-only cache)")
+    return {"surface_keyed": True}
+
+
 def check_similarity_label_blind() -> None:
     a = _identical_v2("aa")
     require(profile_similarity(a, a) >= 0.99, "self-similarity must be ~1")
@@ -198,6 +216,7 @@ def main() -> int:
     run("label_free_v2_construction", check_label_free_v2_construction)
     run("v2_is_not_r1_reskin", check_v2_is_not_r1_reskin)
     run("predicate_argument_provenance", check_predicate_argument_provenance)
+    run("cross_surface_cache_isolation", check_cross_surface_cache_isolation)
     run("similarity_label_blind", check_similarity_label_blind)
     run("family_gate_preregistered", check_family_gate_preregistered)
     run("family_metrics_and_loo", check_family_level_metrics_and_loo)

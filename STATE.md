@@ -2,11 +2,12 @@
 
 最后完整验证：2026-06-23，`python -m weilan.lab.run_all --all --jobs 4`
 46/46 通过（39 fast + 7 perf，529.1s，jobs=4）。其后新增
-`m6b_oversplit_attribution_0_check` 与 `m6b_sense_wall_reachability_1_check` 入快层（各单独通过），
-回归网增至 41 fast / 7 perf / 48 full；全网 `--all` 待下次提交前执行。
-回归网分层：快层 41 / 性能层 7 / 全网 48；日常跑快层，提交或推送前跑全网。
-<!-- doc_check:run_all_fast=41 perf=7 full=48 -->
-<!-- project_control:station=M6B-SENSE-WALL-REACHABILITY-1 -->
+`m6b_oversplit_attribution_0_check`、`m6b_sense_wall_reachability_1_check` 与
+`m6b_sense_wall_reachability_2_check` 入快层（各单独通过），回归网增至 42 fast / 7 perf / 49 full；
+全网 `--all` 待下次提交前执行。
+回归网分层：快层 42 / 性能层 7 / 全网 49；日常跑快层，提交或推送前跑全网。
+<!-- doc_check:run_all_fast=42 perf=7 full=49 -->
+<!-- project_control:station=M6B-SENSE-WALL-REACHABILITY-2 -->
 
 本文件只保存当前可依赖的测量事实、路线位置与开放缺口。设计归 `specs/`，裁决归
 `DECISIONS.md`，详细运行流水归 `logs/`，当前行动路由归 `PROJECT_CONTROL.json`。
@@ -59,7 +60,21 @@
   `6eaf6d8d40b11978e0e8bf497235f5625efb1aa0e993bc6b36c3a7019924e84a`（gitignored，可重放重建）。运行中曾抓出
   跨-order 边匹配实现缺陷（0 规则的伪 C），改为 development-median 门后重跑得真 C（详 DECISIONS 2026-06-25）。
   下一步开放：上游表示升级 / 把 exploratory 信号预注册为新 primary 复验（§3.2 多重比较红线下本站不挑赢家）；
-  `next_station` 暂空待项目方裁。
+  见下方 REACHABILITY-2。
+- 当前站 `M6B-SENSE-WALL-REACHABILITY-2`（`completed`，2026-06-25，第二个且最后一个预注册 primary）：
+  换真结构信号 `label_free_structural_role_distribution`（`PrimarySignalProfileV2`：role_rules 真句法角色 +
+  distribution_profile 生态位 + 谓词-论元关系，零标签入口）重做四折“聚而不混”。**裁决
+  `exit = signal_insufficient_under_preregistered_primary_heldout`**：四折全 `cluster_os 4 → family_os 4`、
+  `mixed 0 → 0`、`folds_clean=0`，order 一致。**关键 caveat（钉子2 审计揭出）**：结构信号在 char 级语料上
+  退化为噪声——top predicate-argument 关系绝大多数指向标点/单字碎片（`modifies/type_of -> ，/通/和/量`），
+  真句法角色（agent_of/patient_of）只稀疏成形。故 C 的含义是**两个预注册 primary 都不足**（R1 嵌入混义 +
+  R2 结构信号被 char 级分词喂废），**上游表示债坐实并锁定到 char 级分词**，**非给 append-only 定罪、非
+  “结构原理上不行”**。运行整流：runner 初版 role_cache 仅按 `sentence_index` 缓存、同句含 力/流 时复用错
+  surface（污染并伪造 `mixed 0→1`），已修为 `(sentence_index, surface)` + cross-surface isolation 牙，
+  clean 重跑得 `mixed 0→0` 的真 C（详 DECISIONS 2026-06-25）。报告 SHA-256
+  `a5d49080f1df24c162983cd4494799b63b6350384576d735b5a09962bbeb9f55`（gitignored，可重放重建）。**按 §9，
+  R2 是最后一发，M6B-SENSE-WALL 线终结，不开 R3。** 下一步开放（项目方裁）：上游分词 / 分段升级（修了既能让
+  结构信号变真，也能重做干净 OBSERVATION），或回 M6b 尺度大目标；不在 力 / char 语料上继续钻。`next_station` 暂空。
 - M1–M5 已完成；泛化、仲裁、沉积、帧流、结构化问答均有常驻回归。
 - M6a 已完成在线类型形成和可达规模探针；10k/30k 暴露了质量地板与存储增长问题。
 - M6B failure attribution（失败归因）、floor repair（地板修复）、

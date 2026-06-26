@@ -79,6 +79,7 @@ FAST_CHECKS = (
     "weilan.lab.m6b_overmerge_observation_2_check",
     "weilan.lab.m6b_oversplit_attribution_0_check",
     "weilan.lab.m6b_sense_wall_reachability_1_check",
+    "weilan.lab.m6b_sense_wall_reachability_2_check",
 )
 
 # Perf tier: storage / persistence infrastructure (WALL-1). These re-stream

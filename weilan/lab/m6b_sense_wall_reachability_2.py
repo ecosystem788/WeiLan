@@ -123,7 +123,7 @@ def _role_features(
 def build_v2_profile(
     member_occs: Sequence[Mapping[str, Any]],
     profiles: Mapping[str, Any],
-    role_cache: Dict[int, Tuple[List[str], List[str]]],
+    role_cache: Dict[Tuple[int, str], Tuple[List[str], List[str]]],
 ) -> PrimarySignalProfileV2:
     role = Counter()
     relations = Counter()
@@ -131,11 +131,16 @@ def build_v2_profile(
     ent_scores: List[float] = []
     for occ in member_occs:
         sid = occ["sentence_index"]
-        if sid not in role_cache:
-            role_cache[sid] = _role_features(
+        # The cache key MUST include the surface: _role_features is surface-specific,
+        # and a sentence may contain BOTH 力 and 流 (the OBSERVATION-2 cross-surface
+        # case). Keying on sentence_index alone would reuse one surface's roles for
+        # the other and contaminate the structural signal.
+        ckey = (sid, occ["surface"])
+        if ckey not in role_cache:
+            role_cache[ckey] = _role_features(
                 occ["surface"], sid, occ["sentence_text"], profiles
             )
-        roles, rels = role_cache[sid]
+        roles, rels = role_cache[ckey]
         role.update(roles)
         relations.update(rels)
         for token in occ["context_tokens"]:
@@ -286,7 +291,7 @@ def order_cluster_profiles(
     sidecars, _counts = _lab_sidecars(snaps, order_rows, ledger_by_id)
     sidecar_by_tracking = {row["cluster_tracking_key"]: row for row in sidecars}
 
-    role_cache: Dict[int, Tuple[List[str], List[str]]] = {}
+    role_cache: Dict[Tuple[int, str], Tuple[List[str], List[str]]] = {}
     relation_terms = Counter()
     clusters: Dict[str, dict] = {}
     for snap in snaps:

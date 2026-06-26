@@ -208,3 +208,44 @@ last_preregistered_primary_for_sense_wall
 
 本站只审"换一个真正更强、理论预注册的结构/分布信号后,力 两义是否可达聚而不混";打这一发,无论赢输都
 收束 SENSE-WALL,不在 力 上继续挖。任何需改本体器官 / tokenizer / CORPUS / 前站判据的问题,停下记未决。
+
+## 15. 交付记录（正式运行完成，2026-06-25）
+
+### 改动清单
+
+- `weilan/lab/m6b_sense_wall_reachability_2.py`：只读探针。`PrimarySignalProfileV2`（role_rules 真句法角色 +
+  distribution_profile 生态位 + 谓词-论元关系，零标签入口）+ `mutual_nearest(k=1)+development_median_gate` +
+  LOO 四折 + cluster/family 双层指标 + 终止+披露 + 按 order 断点续跑（重用 ATTRIBUTION capture-once 与 R1 的
+  metrics/LOO/exit）。profiles 全 700 句一次无监督 build（钉子1）。
+- `weilan/lab/m6b_sense_wall_reachability_2_check.py`：9 颗变异牙，入 FAST（回归网 42/7/49）。
+
+### 运行与验证
+
+- scene gate 通过、provider 无 fallback、只读不建器官；`profile_source = frozen_unsupervised_corpus_profile`、
+  `heldout_label_not_used = true`、`profile_equals_per_fold_dev = true`（钉子1 披露）。
+- `exit = signal_insufficient_under_preregistered_primary_heldout`：四折全 `cluster_os 4 → family_os 4`、
+  `mixed 0 → 0`、`folds_clean=0`，gate ≈ 0.857–0.859。报告 SHA-256
+  `a5d49080f1df24c162983cd4494799b63b6350384576d735b5a09962bbeb9f55`（gitignored）。
+
+### 变异输出
+
+`m6b_sense_wall_reachability_2_check` 9 牙 PASS：V2 注入 label 不变、V2 非 R1 换皮（role 真为 `ROLE_TYPES`）、
+谓词-论元 provenance、**cross-surface cache isolation**、similarity label-blind、family gate 预注册、family
+双层指标 + LOO、order-invariance 必要、report 相位边界 + 终止 + 披露。
+
+### 运行整流
+
+runner 初版 `role_cache` 仅按 `sentence_index` 缓存，但 `_role_features` 是 surface-specific——同句含 力/流
+时复用错 surface（污染并伪造 `mixed 0→1`）。reviewer / ChatGPT 复核捕获；已修 key 为
+`(sentence_index, surface)` + 加 `cross_surface_cache_isolation` 牙；受污染 exit + checkpoint 作废，clean
+重跑得 `mixed 0→0` 的真 C（verdict 不因 bug 改变，但污染版的 mixed 计数是伪造的）。
+
+### 未决问题
+
+- **char-degradation caveat（钉子2 top predicate-argument 审计揭出）**：结构信号在 char 级 CORPUS-3 上退化为
+  噪声（top 关系指向标点/单字碎片 `modifies/type_of -> ，/通/和/量`，真句法角色稀疏）。故 exit C 的含义是
+  "char 级分词把结构信号喂废"，**上游债锁定到分词**，非"结构原理上不行"、非给 append-only 定罪。
+- §9 终止：R2 是最后一发，**M6B-SENSE-WALL 线终结，不开 R3/R4**。下一步（项目方裁，已非 SENSE-WALL）：上游
+  分词 / 分段升级（修了既让结构信号变真、也能重做干净 OBSERVATION），或回 M6b 尺度大目标。
+
+裁决归 DECISIONS、事实归 STATE、raw dump 归 `memory_store/.../raw`；本节只留策展摘要与证据指针。
