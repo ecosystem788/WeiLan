@@ -61,6 +61,17 @@ kernel-projected collapse/regroup(内核投影坍缩/重组);若判 C(signal_ins
 `M6B-OVERMERGE-COUNTERFACTUAL-1`(overmerge 解焊框架)已 superseded。详 `PROJECT_CONTROL.json`、
 `DECISIONS.md` 与 `specs/M6B_sense_wall_reachability_1_design.md`。
 
+**M6B-SENSE-WALL 线已终结(2026-06-26):REACHABILITY-1/2 两个预注册 label-free primary 皆 exit C。** R2 后
+只读审计把主病灶逼到**上游 unit debt**——力/流 是绑定语素、只活在复合词(推力/执行力/河流/主流)里,字级
+tokenizer 劈碎复合词、令结构信号退化为噪声(谓词-论元 93% 指向单字/标点),分段后真句法角色即涌现。**裁定:这次
+sense-wall 很大部分是"绑定语素×字级单元"放大的实验性硬墙,非本体墙;append-only 未定罪、结构原理未证伪**(详
+DECISIONS 2026-06-26)。**转向:回 M6b 预注册死刑线(10⁶ 高频层结构数斜率是否衰减),用"铁棒敲规模"代替"针扎
+力"。** 路线:`M6B-PERF-STABLE-BASE-1`(纯语义无关性能地基 + run_all/30-36 等价门;接外部成熟语料的 corpus
+adapter 仅只读 staging)→ 规模粗语义站(成熟**词级**/句段级原生语料,10k→100k→1M,**硬锚死刑线 + 粗分类打赢
+frequency/random null**,不做氛围地图;raw-char 仅退化基线)。**WIR 分层 carrier(build-later)**:词级 occurrence
+竞争、语素级 carrier 经 `contains_morpheme` 受益,是日后正确处理 力 这类语素的架构答案,现不做。UNIT-AUDIT 窄站
+不开。
+
 ## 概念回归点(取自 theory/,只取承重件)
 
 - **WIR**(theory/WIR.md):目的活着,旧形式已废。作为持久语义记忆的 schema

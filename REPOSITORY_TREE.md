@@ -334,6 +334,7 @@ logs/
 ├── 20260621.md
 ├── 20260622.md
 ├── 20260623.md
+├── 20260626.md
 ├── m6a_floor_diag.txt
 ├── m6a_probe_full_run.txt
 ├── m6a_profdrift_10k.txt
@@ -596,6 +597,7 @@ specs/
 ├── M6B_overmerge_preflight_0_design.md
 ├── M6B_overmerge_preflight_1_design.md
 ├── M6B_oversplit_attribution_0_design.md
+├── M6B_perf_stable_base_1_design.md
 ├── M6B_poly_company_002_attribution_design.md
 ├── M6B_sense_wall_reachability_1_design.md
 ├── M6B_sense_wall_reachability_2_design.md
@@ -714,6 +716,8 @@ weilan/
 │   ├── m6b_overmerge_preflight_1_check.py
 │   ├── m6b_oversplit_attribution_0.py
 │   ├── m6b_oversplit_attribution_0_check.py
+│   ├── m6b_perf_stable_base_1.py
+│   ├── m6b_perf_stable_base_1_check.py
 │   ├── m6b_poly_company_002_attribution.py
 │   ├── m6b_poly_company_002_attribution_check.py
 │   ├── m6b_sense_wall_reachability_1.py
@@ -765,6 +769,7 @@ weilan/
 │   └── wall4a_post3b_geography_watch.py
 ├── language_ingress/
 │   ├── __init__.py
+│   ├── corpus_adapter.py
 │   ├── distribution_profile.py
 │   ├── embedding_provider.py
 │   ├── lexicon_zh.py

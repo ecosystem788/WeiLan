@@ -1588,3 +1588,28 @@
   `a5d49080f1df24c162983cd4494799b63b6350384576d735b5a09962bbeb9f55`（gitignored，可重放重建）。下一步开放
   （项目方裁，已不属 SENSE-WALL）：上游分词/分段升级（修了既让结构信号变真、也能重做干净 OBSERVATION），或回
   M6b 尺度大目标；`next_station` 暂空。
+- **M6B-SENSE-WALL 线正式终结：主病灶=upstream unit debt（绑定语素×字级追踪单元放大的假硬墙）；转向回 M6b
+  10⁶ 死刑线（2026-06-26，只读审计后裁定）**。R2 落定后做了一轮**只读现场审计**（不改代码、不开站），证据链：
+  ① top30 谓词-论元关系 93% 单字碎片 / 7% 标点 / **0% 词级**；② 力/流 per-surface 真句法角色（agent+patient）
+  ≈2%、modifies/type_of≈93%、词级 target 0–1%；③ 12 句追踪显示 力/流 多为复合词第二字（推**力**/执行**力**/
+  河**流**/主**流**），被字级 tokenizer 劈成裸字；④ tokenizer 本身尊重空格（喂分段就吐词级 token），瓶颈是
+  **语料未分词 + 单元选择**，非 tokenizer 坏；⑤ jieba 对照：力/流 **100% 被复合词吞**（绑定语素，从不独立成词）；
+  ⑥ 分段后 role_rules 真角色（agent_of/patient_of）涌现、trivial 锐减。**裁定（措辞克制）**：当前这次 sense-wall
+  **很大部分是错误追踪单元放大出来的实验性硬墙，不是微澜必然跨不过的本体墙**；力 或仍有真多义，但本案卷的墙主要由
+  "拿绑定语素当字级单元"撑起。**append-only 仍未定罪，结构原理未证伪**，问题在上游单元/表示。**处方**：下游默认
+  尊重语料原生单位、**词级优先**，raw-char 仅作已知退化基线。**UNIT-AUDIT 窄站不开**（机制已审实，再开=仪式化补证
+  且仍围着 力/流 打转）；结论直接以本条裁决收口。**WIR 分层 carrier 记 ROADMAP build-later**：词级 occurrence
+  （推力/执行力/影响力）先竞争沉淀，再经 `contains_morpheme` 关系连到 `力_as_morpheme` 语素级 carrier——语素受益
+  于词级历史、不直接抢主结构。**转向**：回 M6b 预注册死刑线（10⁶ 高频层结构数斜率是否衰减），先 `M6B-PERF-STABLE-BASE-1`
+  （纯语义无关性能地基 + 等价门，详其 spec），再规模粗语义（死刑线硬锚 + 粗分类打赢 frequency/random null + 词级
+  单元默认，不做氛围地图）。证据：本条只读审计、`specs/M6B_sense_wall_reachability_2_design.md`、ROADMAP M6b 段。
+- **M6B-PERF-STABLE-BASE-1 完成（2026-06-26，语义无关地基站）**。本站只落三件地基：
+  ① `corpus_adapter` 只读 staging，仅产 manifest / inventory / sample preview，静态与运行时牙均禁止
+  scheduler / working-frame / online_type 入口；② residual profile 输出 `storage_cost / compute_cost /
+  structure_growth / mixed` 可审计归因表，只给 qualitative verdict，不伪精确百分比，且明确
+  `structure_growth_not_optimized_here`；③ 长跑 checkpoint/resume/manifest helpers 以 identity、payload hash、
+  checkpoint checksum、manifest hash fail-closed。按用户补充修订，回归网计数不再把 42/7/49 写成永久事实；
+  新增 check 单独通过并入 FAST，当前动态计数 43/7/50。本站不改 tokenizer / role_rules / semantic scoring /
+  family / collapse / online_type，不解 M6b 死刑线。证据：`weilan/language_ingress/corpus_adapter.py`、
+  `weilan/lab/m6b_perf_stable_base_1.py`、`weilan/lab/m6b_perf_stable_base_1_check.py`、
+  `specs/M6B_perf_stable_base_1_design.md`。
