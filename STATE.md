@@ -2,11 +2,11 @@
 
 最后完整验证：2026-06-23，`python -m weilan.lab.run_all --all --jobs 4`
 46/46 通过（39 fast + 7 perf，529.1s，jobs=4）。其后新增
-`m6b_oversplit_attribution_0_check` 入快层（单独通过），回归网增至 40 fast / 7 perf / 47 full；
-全网 `--all` 待下次提交前执行。
-回归网分层：快层 40 / 性能层 7 / 全网 47；日常跑快层，提交或推送前跑全网。
-<!-- doc_check:run_all_fast=40 perf=7 full=47 -->
-<!-- project_control:station=M6B-OVERSPLIT-ATTRIBUTION-0 -->
+`m6b_oversplit_attribution_0_check` 与 `m6b_sense_wall_reachability_1_check` 入快层（各单独通过），
+回归网增至 41 fast / 7 perf / 48 full；全网 `--all` 待下次提交前执行。
+回归网分层：快层 41 / 性能层 7 / 全网 48；日常跑快层，提交或推送前跑全网。
+<!-- doc_check:run_all_fast=41 perf=7 full=48 -->
+<!-- project_control:station=M6B-SENSE-WALL-REACHABILITY-1 -->
 
 本文件只保存当前可依赖的测量事实、路线位置与开放缺口。设计归 `specs/`，裁决归
 `DECISIONS.md`，详细运行流水归 `logs/`，当前行动路由归 `PROJECT_CONTROL.json`。
@@ -48,6 +48,18 @@
   证据指向下一站宜为“聚而不混”二层反事实（C），而非简单重校准（A/B）或旧 overmerge 解焊动作集。
   下一站 `M6B-OVERMERGE-COUNTERFACTUAL-1` 仍只能消费 OBSERVATION-2 的 `sealed_suspects.jsonl`，
   不得继承 PREFLIGHT-0 / OBSERVATION-1 / blocked scene。
+- 当前站 `M6B-SENSE-WALL-REACHABILITY-1`（`completed`，2026-06-25，只读 label-free 可达性反事实）：
+  在 OBSERVATION-2 同一冻结现场（scene `787813b1...`）重放 baseline 簇，用预注册 label-free
+  `recurrence_neighborhood` 信号（`PrimarySignalProfile`：role/context/source 签名，零 sense/标签入口）
+  + `mutual_nearest(k=1)+development_median_gate` 无标签门，做 leave-one-order-out 四折“聚而不混”测试。
+  **裁决 `exit = signal_insufficient_under_preregistered_primary_heldout`**（= `append_only_not_convicted`
+  + `counterfactual_not_ready` + `upstream_representation_debt_opened`）：四折全 `cluster_os 4 → family_os 4`
+  （同义岛未聚）、`mixed 0 → 1`（merge 跨义项），order 一致。即首个预注册 label-free 信号**不足以**聚而不混，
+  问题移交上游表示（嵌入 / 分词），**非给 append-only 定罪**。报告 `reachability_report.json` SHA-256
+  `6eaf6d8d40b11978e0e8bf497235f5625efb1aa0e993bc6b36c3a7019924e84a`（gitignored，可重放重建）。运行中曾抓出
+  跨-order 边匹配实现缺陷（0 规则的伪 C），改为 development-median 门后重跑得真 C（详 DECISIONS 2026-06-25）。
+  下一步开放：上游表示升级 / 把 exploratory 信号预注册为新 primary 复验（§3.2 多重比较红线下本站不挑赢家）；
+  `next_station` 暂空待项目方裁。
 - M1–M5 已完成；泛化、仲裁、沉积、帧流、结构化问答均有常驻回归。
 - M6a 已完成在线类型形成和可达规模探针；10k/30k 暴露了质量地板与存储增长问题。
 - M6B failure attribution（失败归因）、floor repair（地板修复）、

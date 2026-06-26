@@ -1546,3 +1546,27 @@
   `weilan/lab/m6b_oversplit_attribution_0.py`（+`_check` 入 FAST，回归网 40/7/47）；设计与交付见
   `specs/M6B_oversplit_attribution_0_design.md`；报告 `attribution_report.json` SHA-256
   `23a063fc3b2e12f2bf10f5353bc18364ea5d48e2f6e9d2250acb53f1b3ed6d43`（gitignored 运行物，可重放重建）。
+- **M6B-OVERMERGE 伞改名 M6B-SENSE-WALL；新增 M6B-SENSE-WALL-REACHABILITY-1 可达性反事实（2026-06-25）**。
+  ATTRIBUTION 证明 oversplit 与 overmerge 是同一 symbolic 旋钮两端、无单一标量权重兼得"同义聚/异义不混"后，
+  主线问题从"append-only 要不要 collapse"改写为"有没有可达的 label-free 分义信号能聚而不混"。伞改名
+  `M6B-SENSE-WALL`，旧 `M6B-OVERMERGE-COUNTERFACTUAL-1`（overmerge 解焊框架）superseded；详 ROADMAP。
+  REACHABILITY-1 设计要点（spec `specs/M6B_sense_wall_reachability_1_design.md`）：只读、不建器官、零标签泄露
+  （特征层 / 选择层 / 阈值层；含 ChatGPT 复核所指 multiplicity 红线——禁多候选按 label-score 挑赢家）、
+  预注册单一 primary `label_free_recurrence_neighborhood`（`PrimarySignalProfile` 固定 feature 契约）、
+  leave-one-order-out 四折留出、cluster/family 双层指标、四出口（A found / B needs_guard /
+  C signal_insufficient / D inconclusive），order-invariance 为 found 必要条件。
+- **REACHABILITY-1 完成：exit C = `signal_insufficient_under_preregistered_primary_heldout`（2026-06-25）**。
+  在 OBSERVATION-2 冻结现场（scene `787813b1...`）重放 baseline 簇，用预注册 label-free recurrence-neighborhood
+  信号 + `mutual_nearest(k=1)+development_median_gate` 无标签门做四折"聚而不混"。**裁决证据**：四折全
+  `cluster_oversplit_like 4 → family 4`（同义岛未聚）、`mixed 0 → 1`（merge 跨义项），order 完全一致 →
+  `folds_clean=0 / folds_aggregated=0 / folds_with_new_mixed=4`。即首个预注册 label-free 信号**不足以**聚而
+  不混。出口 C = `append_only_not_convicted` + `counterfactual_not_ready` + `upstream_representation_debt_opened`：
+  **不给 append-only 定罪**（未审其不回头重估 / 无 family 层等别的缺陷），问题移交上游感觉器官（当前嵌入 +
+  char 上下文分不开 力 的两义）。本站只标出口、不建器官、不裁路线。**运行整流**：首跑因跨-order 边匹配实现
+  缺陷（`_profile_identity` 含 order-specific source 签名、跨 order 不可传递 → 边交集恒空 → 0 family 规则）
+  产出"伪 C"；盯 `rule_edges=0` 红旗、用 checkpoint profile 诊断定位、改为 development-median 相似度门（dev
+  派生、held-out 应用、label-free、不调阈值，合 §6 本意）重跑得真 C；spec §5 注修订。实现
+  `weilan/lab/m6b_sense_wall_reachability_1.py`（+`_check` 入 FAST，回归网 41/7/48）；报告
+  `reachability_report.json` SHA-256 `6eaf6d8d40b11978e0e8bf497235f5625efb1aa0e993bc6b36c3a7019924e84a`
+  （gitignored，可重放重建）。下一步开放（项目方裁）：上游表示升级，或把 exploratory 信号预注册为新 primary
+  复验（§3.2 红线下不挑赢家）；`next_station` 暂空。

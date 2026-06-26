@@ -488,23 +488,14 @@ memory_store/
 │   ├── attribution_report.json
 │   ├── observation_2_crossref.json
 │   └── scene_receipt.json
-├── selftest_m4a_streams/
-│   ├── replay_a/
-│   │   ├── semantic_store.json
-│   │   ├── stream_state.json
-│   │   └── type_store.json
-│   ├── replay_b/
-│   │   ├── semantic_store.json
-│   │   ├── stream_state.json
-│   │   └── type_store.json
-│   ├── resume_full/
-│   │   ├── semantic_store.json
-│   │   ├── stream_state.json
-│   │   └── type_store.json
-│   └── resume_partial/
-│       ├── resume_payload.json
-│       ├── semantic_store.json
-│       └── stream_state.json
+├── m6b_sense_wall_reachability_1/
+│   ├── partial/
+│   │   ├── order_a_then_b.json
+│   │   ├── order_b_then_a.json
+│   │   ├── order_interleaved.json
+│   │   └── order_original_source_order.json
+│   ├── reachability_report.json
+│   └── scene_receipt.json
 ├── answer_cabin.err.txt
 ├── answer_cabin.out.txt
 ├── embedding_cache.json
@@ -716,6 +707,8 @@ weilan/
 │   ├── m6b_oversplit_attribution_0_check.py
 │   ├── m6b_poly_company_002_attribution.py
 │   ├── m6b_poly_company_002_attribution_check.py
+│   ├── m6b_sense_wall_reachability_1.py
+│   ├── m6b_sense_wall_reachability_1_check.py
 │   ├── noise_probe_m5c.py
 │   ├── noise_probe_m5c_check.py
 │   ├── observatory.py

@@ -141,11 +141,18 @@ primary_signal = label_free_recurrence_neighborhood
 **无标签 family 规则（不调阈值）**：
 
 ```text
-mutual_nearest + stability_gate：
-  两 cluster 须在 primary 画像下互为最近邻（mutual nearest，k 预注册 = 1），
-  且在 development 的每个 order 中都重复成立（stability_gate 预注册 = 全 development order），
+mutual_nearest + development_median_gate：
+  在 held-out order 内，同表层两 cluster 须互为最近邻（mutual nearest，k 预注册 = 1）
+  且相似度 ≥ development 各 order 互近相似度的中位数（label-free 分布门，非 label 调阈值），
   方临时归为一个 family。
+  ——"规则"即此 development 派生的 label-free 相似度门，应用于 held-out；不跨 order 匹配 cluster
+  身份（cluster 是 order-specific 的，其身份跨 order 不可传递）。
 ```
+
+> 实现修订（2026-06-25）：v1 曾把"规则"实现成跨 order 的 mutual-nearest 边列表 + 全 dev-order 交集，
+> 但 cluster 身份含 order-specific 的 source 签名、跨 order 不可匹配，导致边交集恒空（0 规则）= 伪
+> "signal_insufficient"。已纠正为上述 development-median 相似度门（dev 派生、held-out 应用，label-free、
+> 不调阈值），与 §6 "dev 生成规则、held-out 评分"本意一致。详 DECISIONS 2026-06-25。
 
 其余候选（distributional neighborhood 变体、context role pattern、temporal/order stability、
 probe behavior similarity、centroid+symbolic residual 组合等）**只能**进 `exploratory_findings`，
@@ -316,3 +323,36 @@ reachability_not_repair
 本站只审“有没有可达的 label-free 分义信号”，先证明世界里有没有可用的差异，再决定微澜该不该长出新的
 器官；不审 append-only 是否有罪，不建 collapse，不偷标签（含选择层 / 阈值层）。任何需要改本体器官、
 tokenizer、CORPUS 或前站判据的问题，必须停下记为未决，不在本站扩站。
+
+## 14. 交付记录（正式运行完成，2026-06-25）
+
+### 改动清单
+
+- `weilan/lab/m6b_sense_wall_reachability_1.py`：只读可达性探针。`PrimarySignalProfile` label-free 特征
+  契约（role / context / source 签名，零标签入口）+ recurrence-neighborhood 相似度 +
+  `mutual_nearest(k=1) + development_median_gate` 无标签门 + LOO 四折 + cluster/family 双层指标 + 四出口 +
+  按 order 断点续跑（重用 ATTRIBUTION capture-once）。
+- `weilan/lab/m6b_sense_wall_reachability_1_check.py`：9 颗变异牙，入 FAST（回归网 41/7/48）。
+
+### 运行与验证
+
+- scene gate 通过（`787813b1...`）、provider 无 fallback、只读不触 OBSERVATION-2 / frozen scene、不建器官。
+- `exit = signal_insufficient_under_preregistered_primary_heldout`：四折全 `cluster_os 4 → family_os 4`、
+  `mixed 0 → 1`、`folds_clean=0 / folds_aggregated=0 / folds_with_new_mixed=4`，order 一致；门 gate ≈
+  0.496–0.499。报告 SHA-256 `6eaf6d8d40b11978e0e8bf497235f5625efb1aa0e993bc6b36c3a7019924e84a`（gitignored）。
+
+### 变异输出
+
+`m6b_sense_wall_reachability_1_check` 9 颗牙 PASS：**注入 label 字段 profile 不变**（无 label 入口）、
+similarity label-blind、family gate 预注册 label-free、LOO 四折、family 双层指标、family 跨义项检出、
+**3/4 折不算 found**（order-invariance 必要）、family 不跨表层、report 相位边界 + moved-primary / organ-built 拒收。
+
+### 未决问题
+
+- exit C 非终点：开上游表示债之门（嵌入 / 分词分不开硬多义）；append-only 未定罪。下一步（项目方裁）：
+  上游表示升级，或把 exploratory 信号预注册为新 primary 复验（§3.2 红线下不挑赢家）。
+- 运行整流：首跑跨-order 边匹配缺陷致 0 规则伪 C，已改 development-median 门（§5 注），DECISIONS 2026-06-25 记。
+- §7 三模拟：v1 实现 family-overlay（正向主测，足以达 C）；readout_alias 同框、guarded_merge 风险探针
+  deferred——signal 既不足，guarded_merge 不影响 C；后续若进 A/B 方向再补。
+
+裁决归 DECISIONS、事实归 STATE、raw dump 归 `memory_store/.../raw`；本节只留策展摘要与证据指针。
