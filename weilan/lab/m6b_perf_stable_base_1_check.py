@@ -160,6 +160,21 @@ def check_profile_attribution() -> Dict:
     if not result["hotspots"]:
         raise CheckFailure("profile hotspots empty")
     contract = result["profile_contract"]
+    limitations = result.get("profile_limitations", {})
+    if contract.get("single_n_harness") is not True:
+        raise CheckFailure("profile does not self-identify as a single-N harness")
+    if contract.get("n_scaling_attribution_done") is not False:
+        raise CheckFailure("profile claims N-scaling attribution is done")
+    if contract.get("attribution_informative") is not False:
+        raise CheckFailure("profile claims current attribution is informative")
+    if contract.get("no_claim_storage_structure_separated_at_scale") is not True:
+        raise CheckFailure("profile does not disclaim storage/structure separation at scale")
+    if limitations.get("not_n_scaling_diagnosis") is not True:
+        raise CheckFailure("profile limitations do not mark non-N-scaling diagnosis")
+    if limitations.get("deferred_to_scale_station") != "storage_cost vs structure_growth growth-slope attribution":
+        raise CheckFailure("profile does not defer growth-slope attribution to scale station")
+    if limitations.get("scale_station_prerequisite") != "widen classify_profile_row coverage":
+        raise CheckFailure("profile does not warn scale station to widen classifier")
     if not contract["not_exact_percentage_claim"]:
         raise CheckFailure("profile contract claims exact percentage attribution")
     if not contract["structure_growth_not_optimized_here"]:
@@ -217,6 +232,11 @@ def check_spec_has_user_guardrails() -> Dict:
         "新增本站 check 单独通过",
         "不强行伪精确百分比",
         "不得生成 FrameStreamScheduler 可直接消费的 records",
+        "single-N cProfile harness，不是 N-scaling 诊断",
+        "残余 N-scaling attribution deferred to scale station",
+        "no claim that storage_cost and structure_growth have been separated at scale",
+        "当前归因 uninformative",
+        "拓宽 classify_profile_row",
     )
     missing = [needle for needle in required if needle not in text]
     if missing:

@@ -25,6 +25,7 @@ ROADMAP.md
 STATE.md
 convert_docx.py
 generate_repo_tree.py
+元寂计划.md
 关于微澜内核的讨论.txt
 ```
 
@@ -542,6 +543,7 @@ memory_store/
 ├── m6b_failure_attribution_0_trace.json
 ├── m6b_floor_repair_1_verify.json
 ├── m6b_floor_repair_scope_audit.json
+├── m6b_perf_stable_base_1_report.json
 ├── m6b_poly_company_002_attribution.err.log
 ├── m6b_poly_company_002_attribution.json
 ├── m6b_poly_company_002_attribution.out.log
@@ -847,5 +849,6 @@ ROADMAP.md
 STATE.md
 convert_docx.py
 generate_repo_tree.py
+元寂计划.md
 关于微澜内核的讨论.txt
 ```

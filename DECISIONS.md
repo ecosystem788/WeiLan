@@ -1613,3 +1613,18 @@
   family / collapse / online_type，不解 M6b 死刑线。证据：`weilan/language_ingress/corpus_adapter.py`、
   `weilan/lab/m6b_perf_stable_base_1.py`、`weilan/lab/m6b_perf_stable_base_1_check.py`、
   `specs/M6B_perf_stable_base_1_design.md`。
+- **M6B-PERF-STABLE-BASE-1 follow-up 范围更正（2026-06-26，独立核查后降调）**。上条完成裁决中的
+  profile 口径必须降调：本站完成的是语义无关地基工具，不是残余 `N^1.5` 规模归因结论。`profile_residual_cost`
+  只是 single-N cProfile harness，且当前分类器覆盖太窄，实跑多数成本落入 `mixed`，归因结果
+  **uninformative**；不得把 60-frame / single-N profile 报告作为死刑线前 attribution 依据，也不得暗示
+  storage_cost 与 structure_growth 已在规模上分开。已要求报告自标注 `single_n_harness=true`、
+  `n_scaling_attribution_done=false`、`attribution_informative=false` 与
+  `no_claim_storage_structure_separated_at_scale=true`。下一站若要正式测 N-scaling，必须至少多 N 阶梯，并把
+  structure_growth 保持为 M6b 死刑线信号，不得在 PERF 里抹掉；同时 scale-station profile 的前置条件是拓宽
+  `classify_profile_row`，否则多 N 仍会继承 `mixed` 空表。`PROJECT_CONTROL.expected_spec` 回退到本站 spec；
+  不在本 follow-up 创建下一站 spec。证据：本条 follow-up 修订、`weilan/lab/m6b_perf_stable_base_1.py`、
+  `weilan/lab/m6b_perf_stable_base_1_check.py`、`specs/M6B_perf_stable_base_1_design.md`。
+- **M6B-PERF-STABLE-BASE-1 follow-up 验证收口（2026-06-26）**。范围更正后，本站 check、doc/project control、
+  py_compile 与 full gate 均通过；`python -m weilan.lab.run_all --all --jobs 4` 为 50/50（43 fast + 7 perf，
+  605.9s）。此验证只证明范围降调、adapter/robustness/single-N harness 边界与既有回归网等价成立；仍不构成
+  残余 `N^1.5` scaling attribution 结论。

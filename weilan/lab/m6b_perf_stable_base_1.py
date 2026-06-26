@@ -2,8 +2,8 @@
 
 This station builds no semantic organ. It provides three lab-side utilities:
 
-* a residual-cost profile that reports auditable categories, not a fake exact
-  attribution percentage;
+* a single-N residual-cost profile harness whose current classifier is explicitly
+  uninformative for residual N-scaling attribution;
 * a read-only corpus staging driver that delegates to language_ingress
   corpus_adapter and never feeds the scheduler;
 * checkpoint / resume / manifest helpers for long-running probes.
@@ -146,6 +146,7 @@ def profile_residual_cost(
                 "function": funcname,
             })
     total = sum(buckets.values()) or 1.0
+    mixed_share = buckets["mixed"] / total
     attribution = []
     for category in COST_CATEGORIES:
         share = buckets[category] / total
@@ -163,8 +164,26 @@ def profile_residual_cost(
         "elapsed_seconds": round(elapsed, 6),
         "profile_contract": {
             "semantics_neutral": True,
+            "single_n_harness": True,
+            "n_scaling_attribution_done": False,
+            "attribution_informative": False,
+            "uninformative_reason": (
+                "current classify_profile_row coverage leaves most residual work "
+                "in mixed on real runs; widen classifier before scale-station "
+                "N-scaling attribution"
+            ),
             "not_exact_percentage_claim": True,
             "structure_growth_not_optimized_here": True,
+            "no_claim_storage_structure_separated_at_scale": True,
+        },
+        "profile_limitations": {
+            "observed_mixed_share": round(mixed_share, 4),
+            "single_n_snapshot_only": True,
+            "not_n_scaling_diagnosis": True,
+            "deferred_to_scale_station": (
+                "storage_cost vs structure_growth growth-slope attribution"
+            ),
+            "scale_station_prerequisite": "widen classify_profile_row coverage",
         },
         "attribution": attribution,
         "hotspots": rows[:16],

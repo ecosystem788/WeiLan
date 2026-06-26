@@ -3,7 +3,7 @@
   "current_station": "M6B-PERF-STABLE-BASE-1",
   "status": "completed",
   "authoritative_spec": "specs/M6B_perf_stable_base_1_design.md",
-  "expected_spec": "specs/M6B_scale_coarse_semantic_1_design.md",
+  "expected_spec": "specs/M6B_perf_stable_base_1_design.md",
   "predecessor": "M6B-SENSE-WALL-REACHABILITY-2",
   "next_station": null,
   "entry_check_module": "weilan.lab.m6b_perf_stable_base_1_check",

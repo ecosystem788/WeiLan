@@ -1,11 +1,10 @@
 # STATE — 已测真相
 
-最后完整验证：2026-06-23，`python -m weilan.lab.run_all --all --jobs 4`
-46/46 通过（39 fast + 7 perf，529.1s，jobs=4）。其后新增
+最后完整验证：2026-06-26，`python -m weilan.lab.run_all --all --jobs 4`
+50/50 通过（43 fast + 7 perf，605.9s，jobs=4）。近期新增
 `m6b_oversplit_attribution_0_check`、`m6b_sense_wall_reachability_1_check`、
 `m6b_sense_wall_reachability_2_check` 与 `m6b_perf_stable_base_1_check`
-入快层（各单独通过），回归网增至 43 fast / 7 perf / 50 full；
-全网 `--all` 待下次提交前执行。
+均已在全网中通过。
 回归网分层：快层 43 / 性能层 7 / 全网 50；日常跑快层，提交或推送前跑全网。
 <!-- doc_check:run_all_fast=43 perf=7 full=50 -->
 <!-- project_control:station=M6B-PERF-STABLE-BASE-1 -->
@@ -17,11 +16,13 @@
 
 - 当前站 `M6B-PERF-STABLE-BASE-1`（`completed`，2026-06-26，语义无关性能稳定地基）：
   新增只读 `corpus_adapter` staging（只写 manifest / inventory / sample preview，不生成
-  `FrameStreamScheduler` records，不调用 scheduler / working-frame / online_type）、残余 profile
-  归因器（`storage_cost / compute_cost / structure_growth / mixed`，只给可审计定性/观测归因，不伪精确比例）、
+  `FrameStreamScheduler` records，不调用 scheduler / working-frame / online_type）、single-N residual profile
+  harness（当前归因 uninformative，多数成本落入 `mixed`；尚未产出多 N scaling 归因表）、
   长跑 checkpoint/resume/manifest fail-closed 牙，并以 `m6b_perf_stable_base_1_check` 入 FAST。
   本站不改 tokenizer / role_rules / semantic scoring / family / collapse / online_type，不解 M6b 高频层结构数
-  死刑线；只给后续规模站装稳定地基。新增 check 单独通过；既有全网 `--all` 仍待提交前重跑。
+  死刑线；`N^1.5` storage_cost / structure_growth 斜率拆分移交下一站。规模站 profile 前须拓宽
+  `classify_profile_row`，否则多 N 仍会继承 `mixed` 空表。新增 check 已入全网；`run_all --all --jobs 4`
+  50/50 通过。
 - 当前站 `M6B-OVERMERGE-OBSERVATION-2`（`completed`，2026-06-23）：已在 CORPUS-3 力/流现场
   正式完成四 order × 700 帧 observation（观察），并通过 production artifact validator（生产证物验证器）。
   `scene_fingerprint = 787813b1aca515205cee5ca0a86bd92a1996ebdb6b054b5479ecd9af1fb7f072`；

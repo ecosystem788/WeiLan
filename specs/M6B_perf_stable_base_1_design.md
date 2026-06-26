@@ -1,6 +1,6 @@
 # M6B-PERF-STABLE-BASE-1 设计（回 M6b 10⁶ 死刑线前的语义无关稳定地基）
 
-状态：**考前申报；纯性能 / 只读地基，未实现、未运行（2026-06-26）**。
+状态：**考前申报冻结；实现已完成（adapter / robustness / single-N profile harness），但残余 N^1.5 scaling 归因未在本站完成，移交下一站规模站（2026-06-26 follow-up 修订）**。
 
 归属：
 
@@ -25,17 +25,18 @@ M6B-SENSE-WALL 线已终结（REACHABILITY-1/2 皆 exit C；主病灶=upstream u
 ## 1. 一句话目标
 
 在**不改变任何语义产出**（`run_all --all` 全网与受控地板 30/36 逐位等价）的前提下，把微澜**承载与续跑能力**
-推到能跑 10⁴→10⁵→10⁶ 规模实验的稳定地基：① 重新 profile WALL 之后的残余 `N^1.5`，把"存储低效（可 perf 修）"
-与"结构数增长（=死刑线本身，不在本站修）"分开；② 接外部成熟语料的**只读 corpus adapter（staging）**；③ 大跑
-的 checkpoint/resume/manifest 加固。只产稳定地基与一张"残余成本归因"，不碰语义。
+推到能跑 10⁴→10⁵→10⁶ 规模实验的稳定地基：① 接外部成熟语料的**只读 corpus adapter（staging）**；② 大跑
+的 checkpoint/resume/manifest 加固；③ 提供 single-N profile harness 作为后续规模站的仪器雏形。本站**未完成**
+残余 `N^1.5` scaling 归因，不声称已经把 storage_cost 与 structure_growth 在规模上分开。
 
 ## 2. 回答什么 / 不回答什么
 
 回答：哪些规模成本是**语义无关、可 perf 消除**的，本站消除并以等价门证明零漂移；外部成熟语料能否被**只读**
 接入并登记其原生单位/格式；大跑能否无损续跑。
 
-不回答：微澜能不能在规模上识别（粗）语义（=规模站 + M6b 死刑线）；高频层结构数会不会衰减（=死刑线，本站只
-**测量并归因**残余增长来自存储还是结构，**不试图 perf 修掉结构增长**）；语料该用什么单元喂语义主链（=规模站）。
+不回答：微澜能不能在规模上识别（粗）语义（=规模站 + M6b 死刑线）；高频层结构数会不会衰减（=死刑线）；
+残余 `N^1.5` 的 storage_cost / structure_growth 增长斜率如何拆分（=下一站规模粗语义 / M6b 死刑线准备站）；
+语料该用什么单元喂语义主链（=规模站）。
 
 ## 3. 现状盘点（先认已做的，免得重做或写空）
 
@@ -47,7 +48,7 @@ hot path、ONLINE-ADOPT、centroid cache——均有 spec 且 check 入网。**R
 故本站**真缺口**只有三件，且都语义无关：
 
 ```text
-A. 残余 N^1.5 重 profile（只读诊断）
+A. single-N profile harness（只读仪器雏形；当前归因 uninformative）
 B. corpus adapter（只读 staging，接外部成熟语料原格式）
 C. 大跑 checkpoint/resume/manifest 加固
 ```
@@ -56,18 +57,24 @@ C. 大跑 checkpoint/resume/manifest 加固
 
 ## 4. 范围（三件，外加 profile 驱动的零漂移微优化）
 
-### A. 残余成本 profile（只读，先行）
+### A. single-N profile harness（只读，先行；不是 N-scaling 诊断）
 
-在当前 clean HEAD 重测计算/存储画像（复用 / 扩展 `weilan/lab/m6a_compute_profile.py` 思路，只测不改、不入
-run_all），把规模成本拆成：
+当前 `profile_residual_cost` 是 single-N cProfile harness，不是 N-scaling 诊断。它只能提供一次运行中的
+auditable category snapshot，且当前 `classify_profile_row` 覆盖太窄，实跑多数成本会落入 `mixed`；因此当前归因
+uninformative，不能把 single-N profile 报告当作残余 `N^1.5` 归因结论。
 
 ```text
-storage_cost      序列化 / IO / 索引 / 对象——语义无关，可 perf 修
+storage_cost      序列化 / IO / 索引 / 对象——候选语义无关成本类
+compute_cost      向量 / 浮点 / provider——候选计算成本类
 structure_growth  高频层结构数（簇/类型/关系）随 N 的增长斜率——= M6b 死刑线，本站不修
+mixed             当前分类器未能解释的残余；本站不得把它硬拆成结论
 ```
 
-输出一张"残余 N^1.5 归因表"，明确**多少头顶来自可修存储、多少来自结构增长**。结构增长部分**原样移交规模站的
-死刑线测量**，本站绝不 perf 修掉它（否则就是把死刑线信号擦掉）。
+storage_cost vs structure_growth 的增长斜率归因，留给下一站规模粗语义 / M6b 死刑线准备站。规模站正式测
+N-scaling 前，必须先拓宽 `classify_profile_row` 的归类覆盖，否则多 N 仍会继承本站的 `mixed` 空表。本文明确：
+residual N-scaling attribution deferred to scale station；no claim that storage_cost and structure_growth have been
+separated at scale。
+机器守卫短语：no claim that storage_cost and structure_growth have been separated at scale；拓宽 classify_profile_row。
 
 ### B. corpus adapter（只读 staging）
 
@@ -81,10 +88,10 @@ structure_growth  高频层结构数（簇/类型/关系）随 N 的增长斜率
 checkpoint/resume/manifest 加固到能扛 10⁵–10⁶ 长跑：断点无损续跑、manifest 可逐位校验、断电/中断后重跑等价
 （沿用 WALL-1b15 checkpoint 与 manifest 家法，向大规模延伸）。
 
-### D. profile 驱动的零漂移微优化（可选，按 A 的结果）
+### D. profile 驱动的零漂移微优化（本 follow-up 不执行）
 
-仅修 A 标出的**语义无关**存储/索引/序列化热点，**每一处过等价门**；**不预列**（未 profile 不预设），**不动**已做
-WALL 项的判据。
+本 follow-up 不重开 PERF 大改，不做多 N scale profile，不按当前 single-N / mixed-heavy 空表推进优化。后续若规模站
+拓宽分类器并测出明确语义无关热点，仍须每一处过等价门；不得动已做 WALL 项判据。
 
 ## 5. 等价门（语义无关的机器证明，非口头）
 
@@ -103,7 +110,8 @@ corpus adapter 因只读 staging、不进语义主链，其等价证明=证明�
 
 全部满足方可 `perf_stable_base_complete`：
 
-1. A/B/C 三件交付；profile 归因表把 storage_cost 与 structure_growth 分清；
+1. B/C 与 single-N profile harness 交付；profile 报告必须自标注 `single_n_harness=true`、
+   `n_scaling_attribution_done=false`、`attribution_informative=false`，并明确残余 N-scaling attribution deferred to scale station；
 2. **每处代码改动等价门全绿（语义零漂移）**；
 3. 实测**性能/规模余量变好**（存储斜率 / 时间 / 内存 至少一项可量化下降），**或**诚实给出"已无语义无关可省"
    的结论（也是有效结果）；
@@ -144,24 +152,25 @@ weilan/language_ingress/corpus_adapter.py    （只读 staging / format inventor
 
 ## 10. 考前申报结论（2026-06-26）
 
-实验问题、语义无关边界、三件真缺口（残余 profile / 只读 adapter / 大跑加固）、等价门（run_all+30/36 逐位）、
-可砍死通过线、死刑线不碰原则、不重做 WALL、杀死测试均已预注册。当前状态：
+实验问题、语义无关边界、只读 adapter / 大跑加固 / single-N profile harness、等价门（run_all+30/36 逐位）、
+可砍死通过线、死刑线不碰原则、不重做 WALL、杀死测试均已预注册。follow-up 后当前状态：
 
 ```text
 design_frozen
-not_implemented
-not_run
+implemented_adapter_robustness_single_n_harness
+n_scaling_attribution_deferred
 semantics_neutral_only
 equivalence_gated
 death_line_untouched
 ```
 
-本站只给"铁棒装柄"——纯语义无关地基 + 一张残余成本归因表；任何需要碰语义、单元、死刑线判据的问题，停下记
-未决，留给规模站。命名说明：本站记 `M6B-PERF-STABLE-BASE-1`（回 M6b 死刑线的地基）；若项目方偏好以 `M6C`
+本站只给"铁棒装柄"——纯语义无关地基 + single-N profile harness（当前归因 uninformative）；任何需要碰语义、单元、
+死刑线判据或残余 N-scaling 归因的问题，停下记未决，留给规模站。命名说明：本站记 `M6B-PERF-STABLE-BASE-1`（回 M6b 死刑线的地基）；若项目方偏好以 `M6C`
 作新相位标签，仅改名、不改本设计。
 
 ## 11. 执行修订（2026-06-26）
 
 1. 回归网计数不得把 `42/7/49` 写死为永久事实。执行口径为：既有回归网改前改后逐位一致；新增本站 check 单独通过。若当前基线为 42/7/49，则只表达“除新增 check 外原 42/7/49 不漂”，新增后由 `run_all.py` 动态计数。
-2. profile 归因输出可审计归因表，至少把主导热点分类为 `storage_cost / compute_cost / structure_growth / mixed`；必要时给区间估计或 qualitative verdict，不强行伪精确百分比。
+2. profile 归因输出可审计归因表，至少把主导热点分类为 `storage_cost / compute_cost / structure_growth / mixed`；必要时给区间估计或 qualitative verdict，不强行伪精确百分比。follow-up 校正：当前 profile 是 single-N cProfile harness，不是 N-scaling 诊断；当前归因 uninformative（多数落入 mixed）；不得把 single-N profile 报告当作残余 N^1.5 归因结论。
 3. adapter staging 只允许写入 staging manifest / inventory / sample preview；不得生成 FrameStreamScheduler 可直接消费的 records；不得调用 `build_working_frame` / `scheduler.step` / `online_type`。corpus adapter 是码头登记，不是进料口。
+4. storage_cost vs structure_growth 的增长斜率归因，留给下一站规模粗语义 / M6b 死刑线准备站；规模站 profile 的前置条件是拓宽 `classify_profile_row`，否则多 N 仍会继承 `mixed` 空表。
