@@ -496,6 +496,14 @@ memory_store/
 │   │   └── order_original_source_order.json
 │   ├── reachability_report.json
 │   └── scene_receipt.json
+├── m6b_sense_wall_reachability_2/
+│   ├── partial/
+│   │   ├── order_a_then_b.json
+│   │   ├── order_b_then_a.json
+│   │   ├── order_interleaved.json
+│   │   └── order_original_source_order.json
+│   ├── reachability_report.json
+│   └── scene_receipt.json
 ├── answer_cabin.err.txt
 ├── answer_cabin.out.txt
 ├── embedding_cache.json
@@ -590,6 +598,7 @@ specs/
 ├── M6B_oversplit_attribution_0_design.md
 ├── M6B_poly_company_002_attribution_design.md
 ├── M6B_sense_wall_reachability_1_design.md
+├── M6B_sense_wall_reachability_2_design.md
 ├── M6a_parallel_runner_design.md
 ├── M6a_perf_wall_design.md
 ├── M6a_post_wall1c_geography_watch_design.md
@@ -709,6 +718,8 @@ weilan/
 │   ├── m6b_poly_company_002_attribution_check.py
 │   ├── m6b_sense_wall_reachability_1.py
 │   ├── m6b_sense_wall_reachability_1_check.py
+│   ├── m6b_sense_wall_reachability_2.py
+│   ├── m6b_sense_wall_reachability_2_check.py
 │   ├── noise_probe_m5c.py
 │   ├── noise_probe_m5c_check.py
 │   ├── observatory.py

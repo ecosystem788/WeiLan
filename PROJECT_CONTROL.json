@@ -3,9 +3,9 @@
   "current_station": "M6B-SENSE-WALL-REACHABILITY-1",
   "status": "completed",
   "authoritative_spec": "specs/M6B_sense_wall_reachability_1_design.md",
-  "expected_spec": "specs/M6B_sense_wall_reachability_1_design.md",
+  "expected_spec": "specs/M6B_sense_wall_reachability_2_design.md",
   "predecessor": "M6B-OVERSPLIT-ATTRIBUTION-0",
-  "next_station": null,
+  "next_station": "M6B-SENSE-WALL-REACHABILITY-2",
   "entry_check_module": "weilan.lab.m6b_sense_wall_reachability_1_check",
   "non_current_names": [
     { "name": "M6B-OVERMERGE-FALSIFICATION-1", "reason": "umbrella_only" },
