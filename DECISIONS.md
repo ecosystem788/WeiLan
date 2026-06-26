@@ -1514,3 +1514,117 @@
   observation 证物。`ac559c6` 修正 `label_applicable_to_surface` 与
   `incidental_cross_surface_occurrence`：sense counts 只统计适用于当前 surface 的 ledger label，
   旁路 surface occurrence 只作为 trace 记录；随后 clean HEAD 重冻 PREFLIGHT-1 并重跑 OBSERVATION-2 成功。
+- **OBSERVATION-2 复核裁定：结果可靠，封一条 `detect_oversplit` 潜伏缺陷，推迟修复并入下次重跑
+  （2026-06-24，独立复核）**。不借 runner 函数、按 spec 定义从原始工件独立重算并逐项对账 Codex 封存：
+  overmerge 过滤/不过滤两路均 0、oversplit 两路均 16、四 order 真独立空起且消费同一 700 集合（endpoint
+  exposure_profile 与 target id 集合四 order 全等）、probe 2000 行零状态变动、floor 144 行主态未变——
+  头条数字独立复算成立，**观测结果可靠**。复核同时发现：`detect_oversplit`
+  （`weilan/lab/m6b_overmerge_observation_2.py:277`）未按 `label_applicable_to_surface` 过滤，与 spec §7.3
+  及同模块 `sense_counts`（`:233`，喂 overmerge / island_counts / probe）口径不一致——跨表层旁路成员的
+  sense 会被误计入另一表层 oversplit 桶。本次现场 68 个旁路成员未在任何错误表层凑出新 ≥2 岛，故过滤/
+  不过滤 oversplit 同为 16、嫌疑集合与裁决不受影响，缺陷**潜伏**；validator 与 runner 同源共用
+  `detect_oversplit`，结构上抓不到此偏差，须独立重算方暴露。**裁定**：不为潜伏缺陷单独触发 §4 重冻+重跑
+  （runner 一改即须重新生成 PREFLIGHT-1、从空重跑，对不改变本次结论的缺陷不划算）；已记入 spec §18 未决
+  问题，待下次本就强制重跑的时机（oversplit 归因探针 / CORPUS 分词）一并给 `detect_oversplit` 补 label
+  过滤。证据：本条复核重算与 `specs/M6B_overmerge_observation_2_design.md` §7.3 / §18。
+- **M6B-OVERSPLIT-ATTRIBUTION-0 完成：oversplit 归因 = `symbolic_is_sense_wall`（2026-06-24，只读探针）**。
+  在 OBSERVATION-2 同一冻结现场（scene `787813b1...`）只读重放在线类型形成，只改三旋钮
+  `(W_EMBEDDING, W_SYMBOLIC, threshold)`、不改任何器官、不重跑 OBSERVATION-2、不触发 §4 重冻；lab 侧
+  `ReplayFormer` 子类把 blend 权重做成实例属性，器官全局常量未动；capture-once（每 order 捕获一次
+  occurrence 流再裸跑各臂）+ 按 order 断点续跑（关机中断后从 checkpoint 续完）。fidelity gate 通过：
+  baseline（0.7/0.3）逐位复现 OBSERVATION-2 已登记摘要（`oversplit_like_total=16`、`mixed_island_total=0`），
+  crossref 对上本地 sealed 16 oversplit + 7 order-sensitivity。**裁决证据**：归一 sweep（symbolic
+  0.3/0.2/0.1/0、embedding=1−symbolic、阈值 0.46 不动）下 `singleton_rate_mean` 单调
+  0.904→0.820→0.726→0.690、簇总 1222→997→794→632（碎片确随 symbolic 下降而消解），**但 mixed island
+  单调升 0→2→2→5**——symbolic 项是当前“防混义的墙”，oversplit 与 overmerge 是同一旋钮两端，sweep 全程
+  无单一权重兼得“同义聚得起”与“异义不混”；sense-wall 主在 力（renorm 下 力 mixed 4 / 流 1，流两义嵌入
+  本可分）。对照臂 `0.7/0.0`（未归一）反而最碎（singleton 0.936 > baseline 0.904），证明“只置
+  `W_SYMBOLIC=0` 不归一”= `cosine≥0.657` 抬门槛的错误实验，已被第三臂钉死。**本站只标
+  `strongest_attribution_hint=symbolic_is_sense_wall`，不裁决、不建 merge/collapse、不进 COUNTERFACTUAL
+  verdict**；A/B/C/D 由下一站设计裁定。证据指向下一站宜为“聚而不混”二层反事实（C：同义强聚 + 异义硬隔），
+  而非简单重校准（A/B）或旧 overmerge 解焊动作集。实现
+  `weilan/lab/m6b_oversplit_attribution_0.py`（+`_check` 入 FAST，回归网 40/7/47）；设计与交付见
+  `specs/M6B_oversplit_attribution_0_design.md`；报告 `attribution_report.json` SHA-256
+  `23a063fc3b2e12f2bf10f5353bc18364ea5d48e2f6e9d2250acb53f1b3ed6d43`（gitignored 运行物，可重放重建）。
+- **M6B-OVERMERGE 伞改名 M6B-SENSE-WALL；新增 M6B-SENSE-WALL-REACHABILITY-1 可达性反事实（2026-06-25）**。
+  ATTRIBUTION 证明 oversplit 与 overmerge 是同一 symbolic 旋钮两端、无单一标量权重兼得"同义聚/异义不混"后，
+  主线问题从"append-only 要不要 collapse"改写为"有没有可达的 label-free 分义信号能聚而不混"。伞改名
+  `M6B-SENSE-WALL`，旧 `M6B-OVERMERGE-COUNTERFACTUAL-1`（overmerge 解焊框架）superseded；详 ROADMAP。
+  REACHABILITY-1 设计要点（spec `specs/M6B_sense_wall_reachability_1_design.md`）：只读、不建器官、零标签泄露
+  （特征层 / 选择层 / 阈值层；含 ChatGPT 复核所指 multiplicity 红线——禁多候选按 label-score 挑赢家）、
+  预注册单一 primary `label_free_recurrence_neighborhood`（`PrimarySignalProfile` 固定 feature 契约）、
+  leave-one-order-out 四折留出、cluster/family 双层指标、四出口（A found / B needs_guard /
+  C signal_insufficient / D inconclusive），order-invariance 为 found 必要条件。
+- **REACHABILITY-1 完成：exit C = `signal_insufficient_under_preregistered_primary_heldout`（2026-06-25）**。
+  在 OBSERVATION-2 冻结现场（scene `787813b1...`）重放 baseline 簇，用预注册 label-free recurrence-neighborhood
+  信号 + `mutual_nearest(k=1)+development_median_gate` 无标签门做四折"聚而不混"。**裁决证据**：四折全
+  `cluster_oversplit_like 4 → family 4`（同义岛未聚）、`mixed 0 → 1`（merge 跨义项），order 完全一致 →
+  `folds_clean=0 / folds_aggregated=0 / folds_with_new_mixed=4`。即首个预注册 label-free 信号**不足以**聚而
+  不混。出口 C = `append_only_not_convicted` + `counterfactual_not_ready` + `upstream_representation_debt_opened`：
+  **不给 append-only 定罪**（未审其不回头重估 / 无 family 层等别的缺陷），问题移交上游感觉器官（当前嵌入 +
+  char 上下文分不开 力 的两义）。本站只标出口、不建器官、不裁路线。**运行整流**：首跑因跨-order 边匹配实现
+  缺陷（`_profile_identity` 含 order-specific source 签名、跨 order 不可传递 → 边交集恒空 → 0 family 规则）
+  产出"伪 C"；盯 `rule_edges=0` 红旗、用 checkpoint profile 诊断定位、改为 development-median 相似度门（dev
+  派生、held-out 应用、label-free、不调阈值，合 §6 本意）重跑得真 C；spec §5 注修订。实现
+  `weilan/lab/m6b_sense_wall_reachability_1.py`（+`_check` 入 FAST，回归网 41/7/48）；报告
+  `reachability_report.json` SHA-256 `6eaf6d8d40b11978e0e8bf497235f5625efb1aa0e993bc6b36c3a7019924e84a`
+  （gitignored，可重放重建）。下一步开放（项目方裁）：上游表示升级，或把 exploratory 信号预注册为新 primary
+  复验（§3.2 红线下不挑赢家）；`next_station` 暂空。
+- **REACHABILITY-2 完成：exit C（clean，cache 缺陷已修），M6B-SENSE-WALL 线终结（2026-06-25）**。第二个、且按
+  §9 最后一个预注册 primary `label_free_structural_role_distribution`（`PrimarySignalProfileV2`：role_rules 真
+  句法角色 + distribution_profile 生态位 + 谓词-论元关系；字段级 diff 见 spec §3，理论非 label-score 预注册见
+  §4；profiles 由冻结全 700 句无监督 build，因四 order 同句集故 == 每折 dev-only，已披露）。四折全
+  `cluster_oversplit_like 4 → family 4`（同义岛未聚）、`mixed 0 → 0`、`folds_clean=0`，order 一致 → exit C。
+  **运行整流（reviewer/ChatGPT 复核捕获）**：runner 初版 `role_cache` 仅按 `sentence_index` 缓存，但
+  `_role_features` 是 surface-specific——同句含 力/流 时复用错 surface 的角色，污染结构信号并伪造 `mixed 0→1`；
+  已修 key 为 `(sentence_index, surface)` + 加 `cross_surface_cache_isolation` 牙，受污染 exit + checkpoint 作废，
+  clean 重跑得 `mixed 0→0` 的真 C（verdict 不因 bug 改变，但 mixed 计数由污染伪造）。**关键 caveat（钉子2 top
+  predicate-argument 审计揭出）**：结构信号在 char 级 CORPUS-3 上退化为噪声——top 关系绝大多数指向标点/单字
+  碎片（`modifies/type_of -> ，/通/和/量/程/控`），真句法角色只稀疏成形。**裁定**：exit C = `append_only_not_convicted`
+  + `counterfactual_not_ready` + `upstream_representation_debt_opened`；含义为**两个预注册 primary 都不足**（R1
+  嵌入混义 + R2 结构信号被 char 级分词喂废），**上游表示债坐实并锁定到 char 级分词**，**非给 append-only 定罪、
+  非"结构原理上不行"**。按 §9 终止规则，R2 是最后一发，**M6B-SENSE-WALL 线就此终结，不开 R3/R4**。实现
+  `weilan/lab/m6b_sense_wall_reachability_2.py`（+`_check` 9 牙入 FAST，回归网 42/7/49）；报告 SHA-256
+  `a5d49080f1df24c162983cd4494799b63b6350384576d735b5a09962bbeb9f55`（gitignored，可重放重建）。下一步开放
+  （项目方裁，已不属 SENSE-WALL）：上游分词/分段升级（修了既让结构信号变真、也能重做干净 OBSERVATION），或回
+  M6b 尺度大目标；`next_station` 暂空。
+- **M6B-SENSE-WALL 线正式终结：主病灶=upstream unit debt（绑定语素×字级追踪单元放大的假硬墙）；转向回 M6b
+  10⁶ 死刑线（2026-06-26，只读审计后裁定）**。R2 落定后做了一轮**只读现场审计**（不改代码、不开站），证据链：
+  ① top30 谓词-论元关系 93% 单字碎片 / 7% 标点 / **0% 词级**；② 力/流 per-surface 真句法角色（agent+patient）
+  ≈2%、modifies/type_of≈93%、词级 target 0–1%；③ 12 句追踪显示 力/流 多为复合词第二字（推**力**/执行**力**/
+  河**流**/主**流**），被字级 tokenizer 劈成裸字；④ tokenizer 本身尊重空格（喂分段就吐词级 token），瓶颈是
+  **语料未分词 + 单元选择**，非 tokenizer 坏；⑤ jieba 对照：力/流 **100% 被复合词吞**（绑定语素，从不独立成词）；
+  ⑥ 分段后 role_rules 真角色（agent_of/patient_of）涌现、trivial 锐减。**裁定（措辞克制）**：当前这次 sense-wall
+  **很大部分是错误追踪单元放大出来的实验性硬墙，不是微澜必然跨不过的本体墙**；力 或仍有真多义，但本案卷的墙主要由
+  "拿绑定语素当字级单元"撑起。**append-only 仍未定罪，结构原理未证伪**，问题在上游单元/表示。**处方**：下游默认
+  尊重语料原生单位、**词级优先**，raw-char 仅作已知退化基线。**UNIT-AUDIT 窄站不开**（机制已审实，再开=仪式化补证
+  且仍围着 力/流 打转）；结论直接以本条裁决收口。**WIR 分层 carrier 记 ROADMAP build-later**：词级 occurrence
+  （推力/执行力/影响力）先竞争沉淀，再经 `contains_morpheme` 关系连到 `力_as_morpheme` 语素级 carrier——语素受益
+  于词级历史、不直接抢主结构。**转向**：回 M6b 预注册死刑线（10⁶ 高频层结构数斜率是否衰减），先 `M6B-PERF-STABLE-BASE-1`
+  （纯语义无关性能地基 + 等价门，详其 spec），再规模粗语义（死刑线硬锚 + 粗分类打赢 frequency/random null + 词级
+  单元默认，不做氛围地图）。证据：本条只读审计、`specs/M6B_sense_wall_reachability_2_design.md`、ROADMAP M6b 段。
+- **M6B-PERF-STABLE-BASE-1 完成（2026-06-26，语义无关地基站）**。本站只落三件地基：
+  ① `corpus_adapter` 只读 staging，仅产 manifest / inventory / sample preview，静态与运行时牙均禁止
+  scheduler / working-frame / online_type 入口；② residual profile 输出 `storage_cost / compute_cost /
+  structure_growth / mixed` 可审计归因表，只给 qualitative verdict，不伪精确百分比，且明确
+  `structure_growth_not_optimized_here`；③ 长跑 checkpoint/resume/manifest helpers 以 identity、payload hash、
+  checkpoint checksum、manifest hash fail-closed。按用户补充修订，回归网计数不再把 42/7/49 写成永久事实；
+  新增 check 单独通过并入 FAST，当前动态计数 43/7/50。本站不改 tokenizer / role_rules / semantic scoring /
+  family / collapse / online_type，不解 M6b 死刑线。证据：`weilan/language_ingress/corpus_adapter.py`、
+  `weilan/lab/m6b_perf_stable_base_1.py`、`weilan/lab/m6b_perf_stable_base_1_check.py`、
+  `specs/M6B_perf_stable_base_1_design.md`。
+- **M6B-PERF-STABLE-BASE-1 follow-up 范围更正（2026-06-26，独立核查后降调）**。上条完成裁决中的
+  profile 口径必须降调：本站完成的是语义无关地基工具，不是残余 `N^1.5` 规模归因结论。`profile_residual_cost`
+  只是 single-N cProfile harness，且当前分类器覆盖太窄，实跑多数成本落入 `mixed`，归因结果
+  **uninformative**；不得把 60-frame / single-N profile 报告作为死刑线前 attribution 依据，也不得暗示
+  storage_cost 与 structure_growth 已在规模上分开。已要求报告自标注 `single_n_harness=true`、
+  `n_scaling_attribution_done=false`、`attribution_informative=false` 与
+  `no_claim_storage_structure_separated_at_scale=true`。下一站若要正式测 N-scaling，必须至少多 N 阶梯，并把
+  structure_growth 保持为 M6b 死刑线信号，不得在 PERF 里抹掉；同时 scale-station profile 的前置条件是拓宽
+  `classify_profile_row`，否则多 N 仍会继承 `mixed` 空表。`PROJECT_CONTROL.expected_spec` 回退到本站 spec；
+  不在本 follow-up 创建下一站 spec。证据：本条 follow-up 修订、`weilan/lab/m6b_perf_stable_base_1.py`、
+  `weilan/lab/m6b_perf_stable_base_1_check.py`、`specs/M6B_perf_stable_base_1_design.md`。
+- **M6B-PERF-STABLE-BASE-1 follow-up 验证收口（2026-06-26）**。范围更正后，本站 check、doc/project control、
+  py_compile 与 full gate 均通过；`python -m weilan.lab.run_all --all --jobs 4` 为 50/50（43 fast + 7 perf，
+  605.9s）。此验证只证明范围降调、adapter/robustness/single-N harness 边界与既有回归网等价成立；仍不构成
+  残余 `N^1.5` scaling attribution 结论。

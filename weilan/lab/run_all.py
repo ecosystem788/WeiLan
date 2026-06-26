@@ -77,6 +77,10 @@ FAST_CHECKS = (
     "weilan.lab.m6b_overmerge_label_audit_0_check",
     "weilan.lab.crossdomain_corpus_m6b_2_check",
     "weilan.lab.m6b_overmerge_observation_2_check",
+    "weilan.lab.m6b_oversplit_attribution_0_check",
+    "weilan.lab.m6b_sense_wall_reachability_1_check",
+    "weilan.lab.m6b_sense_wall_reachability_2_check",
+    "weilan.lab.m6b_perf_stable_base_1_check",
 )
 
 # Perf tier: storage / persistence infrastructure (WALL-1). These re-stream
@@ -139,6 +143,7 @@ def _run_one(module: str) -> tuple:
         capture_output=True,
         text=True,
         encoding="utf-8",
+        errors="replace",
     )
     elapsed = time.time() - started
     output = completed.stdout or ""

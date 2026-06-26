@@ -1,17 +1,28 @@
 # STATE — 已测真相
 
-最后完整验证：2026-06-23，`python -m weilan.lab.run_all --all --jobs 4`
-46/46 通过（39 fast + 7 perf，529.1s，jobs=4）。OBSERVATION-2 第一阶段
-validator/fixture check 已入网，回归网为 39 fast / 7 perf / 46 full。
-回归网分层：快层 39 / 性能层 7 / 全网 46；日常跑快层，提交或推送前跑全网。
-<!-- doc_check:run_all_fast=39 perf=7 full=46 -->
-<!-- project_control:station=M6B-OVERMERGE-OBSERVATION-2 -->
+最后完整验证：2026-06-26，`python -m weilan.lab.run_all --all --jobs 4`
+50/50 通过（43 fast + 7 perf，605.9s，jobs=4）。近期新增
+`m6b_oversplit_attribution_0_check`、`m6b_sense_wall_reachability_1_check`、
+`m6b_sense_wall_reachability_2_check` 与 `m6b_perf_stable_base_1_check`
+均已在全网中通过。
+回归网分层：快层 43 / 性能层 7 / 全网 50；日常跑快层，提交或推送前跑全网。
+<!-- doc_check:run_all_fast=43 perf=7 full=50 -->
+<!-- project_control:station=M6B-PERF-STABLE-BASE-1 -->
 
 本文件只保存当前可依赖的测量事实、路线位置与开放缺口。设计归 `specs/`，裁决归
 `DECISIONS.md`，详细运行流水归 `logs/`，当前行动路由归 `PROJECT_CONTROL.json`。
 
 ## 当前路线
 
+- 当前站 `M6B-PERF-STABLE-BASE-1`（`completed`，2026-06-26，语义无关性能稳定地基）：
+  新增只读 `corpus_adapter` staging（只写 manifest / inventory / sample preview，不生成
+  `FrameStreamScheduler` records，不调用 scheduler / working-frame / online_type）、single-N residual profile
+  harness（当前归因 uninformative，多数成本落入 `mixed`；尚未产出多 N scaling 归因表）、
+  长跑 checkpoint/resume/manifest fail-closed 牙，并以 `m6b_perf_stable_base_1_check` 入 FAST。
+  本站不改 tokenizer / role_rules / semantic scoring / family / collapse / online_type，不解 M6b 高频层结构数
+  死刑线；`N^1.5` storage_cost / structure_growth 斜率拆分移交下一站。规模站 profile 前须拓宽
+  `classify_profile_row`，否则多 N 仍会继承 `mixed` 空表。新增 check 已入全网；`run_all --all --jobs 4`
+  50/50 通过。
 - 当前站 `M6B-OVERMERGE-OBSERVATION-2`（`completed`，2026-06-23）：已在 CORPUS-3 力/流现场
   正式完成四 order × 700 帧 observation（观察），并通过 production artifact validator（生产证物验证器）。
   `scene_fingerprint = 787813b1aca515205cee5ca0a86bd92a1996ebdb6b054b5479ecd9af1fb7f072`；
@@ -30,9 +41,49 @@ validator/fixture check 已入网，回归网为 39 fast / 7 perf / 46 full。
   `14db4e369b6b4a00cedff74a6cd6711ddaf5e6d9485bcb534b8badc22da94ba5`。
   首次正式动工撞到的 cross-surface label 现场已归档为非权威 blocked scene；权威现场为
   `ac559c6` 修正 `label_applicable_to_surface` / `incidental_cross_surface_occurrence` 后在 clean HEAD
-  重冻 PREFLIGHT-1 并重跑成功的当前案卷。下一站：
-  `M6B-OVERMERGE-COUNTERFACTUAL-1`，只能消费当前 `sealed_suspects.jsonl`，不得继承
-  PREFLIGHT-0 / OBSERVATION-1 / blocked scene。
+  重冻 PREFLIGHT-1 并重跑成功的当前案卷。
+- 当前站 `M6B-OVERSPLIT-ATTRIBUTION-0`（`completed`，2026-06-24，只读 lab-side 旁路探针）：在
+  OBSERVATION-2 同一冻结现场（scene `787813b1...`）重放在线类型形成，只改
+  `(W_EMBEDDING, W_SYMBOLIC, threshold)` 三旋钮测 oversplit 成因，不改任何器官 / 不重跑 OBSERVATION-2。
+  fidelity gate 通过：baseline（0.7/0.3）逐位复现 OBSERVATION-2 已登记摘要（`oversplit_like_total=16`、
+  `mixed_island_total=0`），本地 crossref 对上 sealed 16 oversplit + 7 order-sensitivity。
+  `strongest_attribution_hint = symbolic_is_sense_wall`（情形 b）：归一 sweep（symbolic 0.3→0、
+  embedding=1−symbolic）下单例随 symbolic 单调塌缩（mean 0.904→0.690、簇总 1222→632），**但
+  mixed island（overmerge）单调升 0→2→2→5**——symbolic 项是“防混义的墙”，oversplit 与 overmerge
+  是同一旋钮两端，无单一权重兼得“聚得起”与“不混义”；sense-wall 主在 力（renorm 下 力 mixed 4 / 流 1）。
+  对照臂 `0.7/0.0`（未归一）最碎（singleton 0.936），证明“只关 symbolic 不归一”是 `cosine≥0.657`
+  抬门槛的错误实验。本站只标 hint、不裁决、不建器官；A/B/C/D 留待下一站设计裁定。报告
+  `attribution_report.json` SHA-256
+  `23a063fc3b2e12f2bf10f5353bc18364ea5d48e2f6e9d2250acb53f1b3ed6d43`（gitignored 运行物，可重放重建）。
+  证据指向下一站宜为“聚而不混”二层反事实（C），而非简单重校准（A/B）或旧 overmerge 解焊动作集。
+  下一站 `M6B-OVERMERGE-COUNTERFACTUAL-1` 仍只能消费 OBSERVATION-2 的 `sealed_suspects.jsonl`，
+  不得继承 PREFLIGHT-0 / OBSERVATION-1 / blocked scene。
+- 当前站 `M6B-SENSE-WALL-REACHABILITY-1`（`completed`，2026-06-25，只读 label-free 可达性反事实）：
+  在 OBSERVATION-2 同一冻结现场（scene `787813b1...`）重放 baseline 簇，用预注册 label-free
+  `recurrence_neighborhood` 信号（`PrimarySignalProfile`：role/context/source 签名，零 sense/标签入口）
+  + `mutual_nearest(k=1)+development_median_gate` 无标签门，做 leave-one-order-out 四折“聚而不混”测试。
+  **裁决 `exit = signal_insufficient_under_preregistered_primary_heldout`**（= `append_only_not_convicted`
+  + `counterfactual_not_ready` + `upstream_representation_debt_opened`）：四折全 `cluster_os 4 → family_os 4`
+  （同义岛未聚）、`mixed 0 → 1`（merge 跨义项），order 一致。即首个预注册 label-free 信号**不足以**聚而不混，
+  问题移交上游表示（嵌入 / 分词），**非给 append-only 定罪**。报告 `reachability_report.json` SHA-256
+  `6eaf6d8d40b11978e0e8bf497235f5625efb1aa0e993bc6b36c3a7019924e84a`（gitignored，可重放重建）。运行中曾抓出
+  跨-order 边匹配实现缺陷（0 规则的伪 C），改为 development-median 门后重跑得真 C（详 DECISIONS 2026-06-25）。
+  下一步开放：上游表示升级 / 把 exploratory 信号预注册为新 primary 复验（§3.2 多重比较红线下本站不挑赢家）；
+  见下方 REACHABILITY-2。
+- 当前站 `M6B-SENSE-WALL-REACHABILITY-2`（`completed`，2026-06-25，第二个且最后一个预注册 primary）：
+  换真结构信号 `label_free_structural_role_distribution`（`PrimarySignalProfileV2`：role_rules 真句法角色 +
+  distribution_profile 生态位 + 谓词-论元关系，零标签入口）重做四折“聚而不混”。**裁决
+  `exit = signal_insufficient_under_preregistered_primary_heldout`**：四折全 `cluster_os 4 → family_os 4`、
+  `mixed 0 → 0`、`folds_clean=0`，order 一致。**关键 caveat（钉子2 审计揭出）**：结构信号在 char 级语料上
+  退化为噪声——top predicate-argument 关系绝大多数指向标点/单字碎片（`modifies/type_of -> ，/通/和/量`），
+  真句法角色（agent_of/patient_of）只稀疏成形。故 C 的含义是**两个预注册 primary 都不足**（R1 嵌入混义 +
+  R2 结构信号被 char 级分词喂废），**上游表示债坐实并锁定到 char 级分词**，**非给 append-only 定罪、非
+  “结构原理上不行”**。运行整流：runner 初版 role_cache 仅按 `sentence_index` 缓存、同句含 力/流 时复用错
+  surface（污染并伪造 `mixed 0→1`），已修为 `(sentence_index, surface)` + cross-surface isolation 牙，
+  clean 重跑得 `mixed 0→0` 的真 C（详 DECISIONS 2026-06-25）。报告 SHA-256
+  `a5d49080f1df24c162983cd4494799b63b6350384576d735b5a09962bbeb9f55`（gitignored，可重放重建）。**按 §9，
+  R2 是最后一发，M6B-SENSE-WALL 线终结，不开 R3。** 下一步开放（项目方裁）：上游分词 / 分段升级（修了既能让
+  结构信号变真，也能重做干净 OBSERVATION），或回 M6b 尺度大目标；不在 力 / char 语料上继续钻。`next_station` 暂空。
 - M1–M5 已完成；泛化、仲裁、沉积、帧流、结构化问答均有常驻回归。
 - M6a 已完成在线类型形成和可达规模探针；10k/30k 暴露了质量地板与存储增长问题。
 - M6B failure attribution（失败归因）、floor repair（地板修复）、
