@@ -546,6 +546,9 @@
   常数提速)是两种等价制度——混一刀则等价对比分不清漏桶 bug 与浮点;且 index 必做拆墙、
   numpy 条件性(打分仍热才做)。故 probe 瞄准 → 2a 精确 index → 2b 按需 numpy。
   证据:`specs/M6a_wall2_recall_index_design.md`。
+
+## 2026-06-15
+
 - **WALL-2-PROBE 测量结论:recall 当前主热在 type scoring,但 2a/2b 仍分步(2026-06-15)**。
   `python -m weilan.lab.wall2_recall_cost_probe` 默认 2k Leipzig PASS;包装前后
   backend-loaded semantic/type/stream 逐位一致,deterministic_counts 绿,坏 similarity
@@ -810,6 +813,9 @@
   member 小)、superlinear 规模化才涨,触发条件"per-member jaccard 实测成墙",拆它不碰簇数/M6b。
   探针只读、不优化、不入 run_all、不碰簇数。先落申报,后实现。证据:
   `specs/M6a_wall3a_online_vector_churn_probe_design.md`。
+
+## 2026-06-16
+
 - **WALL-3a online vector churn probe 完成:三层账坐实 centroid 重建是大头,开 WALL-3b-centroid-cache
   (2026-06-16)**。只读 instrument(patch `OnlineCluster.centroid`/`centroid_similarities`/`_blended`/
   `__init__`/`_assign_one`,复用 WALL-1 配置真实流,不改聚类、不入 run_all)。**2k 三层 seconds:occ-无关
@@ -915,6 +921,9 @@
   frame_text_query_s 大降、full vs reuse 逐位等价),不另 measure。WALL-1e(纯建账 6.9s)非墙不开。spec 已
   整体重定靶。证据:`memory_store/wall1c_store_breakdown.json`、`weilan/lab/wall1c_store_breakdown_probe.py`、
   spec 段1 实测结果。
+
+## 2026-06-17
+
 - **WALL-1c 完成:先 B occurrence reuse、再 A dirty-surface delta,主墙拆除(2026-06-17,用户授权实现)**。
   B 按 ref 复用 scheduler 已冷读的 `TypeOccurrence`,仅新增 member 调 `_frame_text`,不把文本塞回
   `OnlineCluster`;A 在 online ingest 真入簇后标脏,SQLite 用临时 dirty surface 集合批量删除旧 type/occ,
@@ -953,6 +962,9 @@
   delta 有 WALL-1c 论证的正确性风险);store 仍显著第一未达 M6b 条件。`run_all --all` 34/34。证据:
   `weilan/lab/wall1d_type_checksum_manifest_check.py`、`memory_store/post_wall1c_geography.json`、
   spec 交付记录、`logs/20260617.md`。
+
+## 2026-06-18
+
 - **WALL-1f probe 裁定:三表 row-level diff 值得开正刀,不采用 occ-only 先行
   (2026-06-18,用户授权实现;只测不改)**。probe 不经 `load_type_store`,save 前直接读 SQLite type/occ/rel
   raw rows并 canonical 重算 stored row_hash;old/new relation scope 分别由 old/new type_id set 构造,
@@ -1068,6 +1080,9 @@
   双面可亮 + 反事实定罪)→[假收敛]KERNEL-PROJECTED-TYPE-REGROUP-1 /[不咬]不建器官;NEAR-ZERO-READOUT-1
   正交并行。**全路线待实现,先落申报**(每站工作法)。证据:
   `specs/M6B_failure_attribution_and_overmerge_falsification_design.md`。
+
+## 2026-06-20
+
 - **M6B-FAILURE-ATTRIBUTION-0 完成首轮反事实定罪，但串/合裁定保持 blocked
   (2026-06-20;artifact-first + 显式 30k 同案补证)**。默认入口只审计既有
   `m6b_entry1_probe.json` / floor breakdown，不复跑 30k；既有工件缺候选/
@@ -1178,6 +1193,9 @@
   机理=降门只动 (0.1395,0.2) 区间词,受控无词落区间、30k 红才被救。**裁定不转 store 线**:FLOOR-REPAIR
   收成诚实断点优先于留半开口 confound。证据:`specs/M6B_floor_repair_1_design.md` §2/§3.2/§5、本窗口受控
   涟漪实测。**待实现**:scoped layer6 + attribute 降门 + layer4 薄设计 + 锚迁移 + 新 check。
+
+## 2026-06-21
+
 - **M6B-FLOOR-REPAIR-1 机制落地:scoped 三块 + 锚迁移,fast 33 / full 40 全绿(2026-06-21;Claude 执行)**。
   按上条"评测世界分层"判据实现。**layer6**(评测侧):`eval_20_8d` `POLYSEMY_CONTEXT_CUE_MAP`(direction-strict
   `(role_type,source,target)` signature、与 head map 分离)+ `accept_context_cues=False` 两路;cue 默认关 →
@@ -1289,6 +1307,9 @@
   `final_verdict_emitted=false`。后续 COUNTERFACTUAL-1 只能消费已封存对象。
   证据：`memory_store/m6b_overmerge_observation_1/`、
   `specs/M6B_overmerge_observation_1_design.md`。
+
+## 2026-06-22
+
 - **OBSERVATION-1 sealed surface 勘误：证据连接可恢复，按 affected probe 回填并加机器守卫
   (2026-06-22,用户裁定/Codex 执行)**。38 条 order-sensitivity 中 31 条逐 probe 分类记录
   `surface=null`；每条均由唯一 `affected_probe_id` 在 `probe_confusion.jsonl` 中无歧义恢复
@@ -1514,6 +1535,9 @@
   observation 证物。`ac559c6` 修正 `label_applicable_to_surface` 与
   `incidental_cross_surface_occurrence`：sense counts 只统计适用于当前 surface 的 ledger label，
   旁路 surface occurrence 只作为 trace 记录；随后 clean HEAD 重冻 PREFLIGHT-1 并重跑 OBSERVATION-2 成功。
+
+## 2026-06-24
+
 - **OBSERVATION-2 复核裁定：结果可靠，封一条 `detect_oversplit` 潜伏缺陷，推迟修复并入下次重跑
   （2026-06-24，独立复核）**。不借 runner 函数、按 spec 定义从原始工件独立重算并逐项对账 Codex 封存：
   overmerge 过滤/不过滤两路均 0、oversplit 两路均 16、四 order 真独立空起且消费同一 700 集合（endpoint
@@ -1546,6 +1570,9 @@
   `weilan/lab/m6b_oversplit_attribution_0.py`（+`_check` 入 FAST，回归网 40/7/47）；设计与交付见
   `specs/M6B_oversplit_attribution_0_design.md`；报告 `attribution_report.json` SHA-256
   `23a063fc3b2e12f2bf10f5353bc18364ea5d48e2f6e9d2250acb53f1b3ed6d43`（gitignored 运行物，可重放重建）。
+
+## 2026-06-25
+
 - **M6B-OVERMERGE 伞改名 M6B-SENSE-WALL；新增 M6B-SENSE-WALL-REACHABILITY-1 可达性反事实（2026-06-25）**。
   ATTRIBUTION 证明 oversplit 与 overmerge 是同一 symbolic 旋钮两端、无单一标量权重兼得"同义聚/异义不混"后，
   主线问题从"append-only 要不要 collapse"改写为"有没有可达的 label-free 分义信号能聚而不混"。伞改名
@@ -1588,6 +1615,9 @@
   `a5d49080f1df24c162983cd4494799b63b6350384576d735b5a09962bbeb9f55`（gitignored，可重放重建）。下一步开放
   （项目方裁，已不属 SENSE-WALL）：上游分词/分段升级（修了既让结构信号变真、也能重做干净 OBSERVATION），或回
   M6b 尺度大目标；`next_station` 暂空。
+
+## 2026-06-26
+
 - **M6B-SENSE-WALL 线正式终结：主病灶=upstream unit debt（绑定语素×字级追踪单元放大的假硬墙）；转向回 M6b
   10⁶ 死刑线（2026-06-26，只读审计后裁定）**。R2 落定后做了一轮**只读现场审计**（不改代码、不开站），证据链：
   ① top30 谓词-论元关系 93% 单字碎片 / 7% 标点 / **0% 词级**；② 力/流 per-surface 真句法角色（agent+patient）

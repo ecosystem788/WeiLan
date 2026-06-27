@@ -53,13 +53,12 @@ CROSSDOMAIN-CORPUS-1/2/3、OVERMERGE-PREFLIGHT-0/1、`M6B-OVERMERGE-OBSERVATION-
 干净语料重造(CORPUS-2/3)→ OBSERVATION-2 证明正式现场 `suspect_overmerge=0`,真实病理是
 sense-wall / oversplit / order-sensitivity;ATTRIBUTION 进一步证明 oversplit 与 overmerge 是同一旋钮
 两端(symbolic 是"防混义的墙"),无单一标量权重兼得"同义聚"与"异义不混"。主线问题遂从"append-only
-要不要 collapse"改写为"有没有可达的 label-free 分义信号能聚而不混"。当前正牌站为
-`M6B-SENSE-WALL-REACHABILITY-1`(只读可达性反事实:零标签泄露含选择/阈值层 + 四折留出 + 预注册
-primary,不建器官)。只有 reachability 判 A/B(信号可达)后,后续 sense-wall 反事实方可讨论
-kernel-projected collapse/regroup(内核投影坍缩/重组);若判 C(signal_insufficient),则 append-only
-未定罪、问题移交上游感觉器官(embedding/分词/表示),不在类型层硬建 collapse。旧
+要不要 collapse"改写为"有没有可达的 label-free 分义信号能聚而不混"。该问题已由
+`M6B-SENSE-WALL-REACHABILITY-1/2` 两个预注册只读可达性反事实收口为 C(signal_insufficient):
+append-only 未定罪、问题移交上游感觉器官(embedding/分词/表示),不在类型层硬建 collapse。旧
 `M6B-OVERMERGE-COUNTERFACTUAL-1`(overmerge 解焊框架)已 superseded。详 `PROJECT_CONTROL.json`、
-`DECISIONS.md` 与 `specs/M6B_sense_wall_reachability_1_design.md`。
+`DECISIONS.md` 与 `specs/M6B_sense_wall_reachability_1_design.md` /
+`specs/M6B_sense_wall_reachability_2_design.md`。
 
 **M6B-SENSE-WALL 线已终结(2026-06-26):REACHABILITY-1/2 两个预注册 label-free primary 皆 exit C。** R2 后
 只读审计把主病灶逼到**上游 unit debt**——力/流 是绑定语素、只活在复合词(推力/执行力/河流/主流)里,字级

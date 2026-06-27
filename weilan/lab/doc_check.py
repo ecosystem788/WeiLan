@@ -17,6 +17,8 @@ contract enforceable:
    reproduce fails here.
 5. run_all_counts_match — CLAUDE.md and STATE.md carry the same machine anchor
    for fast/perf/full suite counts, checked against ``run_all.py`` live.
+6. decisions_date_blocks_ordered — dated rulings in DECISIONS.md must not sit
+   under an earlier date heading; stale navigation headings are caught.
 
 Each check is paired with a self-test that must fail on known-bad input.
 
@@ -57,6 +59,8 @@ ANCHOR_PATTERN = re.compile(
 RUN_ALL_ANCHOR_PATTERN = re.compile(
     r"<!--\s*doc_check:run_all_fast=(\d+)\s+perf=(\d+)\s+full=(\d+)\s*-->"
 )
+DECISION_HEADING_PATTERN = re.compile(r"^##\s+(\d{4}-\d{2}-\d{2})")
+DATE_PATTERN = re.compile(r"\d{4}-\d{2}-\d{2}")
 MODULE_PATTERN = re.compile(r"\bweilan(?:\.\w+)+\b")
 PATH_PATTERN = re.compile(
     r"`?((?:corpus|theory|legacy|logs|weilan|specs|微澜过程代码文件备份)/[\w./\-\u4e00-\u9fff]*)`?"
@@ -198,6 +202,35 @@ def check_ledgers_carry_no_acceptance_dump(root: Path = ROOT) -> int:
     return len(LEDGER_DOCS)
 
 
+def check_decisions_date_blocks_ordered(decisions_text: str) -> int:
+    """A dated ruling must not be buried under an older date heading.
+
+    This intentionally does not rewrite or require global chronological order
+    for old ledger sections; it only catches the cold-start failure mode where
+    "latest" rulings are appended under a stale heading.
+    """
+
+    current_date = None
+    heading_count = 0
+    for lineno, line in enumerate(decisions_text.splitlines(), start=1):
+        heading = DECISION_HEADING_PATTERN.match(line)
+        if heading:
+            current_date = heading.group(1)
+            heading_count += 1
+            continue
+        if current_date is None:
+            continue
+        for date in DATE_PATTERN.findall(line):
+            if date > current_date:
+                raise CheckFailure(
+                    f"DECISIONS.md line {lineno} carries future date {date} "
+                    f"under heading {current_date}; add a new date heading"
+                )
+    if heading_count == 0:
+        raise CheckFailure("DECISIONS.md has no date headings")
+    return heading_count
+
+
 # ---------------------------------------------------------------------------
 # Mutation self-tests
 # ---------------------------------------------------------------------------
@@ -261,12 +294,22 @@ def selftest_acceptance_dump_detected() -> None:
         raise CheckFailure("acceptance-dump detector false-flagged a terse mention")
 
 
+def selftest_stale_decision_heading_detected() -> None:
+    bad = "## 2026-06-23\n\n- **Late ruling（2026-06-24）**。"
+    try:
+        check_decisions_date_blocks_ordered(bad)
+    except CheckFailure:
+        return
+    raise CheckFailure("decision date-block check accepted a future-dated ruling")
+
+
 def main() -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
 
     claude_text = (ROOT / "CLAUDE.md").read_text(encoding="utf-8")
     state_text = (ROOT / "STATE.md").read_text(encoding="utf-8")
+    decisions_text = (ROOT / "DECISIONS.md").read_text(encoding="utf-8")
 
     print("== doc check ==")
     failures: List[str] = []
@@ -296,6 +339,10 @@ def main() -> int:
         "ledgers_carry_no_acceptance_dump",
         check_ledgers_carry_no_acceptance_dump,
     )
+    run_check(
+        "decisions_date_blocks_ordered",
+        lambda: check_decisions_date_blocks_ordered(decisions_text),
+    )
 
     selftests = (
         ("missing_doc_detected", selftest_missing_doc_detected),
@@ -305,6 +352,7 @@ def main() -> int:
         ("stale_run_all_counts_detected", selftest_stale_run_all_counts_detected),
         ("claude_budget_detected", selftest_claude_budget_detected),
         ("acceptance_dump_detected", selftest_acceptance_dump_detected),
+        ("stale_decision_heading_detected", selftest_stale_decision_heading_detected),
     )
     for name, selftest in selftests:
         try:

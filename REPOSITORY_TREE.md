@@ -601,6 +601,7 @@ specs/
 ├── M6B_oversplit_attribution_0_design.md
 ├── M6B_perf_stable_base_1_design.md
 ├── M6B_poly_company_002_attribution_design.md
+├── M6B_scale_deathline_pilot_1_design.md
 ├── M6B_sense_wall_reachability_1_design.md
 ├── M6B_sense_wall_reachability_2_design.md
 ├── M6a_parallel_runner_design.md

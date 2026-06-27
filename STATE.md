@@ -23,7 +23,7 @@
   死刑线；`N^1.5` storage_cost / structure_growth 斜率拆分移交下一站。规模站 profile 前须拓宽
   `classify_profile_row`，否则多 N 仍会继承 `mixed` 空表。新增 check 已入全网；`run_all --all --jobs 4`
   50/50 通过。
-- 当前站 `M6B-OVERMERGE-OBSERVATION-2`（`completed`，2026-06-23）：已在 CORPUS-3 力/流现场
+- 已完成站 `M6B-OVERMERGE-OBSERVATION-2`（`completed`，2026-06-23）：已在 CORPUS-3 力/流现场
   正式完成四 order × 700 帧 observation（观察），并通过 production artifact validator（生产证物验证器）。
   `scene_fingerprint = 787813b1aca515205cee5ca0a86bd92a1996ebdb6b054b5479ecd9af1fb7f072`；
   `formal_observation_executed = true`；`sealed_suspect_count = 23`；
@@ -42,7 +42,7 @@
   首次正式动工撞到的 cross-surface label 现场已归档为非权威 blocked scene；权威现场为
   `ac559c6` 修正 `label_applicable_to_surface` / `incidental_cross_surface_occurrence` 后在 clean HEAD
   重冻 PREFLIGHT-1 并重跑成功的当前案卷。
-- 当前站 `M6B-OVERSPLIT-ATTRIBUTION-0`（`completed`，2026-06-24，只读 lab-side 旁路探针）：在
+- 已完成站 `M6B-OVERSPLIT-ATTRIBUTION-0`（`completed`，2026-06-24，只读 lab-side 旁路探针）：在
   OBSERVATION-2 同一冻结现场（scene `787813b1...`）重放在线类型形成，只改
   `(W_EMBEDDING, W_SYMBOLIC, threshold)` 三旋钮测 oversplit 成因，不改任何器官 / 不重跑 OBSERVATION-2。
   fidelity gate 通过：baseline（0.7/0.3）逐位复现 OBSERVATION-2 已登记摘要（`oversplit_like_total=16`、
@@ -58,7 +58,7 @@
   证据指向下一站宜为“聚而不混”二层反事实（C），而非简单重校准（A/B）或旧 overmerge 解焊动作集。
   下一站 `M6B-OVERMERGE-COUNTERFACTUAL-1` 仍只能消费 OBSERVATION-2 的 `sealed_suspects.jsonl`，
   不得继承 PREFLIGHT-0 / OBSERVATION-1 / blocked scene。
-- 当前站 `M6B-SENSE-WALL-REACHABILITY-1`（`completed`，2026-06-25，只读 label-free 可达性反事实）：
+- 已完成站 `M6B-SENSE-WALL-REACHABILITY-1`（`completed`，2026-06-25，只读 label-free 可达性反事实）：
   在 OBSERVATION-2 同一冻结现场（scene `787813b1...`）重放 baseline 簇，用预注册 label-free
   `recurrence_neighborhood` 信号（`PrimarySignalProfile`：role/context/source 签名，零 sense/标签入口）
   + `mutual_nearest(k=1)+development_median_gate` 无标签门，做 leave-one-order-out 四折“聚而不混”测试。
@@ -70,7 +70,7 @@
   跨-order 边匹配实现缺陷（0 规则的伪 C），改为 development-median 门后重跑得真 C（详 DECISIONS 2026-06-25）。
   下一步开放：上游表示升级 / 把 exploratory 信号预注册为新 primary 复验（§3.2 多重比较红线下本站不挑赢家）；
   见下方 REACHABILITY-2。
-- 当前站 `M6B-SENSE-WALL-REACHABILITY-2`（`completed`，2026-06-25，第二个且最后一个预注册 primary）：
+- 已完成站 `M6B-SENSE-WALL-REACHABILITY-2`（`completed`，2026-06-25，第二个且最后一个预注册 primary）：
   换真结构信号 `label_free_structural_role_distribution`（`PrimarySignalProfileV2`：role_rules 真句法角色 +
   distribution_profile 生态位 + 谓词-论元关系，零标签入口）重做四折“聚而不混”。**裁决
   `exit = signal_insufficient_under_preregistered_primary_heldout`**：四折全 `cluster_os 4 → family_os 4`、
@@ -111,7 +111,7 @@
   `double_reviewed_passed`，manifest **`final_clean_corpus / final_double_reviewed_passed`**；check 的
   `interrater_status_consistent` 双向守卫（provisional 不准称 final、final 须全过且 manifest 一致）。设计见
   `specs/M6B_crossdomain_corpus_2_design.md`，供给报告 `corpus/crossdomain_m6b_2/artifact_precheck.json`。
-  当前下一步为 `M6B-OVERMERGE-OBSERVATION-2` 设计并重新封存 → COUNTERFACTUAL；正式
+  当时下一步为 `M6B-OVERMERGE-OBSERVATION-2` 设计并重新封存 → COUNTERFACTUAL；正式
   `M6B-OVERMERGE-COUNTERFACTUAL-1` 暂缓。`M6B-OVERMERGE-FALSIFICATION-1` 仅是历史总称，不是可执行站名。
 
 ## 能力基线（20.8d，42 句受控语料）
@@ -215,5 +215,5 @@
 - M6B 总纲：`specs/M6B_failure_attribution_and_overmerge_falsification_design.md`
 - 前置现场：`specs/M6B_overmerge_preflight_0_design.md`
 - 前站：`specs/M6B_overmerge_observation_1_design.md`、`specs/M6B_overmerge_label_audit_0_design.md`
-- 当前站：`specs/M6B_crossdomain_corpus_2_design.md`
+- 当前站：`specs/M6B_perf_stable_base_1_design.md`
 - 历史细节：各站 `specs/*_design.md` 交付记录；不从本文件恢复逐站执行过程。
