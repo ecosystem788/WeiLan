@@ -97,6 +97,7 @@ logs/
 ├── 20260622.md
 ├── 20260623.md
 ├── 20260626.md
+├── 20260627.md
 ├── m6a_floor_diag.txt
 ├── m6a_probe_full_run.txt
 ├── m6a_profdrift_10k.txt
@@ -272,7 +273,9 @@ memory_store/
 │   └── scene_receipt.json
 ├── m6b_structure_encoding_probe_0/
 │   ├── smoke_report.json
-│   └── smoke_report.json.sha256
+│   ├── smoke_report.json.sha256
+│   ├── structure_encoding_probe_report.json
+│   └── structure_encoding_probe_report.json.sha256
 ├── answer_cabin.err.txt
 ├── answer_cabin.out.txt
 ├── embedding_cache.json

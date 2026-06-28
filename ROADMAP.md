@@ -87,6 +87,12 @@ cosine;嵌入退场扳机 = structure-only 可分性随 N 追平 blended(交汇=
 粒度)→ `M6B-GLOBAL-BUDGET-GRANULARITY-PILOT-1`(λ 定粒度+提议-确认退场;deflation gate 必随行)。同日回归网分层裁定:
 本体只增不减、实验/站验证结题下架(FAST 43→31)。详 `DECISIONS.md`(2026-06-27)。
 
+**转向三实测收口(2026-06-27):冻结特征族未挣到 PILOT。** STRUCTURE-ENCODING-PROBE-0 用显式预分词 72 probe、
+Leipzig 1M 句背景、original+2 seed、1M→16M token 测 per-occurrence PPMI/IDF 二阶稀疏关系：g1 暴露/支持不足，
+g2/g3 AUC 始终约 0.50–0.54、终点 0/6 surface 过硬门，裁为 flat-dead。故原计划的
+`M6B-GLOBAL-BUDGET-GRANULARITY-PILOT-1` **不获授权**，`next_station=null`。若继续结构编码，须另开新特征族 fork；
+不得在本站事后调权重/粒度。详 `DECISIONS.md` 同日末条与 `specs/M6B_structure_encoding_probe_0_design.md` §11。
+
 ## 概念回归点(取自 theory/,只取承重件)
 
 - **WIR**(theory/WIR.md):目的活着,旧形式已废。作为持久语义记忆的 schema

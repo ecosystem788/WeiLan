@@ -350,6 +350,10 @@ def check_end_to_end_tiny_report() -> Dict:
         raise CheckFailure("end-to-end receipt reports label leakage")
     if not report.get("report_hash"):
         raise CheckFailure("end-to-end report has no receipt hash")
+    report_without_hash = dict(report)
+    observed_hash = report_without_hash.pop("report_hash")
+    if observed_hash != probe.json_sha256(report_without_hash):
+        raise CheckFailure("end-to-end report hash does not cover the serialized receipt")
     return {"hash": report["report_hash"][:12], "trends": list(report["trends"])}
 
 

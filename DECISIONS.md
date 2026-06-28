@@ -1739,3 +1739,18 @@
   `M6B-GLOBAL-BUDGET-GRANULARITY-PILOT-1`（λ 定粒度 + 提议-确认退场；deflation gate 必随行）。证据：本条 + 4 条记忆
   （kernel-collapse-built / sense-collapse-j3 / representation-debt-wall / next-chapter-structural-encoding-line）、
   `specs/M6B_sense_collapse_pilot_1_design.md`、`specs/M6B_cross_surface_budget_precheck_0_design.md`。
+- **M6B-STRUCTURE-ENCODING-PROBE-0 正式结题：冻结的二阶稀疏关系特征族 flat-dead，不授权全局预算 PILOT
+  （2026-06-27）**。核验修订先补四个 P0：显式背景-N 回灌、lab 预分词 target token、rank-based AUC 跨尺、staged-source
+  完整只读 iterator；并把 T2 降为 blended-pairwise、g3 改为 role-candidate 多重集。实现用 per-occurrence 局部锚点经
+  背景 PPMI×reliability×IDF 二阶邻域重加权，再以 sparse weighted Jaccard 比较；`ProbeView` 无 sense，profiles 必须经
+  `LabelFreeProfiles(provenance_fields=("tokens",))`，目标候选按唯一 target token 与 source_term/target_term 等值对齐。
+  72 probe + 真 MiniLM + Leipzig 1M 句背景，original/seed17/seed43 三顺序，N={1M,2M,4M,8M,16M token}：T2 AUC median
+  =0.9241（bootstrap 下界过 0.75 为 4/6）；T3 跨顺序 median 终点 g1=.4958、g2=.5125、g3=.5106。g1 因 anchor 支持仅
+  1/6 合格判 `exposure_insufficient`；g2/g3 有 5/6 surface 过暴露门但 0/6 过 AUC 硬门，判 `flat_dead`。英文 bank 在中文
+  背景仅 n=1，但 g2/g3 的死亡结论不依赖它。**裁决：所有粒度 `pilot_authorized=false`，不建
+  M6B-GLOBAL-BUDGET-GRANULARITY-PILOT-1。** 这否定冻结特征族，不证明所有结构编码不可能；若改图传播/路径/动态确认，
+  必须另开 fork 预注册，不许本站看结果后调权重翻案。16 齿 standalone 全绿，未入 run_all；receipt hash=
+  `ccb3dceaa78fa99e9986e7dbab081c4dea2c9f405b0d6ef309c17775f812ed28`。证据：
+  `specs/M6B_structure_encoding_probe_0_design.md`（§11）、`weilan/lab/m6b_structure_encoding_probe_0{,_check}.py`、
+  `corpus/m6b_structure_encoding_probe_0_probe_set.jsonl`、
+  `memory_store/m6b_structure_encoding_probe_0/structure_encoding_probe_report.json`。

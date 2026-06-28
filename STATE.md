@@ -1,11 +1,11 @@
 # STATE — 已测真相
 
-最后验证：2026-06-27，回归网分层裁定后下架两条已结题 M6B 探索研究线（失败归因/地板修复、过合并/sense-wall）
-共 12 个站验证 check（findings 已封存 DECISIONS，模块待移 legacy）；`python -m weilan.lab.run_all` 快层 31/31 通过。
+最后验证：2026-06-27，M6B-STRUCTURE-ENCODING-PROBE-0 正式三顺序×5N 运行完成；16 齿 standalone check 通过，
+不入回归网；`python -m weilan.lab.run_all` 快层仍为 31/31。
 下架前最近一次全网完整验证为 2026-06-26 的 50/50。
 回归网：本体-regression 只增不减；实验/站验证结题下架（DECISIONS 2026-06-27）。快层 31 / 性能层 7 / 全网 38。
 <!-- doc_check:run_all_fast=31 perf=7 full=38 -->
-<!-- project_control:station=M6B-CROSS-SURFACE-BUDGET-PRECHECK-0 -->
+<!-- project_control:station=M6B-STRUCTURE-ENCODING-PROBE-0 -->
 
 本文件只保存当前可依赖的测量事实、路线位置与开放缺口。设计归 `specs/`，裁决归
 `DECISIONS.md`，详细运行流水归 `logs/`，当前行动路由归 `PROJECT_CONTROL.json`。
@@ -14,15 +14,20 @@
 
 - **kernel 守恒竞争-崩溃-重组环已建**且强制反复活不变式（`existence`/`cycle`/`collapse_regroup_path`）；
   `online_type`/`type_carrier` 未接它——M6b 崩溃缺口是**接线非建造**（本段曾误判“未建”，故立此速览）。
-- **当前章 = 结构编码主线**（嵌入退场）：用 WIR 共现关系图替嵌入；两站 `M6B-STRUCTURE-ENCODING-PROBE-0` →
-  `M6B-GLOBAL-BUDGET-GRANULARITY-PILOT-1`（详 DECISIONS 2026-06-27 + 4 条记忆）。
-- 上游表示债是反复撞的墙（R1/R2/PRECHECK-v0）；嵌入退场扳机 = structure-only 可分性追平 blended（N 曲线）。
+- **结构编码 PROBE 已结题且未授权后站**：冻结的 per-occurrence PPMI/IDF 二阶稀疏关系特征在 16M token 仍近随机；
+  g1=`exposure_insufficient`，g2/g3=`flat_dead`，所有粒度 `pilot_authorized=false`。`next_station=null`，等待 fork。
+- 上游表示债仍是反复撞的墙（R1/R2/PRECHECK-v0）；本次只否定冻结特征族，不证明所有结构编码不可能。
 - 探索站 `M6B-SENSE-COLLAPSE-PILOT-1`（J1 通 / J3(i) deflation-leaning）、`M6B-CROSS-SURFACE-BUDGET-PRECHECK-0`
   （v0=representation_debt）已收口，未入回归网。
 
 ## 当前路线
 
-- 当前站 `M6B-CROSS-SURFACE-BUDGET-PRECHECK-0`（`completed`，2026-06-27，跨 surface 全局预算可行性预检）：
+- 当前站 `M6B-STRUCTURE-ENCODING-PROBE-0`（`completed`，2026-06-27，结构编码 N 曲线诊断）：
+  72 条显式预分词 probe、真 MiniLM、Leipzig 1M 句背景，original/seed17/seed43，N=1M→16M token。T2
+  blended-pairwise AUC median=0.9241；T3 终点 g1=.4958、g2=.5125、g3=.5106。g2/g3 有 5/6 surface 过暴露门但
+  0/6 过 AUC=0.75+bootstrap 下界硬门，故 `flat_dead`；g1 支持不足。全局预算粒度 PILOT 不获授权。16 齿 standalone
+  通过，未入回归网。详 `specs/M6B_structure_encoding_probe_0_design.md` §11、`DECISIONS.md`（2026-06-27）。
+- 已完成站 `M6B-CROSS-SURFACE-BUDGET-PRECHECK-0`（`completed`，2026-06-27，跨 surface 全局预算可行性预检）：
   v0 实跑（真 MiniLM provider，72 句 synthetic_natural_fixture，边界尺 q10/q90）verdict = **representation_debt**
   ——仅 苹果/bank 边界可分，小米/资本/市场/流 边界交错（边界尺抓住了均值会放走的 小米/资本）。故 B（全局预算 pilot）
   在句级嵌入上**不获授权**，靶心转入结构编码主线（见速览）。check 6 齿 standalone 通过，未入回归网。设计/裁决见

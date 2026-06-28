@@ -22,6 +22,7 @@ import json
 import math
 import random
 import statistics
+import time
 from collections import Counter, defaultdict
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -163,7 +164,9 @@ class BackgroundIndex:
     token_count: int = 0
     unit_count: int = 0
     document_frequency: Counter = field(default_factory=Counter)
-    edge_counts: Counter = field(default_factory=Counter)
+    edge_counts_by_anchor: Dict[str, Counter] = field(
+        default_factory=lambda: defaultdict(Counter)
+    )
     anchor_channel_counts: Counter = field(default_factory=Counter)
     target_channel_counts: Counter = field(default_factory=Counter)
     channel_events: Counter = field(default_factory=Counter)
@@ -177,10 +180,11 @@ class BackgroundIndex:
         token_tuple = tuple(tokens)
         self.token_count += len(token_tuple)
         self.unit_count += 1
-        for token in set(token_tuple):
+        unit_counts = Counter(token_tuple)
+        for token in unit_counts:
             self.document_frequency[token] += 1
         for surface in tracked_surfaces:
-            self.surface_counts[surface] += token_tuple.count(surface)
+            self.surface_counts[surface] += unit_counts.get(surface, 0)
         for index, anchor in enumerate(token_tuple):
             if anchor not in self.anchor_vocabulary:
                 continue
@@ -192,7 +196,7 @@ class BackgroundIndex:
                 target = token_tuple[neighbor_index]
                 offset = neighbor_index - index
                 channel = f"R{offset}" if offset > 0 else f"L{-offset}"
-                self.edge_counts[(anchor, channel, target)] += 1
+                self.edge_counts_by_anchor[anchor][(channel, target)] += 1
                 self.anchor_channel_counts[(anchor, channel)] += 1
                 self.target_channel_counts[(channel, target)] += 1
                 self.channel_events[channel] += 1
@@ -202,8 +206,8 @@ class BackgroundIndex:
         if cached is not None:
             return cached
         rows: List[Tuple[str, str, float, int]] = []
-        for (edge_anchor, channel, target), count in self.edge_counts.items():
-            if edge_anchor != anchor or count < MIN_EDGE_SUPPORT:
+        for (channel, target), count in self.edge_counts_by_anchor.get(anchor, {}).items():
+            if count < MIN_EDGE_SUPPORT:
                 continue
             denominator = (
                 self.anchor_channel_counts[(anchor, channel)]
@@ -801,6 +805,7 @@ def run_order(
     views: Sequence[ProbeView],
     oracles: Sequence[ProbeOracle],
     baseline_metrics: Mapping[str, object],
+    progress: bool = False,
 ) -> Dict[str, object]:
     tracked_surfaces = frozenset(view.surface for view in views)
     anchor_vocab = all_anchor_vocabulary(views)
@@ -809,6 +814,8 @@ def run_order(
     checkpoint_set = tuple(sorted(int(value) for value in checkpoints))
     next_checkpoint = 0
     snapshots: List[Dict[str, object]] = []
+    if progress:
+        print(f"[order] {order_id}: start units={len(units)} checkpoints={list(checkpoint_set)}", flush=True)
     for unit_index in ordered_unit_indexes(len(units), seed):
         unit = units[unit_index]
         index.ingest(unit.tokens, tracked_surfaces)
@@ -862,16 +869,25 @@ def run_order(
                 "surface_counts": dict(sorted(index.surface_counts.items())),
                 "granularities": granularity_rows,
             })
+            if progress:
+                print(
+                    f"[order] {order_id}: checkpoint {target_n} "
+                    f"observed_tokens={index.token_count} units={index.unit_count}",
+                    flush=True,
+                )
             next_checkpoint += 1
         if next_checkpoint >= len(checkpoint_set):
             break
-    return {
+    result = {
         "order_id": order_id,
         "seed": seed,
         "checkpoints": snapshots,
         "complete": len(snapshots) == len(checkpoint_set),
         "baseline_metrics": baseline_metrics,
     }
+    if progress:
+        print(f"[order] {order_id}: complete={result['complete']}", flush=True)
+    return result
 
 
 def build_report(
@@ -882,6 +898,7 @@ def build_report(
     staging_manifest: Mapping[str, object],
     checkpoints: Sequence[int],
     order_seeds: Sequence[int],
+    progress: bool = False,
 ) -> Dict[str, object]:
     provider_kind = getattr(provider, "provider_kind", "unknown")
     if provider_kind != EXPECTED_PROVIDER_KIND:
@@ -901,7 +918,16 @@ def build_report(
     }
     orders = [("original", None)] + [(f"seed_{seed}", int(seed)) for seed in order_seeds]
     order_reports = [
-        run_order(units, order_id, seed, checkpoints, views, oracles, baseline_metrics)
+        run_order(
+            units,
+            order_id,
+            seed,
+            checkpoints,
+            views,
+            oracles,
+            baseline_metrics,
+            progress=progress,
+        )
         for order_id, seed in orders
     ]
     trend_rows: Dict[str, object] = {}
@@ -982,14 +1008,18 @@ def build_report(
             "sense_used_by_profiles": False,
         },
     }
-    report["report_hash"] = json_sha256(report)
-    return _round_metrics(report)
+    rounded = _round_metrics(report)
+    rounded["report_hash"] = json_sha256(rounded)
+    return rounded
 
 
 def write_report(report: Mapping[str, object], output_path: Path) -> Path:
     output = Path(output_path)
     output.parent.mkdir(parents=True, exist_ok=True)
-    payload = json.dumps(report, ensure_ascii=False, indent=2)
+    document = dict(report)
+    document.pop("report_hash", None)
+    document["report_hash"] = json_sha256(document)
+    payload = json.dumps(document, ensure_ascii=False, indent=2)
     temporary = output.with_suffix(output.suffix + ".tmp")
     temporary.write_text(payload, encoding="utf-8")
     temporary.replace(output)
@@ -1017,11 +1047,17 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         "--order-seeds", default=",".join(str(value) for value in DEFAULT_ORDER_SEEDS)
     )
     args = parser.parse_args(argv)
+    started = time.perf_counter()
     try:
+        print(f"[stage] probe={args.probe}", flush=True)
         views, oracles = load_probe_set(args.probe)
+        print(f"[stage] inventory+hash source={args.source}", flush=True)
         staging = build_staging_manifest([args.source], max_samples=3)
+        print("[stage] decode full readonly source", flush=True)
         units = staged_source_units(staging, args.source)
+        print(f"[stage] decoded_units={len(units)}; load provider", flush=True)
         provider = select_real_provider()
+        print(f"[stage] provider={getattr(provider, 'provider_kind', 'unknown')}; run orders", flush=True)
         report = build_report(
             views,
             oracles,
@@ -1030,7 +1066,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             staging,
             parse_int_csv(args.checkpoints),
             parse_int_csv(args.order_seeds),
+            progress=True,
         )
+        report["execution_wall_seconds"] = round(time.perf_counter() - started, 3)
         path = write_report(report, args.output)
     except Exception as exc:
         print(f"VERDICT: blocked_engineering ({exc})")

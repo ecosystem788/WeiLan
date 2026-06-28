@@ -1,7 +1,7 @@
 # M6B-STRUCTURE-ENCODING-PROBE-0 设计（原生关系编码底料 + 三档谱 N 曲线诊断）
 
-状态：**考前申报草案 rev1（design draft，核验修订后仍未冻结、未实现）**。本文是动工前的预注册；实现、运行、裁决均在冻结之后。
-本轮不自行冻结、不改 `PROJECT_CONTROL.json` 的 status、不进入实现；项目方下令冻结后才进入实现。
+状态：**设计已冻结、实现与正式运行已完成（2026-06-27）**。rev1 核验修订后由项目方授权开工；本站已按冻结参数完成
+original + seed 17/43 三顺序、1M→16M token 正式诊断并收口，详文末交付记录。
 
 归属：
 
@@ -104,9 +104,11 @@ IDF_N(y)      = log((1 + U_N) / (1 + df_N(y)))
 assoc_N(x,h,y)= PPMI_N * reliability_N * IDF_N
 ```
 
-零计数边不写入；`support_k`、平滑、每锚点最大邻居数及 ties（并列）规则在冻结时写死并入 manifest。每个 probe occurrence
+零计数边不写入；冻结值为 `support_k=3`、`min_edge_support=2`、每锚点最多 32 个邻居，按
+`(-weight, channel, target)` 排序确定 ties（并列）。每个 probe occurrence
 先从自身显式 tokens 取得局部锚点，再把每个锚点经 `assoc_N` 扩成二阶关系键；同一 relation key 的权重相加。直接局部键与
-二阶键分通道保存，冻结时写死通道归一化，防直接键或高频锚点吞没其余信号。
+二阶键分通道保存并分别 L1 归一化；有二阶边时 direct/expanded mass（直接/扩展质量）=`0.25/0.75`，无二阶边时 direct=1.0，
+防直接键或高频锚点吞没其余信号。
 
 **禁止坏路：**不得把某 surface 在 `B_N` 的全局统一签名复制给该 surface 的所有 probe occurrence；那会令同 surface 的各义
 表示相同。背景只能通过每个 occurrence 自己的局部锚点/role candidate 多重集回灌。`encode_probe` 的生产签名不得接收
@@ -114,19 +116,24 @@ assoc_N(x,h,y)= PPMI_N * reliability_N * IDF_N
 
 ## 4. 粒度轴（预注册数档；**只刻画、绝不挑选**）
 
-T3 的“结构特征到底取多细”是粒度轴。预注册数档（草案三档，精确定义留至冻结），**每档都跑、都报曲线，本站不选赢家**：
+T3 的“结构特征到底取多细”是粒度轴。冻结三档，**每档都跑、都报曲线，本站不选赢家**：
 
 ```text
 g1 adjacency-expanded       以紧邻左右 token 为局部锚点，经 index_N 扩成二阶邻居（最粗，冷启动最快但最易混）
-g2 + windowed-expanded      g1 + 半径 r 窗口内带 offset 的锚点扩展（草案 r=±3）
+g2 + windowed-expanded      g1 + 半径 r=±3 窗口内带 offset 的锚点扩展
 g3 + role-candidate-typed   g2 + role_rules 所有涉及目标 occurrence 的非 unknown role candidate 多重集；
                             role_type/direction 作关系通道、partner term 作锚点，保留 multiplicity/prior，绝不竞争选赢家
 ```
 
 `unknown_or_defer` 是 floor sentinel（保底哨兵）而非关系，g3 明确不编码；其余候选全部保留，不按结果择优。role profile
-只由背景/句面 token 的无标签分布统计构建。若目标 occurrence 没有非 unknown 候选，g3 退化为 g2 并显式记
+只允许由 `LabelFreeProfiles(values, provenance_fields=("tokens",))` 进入 `generate_role_candidates`；裸 mapping 或 provenance
+含 `sense/label` 均 fail-closed。若目标 occurrence 没有非 unknown 候选，g3 退化为 g2 并显式记
 `role_candidate_count=0`，不得伪造角色。现有 `generate_role_candidates` 只接收 text 并在内部 tokenize；lab 调用时必须传
 `" ".join(tokens)`，利用既有 whitespace observation（空格分词观察）路径精确保留 fixture tokens，不修改 `role_rules`。
+
+“涉及目标 occurrence”冻结为 `unique_target_token_and_source_or_target_term_equality_v1`：fixture 先强制 surface 在 tokens 中
+恰出现一次，随后仅保留 `candidate.source_term == surface` 或 `candidate.target_term == surface` 的非 unknown 候选；由于 surface
+唯一，该 term 必落在 `target_token_index`。surface 重复时 fail-closed，不作猜测。规则名写入 manifest。
 
 粒度轴是“搬了家的过拆/过合两难”（粗则混 / 细则冷启动饿死），它**正是下一站 λ 要定的东西**。本站**只把每档的 N 曲线
 画出来**交给 PILOT 取材；任何“g2 最好、只报 g2”式收敛即越界（见 §6 granularity-no-select 牙）。
@@ -147,12 +154,13 @@ lab-side sense 标签**只作审卷 oracle**，用于在 probe 集上构造 with
   AUC_s(T,g,N) = [sum_{w in W_s, c in C_s} I(w>c) + 0.5*I(w=c)] / (|W_s|*|C_s|)
   # 0.5 = 随机排序；1.0 = 每个同义 pair 都排在每个异义 pair 之前
 
-  auc_separable_s ⟺ AUC_s >= auc_gate（auc_gate=0.5+auc_margin；精确值冻结写死）
+  auc_separable_s ⟺ occurrence-level sense-stratified bootstrap 的 AUC 5% 下界 >= auc_gate=0.75
   AUC_MED(T,g,N) = surface 级 AUC_s 的 median
   separable_fraction(T,g,N) = auc_separable surface 数 / 全部预注册 surface 数
 ```
 
-`AUC_MED` 描述总体形状，**不得单独授权**。跨-surface 授权硬门预注册为：最大 N 时
+bootstrap 冻结 128 次；重复抽到同一 ref 时不把 self-pair 当新证据。`AUC_MED` 描述总体形状，**不得单独授权**。跨-surface
+授权硬门为：最大 N 时
 `separable_fraction >= 2/3`（当前 6 surface 即至少 4/6），且每个通过 surface 自身满足 §5.2 暴露/支持门。未过硬门时，
 即使 median 很高也不授权 PILOT。
 
@@ -166,8 +174,8 @@ occurrence 数**；每到一个预注册 N 检查点，用 `index_N` 重新编�
 小标签 probe，两不污染。
 
 ```text
-N 检查点（草案，几何递增，≥4 点才可能谈趋势；精确值留冻结）：N ∈ {N0, 2·N0, 4·N0, 8·N0, …}
-probe 集：一小组已知多义 surface（草案沿用 PRECHECK-0 的 苹果/小米/资本/市场/流/bank，每义 ≥ K_min=6 真句），
+N 检查点（累计 token occurrence）：N ∈ {1M, 2M, 4M, 8M, 16M}
+probe 集：沿用 PRECHECK-0 的 苹果/小米/资本/市场/流/bank，每义 K_min=6 真句，
           全程固定不随 N 变；只用于 within/cross 配对，绝不进背景编码统计的标签通路。
 ```
 
@@ -178,12 +186,12 @@ n_surface(s,N)       = B_N 中 surface s 的 occurrence 数
 anchor_support(o,g,N)= encode_probe 使用的局部锚点中，在 index_N 获得至少 min_edge_support 的比例/计数
 ```
 
-冻结写死 `min_surface_exposure`、`min_anchor_support`；任一 surface 未过门时，该 surface 只报
+冻结 `min_surface_exposure=6`、`min_anchor_support=0.50`；任一 surface 未过门时，该 surface 只报
 `surface_exposure_insufficient`，不得计入“通过”分子，也不得用总体 N 掩盖。
 
-**顺序纪律：**单一 corpus prefix（语料前缀）会把 N 与来源/领域顺序混淆。正式运行须用同一去重背景集生成预注册的
-source-stratified original order（来源分层原序）及若干固定 seed 的 deterministic permutations（确定性排列）；各顺序均使用
-嵌套前缀。精确 seed、顺序数与来源配额冻结写死。趋势用跨顺序 median 曲线，并以 occurrence-level stratified bootstrap
+**顺序纪律：**单一 corpus prefix（语料前缀）会把 N 与来源/领域顺序混淆。正式运行用同一去重背景集生成 original order
+（原序）及 seed 17/43 两个 deterministic affine permutations（确定性仿射排列）；各顺序均使用嵌套前缀。趋势用跨顺序
+median 曲线，并以 occurrence-level stratified bootstrap
 （按 surface/sense 分层的 occurrence 级自助法）给 AUC 区间；不得把高度 order-sensitive（顺序敏感）的曲线叫作趋势。
 
 ### 5.3 趋势分类（裁决；趋势不是点 — 单点会在冷启动误杀）
@@ -194,15 +202,15 @@ source-stratified original order（来源分层原序）及若干固定 seed 的
 
 ```text
 flat_dead                 所有合格 N 的 AUC_MED(T3) 未越过随机+margin，跨顺序 slope 无正证据。
-converging_to_blended     末段预注册 m 个 N 点均 |delta_auc| ≤ conv_tol，末段 slope 已稳定，且跨-surface 硬门通过。
-exceeds_blended           末段预注册 m 个 N 点均 delta_auc < -conv_tol，且跨-surface 硬门通过；结构尺明确超过 T2 pairwise baseline。
+converging_to_blended     末段 m=2 个 N 点均 |delta_auc| ≤ conv_tol=0.03，末段 slope 已稳定。
+exceeds_blended           末段 m=2 个 N 点均 delta_auc < -0.03，且末段稳定；结构尺明确超过 T2 pairwise baseline。
 structure_signal_growing  AUC_MED(T3) 随 log2(N) 的稳健 slope 为正、delta_auc 下降，末段 delta_auc > conv_tol；仍需更大 N。
 plateaued_below_blended   末段 |slope| ≤ plateau_tol，而 delta_auc > conv_tol；结构有信号但封顶在 T2 下方。
 exposure_insufficient     N 点/probe 样本/surface 暴露/anchor 支持/跨顺序一致性任一不足，或区间无法建立方向；不读趋势。
 ```
 
-`slope` 用冻结写死的 robust slope（稳健斜率）估计器在 `log2(N)` 轴上计算；不再要求每个相邻点严格单调。`m`、
-`conv_tol`、`plateau_tol`、bootstrap 次数与顺序一致性门均在看结果前写死。
+`slope` 用 Theil-Sen robust slope（Theil-Sen 稳健斜率）在 `log2(N)` 轴上计算；`slope_tol=0.01`、`plateau_tol=0.01`、
+末段 `m=2`。三顺序中至少 75% 对 slope 是否 `> slope_tol` 同侧才算 order-consistent；不要求每个相邻点严格单调。
 
 裁决优先序（互斥，事前钉死）：
 
@@ -210,10 +218,10 @@ exposure_insufficient     N 点/probe 样本/surface 暴露/anchor 支持/跨顺
 0. provider fallback / load fail / model identity 缺失 / 背景 iterator/hash/IO 失败   → blocked_engineering
 1. N 点/probe/surface 暴露/anchor 支持/跨顺序一致性不足                               → exposure_insufficient
 2. 所有合格 N 的 AUC_MED(T3) ≤ 0.5+auc_margin 且 slope 无正证据                      → flat_dead
-3. 末段 m 点 delta_auc < -conv_tol，末段稳定，跨-surface 硬门通过                     → exceeds_blended
-4. 末段 m 点 |delta_auc| ≤ conv_tol，末段稳定，跨-surface 硬门通过                    → converging_to_blended
-5. slope > slope_tol、delta_auc 下降、末段 delta_auc > conv_tol                       → structure_signal_growing
-6. |末段 slope| ≤ plateau_tol 且末段 delta_auc > conv_tol                             → plateaued_below_blended
+3. 末段 m 点 delta_auc < -conv_tol，末段稳定                                           → exceeds_blended
+4. 末段 m 点 |delta_auc| ≤ conv_tol，末段稳定                                          → converging_to_blended
+5. |末段 slope| ≤ plateau_tol 且末段 delta_auc > conv_tol                              → plateaued_below_blended
+6. slope > slope_tol、delta_auc 下降、末段 delta_auc > conv_tol                        → structure_signal_growing
 7. 曲线不满足以上任一可识别形状                                                       → exposure_insufficient
 ```
 
@@ -252,7 +260,11 @@ exposure_insufficient     N 点/probe 样本/surface 暴露/anchor 支持/跨顺
 - 对 T2/T3 原始 GAP 直接相减，或让任一原始分数单调缩放改变跨尺裁决 → rank-scale-isolation 牙必红。
 - 用均值尺掩盖 q10/q90 交错 → boundary diagnostic 牙必红（延用 PRECHECK-0，但不参与跨尺 delta）。
 - lab sense 标签进入编码 / 任一相似度尺子 / 倒排索引 / 背景统计（越出 within/cross 配对与度量裁决）→ label-isolation 牙必红。
+- `generate_role_candidates` 收到裸 profiles mapping，或 `LabelFreeProfiles.provenance_fields` 出现 `sense/label` →
+  profile-label-isolation 牙必红；只许精确 `("tokens",)`。
 - g3 丢弃某个非 unknown role candidate、选赢家，或把 unknown floor 当真关系 → role-candidate-multiset 牙必红。
+- 候选的 source_term/target_term 不等于唯一 target token 却进入 g3，或 surface 在 tokens 重复仍猜 target →
+  target-candidate-alignment 牙必红。
 - staged source hash 不符、格式不支持、iterator 只读不到完整 N 仍出裁决 → staged-source-iterator 牙必红。
 - provider 进入 hash_fallback 仍出裁决 → provider-fail-closed 牙必红。
 - 建 WIR object/relation / 建 kernel/arena / 定 λ / 跑竞争或崩溃 / 输出退场或粒度选择裁决（越本站 characterize-only 范围）
@@ -277,14 +289,15 @@ probe 集（可分性 oracle，小、固定、有标签，只审卷）：
     以 staging manifest 的 source path/format/native_unit/sha256 为唯一入口，先逐源复核 hash，再按冻结选中的真实 source 格式
     顺序解码全部单位并产出 `(source_ref, unit_index, text_or_tokens)`；不落 scheduler records、不调用 tokenizer/working-frame/
     online_type/kernel、不写源文件。仅为所选 corpus 冻结一个 decoder；未知格式 fail-closed 为 blocked_engineering；
+  - 冻结 source=`corpus/external/zho_news_2007-2009_1M-sentences.txt`，decoder=`leipzig_id_tab_space_tokens_v1`，
+    1,000,000 个预分词中文新闻句；以 source SHA-256 fail-closed；
   - 真实语料切片，几何递增；与 probe 集**去重隔离**（背景含 probe surface 出现是允许的——那正是结构信号来源——但
     背景**永不携带 probe 的 sense 标签**进入任何统计）。
 provider fail-closed：provider_kind 须精确为 st:sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2；
   hash_fallback / 加载失败 / model identity 缺失 → blocked_engineering（沿用 PRECHECK-0 / SCALE 草案 §6.0 写法）。
 去重前后数量 / source hash / 顺序 seed / 样本 + 每 (T,g,N,order) 的 AUC/within/cross、边界 diagnostics、n_surface、
 anchor_support 全分布入 manifest，冻结由正式 runner 重算。
-精确 N 检查点、auc_margin/auc_gate、conv_tol、slope_tol、plateau_tol、末段 m、r、K_min、support_k、min_edge_support、
-min_surface_exposure、min_anchor_support、bootstrap/顺序参数及粒度定义于冻结写死并入 manifest。
+冻结参数均由 runner constants 写入 manifest：N、AUC/CI、趋势阈值、窗口、支持门、bootstrap、顺序与三粒度定义不得实跑后改写。
 ```
 
 ## 8. 零器官改动 + 隔离纪律
@@ -317,7 +330,7 @@ specs/M6B_structure_encoding_probe_0_design.md         （本文；冻结后补�
 落网纪律：依 2026-06-27 分层裁定，**实验/站验证 suite 结题即下架、findings 留 DECISIONS**；本站 check 默认 standalone，
 是否、何时入本体-regression 由 fork 时项目方裁（与 PRECHECK-0 / SENSE-COLLAPSE 同例）。
 
-## 10. 考前申报状态
+## 10. 冻结契约与交付状态
 
 ```text
 characterize_only_no_mechanism_no_granularity_selection_no_retirement_verdict
@@ -337,4 +350,68 @@ caveat = converging 必要非充分（不证 kernel/λ/collapse 加值，那是 
          追平的是 blended-pairwise AUC 非 kernel 实战；永不交汇=创世命题承压、不得用 exposure_insufficient 当万能借口
 zero_organ_change  ·  no_WIR_no_kernel_no_arena_no_lambda  ·  provider_fail_closed
 corpus = pretokenized small labeled probe oracle + staged-source lab-only readonly iterator over large unlabeled real background
+actual = {g1: exposure_insufficient, g2: flat_dead, g3: flat_dead}
+pilot_authorized = false
+station = completed
 ```
+
+## 11. 交付记录（2026-06-27）
+
+### 11.1 改动清单
+
+- `weilan/lab/m6b_structure_encoding_probe_0.py`：label-free `ProbeView` / `LabelFreeProfiles` 边界、目标候选唯一对齐、只读
+  Leipzig iterator、背景-N PPMI×reliability×IDF 分桶倒排、per-occurrence 二阶稀疏编码、T1/T2 固定基线、T3 三粒度、
+  AUC+bootstrap、暴露门、三顺序趋势分类、provider/hash fail-closed、manifest+hash 与进度输出。
+- `weilan/lab/m6b_structure_encoding_probe_0_check.py`：16 齿 standalone mutation suite；未入 `run_all`。
+- `corpus/m6b_structure_encoding_probe_0_probe_set.jsonl`：72 条显式 tokens + target_token_index probe；6 surface × 2 sense × 6。
+- 正式 receipt：`memory_store/m6b_structure_encoding_probe_0/structure_encoding_probe_report.json`（gitignored，可重放）；
+  report hash=`ccb3dceaa78fa99e9986e7dbab081c4dea2c9f405b0d6ef309c17775f812ed28`，source hash=
+  `eaaaa88687c896e17759a906d6f88aacd00394ee1ec31fa5c92c59a818447f90`。
+
+### 11.2 验证
+
+```text
+python -m weilan.lab.m6b_structure_encoding_probe_0_check
+→ RESULT: PASS (16 teeth)
+
+python -m weilan.lab.m6b_structure_encoding_probe_0 \
+  --output memory_store/m6b_structure_encoding_probe_0/structure_encoding_probe_report.json
+→ 3 orders × 5 checkpoints 全 complete；wall≈959.7s；真实 MiniLM provider；无 fallback
+```
+
+### 11.3 正式测量
+
+T1/T2 固定基线（AUC median / bootstrap 下界过 0.75 的 surface 比例）：
+
+```text
+embedding-only   0.9153 / 4/6
+blended-pairwise 0.9241 / 4/6
+```
+
+这不推翻 PRECHECK-0 的 q10/q90 representation_debt：AUC 只判排序，边界尺更严；小米等可以排序良好但尾部仍交错。
+
+T3 跨顺序 median AUC 曲线：
+
+```text
+N(token)  1M      2M      4M      8M      16M     verdict
+g1        .5016   .5150   .5176   .5023   .4958   exposure_insufficient
+g2        .5002   .5368   .5315   .5183   .5125   flat_dead
+g3        .5035   .5271   .5220   .5241   .5106   flat_dead
+```
+
+最大 N 时 g2/g3 有 5/6 surface 通过 exposure/support 门（仅英文 `bank` 在中文新闻背景 n=1 不足），但 **0/6** 通过 AUC
+硬门；因此 flat_dead 不依赖 bank 缺语料。g1 仅 `流` 通过支持门，故诚实停在 exposure_insufficient，不把低支持读成死亡。
+
+### 11.4 裁决与 fork
+
+```text
+g1 = exposure_insufficient
+g2 = flat_dead
+g3 = flat_dead
+pilot_authorized = false（all granularities）
+```
+
+在本次冻结的“probe 局部锚点 → 背景 PPMI/IDF 二阶邻域 → weighted Jaccard”特征族上，结构信号到 16M token 仍近随机，
+没有向 blended-pairwise 收敛；`M6B-GLOBAL-BUDGET-GRANULARITY-PILOT-1` **不获授权**。这是否定该特征族，不是证明所有
+结构编码不可能。后续若改关系传播、图路径或动态确认机制，必须另开 fork 重新预注册；不得在本站看结果后调权重/粒度翻案。
+`next_station=null`，等待项目方选择新特征族 fork 或结束本章。
