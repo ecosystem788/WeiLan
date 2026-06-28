@@ -1,20 +1,34 @@
 # STATE — 已测真相
 
-最后完整验证：2026-06-26，`python -m weilan.lab.run_all --all --jobs 4`
-50/50 通过（43 fast + 7 perf，605.9s，jobs=4）。近期新增
-`m6b_oversplit_attribution_0_check`、`m6b_sense_wall_reachability_1_check`、
-`m6b_sense_wall_reachability_2_check` 与 `m6b_perf_stable_base_1_check`
-均已在全网中通过。
-回归网分层：快层 43 / 性能层 7 / 全网 50；日常跑快层，提交或推送前跑全网。
-<!-- doc_check:run_all_fast=43 perf=7 full=50 -->
-<!-- project_control:station=M6B-PERF-STABLE-BASE-1 -->
+最后验证：2026-06-27，回归网分层裁定后下架两条已结题 M6B 探索研究线（失败归因/地板修复、过合并/sense-wall）
+共 12 个站验证 check（findings 已封存 DECISIONS，模块待移 legacy）；`python -m weilan.lab.run_all` 快层 31/31 通过。
+下架前最近一次全网完整验证为 2026-06-26 的 50/50。
+回归网：本体-regression 只增不减；实验/站验证结题下架（DECISIONS 2026-06-27）。快层 31 / 性能层 7 / 全网 38。
+<!-- doc_check:run_all_fast=31 perf=7 full=38 -->
+<!-- project_control:station=M6B-CROSS-SURFACE-BUDGET-PRECHECK-0 -->
 
 本文件只保存当前可依赖的测量事实、路线位置与开放缺口。设计归 `specs/`，裁决归
 `DECISIONS.md`，详细运行流水归 `logs/`，当前行动路由归 `PROJECT_CONTROL.json`。
 
+## 速览（防遗忘，2026-06-27）
+
+- **kernel 守恒竞争-崩溃-重组环已建**且强制反复活不变式（`existence`/`cycle`/`collapse_regroup_path`）；
+  `online_type`/`type_carrier` 未接它——M6b 崩溃缺口是**接线非建造**（本段曾误判“未建”，故立此速览）。
+- **当前章 = 结构编码主线**（嵌入退场）：用 WIR 共现关系图替嵌入；两站 `M6B-STRUCTURE-ENCODING-PROBE-0` →
+  `M6B-GLOBAL-BUDGET-GRANULARITY-PILOT-1`（详 DECISIONS 2026-06-27 + 4 条记忆）。
+- 上游表示债是反复撞的墙（R1/R2/PRECHECK-v0）；嵌入退场扳机 = structure-only 可分性追平 blended（N 曲线）。
+- 探索站 `M6B-SENSE-COLLAPSE-PILOT-1`（J1 通 / J3(i) deflation-leaning）、`M6B-CROSS-SURFACE-BUDGET-PRECHECK-0`
+  （v0=representation_debt）已收口，未入回归网。
+
 ## 当前路线
 
-- 当前站 `M6B-PERF-STABLE-BASE-1`（`completed`，2026-06-26，语义无关性能稳定地基）：
+- 当前站 `M6B-CROSS-SURFACE-BUDGET-PRECHECK-0`（`completed`，2026-06-27，跨 surface 全局预算可行性预检）：
+  v0 实跑（真 MiniLM provider，72 句 synthetic_natural_fixture，边界尺 q10/q90）verdict = **representation_debt**
+  ——仅 苹果/bank 边界可分，小米/资本/市场/流 边界交错（边界尺抓住了均值会放走的 小米/资本）。故 B（全局预算 pilot）
+  在句级嵌入上**不获授权**，靶心转入结构编码主线（见速览）。check 6 齿 standalone 通过，未入回归网。设计/裁决见
+  `specs/M6B_cross_surface_budget_precheck_0_design.md`、`specs/M6B_sense_collapse_pilot_1_design.md`、
+  `DECISIONS.md`（2026-06-27）。
+- 已完成站 `M6B-PERF-STABLE-BASE-1`（`completed`，2026-06-26，语义无关性能稳定地基）：
   新增只读 `corpus_adapter` staging（只写 manifest / inventory / sample preview，不生成
   `FrameStreamScheduler` records，不调用 scheduler / working-frame / online_type）、single-N residual profile
   harness（当前归因 uninformative，多数成本落入 `mixed`；尚未产出多 N scaling 归因表）、

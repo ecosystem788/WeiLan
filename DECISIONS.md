@@ -1658,3 +1658,84 @@
   py_compile 与 full gate 均通过；`python -m weilan.lab.run_all --all --jobs 4` 为 50/50（43 fast + 7 perf，
   605.9s）。此验证只证明范围降调、adapter/robustness/single-N harness 边界与既有回归网等价成立；仍不构成
   残余 `N^1.5` scaling attribution 结论。
+- **scale-first 规划暂停，转 M6B-SENSE-COLLAPSE-PILOT-1（2026-06-26，用户裁定后转向；大胆假设·小心求证）**。
+  birth-rate/规模死刑线 pilot（`specs/M6B_scale_deathline_pilot_1_design.md`，design_draft，从未冻结为
+  authoritative station）暂停/废止：它跑在 append-only `OnlineTypeFormer` 上，而 append-only 缺守恒竞争与崩溃，
+  既渲染不出“达峰-坍缩”（证实）、也给不出干净线性增长（证伪）——结构数线性增长本就是理论对“数目轴”的预言；故
+  birth-rate-on-append-only 对“竞争-崩溃产生语义”赌注**不可判**。其语料/checkpoint/provider 工程件留存复用。
+  **代码现状裁定（独立核查 `weilan/kernel/`，并以 `step0_audit` 在活体 kernel 复核）**：守恒竞争-崩溃-重组环
+  **已建**——`ExistenceBudget` 守恒 q、`run_kernel_cycle_contract` 读 `CollapseGateDecision`、
+  `apply_kernel_collapse_regroup_path` 应用分裂并**强制** `q_conserved / max_q_reduced /
+  effective_count_not_decreased / entropy_not_decreased` + trace 弱保留（`direct_holder_allowed=False`），违则 raise。
+  但 `online_type`（scaling 义项路径）与 `type_carrier`（内容分裂，`weilan/language_ingress/type_carrier.py`，本机存在、
+  `step0_audit baseline_b_mode=reuse_type_carrier` 确认）均不接它。故 ROADMAP “collapse 仅由 M6b 反事实证据授权”的
+  死锁化解：**缺口是接线，不是建造**。**转向**：把义项投影为 q 承载 Carrier、occurrence-match 作 `CompetitionOperator`
+  support、调既有 kernel collapse 路径并补“内容相干 post-bind”，在小语料 + 已知多义 surface 上测 J1 不回弹存活 /
+  J2 自读出自稳（事件归因、id 不变）/ J3 退化双 null（须严格优于 append-only 与 symbolic split 两基线）。**pilot，
+  不出 terminal 理论裁决；零 kernel 改动；单 surface 竞技场；MDL / 跨 surface λ / 规模后移。M6b 死刑线措辞不变
+  （不搬门柱），仅修订其操作化：机制先于规模，规模由信号挣得。** 已落 scaffold 增量（step0_audit + 守恒竞争写回 +
+  kernel-routed 崩溃调用）与杀死测试，`python -m weilan.lab.m6b_sense_collapse_pilot_1_check` 单独通过；J1/J2/J3 判据、
+  两基线、入 run_all 与 `PROJECT_CONTROL` 路由属后续增量，本条不冒充已完成。证据：
+  `specs/M6B_sense_collapse_pilot_1_design.md`、`weilan/lab/m6b_sense_collapse_pilot_1{,_check}.py`、
+  `weilan/kernel/{existence,cycle,collapse_regroup_path,operators,carrier,dynamics,guards,regroup}.py`。
+
+## 2026-06-27
+
+- **M6B-SENSE-COLLAPSE-PILOT-1 收口为探索性增量（未入回归网）+ 靶心校准（用户裁定）**。J1 证 collapse 非空且可
+  选择性（separable 触发 + survives，homogeneous 不触发）；**J3(i) controlled-vector deflation 双 null：full（kernel
+  守恒竞争+崩溃）未胜 append-only**——separable tie（1.0/1.0），diffuse confound append-only 胜（full 0.875 /
+  append-only 1.0），`verdict=deflation_leaning_or_tie`。病灶 = 一次性 2-means post-bind 对歧义成员种子错误、自由竞争
+  锁死（理论预警的 regroup 划分 DOF 软肋）。**靶心校准裁定**：单 surface 上 Σq=1 只是归一化、无影子价 λ、无跨域挤压，
+  **结构上测不到微澜真正盈余（全局受限生成 = 跨 surface 共享预算自适应粒度）**；故 J3(i) 的 amber **不证伪理论**，只砍掉
+  “单 surface collapse + 2-means 自然胜 append-only”这个弱幻想。**治理**：不扩本站（其预注册 = 单 surface pilot，纪律
+  不容污染），按用户裁定**封存 amber、另开预检站**。本站 code + check（8 齿 standalone 通过）保留为 lab 工件、**不入
+  run_all、不改主链、不出 terminal / 全局路线裁决**。证据：`specs/M6B_sense_collapse_pilot_1_design.md`（§5 J3 + 交付记录）、
+  `weilan/lab/m6b_sense_collapse_pilot_1{,_check}.py`。
+- **路由：开 M6B-CROSS-SURFACE-BUDGET-PRECHECK-0（便宜前置）**。只用真 provider 预检一小组词级、多义、粒度异质
+  surface：(a) 每义嵌入可分性；(b) **是否存在“无单一全局阈值能分干净所有”的粒度困境**（B 的必要前提）。退出码：
+  `representation_debt`（某义分不开，停）/ `no_granularity_dilemma`（单一 T 通吃，语料太易，B 无判别力）/
+  `dilemma_present_authorize_pilot`（每义可分且无单一全局 T → 授权建 PILOT）。**不建 arena、不调 kernel、不出机制裁决。**
+  通过后才开 `M6B-CROSS-SURFACE-BUDGET-PILOT-1`（全局预算 arena + 影子价 λ + 耦合探针：注入高结构 surface 看无关低
+  回报 surface 是否被挤压粗化 = 守恒是否全局真实）。`PROJECT_CONTROL` current 转 PRECHECK-0（ready_for_design）。
+  证据：`specs/M6B_cross_surface_budget_precheck_0_design.md`。
+- **PRECHECK-0 v0 实跑 verdict = representation_debt（2026-06-27）**。72 条 synthetic_natural_fixture（6 surface × 2 义
+  × 6 句：苹果/小米/资本/市场/流/bank）+ 真 MiniLM provider + 边界尺（q10 within / q90 cross）：仅 苹果（0.429/0.402）、
+  bank（0.190/0.135）边界可分；小米（0.279/0.298）、资本（0.295/0.493）、市场（0.144/0.363）、流（0.147/0.214）边界
+  交错（4/6 失败）。**边界尺关键作用**：小米（mean 0.403/0.170）、资本（0.471/0.364）均值可分但 q10/q90 交错，均值尺会
+  误放行——证明门卫该用边界尺（用户冻结前裁定）。结论：句级嵌入对细多义有表示债，**B（跨 surface 全局预算 pilot）在此
+  fixture/sensor 上不获授权**。check 6 齿 standalone 通过，暂未入 run_all（待 fork：接受债 / 表示升级 surface 窗口 v1 /
+  策展）。证据：`specs/M6B_cross_surface_budget_precheck_0_design.md`（交付记录）、
+  `weilan/lab/m6b_cross_surface_budget_precheck_0{,_check}.py`、
+  `memory_store/m6b_cross_surface_budget_precheck_0/precheck_manifest.json`。
+- **回归网分层规则修订 + 实验线下架（2026-06-27，项目方裁定）**。原“回归网只增不减”修订为：**本体-regression
+  （守 weilan/ 永久能力）只增不减；实验/站验证 suite 结题即下架，findings 留 DECISIONS**。动因：堆积**主动遮蔽**——
+  本编码转向段一度误判“崩溃机制未建”（实则 kernel 早建）、“嵌入退场”被埋没，证明清场是认知必需、非洁癖。依此下架两条
+  已结题 M6B 探索研究线共 12 个 FAST check：线A 失败归因/地板修复（failure_attribution_0 / poly_company_002 /
+  30k_forensic / floor_repair_1 / floor_repair_1_verify / floor_repair_scope_audit）；线B 过合并/sense-wall
+  （overmerge_observation_1/2 / overmerge_label_audit_0 / oversplit_attribution_0 / sense_wall_reachability_1/2）。
+  FAST 43→31、全网 50→38；`run_all` 快层 **31/31 通过**，doc_check 计数一致。**Phase 2 完成（2026-06-27）**：按完整
+  引用图核查后，44 个模块（失败归因线 11 + 过合并/sense-wall 线 16 + 未注册 scratch 探针 17）移入
+  `legacy/lab_retired/`（3 分线目录），`weilan/lab/` 105→61，移后 net 重验 **31/31 绿**、layout/doc/project_control 三门绿。
+  关键核查：`m6a_scale_probe` / `wall2_recall_cost_probe` 名为 probe 实为 net 依赖 → 留；`profile_drift_m6a_check`
+  自足（仅 import eval_20_8d）→ 其 `m6a_profile_drift_probe` 孤儿可移。暂留 lab/：crossdomain 语料族（可复用）、
+  perf_stable_base（守 corpus_adapter 本体隔离）、profile_drift_m6a、本会话探索（sense_collapse / cross_surface_precheck，
+  标注非当前）。specs/ 仍为单站档案不移。**本体 weilan/ 一字未改。** 证据：`weilan/lab/run_all.py`、`CLAUDE.md`、`STATE.md`、本条。
+- **编码转向章（encoding-pivot）讨论要点封档（2026-06-27，三方交叉讨论收敛）**。
+  ① kernel 守恒竞争-崩溃-重组环**已建**且强制反复活不变式（existence/cycle/collapse_regroup_path），online_type /
+  type_carrier 未接它 → M6b 崩溃缺口是**接线非建造**。
+  ② SENSE-COLLAPSE-PILOT-1：J1 证 collapse 非空可选择；J3(i) 受控向量 full **未胜** append-only（deflation-leaning），
+  病灶 = 一次性 2-means post-bind（regroup 划分 DOF 软肋）。
+  ③ 靶心校准：**单 surface 测不到 full 真盈余**（全局受限生成 = 跨 surface 共享预算自适应粒度）；PRECHECK-0 v0 =
+  representation_debt（句级嵌入 4/6 多义边界分不开；边界尺抓住了均值会放走的 小米/资本）。
+  ④ **表示债是反复撞的墙**（R1/R2/PRECHECK-v0）：嵌入在上游、基本决定可分性 → kernel 要么冗余要么无力；可能违背
+  “结构非权重”创世。
+  ⑤ **嵌入退场扳机可测**：静态 = structure-only 可分性追平 blended；动态 = 关嵌入后新 occurrence 仍靠结构正确路由；
+  且是 N 的函数（交汇点 = 退场刻度，永不交汇 = 创世命题证伪）。
+  ⑥ **原生编码 = 可审计的稀疏关系图（= WIR object/relation）**，相似 = 关系重叠非稠密 cosine；
+  occurrence + context signature + 倒排索引 + sparse relation map + carrier；**编码与 kernel 预算是一个机制两半**
+  （编码出底料、λ 定粒度，粒度是搬了家的过拆/过合两难）。
+  ⑦ 干净退场 = 嵌入只提议、结构复现确认、未确认衰减。
+  **下一章主线**（两站）：`M6B-STRUCTURE-ENCODING-PROBE-0`（底料 + 三档谱 N 曲线诊断，只刻画不挑粒度）→
+  `M6B-GLOBAL-BUDGET-GRANULARITY-PILOT-1`（λ 定粒度 + 提议-确认退场；deflation gate 必随行）。证据：本条 + 4 条记忆
+  （kernel-collapse-built / sense-collapse-j3 / representation-debt-wall / next-chapter-structural-encoding-line）、
+  `specs/M6B_sense_collapse_pilot_1_design.md`、`specs/M6B_cross_surface_budget_precheck_0_design.md`。

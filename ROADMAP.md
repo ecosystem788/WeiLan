@@ -71,6 +71,22 @@ frequency/random null**,不做氛围地图;raw-char 仅退化基线)。**WIR 分
 竞争、语素级 carrier 经 `contains_morpheme` 受益,是日后正确处理 力 这类语素的架构答案,现不做。UNIT-AUDIT 窄站
 不开。
 
+**转向二(2026-06-26):scale-first 暂停,改"机制先行"。** 独立核查 weilan/kernel/(并以 step0_audit 活体复核)证守恒
+竞争-崩溃-重组环**已建**(existence/cycle/collapse_regroup_path,强制 max_q↓/effective_count↑/entropy↑/q守恒/trace弱
+保留),但 online_type 与 type_carrier 均不接它——"collapse 由 M6b 证据授权才建"的死锁化解,缺口是**接线非建造**。
+`M6B-SCALE-DEATHLINE-PILOT-1`(design_draft,从未冻结)暂停:append-only 基质对赌注不可判。新站
+`M6B-SENSE-COLLAPSE-PILOT-1` 把义项接上 kernel 崩溃环,小语料测产不产出真结构(J1 不回弹/J2 自读出自稳/J3 双基线),
+只消费 kernel 不重写;规模/MDL/跨域守恒耦合由信号挣得后另立。**死刑线措辞不变,仅操作化改为机制先行。** 详
+`DECISIONS.md`(2026-06-26)、`specs/M6B_sense_collapse_pilot_1_design.md`。
+
+**转向三(2026-06-27):嵌入退场 → 结构编码主线。** SENSE-COLLAPSE-PILOT-1 J3(i) 显示单 surface full 未胜 append-only
+(deflation-leaning);CROSS-SURFACE-BUDGET-PRECHECK-0 v0=representation_debt(句级嵌入 4/6 多义边界分不开)。靶心从
+"修嵌入"转为"用微澜自己的关系结构替嵌入":原生编码 = 可审计稀疏关系图(WIR object/relation),相似=关系重叠非稠密
+cosine;嵌入退场扳机 = structure-only 可分性随 N 追平 blended(交汇=退场刻度,永不交汇=创世命题证伪);编码与 kernel
+预算是一个机制两半(编码出底料、λ 定粒度)。两站:`M6B-STRUCTURE-ENCODING-PROBE-0`(底料+三档谱 N 曲线诊断,只刻画不挑
+粒度)→ `M6B-GLOBAL-BUDGET-GRANULARITY-PILOT-1`(λ 定粒度+提议-确认退场;deflation gate 必随行)。同日回归网分层裁定:
+本体只增不减、实验/站验证结题下架(FAST 43→31)。详 `DECISIONS.md`(2026-06-27)。
+
 ## 概念回归点(取自 theory/,只取承重件)
 
 - **WIR**(theory/WIR.md):目的活着,旧形式已废。作为持久语义记忆的 schema

@@ -67,19 +67,12 @@ FAST_CHECKS = (
     "weilan.lab.online_type_t1_check",
     "weilan.lab.order_audit_t1_check",
     "weilan.lab.profile_drift_m6a_check",
-    "weilan.lab.m6b_failure_attribution_0_check",
-    "weilan.lab.m6b_poly_company_002_attribution_check",
-    "weilan.lab.m6b_30k_forensic_snapshot_check",
-    "weilan.lab.m6b_floor_repair_scope_audit_check",
-    "weilan.lab.m6b_floor_repair_1_check",
-    "weilan.lab.m6b_floor_repair_1_verify_check",
-    "weilan.lab.m6b_overmerge_observation_1_check",
-    "weilan.lab.m6b_overmerge_label_audit_0_check",
+    # 回归网分层裁定(DECISIONS 2026-06-27):本体-regression 只增不减;实验/站验证 suite 结题即下架,
+    # findings 已入 DECISIONS。以下两条 M6B 探索研究线已结题、check 已下架(模块待移 legacy):
+    #   线A 失败归因/地板修复:failure_attribution_0 / poly_company_002 / 30k_forensic / floor_repair_1(+verify) / floor_repair_scope_audit
+    #   线B 过合并/sense-wall:overmerge_observation_1/2 / overmerge_label_audit_0 / oversplit_attribution_0 / sense_wall_reachability_1/2
+    # 暂留:crossdomain 语料校验(语料可复用)、perf_stable_base(守 corpus_adapter 本体隔离)。
     "weilan.lab.crossdomain_corpus_m6b_2_check",
-    "weilan.lab.m6b_overmerge_observation_2_check",
-    "weilan.lab.m6b_oversplit_attribution_0_check",
-    "weilan.lab.m6b_sense_wall_reachability_1_check",
-    "weilan.lab.m6b_sense_wall_reachability_2_check",
     "weilan.lab.m6b_perf_stable_base_1_check",
 )
 
