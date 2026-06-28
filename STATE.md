@@ -14,7 +14,9 @@ project-control 通过，不入回归网。既有快层最近完成基线为 31/
 ## 速览（防遗忘，2026-06-27）
 
 - **kernel 守恒竞争-崩溃-重组环已建**且强制反复活不变式（`existence`/`cycle`/`collapse_regroup_path`）；
-  `online_type`/`type_carrier` 未接它——M6b 崩溃缺口是**接线非建造**（本段曾误判“未建”，故立此速览）。
+  `online_type`/`type_carrier` 未接它——M6b 崩溃缺口曾判为**接线非建造**（本段曾误判“未建”，故立此速览）。
+  **2026-06-28 再修正**：试接时查实现成崩溃门只读 q-分布形状、活体复算会崩**健康同质结构**（内容盲，设计如此，`operators.py:62`/
+  `step.py:272`），且 MDL/内容分裂/残差压力在 kernel API 层不可接——故缺口**非纯接线，是五因子 vs MDL 的理论选择**；详 DECISIONS 2026-06-28。
 - **结构编码 PROBE 已结题且未授权后站**：冻结的 per-occurrence PPMI/IDF 二阶稀疏关系特征在 16M token 仍近随机；
   g1=`exposure_insufficient`，g2/g3=`flat_dead`，所有粒度 `pilot_authorized=false`。`next_station=null`，等待 fork。
 - 上游表示债仍是反复撞的墙（R1/R2/PRECHECK-v0）；本次只否定冻结特征族，不证明所有结构编码不可能。
@@ -215,6 +217,10 @@ project-control 通过，不入回归网。既有快层最近完成基线为 31/
 
 ## 开放缺口
 
+- **kernel-as-built 第一条可推导+经验死刑线（2026-06-28）**：现成崩溃门只读 q-分布形状、无 within-carrier 内聚入口，
+  活体复算下**健康同质占优 carrier 也被崩**——分不清"健康占优"与"病态过合"。选择性治理需要一个它没有的内部内聚信号；
+  "接 kernel"遂从接线任务变为五因子 vs MDL 的**理论选择**。两份未冻结草案（candidate-competition-0 /
+  kernel-as-built-stream-governance-0）带阻断问题，下一步（契约扩展 / 最小张力扳机验证 / 停止）未定。详 DECISIONS 2026-06-28。
 - Observation 已生成嫌疑清单和顺序差异，但这些仍是 Observation 级证物，不是最终判决。
 - `M6B-OVERMERGE-LABEL-AUDIT-0` 已判定：sealed overmerge 之分大面积来自关键词标签污染，清洗后
   19→2 triable，且语料 physical clean 未达原规格（每 sense ≥ 64），正式 COUNTERFACTUAL-1 暂缓；

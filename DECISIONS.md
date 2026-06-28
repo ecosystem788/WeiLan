@@ -1754,3 +1754,38 @@
   `specs/M6B_structure_encoding_probe_0_design.md`（§11）、`weilan/lab/m6b_structure_encoding_probe_0{,_check}.py`、
   `corpus/m6b_structure_encoding_probe_0_probe_set.jsonl`、
   `memory_store/m6b_structure_encoding_probe_0/structure_encoding_probe_report.json`。
+
+## 2026-06-28
+
+本日为分析/审查日,无器官改动、无 run_all 变更。沿"接 kernel + 嵌入退场"转向往下探,撞到一组机制层问题,逐一查实落档。
+以下为问题/发现记录,**非解决方案**(出路待项目方裁)。详细流水见 `logs/20260628.md`。
+
+- **PROBE-0 的 flat_dead 重读为"设计/假设问题,非机制问题"。** 该站 characterize-only、零 kernel,测的是静态相似度
+  分不分义,不是竞争-崩溃机制产不产语义——读成"机制不行"是范畴错误。叠加:`encode_probe` 键绑死 `local_channel`(同义换位
+  即零重叠)、目标 surface 自身画像被排除、75% 质量压通用扩展;probe 合成句 vs 新闻背景域不匹配;bank/小米 语料缺席。
+  证据:`logs/20260628.md`§1、`weilan/lab/m6b_structure_encoding_probe_0.py`。
+
+- **kernel 内容盲坐实,并得到第一条可推导+经验的 kernel-as-built 死刑线。** 亲验崩溃门信号全来自 q-分布形状:六因子
+  `OligarchReadout`(`weilan/kernel/operators.py:62`)的 `diversity_loss = 1 − 跨carrier熵`(carrier 间,非内部);pressure 由
+  dominance+diversity 导出、**不读** occurrence 误配残差(`weilan/kernel/step.py:272`);重组产匿名等 q
+  (`weilan/kernel/collapse_regroup_path.py:209`)。无 within-carrier 内聚入口,是设计(契约 §11)非 bug。**最小活体复算
+  (~20 行,可重放)**:喂纯同质、恒定 support 的占优 carrier,默认 config 下 step 2-3 即 collapse,把健康同质结构炸成匿名等 q。
+  => **kernel-as-built 分不清"健康占优"与"病态过合",对两者都崩;选择性治理需要一个它没有的内部内聚信号。** 证据:
+  `logs/20260628.md`§3。
+
+- **candidate-competition-0 草案的"wire-not-build"前提被证伪——"接上 kernel"是理论选择,不是接线。** 现成 kernel 实现的是
+  一套特定崩溃理论(五因子触发 / 匿名等 q 重组 / 恒发 trace);转向.md 的 MDL/内容分裂/可消融 trace/残差压力在 API 层不可接
+  (`KernelStepInput` 无 MDL/残差口;`apply_kernel_collapse_regroup_path` 强制五因子 ready + 匿名等 q)。Codex+ChatGPT 双验
+  复现 6 阻断(匿名重组无内容身份 / 漏控 support→q 中介 / 初始化决定消融 / 缺撤过合审卷门 / dry_run 不验不回弹 / 出口不互斥)。
+  **该草案 blocked、未冻结。** 五因子 vs MDL 谁是权威崩溃机制 = 契约层(`KERNEL-PRINCIPLE-CONTRACT.md`)级裁断,不该埋进 lab 站。
+  证据:`specs/M6B_structure_candidate_competition_0_design.md`、`logs/20260628.md`§2。
+
+- **病根诊断 = 维度坍缩(开放问题,未采纳、未实现)。** 把宏观义项(序参量/吸引子)直接当微观元量子(carrier),用微观规则崩它,
+  嵌套(寡头环→全局环)被压成一级。推演的正确耦合 = 跨尺度涌现+役使(两级);崩溃由内部张力/失稳触发,非外部 q-垄断;
+  λ = 宏微耦合影子价(并解释 ATTRIBUTION 单阈值困境)。Gemini 的 SMD(`CI=q×R_misfit×I_incoherence`)独立收敛到同一扳机
+  (两路会师,方向可信),但 SMD 预设了 kernel 没有的微观内部、且 R_misfit 仍卡表示(P(x|C) 只和特征空间一样好)、CI 里 q 仍
+  当乘子、含隐藏参数(CI 阈值/Ω/cooldown)、§6.3 是确认表 + 稻草人基线。**以上均为方向/记录,未采纳、未实现。** 证据:
+  `theory/转向.md`、`theory/元寂计划.md`、`logs/20260628.md`§4/§6。
+
+- **路由:`next_station` 仍空。** 下一步在 {契约层扩展 MDL/内部张力扳机、最小"同质不崩/过合崩"验证、体面停止} 间未定,
+  待项目方裁。两份草案 spec(candidate-competition-0 / kernel-as-built-stream-governance-0)未冻结、带阻断问题,不得当 ready。
