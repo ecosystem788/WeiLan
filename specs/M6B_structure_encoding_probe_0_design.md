@@ -365,7 +365,7 @@ station = completed
 - `weilan/lab/m6b_structure_encoding_probe_0_check.py`：16 齿 standalone mutation suite；未入 `run_all`。
 - `corpus/m6b_structure_encoding_probe_0_probe_set.jsonl`：72 条显式 tokens + target_token_index probe；6 surface × 2 sense × 6。
 - 正式 receipt：`memory_store/m6b_structure_encoding_probe_0/structure_encoding_probe_report.json`（gitignored，可重放）；
-  report hash=`ccb3dceaa78fa99e9986e7dbab081c4dea2c9f405b0d6ef309c17775f812ed28`，source hash=
+  report hash=`50944da009ee8e2ca85a85e11d12950fdbad07d7e6ed27b904b6eaa33996362e`，source hash=
   `eaaaa88687c896e17759a906d6f88aacd00394ee1ec31fa5c92c59a818447f90`。
 
 ### 11.2 验证

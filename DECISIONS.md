@@ -1750,7 +1750,7 @@
   背景仅 n=1，但 g2/g3 的死亡结论不依赖它。**裁决：所有粒度 `pilot_authorized=false`，不建
   M6B-GLOBAL-BUDGET-GRANULARITY-PILOT-1。** 这否定冻结特征族，不证明所有结构编码不可能；若改图传播/路径/动态确认，
   必须另开 fork 预注册，不许本站看结果后调权重翻案。16 齿 standalone 全绿，未入 run_all；receipt hash=
-  `ccb3dceaa78fa99e9986e7dbab081c4dea2c9f405b0d6ef309c17775f812ed28`。证据：
+  `50944da009ee8e2ca85a85e11d12950fdbad07d7e6ed27b904b6eaa33996362e`。证据：
   `specs/M6B_structure_encoding_probe_0_design.md`（§11）、`weilan/lab/m6b_structure_encoding_probe_0{,_check}.py`、
   `corpus/m6b_structure_encoding_probe_0_probe_set.jsonl`、
   `memory_store/m6b_structure_encoding_probe_0/structure_encoding_probe_report.json`。

@@ -376,6 +376,7 @@ specs/
 ├── M6B_sense_collapse_pilot_1_design.md
 ├── M6B_sense_wall_reachability_1_design.md
 ├── M6B_sense_wall_reachability_2_design.md
+├── M6B_structure_candidate_competition_0_design.md
 ├── M6B_structure_encoding_probe_0_design.md
 ├── M6a_parallel_runner_design.md
 ├── M6a_perf_wall_design.md
@@ -419,7 +420,9 @@ theory/
 ├── WIR.md
 ├── 元寂计划.md
 ├── 关于微澜内核的讨论.txt
-└── 感知层和感知帧的相关讨论.md
+├── 感知层和感知帧的相关讨论.md
+├── 我有点想明白了，沉淀的语义结构数不是下降，而是和元寂计划一样，分散但趋.md
+└── 转向.md
 weilan/
 ├── kernel/
 │   ├── KERNEL-PRINCIPLE-CONTRACT.md

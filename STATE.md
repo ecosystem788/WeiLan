@@ -1,7 +1,8 @@
 # STATE — 已测真相
 
-最后验证：2026-06-27，M6B-STRUCTURE-ENCODING-PROBE-0 正式三顺序×5N 运行完成；16 齿 standalone check 通过，
-不入回归网；`python -m weilan.lab.run_all` 快层仍为 31/31。
+最后验证：2026-06-27，M6B-STRUCTURE-ENCODING-PROBE-0 正式三顺序×5N 运行完成；16 齿 standalone check、layout、
+project-control 通过，不入回归网。既有快层最近完成基线为 31/31；本次串行复验触及 10 分钟工具时限，未取得新 verdict，
+待终端执行 `python -m weilan.lab.run_all --jobs 4`。
 下架前最近一次全网完整验证为 2026-06-26 的 50/50。
 回归网：本体-regression 只增不减；实验/站验证结题下架（DECISIONS 2026-06-27）。快层 31 / 性能层 7 / 全网 38。
 <!-- doc_check:run_all_fast=31 perf=7 full=38 -->
