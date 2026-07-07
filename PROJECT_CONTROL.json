@@ -1,12 +1,12 @@
 {
   "schema_version": "weilan_project_control_v1",
-  "current_station": "M6B-CROSS-SURFACE-BUDGET-PRECHECK-0",
+  "current_station": "M6B-STRUCTURE-ENCODING-PROBE-0",
   "status": "completed",
-  "authoritative_spec": "specs/M6B_cross_surface_budget_precheck_0_design.md",
-  "expected_spec": "specs/M6B_cross_surface_budget_precheck_0_design.md",
-  "predecessor": "M6B-PERF-STABLE-BASE-1",
-  "next_station": "M6B-STRUCTURE-ENCODING-PROBE-0",
-  "entry_check_module": "weilan.lab.m6b_cross_surface_budget_precheck_0_check",
+  "authoritative_spec": "specs/M6B_structure_encoding_probe_0_design.md",
+  "expected_spec": "specs/M6B_structure_encoding_probe_0_design.md",
+  "predecessor": "M6B-CROSS-SURFACE-BUDGET-PRECHECK-0",
+  "next_station": null,
+  "entry_check_module": "weilan.lab.m6b_structure_encoding_probe_0_check",
   "non_current_names": [
     { "name": "M6B-OVERMERGE-FALSIFICATION-1", "reason": "umbrella_only" },
     { "name": "M6B-OVERMERGE-COUNTERFACTUAL-1", "reason": "superseded" }

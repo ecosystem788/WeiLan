@@ -8,7 +8,6 @@
 _archive_unused/
 checkpoints/
 corpus/
-legacy/
 logs/
 memory_store/
 specs/
@@ -63,6 +62,7 @@ corpus/
 ├── external_manifest.json
 ├── large_corpus_input.jsonl
 ├── m6b_cross_surface_budget_precheck_0_fixture_v0.jsonl
+├── m6b_structure_encoding_probe_0_probe_set.jsonl
 ├── weilan_core_principle_shard_1_220.jsonl
 ├── weilan_corpus_growth_1_1200.jsonl
 ├── weilan_growth_2_economics_risk_1200.jsonl
@@ -75,7 +75,6 @@ corpus/
 ├── weilan_growth_2_self_correction_1200.jsonl
 ├── weilan_growth_2_world_structure_1200.jsonl
 └── weilan_literary_prose_shard_1_6.jsonl
-legacy/
 logs/
 ├── 20260529.md
 ├── 20260530.md
@@ -98,6 +97,7 @@ logs/
 ├── 20260622.md
 ├── 20260623.md
 ├── 20260626.md
+├── 20260627.md
 ├── m6a_floor_diag.txt
 ├── m6a_probe_full_run.txt
 ├── m6a_profdrift_10k.txt
@@ -271,6 +271,11 @@ memory_store/
 │   │   └── order_original_source_order.json
 │   ├── reachability_report.json
 │   └── scene_receipt.json
+├── m6b_structure_encoding_probe_0/
+│   ├── smoke_report.json
+│   ├── smoke_report.json.sha256
+│   ├── structure_encoding_probe_report.json
+│   └── structure_encoding_probe_report.json.sha256
 ├── answer_cabin.err.txt
 ├── answer_cabin.out.txt
 ├── embedding_cache.json
@@ -371,6 +376,7 @@ specs/
 ├── M6B_sense_collapse_pilot_1_design.md
 ├── M6B_sense_wall_reachability_1_design.md
 ├── M6B_sense_wall_reachability_2_design.md
+├── M6B_structure_candidate_competition_0_design.md
 ├── M6B_structure_encoding_probe_0_design.md
 ├── M6a_parallel_runner_design.md
 ├── M6a_perf_wall_design.md
@@ -414,7 +420,9 @@ theory/
 ├── WIR.md
 ├── 元寂计划.md
 ├── 关于微澜内核的讨论.txt
-└── 感知层和感知帧的相关讨论.md
+├── 感知层和感知帧的相关讨论.md
+├── 我有点想明白了，沉淀的语义结构数不是下降，而是和元寂计划一样，分散但趋.md
+└── 转向.md
 weilan/
 ├── kernel/
 │   ├── KERNEL-PRINCIPLE-CONTRACT.md
@@ -469,6 +477,8 @@ weilan/
 │   ├── m6b_perf_stable_base_1_check.py
 │   ├── m6b_sense_collapse_pilot_1.py
 │   ├── m6b_sense_collapse_pilot_1_check.py
+│   ├── m6b_structure_encoding_probe_0.py
+│   ├── m6b_structure_encoding_probe_0_check.py
 │   ├── noise_probe_m5c.py
 │   ├── noise_probe_m5c_check.py
 │   ├── observatory.py
